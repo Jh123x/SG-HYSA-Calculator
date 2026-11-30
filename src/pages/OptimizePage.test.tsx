@@ -205,12 +205,15 @@ describe("OptimizePage mobile", () => {
     ).toBeNull();
   });
 
-  it("uses purchase wording for +$1 insurance/investment", () => {
+  it("uses commitment wording for +$1 insurance/investment/loan", () => {
     expect(formatChange({ field: "Insurance", from: 0, to: 1 })).toBe(
       "Buy insurance",
     );
     expect(formatChange({ field: "Investment", from: 0, to: 1 })).toBe(
       "Buy investment",
+    );
+    expect(formatChange({ field: "LoanInstallment", from: 0, to: 1 })).toBe(
+      "Take a loan",
     );
   });
 
@@ -230,6 +233,13 @@ describe("OptimizePage mobile", () => {
     expect(saved["uob-one-account"][0]).toBe(
       DEFAULT_ACTION_PRIORITIES["uob-one-account"][1],
     );
+  });
+
+  it("uses loan wording for DBS +$1 loan installments", () => {
+    renderPage(MID_PROFILE);
+
+    expect(screen.getAllByText("Take a loan").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Loan Install +$1/mo")).toBeNull();
   });
 
   it("marks net-negative actions", () => {

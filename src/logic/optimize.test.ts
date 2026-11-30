@@ -200,6 +200,9 @@ describe("purchase wording", () => {
     expect(
       buildCost([{ field: "Investment", from: 0, to: 1 }], 100).label,
     ).toBe("Buy investment");
+    expect(
+      buildCost([{ field: "LoanInstallment", from: 0, to: 1 }], 100).label,
+    ).toBe("Take a loan");
 
     // Larger, real amounts keep the existing cost wording.
     expect(

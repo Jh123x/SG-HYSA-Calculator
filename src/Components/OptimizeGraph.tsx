@@ -85,7 +85,9 @@ export function sourceLabel(sources: string[]): string {
 /** Human-readable one-line description of a single field change. */
 export function formatChange(change: ChangedField): string {
   if (isSingleUnitPurchase(change)) {
-    return change.field === "Insurance" ? "Buy insurance" : "Buy investment";
+    if (change.field === "Insurance") return "Buy insurance";
+    if (change.field === "Investment") return "Buy investment";
+    return "Take a loan";
   }
   const label = fieldLabel(change.field);
   if (typeof change.to === "boolean") {

@@ -139,12 +139,17 @@ function numericValue(profile: Profile, field: keyof Profile): number {
 }
 
 /**
- * A one-unit increase to Insurance or Investment is the minimium value that
- * crosses a `> 0` threshold in the bank logic. Present it as buying the
- * product rather than as a $1 premium / $1 outlay.
+ * A one-unit increase to Insurance, Investment or LoanInstallment is the
+ * minimum value that crosses a `> 0` threshold in the bank logic. Present it
+ * as acquiring the product (buy insurance / buy investment / take a loan)
+ * rather than as a $1 premium, outlay or installment.
  */
 export function isSingleUnitPurchase(change: ChangedField): boolean {
-  if (change.field !== "Insurance" && change.field !== "Investment") {
+  if (
+    change.field !== "Insurance" &&
+    change.field !== "Investment" &&
+    change.field !== "LoanInstallment"
+  ) {
     return false;
   }
   if (typeof change.from !== "number" || typeof change.to !== "number") {
@@ -305,6 +310,11 @@ export function buildCost(
   const investmentPurchase =
     capitalChanges.length === 1 &&
     isSingleUnitPurchase(capitalChanges[0]);
+  const loanPurchase = changedFields.some(
+    (change) =>
+      change.field === "LoanInstallment" &&
+      isSingleUnitPurchase(change),
+  );
 
   const parts: string[] = [];
   if (spendDelta > 0) parts.push(`Spends $${formatMoney(spendAnnual)}/yr more`);
@@ -323,6 +333,7 @@ export function buildCost(
     );
   }
   if (transfer > 0) parts.push(`Moves $${formatMoney(transfer)} in`);
+  if (loanPurchase) parts.push("Take a loan");
 
   let label: string;
   if (parts.length > 0) {
