@@ -51,8 +51,10 @@ export function formatDate(date: Date): string {
 }
 
 /**
- * Returns today's date as an ISO string (YYYY-MM-DD).
+ * Returns today's date as an ISO string (YYYY-MM-DD) in the local
+ * calendar, so a rate effective "today" becomes current at local
+ * midnight rather than at the UTC day boundary.
  */
 export function todayISO(): string {
-  return new Date().toISOString().split("T")[0];
+  return formatDate(new Date());
 }

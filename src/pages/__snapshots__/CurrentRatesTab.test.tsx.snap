@@ -30,14 +30,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 class="MuiBox-root css-zi2l0h"
               >
                 <div
-                  class="css-rzfp3q-MuiChartsWrapper-root"
+                  class="css-bpey27-MuiChartsWrapper-root"
                 >
                   <ul
                     class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
                   >
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="uob-one-account"
+                      data-series="uob-one-account::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -70,7 +70,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="ocbc-360-account"
+                      data-series="ocbc-360-account::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -97,13 +97,53 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                         <span
                           class="MuiChartsLabel-root MuiChartsLegend-label"
                         >
-                          OCBC 360
+                          OCBC 360 (Current)
                         </span>
                       </button>
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="mari-savings-account"
+                      data-series="ocbc-360-account::future::2026-12-01__future"
+                    >
+                      <button
+                        class="MuiChartsLegend-series"
+                        type="button"
+                      >
+                        <div
+                          aria-hidden="true"
+                          class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                        >
+                          <svg
+                            preserveAspectRatio="none"
+                            viewBox="0 0 16 16"
+                          >
+                            <path
+                              class="MuiChartsLabelMark-fill"
+                              d="M 1 8 L 15 8"
+                              stroke="#34d058"
+                              stroke-linecap="round"
+                              stroke-width="2"
+                              vector-effect="non-scaling-stroke"
+                            />
+                            <path
+                              d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                              fill="#fff"
+                              stroke="#34d058"
+                              stroke-width="2"
+                              transform="translate(8, 8) "
+                            />
+                          </svg>
+                        </div>
+                        <span
+                          class="MuiChartsLabel-root MuiChartsLegend-label"
+                        >
+                          OCBC 360 (2026/12)
+                        </span>
+                      </button>
+                    </li>
+                    <li
+                      class="MuiChartsLegend-item"
+                      data-series="mari-savings-account::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -136,7 +176,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="standard-chartered-bonus-saver"
+                      data-series="standard-chartered-bonus-saver::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -169,7 +209,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="trust-bank-signature"
+                      data-series="trust-bank-signature::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -202,7 +242,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="trust-bank-zen"
+                      data-series="trust-bank-zen::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -235,7 +275,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="trust-bank-flex"
+                      data-series="trust-bank-flex::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -268,7 +308,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="dbs-multiplier-account"
+                      data-series="dbs-multiplier-account::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -301,7 +341,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="gxs-savings-account"
+                      data-series="gxs-savings-account::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -334,7 +374,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="chocolate-finance"
+                      data-series="chocolate-finance::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -367,7 +407,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="boc-supersaver"
+                      data-series="boc-supersaver::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -400,7 +440,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="boc-smartsaver"
+                      data-series="boc-smartsaver::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -433,7 +473,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="maybank-saveup"
+                      data-series="maybank-saveup::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -466,7 +506,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="maybank-isavvy"
+                      data-series="maybank-isavvy::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -499,7 +539,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="maybank-isavvy-plus"
+                      data-series="maybank-isavvy-plus::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -532,7 +572,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="citi-wealth-first-account"
+                      data-series="citi-wealth-first-account::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -565,7 +605,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="citi-interest-booster-account"
+                      data-series="citi-interest-booster-account::current"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -672,7 +712,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                           class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                         >
                           <clippath
-                            id="_r_1_-uob-one-account-line-clip"
+                            id="_r_1_-uob-one-account::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -683,14 +723,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-uob-one-account-line-clip)"
+                            clip-path="url(#_r_1_-uob-one-account::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.881,84.167,234.761,83.75,234.642C83.333,234.522,82.917,234.403,82.5,234.283C82.083,234.164,81.667,234.044,81.25,233.925C80.833,233.806,80.417,233.686,80,233.567C79.583,233.447,79.167,233.328,78.75,233.208C78.333,233.089,77.917,232.969,77.5,232.85C77.083,232.731,76.667,232.611,76.25,232.492C75.833,232.372,75.417,232.253,75,232.133C74.583,232.014,74.167,231.894,73.75,231.775C73.333,231.656,72.917,231.536,72.5,231.417C72.083,231.297,71.667,231.178,71.25,231.058C70.833,230.939,70.417,230.819,70,230.7C69.583,230.581,69.167,230.461,68.75,230.342C68.333,230.222,67.917,230.103,67.5,229.983C67.083,229.864,66.667,229.744,66.25,229.625C65.833,229.506,65.417,229.386,65,229.267C64.583,229.147,64.167,229.028,63.75,228.908C63.333,228.789,62.917,228.669,62.5,228.55C62.083,228.431,61.667,228.311,61.25,228.192C60.833,228.072,60.417,227.953,60,227.833"
-                              data-series="uob-one-account"
-                              data-series-id="uob-one-account"
+                              data-series="uob-one-account::current"
+                              data-series-id="uob-one-account::current"
                               fill="none"
                               opacity="1"
                               stroke="#5b5bd6"
@@ -699,7 +739,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-ocbc-360-account-line-clip"
+                            id="_r_1_-ocbc-360-account::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -710,14 +750,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-ocbc-360-account-line-clip)"
+                            clip-path="url(#_r_1_-ocbc-360-account::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.881,84.167,234.761,83.75,234.642C83.333,234.522,82.917,234.403,82.5,234.283C82.083,234.164,81.667,234.044,81.25,233.925C80.833,233.806,80.417,233.686,80,233.567C79.583,233.447,79.167,233.328,78.75,233.208C78.333,233.089,77.917,232.969,77.5,232.85C77.083,232.731,76.667,232.611,76.25,232.492C75.833,232.372,75.417,232.253,75,232.133C74.583,232.014,74.167,231.894,73.75,231.775C73.333,231.656,72.917,231.536,72.5,231.417C72.083,231.297,71.667,231.178,71.25,231.058C70.833,230.939,70.417,230.819,70,230.7C69.583,230.581,69.167,230.461,68.75,230.342C68.333,230.222,67.917,230.103,67.5,229.983C67.083,229.864,66.667,229.744,66.25,229.625C65.833,229.506,65.417,229.386,65,229.267C64.583,229.147,64.167,229.028,63.75,228.908C63.333,228.789,62.917,228.669,62.5,228.55C62.083,228.431,61.667,228.311,61.25,228.192C60.833,228.072,60.417,227.953,60,227.833"
-                              data-series="ocbc-360-account"
-                              data-series-id="ocbc-360-account"
+                              data-series="ocbc-360-account::current"
+                              data-series-id="ocbc-360-account::current"
                               fill="none"
                               opacity="1"
                               stroke="#34d058"
@@ -726,7 +766,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-mari-savings-account-line-clip"
+                            id="_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -737,14 +777,41 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-mari-savings-account-line-clip)"
+                            clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                          >
+                            <path
+                              class="MuiLineChart-line"
+                              cursor="unset"
+                              d="M85,235C84.583,234.881,84.167,234.761,83.75,234.642C83.333,234.522,82.917,234.403,82.5,234.283C82.083,234.164,81.667,234.044,81.25,233.925C80.833,233.806,80.417,233.686,80,233.567C79.583,233.447,79.167,233.328,78.75,233.208C78.333,233.089,77.917,232.969,77.5,232.85C77.083,232.731,76.667,232.611,76.25,232.492C75.833,232.372,75.417,232.253,75,232.133C74.583,232.014,74.167,231.894,73.75,231.775C73.333,231.656,72.917,231.536,72.5,231.417C72.083,231.297,71.667,231.178,71.25,231.058C70.833,230.939,70.417,230.819,70,230.7C69.583,230.581,69.167,230.461,68.75,230.342C68.333,230.222,67.917,230.103,67.5,229.983C67.083,229.864,66.667,229.744,66.25,229.625C65.833,229.506,65.417,229.386,65,229.267C64.583,229.147,64.167,229.028,63.75,228.908C63.333,228.789,62.917,228.669,62.5,228.55C62.083,228.431,61.667,228.311,61.25,228.192C60.833,228.072,60.417,227.953,60,227.833"
+                              data-series="ocbc-360-account::future::2026-12-01__future"
+                              data-series-id="ocbc-360-account::future::2026-12-01__future"
+                              fill="none"
+                              opacity="1"
+                              stroke="#34d058"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                            />
+                          </g>
+                          <clippath
+                            id="_r_1_-mari-savings-account::current-line-clip"
+                          >
+                            <rect
+                              class="css-dbuw8t"
+                              height="300"
+                              width="100"
+                              x="0"
+                              y="0"
+                            />
+                          </clippath>
+                          <g
+                            clip-path="url(#_r_1_-mari-savings-account::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,232.898,84.167,230.796,83.75,228.693C83.333,226.591,82.917,224.489,82.5,222.387C82.083,220.284,81.667,218.182,81.25,216.08C80.833,213.978,80.417,211.876,80,209.773C79.583,207.671,79.167,205.569,78.75,203.467C78.333,201.364,77.917,199.262,77.5,197.16C77.083,195.058,76.667,192.956,76.25,190.853C75.833,188.751,75.417,186.649,75,184.547C74.583,182.444,74.167,180.342,73.75,178.24C73.333,176.138,72.917,171.933,72.5,171.933C72.083,171.933,71.667,171.933,71.25,171.933C70.833,171.933,70.417,171.933,70,171.933C69.583,171.933,69.167,171.933,68.75,171.933C68.333,171.933,67.917,171.933,67.5,171.933C67.083,171.933,66.667,171.933,66.25,171.933C65.833,171.933,65.417,171.933,65,171.933C64.583,171.933,64.167,171.933,63.75,171.933C63.333,171.933,62.917,171.933,62.5,171.933C62.083,171.933,61.667,171.933,61.25,171.933C60.833,171.933,60.417,171.933,60,171.933"
-                              data-series="mari-savings-account"
-                              data-series-id="mari-savings-account"
+                              data-series="mari-savings-account::current"
+                              data-series-id="mari-savings-account::current"
                               fill="none"
                               opacity="1"
                               stroke="#f5a623"
@@ -753,7 +820,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-standard-chartered-bonus-saver-line-clip"
+                            id="_r_1_-standard-chartered-bonus-saver::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -764,14 +831,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-standard-chartered-bonus-saver-line-clip)"
+                            clip-path="url(#_r_1_-standard-chartered-bonus-saver::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.881,84.167,234.761,83.75,234.642C83.333,234.522,82.917,234.403,82.5,234.283C82.083,234.164,81.667,234.044,81.25,233.925C80.833,233.806,80.417,233.686,80,233.567C79.583,233.447,79.167,233.328,78.75,233.208C78.333,233.089,77.917,232.969,77.5,232.85C77.083,232.731,76.667,232.611,76.25,232.492C75.833,232.372,75.417,232.253,75,232.133C74.583,232.014,74.167,231.894,73.75,231.775C73.333,231.656,72.917,231.536,72.5,231.417C72.083,231.297,71.667,231.178,71.25,231.058C70.833,230.939,70.417,230.819,70,230.7C69.583,230.581,69.167,230.461,68.75,230.342C68.333,230.222,67.917,230.103,67.5,229.983C67.083,229.864,66.667,229.744,66.25,229.625C65.833,229.506,65.417,229.386,65,229.267C64.583,229.147,64.167,229.028,63.75,228.908C63.333,228.789,62.917,228.669,62.5,228.55C62.083,228.431,61.667,228.311,61.25,228.192C60.833,228.072,60.417,227.953,60,227.833"
-                              data-series="standard-chartered-bonus-saver"
-                              data-series-id="standard-chartered-bonus-saver"
+                              data-series="standard-chartered-bonus-saver::current"
+                              data-series-id="standard-chartered-bonus-saver::current"
                               fill="none"
                               opacity="1"
                               stroke="#ff6b4a"
@@ -780,7 +847,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-trust-bank-signature-line-clip"
+                            id="_r_1_-trust-bank-signature::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -791,14 +858,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-trust-bank-signature-line-clip)"
+                            clip-path="url(#_r_1_-trust-bank-signature::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.881,84.167,234.761,83.75,234.642C83.333,234.522,82.917,234.403,82.5,234.283C82.083,234.164,81.667,234.044,81.25,233.925C80.833,233.806,80.417,233.686,80,233.567C79.583,233.447,79.167,233.328,78.75,233.208C78.333,233.089,77.917,232.969,77.5,232.85C77.083,232.731,76.667,232.611,76.25,232.492C75.833,232.372,75.417,232.253,75,232.133C74.583,232.014,74.167,232.014,73.75,231.775C73.333,231.536,72.917,211.589,72.5,209.917C72.083,208.244,71.667,208.244,71.25,207.408C70.833,206.572,70.417,205.736,70,204.9C69.583,204.064,69.167,203.228,68.75,202.392C68.333,201.556,67.917,200.719,67.5,199.883C67.083,199.047,66.667,198.211,66.25,197.375C65.833,196.539,65.417,195.703,65,194.867C64.583,194.031,64.167,193.194,63.75,192.358C63.333,191.522,62.917,190.686,62.5,189.85C62.083,189.014,61.667,188.178,61.25,187.342C60.833,186.506,60.417,185.669,60,184.833"
-                              data-series="trust-bank-signature"
-                              data-series-id="trust-bank-signature"
+                              data-series="trust-bank-signature::current"
+                              data-series-id="trust-bank-signature::current"
                               fill="none"
                               opacity="1"
                               stroke="#a78bfa"
@@ -807,7 +874,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-trust-bank-zen-line-clip"
+                            id="_r_1_-trust-bank-zen::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -818,14 +885,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-trust-bank-zen-line-clip)"
+                            clip-path="url(#_r_1_-trust-bank-zen::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.044,84.167,233.089,83.75,232.133C83.333,231.178,82.917,230.222,82.5,229.267C82.083,228.311,81.667,227.356,81.25,226.4C80.833,225.444,80.417,224.489,80,223.533C79.583,222.578,79.167,221.622,78.75,220.667C78.333,219.711,77.917,218.756,77.5,217.8C77.083,216.844,76.667,215.889,76.25,214.933C75.833,213.978,75.417,213.022,75,212.067C74.583,211.111,74.167,210.156,73.75,209.2C73.333,208.244,72.917,207.289,72.5,206.333C72.083,205.378,71.667,204.422,71.25,203.467C70.833,202.511,70.417,201.556,70,200.6C69.583,199.644,69.167,198.689,68.75,197.733C68.333,196.778,67.917,195.822,67.5,194.867C67.083,193.911,66.667,192.956,66.25,192C65.833,191.044,65.417,190.089,65,189.133C64.583,188.178,64.167,187.222,63.75,186.267C63.333,185.311,62.917,184.356,62.5,183.4C62.083,182.444,61.667,181.489,61.25,180.533C60.833,179.578,60.417,178.622,60,177.667"
-                              data-series="trust-bank-zen"
-                              data-series-id="trust-bank-zen"
+                              data-series="trust-bank-zen::current"
+                              data-series-id="trust-bank-zen::current"
                               fill="none"
                               opacity="1"
                               stroke="#f44b42"
@@ -834,7 +901,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-trust-bank-flex-line-clip"
+                            id="_r_1_-trust-bank-flex::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -845,14 +912,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-trust-bank-flex-line-clip)"
+                            clip-path="url(#_r_1_-trust-bank-flex::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.881,84.167,234.761,83.75,234.642C83.333,234.522,82.917,234.403,82.5,234.283C82.083,234.164,81.667,234.044,81.25,233.925C80.833,233.806,80.417,233.686,80,233.567C79.583,233.447,79.167,233.328,78.75,233.208C78.333,233.089,77.917,232.969,77.5,232.85C77.083,232.731,76.667,232.611,76.25,232.492C75.833,232.372,75.417,232.253,75,232.133C74.583,232.014,74.167,232.014,73.75,231.775C73.333,231.536,72.917,211.589,72.5,209.917C72.083,208.244,71.667,208.244,71.25,207.408C70.833,206.572,70.417,205.736,70,204.9C69.583,204.064,69.167,203.228,68.75,202.392C68.333,201.556,67.917,200.719,67.5,199.883C67.083,199.047,66.667,198.211,66.25,197.375C65.833,196.539,65.417,195.703,65,194.867C64.583,194.031,64.167,193.194,63.75,192.358C63.333,191.522,62.917,190.686,62.5,189.85C62.083,189.014,61.667,188.178,61.25,187.342C60.833,186.506,60.417,185.669,60,184.833"
-                              data-series="trust-bank-flex"
-                              data-series-id="trust-bank-flex"
+                              data-series="trust-bank-flex::current"
+                              data-series-id="trust-bank-flex::current"
                               fill="none"
                               opacity="1"
                               stroke="#67b8f7"
@@ -861,7 +928,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-dbs-multiplier-account-line-clip"
+                            id="_r_1_-dbs-multiplier-account::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -872,14 +939,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-dbs-multiplier-account-line-clip)"
+                            clip-path="url(#_r_1_-dbs-multiplier-account::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,235,84.167,235,83.75,235C83.333,235,82.917,235,82.5,235C82.083,235,81.667,235,81.25,235C80.833,235,80.417,235,80,235C79.583,235,79.167,235,78.75,235C78.333,235,77.917,235,77.5,235C77.083,235,76.667,235,76.25,235C75.833,235,75.417,235,75,235C74.583,235,74.167,235,73.75,235C73.333,235,72.917,235,72.5,235C72.083,235,71.667,235,71.25,235C70.833,235,70.417,235,70,235C69.583,235,69.167,235,68.75,235C68.333,235,67.917,235,67.5,235C67.083,235,66.667,235,66.25,235C65.833,235,65.417,235,65,235C64.583,235,64.167,235,63.75,235C63.333,235,62.917,235,62.5,235C62.083,235,61.667,235,61.25,235C60.833,235,60.417,235,60,235"
-                              data-series="dbs-multiplier-account"
-                              data-series-id="dbs-multiplier-account"
+                              data-series="dbs-multiplier-account::current"
+                              data-series-id="dbs-multiplier-account::current"
                               fill="none"
                               opacity="1"
                               stroke="#56d470"
@@ -888,7 +955,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-gxs-savings-account-line-clip"
+                            id="_r_1_-gxs-savings-account::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -899,14 +966,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-gxs-savings-account-line-clip)"
+                            clip-path="url(#_r_1_-gxs-savings-account::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,231.417,84.167,227.833,83.75,224.25C83.333,220.667,82.917,217.083,82.5,213.5C82.083,209.917,81.667,206.333,81.25,202.75C80.833,199.167,80.417,195.583,80,192C79.583,188.417,79.167,184.833,78.75,181.25C78.333,177.667,77.917,174.083,77.5,170.5C77.083,166.917,76.667,163.333,76.25,159.75C75.833,156.167,75.417,152.213,75,149C74.583,145.787,74.167,142.419,73.75,140.472C73.333,138.525,72.917,137.318,72.5,137.318C72.083,137.318,71.667,137.318,71.25,137.318C70.833,137.318,70.417,137.318,70,137.318C69.583,137.318,69.167,137.318,68.75,137.318C68.333,137.318,67.917,137.318,67.5,137.318C67.083,137.318,66.667,137.318,66.25,137.318C65.833,137.318,65.417,137.318,65,137.318C64.583,137.318,64.167,137.318,63.75,137.318C63.333,137.318,62.917,137.318,62.5,137.318C62.083,137.318,61.667,137.318,61.25,137.318C60.833,137.318,60.417,137.318,60,137.318"
-                              data-series="gxs-savings-account"
-                              data-series-id="gxs-savings-account"
+                              data-series="gxs-savings-account::current"
+                              data-series-id="gxs-savings-account::current"
                               fill="none"
                               opacity="1"
                               stroke="#f7c948"
@@ -915,7 +982,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-chocolate-finance-line-clip"
+                            id="_r_1_-chocolate-finance::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -926,14 +993,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-chocolate-finance-line-clip)"
+                            clip-path="url(#_r_1_-chocolate-finance::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,229.744,84.167,224.489,83.75,219.233C83.333,213.978,82.917,208.364,82.5,203.467C82.083,198.569,81.667,194.389,81.25,189.85C80.833,185.311,80.417,180.772,80,176.233C79.583,171.694,79.167,167.156,78.75,162.617C78.333,158.078,77.917,153.539,77.5,149C77.083,144.461,76.667,139.922,76.25,135.383C75.833,130.844,75.417,126.306,75,121.767C74.583,117.228,74.167,112.689,73.75,108.15C73.333,103.611,72.917,99.072,72.5,94.533C72.083,89.994,71.667,85.456,71.25,80.917C70.833,76.378,70.417,71.839,70,67.3C69.583,62.761,69.167,58.222,68.75,53.683C68.333,49.144,67.917,44.606,67.5,40.067C67.083,35.528,66.667,26.45,66.25,26.45C65.833,26.45,65.417,26.45,65,26.45C64.583,26.45,64.167,26.45,63.75,26.45C63.333,26.45,62.917,26.45,62.5,26.45C62.083,26.45,61.667,26.45,61.25,26.45C60.833,26.45,60.417,26.45,60,26.45"
-                              data-series="chocolate-finance"
-                              data-series-id="chocolate-finance"
+                              data-series="chocolate-finance::current"
+                              data-series-id="chocolate-finance::current"
                               fill="none"
                               opacity="1"
                               stroke="#ff9175"
@@ -942,7 +1009,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-boc-supersaver-line-clip"
+                            id="_r_1_-boc-supersaver::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -953,14 +1020,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-boc-supersaver-line-clip)"
+                            clip-path="url(#_r_1_-boc-supersaver::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,233.806,84.167,232.611,83.75,231.417C83.333,230.222,82.917,229.386,82.5,227.833C82.083,226.281,81.667,224.011,81.25,222.1C80.833,220.189,80.417,218.278,80,216.367C79.583,214.456,79.167,212.544,78.75,210.633C78.333,208.722,77.917,207.05,77.5,204.9C77.083,202.75,76.667,200.122,76.25,197.733C75.833,195.344,75.417,192.956,75,190.567C74.583,188.178,74.167,185.789,73.75,183.4C73.333,181.011,72.917,178.025,72.5,176.233C72.083,174.442,71.667,173.844,71.25,172.65C70.833,171.456,70.417,170.261,70,169.067C69.583,167.872,69.167,166.678,68.75,165.483C68.333,164.289,67.917,163.094,67.5,161.9C67.083,160.706,66.667,159.511,66.25,158.317C65.833,157.122,65.417,155.928,65,154.733C64.583,153.539,64.167,152.344,63.75,151.15C63.333,149.956,62.917,148.761,62.5,147.567C62.083,146.372,61.667,145.178,61.25,143.983C60.833,142.789,60.417,141.594,60,140.4"
-                              data-series="boc-supersaver"
-                              data-series-id="boc-supersaver"
+                              data-series="boc-supersaver::current"
+                              data-series-id="boc-supersaver::current"
                               fill="none"
                               opacity="1"
                               stroke="#c4b5fd"
@@ -969,7 +1036,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-boc-smartsaver-line-clip"
+                            id="_r_1_-boc-smartsaver::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -980,14 +1047,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-boc-smartsaver-line-clip)"
+                            clip-path="url(#_r_1_-boc-smartsaver::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.761,84.167,234.522,83.75,234.283C83.333,234.044,82.917,233.806,82.5,233.567C82.083,233.328,81.667,233.089,81.25,232.85C80.833,232.611,80.417,232.372,80,232.133C79.583,231.894,79.167,231.656,78.75,231.417C78.333,231.178,77.917,230.939,77.5,230.7C77.083,230.461,76.667,230.222,76.25,229.983C75.833,229.744,75.417,229.506,75,229.267C74.583,229.028,74.167,228.789,73.75,228.55C73.333,228.311,72.917,228.072,72.5,227.833C72.083,227.594,71.667,227.356,71.25,227.117C70.833,226.878,70.417,226.639,70,226.4C69.583,226.161,69.167,225.922,68.75,225.683C68.333,225.444,67.917,225.206,67.5,224.967C67.083,224.728,66.667,224.489,66.25,224.25C65.833,224.011,65.417,223.772,65,223.533C64.583,223.294,64.167,223.056,63.75,222.817C63.333,222.578,62.917,222.339,62.5,222.1C62.083,221.861,61.667,221.622,61.25,221.383C60.833,221.144,60.417,220.906,60,220.667"
-                              data-series="boc-smartsaver"
-                              data-series-id="boc-smartsaver"
+                              data-series="boc-smartsaver::current"
+                              data-series-id="boc-smartsaver::current"
                               fill="none"
                               opacity="1"
                               stroke="#fb7b70"
@@ -996,7 +1063,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-maybank-saveup-line-clip"
+                            id="_r_1_-maybank-saveup::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -1007,14 +1074,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-maybank-saveup-line-clip)"
+                            clip-path="url(#_r_1_-maybank-saveup::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.459,84.167,233.918,83.75,233.343C83.333,232.768,82.917,232.148,82.5,231.551C82.083,230.954,81.667,230.357,81.25,229.759C80.833,229.162,80.417,228.565,80,227.968C79.583,227.37,79.167,226.848,78.75,226.176C78.333,225.504,77.917,224.683,77.5,223.936C77.083,223.19,76.667,222.443,76.25,221.697C75.833,220.95,75.417,220.204,75,219.457C74.583,218.711,74.167,217.964,73.75,217.218C73.333,216.471,72.917,215.725,72.5,214.978C72.083,214.232,71.667,213.485,71.25,212.739C70.833,211.992,70.417,211.245,70,210.499C69.583,209.752,69.167,209.006,68.75,208.259C68.333,207.513,67.917,206.766,67.5,206.02C67.083,205.273,66.667,204.527,66.25,203.78C65.833,203.034,65.417,202.287,65,201.541C64.583,200.794,64.167,200.048,63.75,199.301C63.333,198.555,62.917,197.808,62.5,197.061C62.083,196.315,61.667,195.568,61.25,194.822C60.833,194.075,60.417,193.329,60,192.582"
-                              data-series="maybank-saveup"
-                              data-series-id="maybank-saveup"
+                              data-series="maybank-saveup::current"
+                              data-series-id="maybank-saveup::current"
                               fill="none"
                               opacity="1"
                               stroke="#93cbfa"
@@ -1023,7 +1090,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-maybank-isavvy-line-clip"
+                            id="_r_1_-maybank-isavvy::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -1034,14 +1101,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-maybank-isavvy-line-clip)"
+                            clip-path="url(#_r_1_-maybank-isavvy::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.283,84.167,233.567,83.75,232.85C83.333,232.133,82.917,231.417,82.5,230.7C82.083,229.983,81.667,229.267,81.25,228.55C80.833,227.833,80.417,227.594,80,226.4C79.583,225.206,79.167,222.673,78.75,221.383C78.333,220.093,77.917,219.568,77.5,218.66C77.083,217.752,76.667,216.844,76.25,215.937C75.833,215.029,75.417,214.121,75,213.213C74.583,212.306,74.167,211.398,73.75,210.49C73.333,209.582,72.917,208.674,72.5,207.767C72.083,206.859,71.667,205.951,71.25,205.043C70.833,204.136,70.417,203.228,70,202.32C69.583,201.412,69.167,200.504,68.75,199.597C68.333,198.689,67.917,197.781,67.5,196.873C67.083,195.966,66.667,195.058,66.25,194.15C65.833,193.242,65.417,192.334,65,191.427C64.583,190.519,64.167,189.611,63.75,188.703C63.333,187.796,62.917,186.888,62.5,185.98C62.083,185.072,61.667,184.164,61.25,183.257C60.833,182.349,60.417,181.441,60,180.533"
-                              data-series="maybank-isavvy"
-                              data-series-id="maybank-isavvy"
+                              data-series="maybank-isavvy::current"
+                              data-series-id="maybank-isavvy::current"
                               fill="none"
                               opacity="1"
                               stroke="#8ae39b"
@@ -1050,7 +1117,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-maybank-isavvy-plus-line-clip"
+                            id="_r_1_-maybank-isavvy-plus::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -1061,14 +1128,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-maybank-isavvy-plus-line-clip)"
+                            clip-path="url(#_r_1_-maybank-isavvy-plus::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.283,84.167,233.567,83.75,232.85C83.333,232.133,82.917,231.417,82.5,230.7C82.083,229.983,81.667,229.267,81.25,228.55C80.833,227.833,80.417,227.594,80,226.4C79.583,225.206,79.167,222.673,78.75,221.383C78.333,220.093,77.917,219.568,77.5,218.66C77.083,217.752,76.667,216.844,76.25,215.937C75.833,215.029,75.417,214.121,75,213.213C74.583,212.306,74.167,211.398,73.75,210.49C73.333,209.582,72.917,208.674,72.5,207.767C72.083,206.859,71.667,205.951,71.25,205.043C70.833,204.136,70.417,203.228,70,202.32C69.583,201.412,69.167,200.504,68.75,199.597C68.333,198.689,67.917,197.781,67.5,196.873C67.083,195.966,66.667,195.058,66.25,194.15C65.833,193.242,65.417,192.334,65,191.427C64.583,190.519,64.167,189.611,63.75,188.703C63.333,187.796,62.917,186.888,62.5,185.98C62.083,185.072,61.667,184.164,61.25,183.257C60.833,182.349,60.417,181.441,60,180.533"
-                              data-series="maybank-isavvy-plus"
-                              data-series-id="maybank-isavvy-plus"
+                              data-series="maybank-isavvy-plus::current"
+                              data-series-id="maybank-isavvy-plus::current"
                               fill="none"
                               opacity="1"
                               stroke="#fad87a"
@@ -1077,7 +1144,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-citi-wealth-first-account-line-clip"
+                            id="_r_1_-citi-wealth-first-account::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -1088,14 +1155,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-citi-wealth-first-account-line-clip)"
+                            clip-path="url(#_r_1_-citi-wealth-first-account::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,235,84.167,235,83.75,235C83.333,235,82.917,235,82.5,235C82.083,235,81.667,235,81.25,235C80.833,235,80.417,235,80,235C79.583,235,79.167,235,78.75,235C78.333,235,77.917,235,77.5,235C77.083,235,76.667,235,76.25,235C75.833,235,75.417,235,75,235C74.583,235,74.167,235,73.75,235C73.333,235,72.917,235,72.5,235C72.083,235,71.667,235,71.25,235C70.833,235,70.417,235,70,235C69.583,235,69.167,235,68.75,235C68.333,235,67.917,235,67.5,235C67.083,235,66.667,235,66.25,235C65.833,235,65.417,235,65,235C64.583,235,64.167,235,63.75,235C63.333,235,62.917,235,62.5,235C62.083,235,61.667,235,61.25,235C60.833,235,60.417,235,60,235"
-                              data-series="citi-wealth-first-account"
-                              data-series-id="citi-wealth-first-account"
+                              data-series="citi-wealth-first-account::current"
+                              data-series-id="citi-wealth-first-account::current"
                               fill="none"
                               opacity="1"
                               stroke="#ffb399"
@@ -1104,7 +1171,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-citi-interest-booster-account-line-clip"
+                            id="_r_1_-citi-interest-booster-account::current-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -1115,14 +1182,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-citi-interest-booster-account-line-clip)"
+                            clip-path="url(#_r_1_-citi-interest-booster-account::current-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,235,84.167,235,83.75,235C83.333,235,82.917,235,82.5,235C82.083,235,81.667,235,81.25,235C80.833,235,80.417,235,80,235C79.583,235,79.167,235,78.75,235C78.333,235,77.917,235,77.5,235C77.083,235,76.667,235,76.25,235C75.833,235,75.417,235,75,235C74.583,235,74.167,235,73.75,235C73.333,235,72.917,235,72.5,235C72.083,235,71.667,235,71.25,235C70.833,235,70.417,235,70,235C69.583,235,69.167,235,68.75,235C68.333,235,67.917,235,67.5,235C67.083,235,66.667,235,66.25,235C65.833,235,65.417,235,65,235C64.583,235,64.167,235,63.75,235C63.333,235,62.917,235,62.5,235C62.083,235,61.667,235,61.25,235C60.833,235,60.417,235,60,235"
-                              data-series="citi-interest-booster-account"
-                              data-series-id="citi-interest-booster-account"
+                              data-series="citi-interest-booster-account::current"
+                              data-series-id="citi-interest-booster-account::current"
                               fill="none"
                               opacity="1"
                               stroke="#e0d4fd"
@@ -1299,7 +1366,12 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                       >
                         <g
                           class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
-                        />
+                        >
+                          <g
+                            clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                            data-series="ocbc-360-account::future::2026-12-01__future"
+                          />
+                        </g>
                       </g>
                       <clippath
                         id="_r_0_-clip-path"
@@ -1333,6 +1405,10 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               </span>
               <span>
                 **** Ask for referrals to get additional bonuses.
+                <br />
+              </span>
+              <span>
+                ***** Dashed lines with diamond markers show announced future rates that are not effective yet.
               </span>
             </span>
           </div>
@@ -1466,11 +1542,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Chocolate Finance
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Chocolate Finance
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -1540,11 +1620,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                GXS Savings
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  GXS Savings
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -1611,11 +1695,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Mari Savings
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Mari Savings
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -1690,11 +1778,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                BOC SuperSaver
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  BOC SuperSaver
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -1751,11 +1843,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Trust Bank (Zen)
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Trust Bank (Zen)
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -1809,11 +1905,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Maybank iSAVvy
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Maybank iSAVvy
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -1868,11 +1968,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Maybank iSAVvy Plus
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Maybank iSAVvy Plus
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -1929,11 +2033,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Maybank SaveUp
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Maybank SaveUp
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -1988,11 +2096,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                BOC SmartSaver
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  BOC SmartSaver
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2057,11 +2169,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                UOB One
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  UOB One
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2126,11 +2242,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                OCBC 360
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  OCBC 360 (Current)
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2195,11 +2315,97 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Standard Chartered Bonus$aver
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  OCBC 360 (2026/12)
+                </p>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1d8woh9-MuiChip-root"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Future
+                  </span>
+                </div>
+              </div>
+              <div
+                class="MuiBox-root css-un2syp"
+              >
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Acc Increase
+                  </span>
+                </div>
+                <div
+                  aria-label="Insurance, Investment, Salary, Savings, Spending"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    +5
+                  </span>
+                </div>
+              </div>
+              <div
+                class="MuiBox-root css-1jchzkw"
+              >
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-13on18d-MuiTypography-root"
+                >
+                  0.05%
+                </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-16swkxy-MuiTypography-root"
+                >
+                  EIR
+                </p>
+              </div>
+              <p
+                class="MuiTypography-root MuiTypography-body1 css-1nutsg1-MuiTypography-root"
+              >
+                $25.00/yr
               </p>
+              <p
+                aria-label="Visit the official website to find out more"
+                class="MuiTypography-root MuiTypography-body1 css-96y9xm-MuiTypography-root"
+                data-mui-internal-clone-element="true"
+              >
+                Visit the official website to find out more
+              </p>
+              <span
+                class="MuiCardActionArea-focusHighlight css-1h5un5t-MuiCardActionArea-focusHighlight"
+              />
+            </button>
+          </div>
+          <div
+            class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-6pf3f0-MuiPaper-root-MuiCard-root"
+            style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
+          >
+            <button
+              class="MuiButtonBase-root MuiCardActionArea-root css-iq8ey2-MuiButtonBase-root-MuiCardActionArea-root"
+              tabindex="0"
+              type="button"
+            >
+              <div
+                class="MuiBox-root css-2ds1qj"
+              >
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Standard Chartered Bonus$aver
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2265,11 +2471,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Trust Bank (Signature)
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Trust Bank (Signature)
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2334,11 +2544,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Trust Bank (Flex)
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Trust Bank (Flex)
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2408,11 +2622,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                DBS Multiplier
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  DBS Multiplier
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2478,11 +2696,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Citi Wealth First
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Citi Wealth First
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2550,11 +2772,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               tabindex="0"
               type="button"
             >
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-dfycdi-MuiTypography-root"
+              <div
+                class="MuiBox-root css-2ds1qj"
               >
-                Citi Interest Booster
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
+                  Citi Interest Booster
+                </p>
+              </div>
               <div
                 class="MuiBox-root css-un2syp"
               >
@@ -2647,14 +2873,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
             class="MuiBox-root css-0"
           >
             <div
-              class="css-rzfp3q-MuiChartsWrapper-root"
+              class="css-bpey27-MuiChartsWrapper-root"
             >
               <ul
                 class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
               >
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="uob-one-account"
+                  data-series="uob-one-account::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2687,7 +2913,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="ocbc-360-account"
+                  data-series="ocbc-360-account::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2714,13 +2940,53 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                     <span
                       class="MuiChartsLabel-root MuiChartsLegend-label"
                     >
-                      OCBC 360
+                      OCBC 360 (Current)
                     </span>
                   </button>
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="mari-savings-account"
+                  data-series="ocbc-360-account::future::2026-12-01__future"
+                >
+                  <button
+                    class="MuiChartsLegend-series"
+                    type="button"
+                  >
+                    <div
+                      aria-hidden="true"
+                      class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                    >
+                      <svg
+                        preserveAspectRatio="none"
+                        viewBox="0 0 16 16"
+                      >
+                        <path
+                          class="MuiChartsLabelMark-fill"
+                          d="M 1 8 L 15 8"
+                          stroke="#34d058"
+                          stroke-linecap="round"
+                          stroke-width="2"
+                          vector-effect="non-scaling-stroke"
+                        />
+                        <path
+                          d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                          fill="#fff"
+                          stroke="#34d058"
+                          stroke-width="2"
+                          transform="translate(8, 8) "
+                        />
+                      </svg>
+                    </div>
+                    <span
+                      class="MuiChartsLabel-root MuiChartsLegend-label"
+                    >
+                      OCBC 360 (2026/12)
+                    </span>
+                  </button>
+                </li>
+                <li
+                  class="MuiChartsLegend-item"
+                  data-series="mari-savings-account::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2753,7 +3019,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="standard-chartered-bonus-saver"
+                  data-series="standard-chartered-bonus-saver::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2786,7 +3052,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="trust-bank-signature"
+                  data-series="trust-bank-signature::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2819,7 +3085,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="trust-bank-zen"
+                  data-series="trust-bank-zen::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2852,7 +3118,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="trust-bank-flex"
+                  data-series="trust-bank-flex::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2885,7 +3151,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="dbs-multiplier-account"
+                  data-series="dbs-multiplier-account::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2918,7 +3184,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="gxs-savings-account"
+                  data-series="gxs-savings-account::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2951,7 +3217,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="chocolate-finance"
+                  data-series="chocolate-finance::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -2984,7 +3250,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="boc-supersaver"
+                  data-series="boc-supersaver::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -3017,7 +3283,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="boc-smartsaver"
+                  data-series="boc-smartsaver::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -3050,7 +3316,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="maybank-saveup"
+                  data-series="maybank-saveup::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -3083,7 +3349,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="maybank-isavvy"
+                  data-series="maybank-isavvy::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -3116,7 +3382,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="maybank-isavvy-plus"
+                  data-series="maybank-isavvy-plus::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -3149,7 +3415,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="citi-wealth-first-account"
+                  data-series="citi-wealth-first-account::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -3182,7 +3448,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="citi-interest-booster-account"
+                  data-series="citi-interest-booster-account::current"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -3224,20 +3490,20 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   tabindex="0"
                 >
                   <div
-                    id="voiceover-_r_11_-1"
+                    id="voiceover-_r_25_-1"
                     style="display: none;"
                   />
                   <div
-                    id="voiceover-_r_11_-2"
+                    id="voiceover-_r_25_-2"
                     style="display: none;"
                   />
                   <div
-                    aria-labelledby="voiceover-_r_11_-1"
+                    aria-labelledby="voiceover-_r_25_-1"
                     role="img"
                     style="width: 100%; height: 100%; outline: none;"
                   />
                   <div
-                    aria-labelledby="voiceover-_r_11_-2"
+                    aria-labelledby="voiceover-_r_25_-2"
                     role="img"
                     style="width: 100%; height: 100%; outline: none;"
                   />
@@ -3301,7 +3567,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                     />
                   </g>
                   <g
-                    clip-path="url(#_r_10_-clip-path)"
+                    clip-path="url(#_r_24_-clip-path)"
                   >
                     <g
                       class="MuiLineChart-areaPlot css-94vonx-MuiAreaPlot-root"
@@ -3310,7 +3576,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                       class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                     >
                       <clippath
-                        id="_r_11_-uob-one-account-line-clip"
+                        id="_r_25_-uob-one-account::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3321,14 +3587,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-uob-one-account-line-clip)"
+                        clip-path="url(#_r_25_-uob-one-account::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.858,84.833,274.717,84.75,274.575C84.667,274.433,84.583,274.292,84.5,274.15C84.417,274.008,84.333,273.867,84.25,273.725C84.167,273.583,84.083,273.442,84,273.3C83.917,273.158,83.833,273.017,83.75,272.875C83.667,272.733,83.583,272.592,83.5,272.45C83.417,272.308,83.333,272.167,83.25,272.025C83.167,271.883,83.083,271.742,83,271.6C82.917,271.458,82.833,271.317,82.75,271.175C82.667,271.033,82.583,270.892,82.5,270.75C82.417,270.608,82.333,270.467,82.25,270.325C82.167,270.183,82.083,270.042,82,269.9C81.917,269.758,81.833,269.617,81.75,269.475C81.667,269.333,81.583,269.192,81.5,269.05C81.417,268.908,81.333,268.767,81.25,268.625C81.167,268.483,81.083,268.342,81,268.2C80.917,268.058,80.833,267.917,80.75,267.775C80.667,267.633,80.583,267.492,80.5,267.35C80.417,267.208,80.333,267.067,80.25,266.925C80.167,266.783,80.083,266.642,80,266.5"
-                          data-series="uob-one-account"
-                          data-series-id="uob-one-account"
+                          data-series="uob-one-account::current"
+                          data-series-id="uob-one-account::current"
                           fill="none"
                           opacity="1"
                           stroke="#5b5bd6"
@@ -3337,7 +3603,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-ocbc-360-account-line-clip"
+                        id="_r_25_-ocbc-360-account::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3348,14 +3614,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-ocbc-360-account-line-clip)"
+                        clip-path="url(#_r_25_-ocbc-360-account::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.858,84.833,274.717,84.75,274.575C84.667,274.433,84.583,274.292,84.5,274.15C84.417,274.008,84.333,273.867,84.25,273.725C84.167,273.583,84.083,273.442,84,273.3C83.917,273.158,83.833,273.017,83.75,272.875C83.667,272.733,83.583,272.592,83.5,272.45C83.417,272.308,83.333,272.167,83.25,272.025C83.167,271.883,83.083,271.742,83,271.6C82.917,271.458,82.833,271.317,82.75,271.175C82.667,271.033,82.583,270.892,82.5,270.75C82.417,270.608,82.333,270.467,82.25,270.325C82.167,270.183,82.083,270.042,82,269.9C81.917,269.758,81.833,269.617,81.75,269.475C81.667,269.333,81.583,269.192,81.5,269.05C81.417,268.908,81.333,268.767,81.25,268.625C81.167,268.483,81.083,268.342,81,268.2C80.917,268.058,80.833,267.917,80.75,267.775C80.667,267.633,80.583,267.492,80.5,267.35C80.417,267.208,80.333,267.067,80.25,266.925C80.167,266.783,80.083,266.642,80,266.5"
-                          data-series="ocbc-360-account"
-                          data-series-id="ocbc-360-account"
+                          data-series="ocbc-360-account::current"
+                          data-series-id="ocbc-360-account::current"
                           fill="none"
                           opacity="1"
                           stroke="#34d058"
@@ -3364,7 +3630,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-mari-savings-account-line-clip"
+                        id="_r_25_-ocbc-360-account::future::2026-12-01__future-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3375,14 +3641,41 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-mari-savings-account-line-clip)"
+                        clip-path="url(#_r_25_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                      >
+                        <path
+                          class="MuiLineChart-line"
+                          cursor="unset"
+                          d="M85,275C84.917,274.858,84.833,274.717,84.75,274.575C84.667,274.433,84.583,274.292,84.5,274.15C84.417,274.008,84.333,273.867,84.25,273.725C84.167,273.583,84.083,273.442,84,273.3C83.917,273.158,83.833,273.017,83.75,272.875C83.667,272.733,83.583,272.592,83.5,272.45C83.417,272.308,83.333,272.167,83.25,272.025C83.167,271.883,83.083,271.742,83,271.6C82.917,271.458,82.833,271.317,82.75,271.175C82.667,271.033,82.583,270.892,82.5,270.75C82.417,270.608,82.333,270.467,82.25,270.325C82.167,270.183,82.083,270.042,82,269.9C81.917,269.758,81.833,269.617,81.75,269.475C81.667,269.333,81.583,269.192,81.5,269.05C81.417,268.908,81.333,268.767,81.25,268.625C81.167,268.483,81.083,268.342,81,268.2C80.917,268.058,80.833,267.917,80.75,267.775C80.667,267.633,80.583,267.492,80.5,267.35C80.417,267.208,80.333,267.067,80.25,266.925C80.167,266.783,80.083,266.642,80,266.5"
+                          data-series="ocbc-360-account::future::2026-12-01__future"
+                          data-series-id="ocbc-360-account::future::2026-12-01__future"
+                          fill="none"
+                          opacity="1"
+                          stroke="#34d058"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                        />
+                      </g>
+                      <clippath
+                        id="_r_25_-mari-savings-account::current-line-clip"
+                      >
+                        <rect
+                          class="css-dbuw8t"
+                          height="340"
+                          width="100"
+                          x="0"
+                          y="0"
+                        />
+                      </clippath>
+                      <g
+                        clip-path="url(#_r_25_-mari-savings-account::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,272.507,84.833,270.013,84.75,267.52C84.667,265.027,84.583,262.533,84.5,260.04C84.417,257.547,84.333,255.053,84.25,252.56C84.167,250.067,84.083,247.573,84,245.08C83.917,242.587,83.833,240.093,83.75,237.6C83.667,235.107,83.583,232.613,83.5,230.12C83.417,227.627,83.333,225.133,83.25,222.64C83.167,220.147,83.083,217.653,83,215.16C82.917,212.667,82.833,210.173,82.75,207.68C82.667,205.187,82.583,200.2,82.5,200.2C82.417,200.2,82.333,200.2,82.25,200.2C82.167,200.2,82.083,200.2,82,200.2C81.917,200.2,81.833,200.2,81.75,200.2C81.667,200.2,81.583,200.2,81.5,200.2C81.417,200.2,81.333,200.2,81.25,200.2C81.167,200.2,81.083,200.2,81,200.2C80.917,200.2,80.833,200.2,80.75,200.2C80.667,200.2,80.583,200.2,80.5,200.2C80.417,200.2,80.333,200.2,80.25,200.2C80.167,200.2,80.083,200.2,80,200.2"
-                          data-series="mari-savings-account"
-                          data-series-id="mari-savings-account"
+                          data-series="mari-savings-account::current"
+                          data-series-id="mari-savings-account::current"
                           fill="none"
                           opacity="1"
                           stroke="#f5a623"
@@ -3391,7 +3684,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-standard-chartered-bonus-saver-line-clip"
+                        id="_r_25_-standard-chartered-bonus-saver::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3402,14 +3695,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-standard-chartered-bonus-saver-line-clip)"
+                        clip-path="url(#_r_25_-standard-chartered-bonus-saver::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.858,84.833,274.717,84.75,274.575C84.667,274.433,84.583,274.292,84.5,274.15C84.417,274.008,84.333,273.867,84.25,273.725C84.167,273.583,84.083,273.442,84,273.3C83.917,273.158,83.833,273.017,83.75,272.875C83.667,272.733,83.583,272.592,83.5,272.45C83.417,272.308,83.333,272.167,83.25,272.025C83.167,271.883,83.083,271.742,83,271.6C82.917,271.458,82.833,271.317,82.75,271.175C82.667,271.033,82.583,270.892,82.5,270.75C82.417,270.608,82.333,270.467,82.25,270.325C82.167,270.183,82.083,270.042,82,269.9C81.917,269.758,81.833,269.617,81.75,269.475C81.667,269.333,81.583,269.192,81.5,269.05C81.417,268.908,81.333,268.767,81.25,268.625C81.167,268.483,81.083,268.342,81,268.2C80.917,268.058,80.833,267.917,80.75,267.775C80.667,267.633,80.583,267.492,80.5,267.35C80.417,267.208,80.333,267.067,80.25,266.925C80.167,266.783,80.083,266.642,80,266.5"
-                          data-series="standard-chartered-bonus-saver"
-                          data-series-id="standard-chartered-bonus-saver"
+                          data-series="standard-chartered-bonus-saver::current"
+                          data-series-id="standard-chartered-bonus-saver::current"
                           fill="none"
                           opacity="1"
                           stroke="#ff6b4a"
@@ -3418,7 +3711,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-trust-bank-signature-line-clip"
+                        id="_r_25_-trust-bank-signature::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3429,14 +3722,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-trust-bank-signature-line-clip)"
+                        clip-path="url(#_r_25_-trust-bank-signature::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.858,84.833,274.717,84.75,274.575C84.667,274.433,84.583,274.292,84.5,274.15C84.417,274.008,84.333,273.867,84.25,273.725C84.167,273.583,84.083,273.442,84,273.3C83.917,273.158,83.833,273.017,83.75,272.875C83.667,272.733,83.583,272.592,83.5,272.45C83.417,272.308,83.333,272.167,83.25,272.025C83.167,271.883,83.083,271.742,83,271.6C82.917,271.458,82.833,271.458,82.75,271.175C82.667,270.892,82.583,247.233,82.5,245.25C82.417,243.267,82.333,243.267,82.25,242.275C82.167,241.283,82.083,240.292,82,239.3C81.917,238.308,81.833,237.317,81.75,236.325C81.667,235.333,81.583,234.342,81.5,233.35C81.417,232.358,81.333,231.367,81.25,230.375C81.167,229.383,81.083,228.392,81,227.4C80.917,226.408,80.833,225.417,80.75,224.425C80.667,223.433,80.583,222.442,80.5,221.45C80.417,220.458,80.333,219.467,80.25,218.475C80.167,217.483,80.083,216.492,80,215.5"
-                          data-series="trust-bank-signature"
-                          data-series-id="trust-bank-signature"
+                          data-series="trust-bank-signature::current"
+                          data-series-id="trust-bank-signature::current"
                           fill="none"
                           opacity="1"
                           stroke="#a78bfa"
@@ -3445,7 +3738,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-trust-bank-zen-line-clip"
+                        id="_r_25_-trust-bank-zen::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3456,14 +3749,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-trust-bank-zen-line-clip)"
+                        clip-path="url(#_r_25_-trust-bank-zen::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,273.867,84.833,272.733,84.75,271.6C84.667,270.467,84.583,269.333,84.5,268.2C84.417,267.067,84.333,265.933,84.25,264.8C84.167,263.667,84.083,262.533,84,261.4C83.917,260.267,83.833,259.133,83.75,258C83.667,256.867,83.583,255.733,83.5,254.6C83.417,253.467,83.333,252.333,83.25,251.2C83.167,250.067,83.083,248.933,83,247.8C82.917,246.667,82.833,245.533,82.75,244.4C82.667,243.267,82.583,242.133,82.5,241C82.417,239.867,82.333,238.733,82.25,237.6C82.167,236.467,82.083,235.333,82,234.2C81.917,233.067,81.833,231.933,81.75,230.8C81.667,229.667,81.583,228.533,81.5,227.4C81.417,226.267,81.333,225.133,81.25,224C81.167,222.867,81.083,221.733,81,220.6C80.917,219.467,80.833,218.333,80.75,217.2C80.667,216.067,80.583,214.933,80.5,213.8C80.417,212.667,80.333,211.533,80.25,210.4C80.167,209.267,80.083,208.133,80,207"
-                          data-series="trust-bank-zen"
-                          data-series-id="trust-bank-zen"
+                          data-series="trust-bank-zen::current"
+                          data-series-id="trust-bank-zen::current"
                           fill="none"
                           opacity="1"
                           stroke="#f44b42"
@@ -3472,7 +3765,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-trust-bank-flex-line-clip"
+                        id="_r_25_-trust-bank-flex::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3483,14 +3776,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-trust-bank-flex-line-clip)"
+                        clip-path="url(#_r_25_-trust-bank-flex::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.858,84.833,274.717,84.75,274.575C84.667,274.433,84.583,274.292,84.5,274.15C84.417,274.008,84.333,273.867,84.25,273.725C84.167,273.583,84.083,273.442,84,273.3C83.917,273.158,83.833,273.017,83.75,272.875C83.667,272.733,83.583,272.592,83.5,272.45C83.417,272.308,83.333,272.167,83.25,272.025C83.167,271.883,83.083,271.742,83,271.6C82.917,271.458,82.833,271.458,82.75,271.175C82.667,270.892,82.583,247.233,82.5,245.25C82.417,243.267,82.333,243.267,82.25,242.275C82.167,241.283,82.083,240.292,82,239.3C81.917,238.308,81.833,237.317,81.75,236.325C81.667,235.333,81.583,234.342,81.5,233.35C81.417,232.358,81.333,231.367,81.25,230.375C81.167,229.383,81.083,228.392,81,227.4C80.917,226.408,80.833,225.417,80.75,224.425C80.667,223.433,80.583,222.442,80.5,221.45C80.417,220.458,80.333,219.467,80.25,218.475C80.167,217.483,80.083,216.492,80,215.5"
-                          data-series="trust-bank-flex"
-                          data-series-id="trust-bank-flex"
+                          data-series="trust-bank-flex::current"
+                          data-series-id="trust-bank-flex::current"
                           fill="none"
                           opacity="1"
                           stroke="#67b8f7"
@@ -3499,7 +3792,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-dbs-multiplier-account-line-clip"
+                        id="_r_25_-dbs-multiplier-account::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3510,14 +3803,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-dbs-multiplier-account-line-clip)"
+                        clip-path="url(#_r_25_-dbs-multiplier-account::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,275,84.833,275,84.75,275C84.667,275,84.583,275,84.5,275C84.417,275,84.333,275,84.25,275C84.167,275,84.083,275,84,275C83.917,275,83.833,275,83.75,275C83.667,275,83.583,275,83.5,275C83.417,275,83.333,275,83.25,275C83.167,275,83.083,275,83,275C82.917,275,82.833,275,82.75,275C82.667,275,82.583,275,82.5,275C82.417,275,82.333,275,82.25,275C82.167,275,82.083,275,82,275C81.917,275,81.833,275,81.75,275C81.667,275,81.583,275,81.5,275C81.417,275,81.333,275,81.25,275C81.167,275,81.083,275,81,275C80.917,275,80.833,275,80.75,275C80.667,275,80.583,275,80.5,275C80.417,275,80.333,275,80.25,275C80.167,275,80.083,275,80,275"
-                          data-series="dbs-multiplier-account"
-                          data-series-id="dbs-multiplier-account"
+                          data-series="dbs-multiplier-account::current"
+                          data-series-id="dbs-multiplier-account::current"
                           fill="none"
                           opacity="1"
                           stroke="#56d470"
@@ -3526,7 +3819,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-gxs-savings-account-line-clip"
+                        id="_r_25_-gxs-savings-account::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3537,14 +3830,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-gxs-savings-account-line-clip)"
+                        clip-path="url(#_r_25_-gxs-savings-account::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,270.75,84.833,266.5,84.75,262.25C84.667,258,84.583,253.75,84.5,249.5C84.417,245.25,84.333,241,84.25,236.75C84.167,232.5,84.083,228.25,84,224C83.917,219.75,83.833,215.5,83.75,211.25C83.667,207,83.583,202.75,83.5,198.5C83.417,194.25,83.333,190,83.25,185.75C83.167,181.5,83.083,176.811,83,173C82.917,169.189,82.833,165.194,82.75,162.885C82.667,160.576,82.583,159.145,82.5,159.145C82.417,159.145,82.333,159.145,82.25,159.145C82.167,159.145,82.083,159.145,82,159.145C81.917,159.145,81.833,159.145,81.75,159.145C81.667,159.145,81.583,159.145,81.5,159.145C81.417,159.145,81.333,159.145,81.25,159.145C81.167,159.145,81.083,159.145,81,159.145C80.917,159.145,80.833,159.145,80.75,159.145C80.667,159.145,80.583,159.145,80.5,159.145C80.417,159.145,80.333,159.145,80.25,159.145C80.167,159.145,80.083,159.145,80,159.145"
-                          data-series="gxs-savings-account"
-                          data-series-id="gxs-savings-account"
+                          data-series="gxs-savings-account::current"
+                          data-series-id="gxs-savings-account::current"
                           fill="none"
                           opacity="1"
                           stroke="#f7c948"
@@ -3553,7 +3846,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-chocolate-finance-line-clip"
+                        id="_r_25_-chocolate-finance::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3564,14 +3857,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-chocolate-finance-line-clip)"
+                        clip-path="url(#_r_25_-chocolate-finance::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,268.767,84.833,262.533,84.75,256.3C84.667,250.067,84.583,243.408,84.5,237.6C84.417,231.792,84.333,226.833,84.25,221.45C84.167,216.067,84.083,210.683,84,205.3C83.917,199.917,83.833,194.533,83.75,189.15C83.667,183.767,83.583,178.383,83.5,173C83.417,167.617,83.333,162.233,83.25,156.85C83.167,151.467,83.083,146.083,83,140.7C82.917,135.317,82.833,129.933,82.75,124.55C82.667,119.167,82.583,113.783,82.5,108.4C82.417,103.017,82.333,97.633,82.25,92.25C82.167,86.867,82.083,81.483,82,76.1C81.917,70.717,81.833,65.333,81.75,59.95C81.667,54.567,81.583,49.183,81.5,43.8C81.417,38.417,81.333,27.65,81.25,27.65C81.167,27.65,81.083,27.65,81,27.65C80.917,27.65,80.833,27.65,80.75,27.65C80.667,27.65,80.583,27.65,80.5,27.65C80.417,27.65,80.333,27.65,80.25,27.65C80.167,27.65,80.083,27.65,80,27.65"
-                          data-series="chocolate-finance"
-                          data-series-id="chocolate-finance"
+                          data-series="chocolate-finance::current"
+                          data-series-id="chocolate-finance::current"
                           fill="none"
                           opacity="1"
                           stroke="#ff9175"
@@ -3580,7 +3873,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-boc-supersaver-line-clip"
+                        id="_r_25_-boc-supersaver::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3591,14 +3884,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-boc-supersaver-line-clip)"
+                        clip-path="url(#_r_25_-boc-supersaver::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,273.583,84.833,272.167,84.75,270.75C84.667,269.333,84.583,268.342,84.5,266.5C84.417,264.658,84.333,261.967,84.25,259.7C84.167,257.433,84.083,255.167,84,252.9C83.917,250.633,83.833,248.367,83.75,246.1C83.667,243.833,83.583,241.85,83.5,239.3C83.417,236.75,83.333,233.633,83.25,230.8C83.167,227.967,83.083,225.133,83,222.3C82.917,219.467,82.833,216.633,82.75,213.8C82.667,210.967,82.583,207.425,82.5,205.3C82.417,203.175,82.333,202.467,82.25,201.05C82.167,199.633,82.083,198.217,82,196.8C81.917,195.383,81.833,193.967,81.75,192.55C81.667,191.133,81.583,189.717,81.5,188.3C81.417,186.883,81.333,185.467,81.25,184.05C81.167,182.633,81.083,181.217,81,179.8C80.917,178.383,80.833,176.967,80.75,175.55C80.667,174.133,80.583,172.717,80.5,171.3C80.417,169.883,80.333,168.467,80.25,167.05C80.167,165.633,80.083,164.217,80,162.8"
-                          data-series="boc-supersaver"
-                          data-series-id="boc-supersaver"
+                          data-series="boc-supersaver::current"
+                          data-series-id="boc-supersaver::current"
                           fill="none"
                           opacity="1"
                           stroke="#c4b5fd"
@@ -3607,7 +3900,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-boc-smartsaver-line-clip"
+                        id="_r_25_-boc-smartsaver::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3618,14 +3911,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-boc-smartsaver-line-clip)"
+                        clip-path="url(#_r_25_-boc-smartsaver::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.717,84.833,274.433,84.75,274.15C84.667,273.867,84.583,273.583,84.5,273.3C84.417,273.017,84.333,272.733,84.25,272.45C84.167,272.167,84.083,271.883,84,271.6C83.917,271.317,83.833,271.033,83.75,270.75C83.667,270.467,83.583,270.183,83.5,269.9C83.417,269.617,83.333,269.333,83.25,269.05C83.167,268.767,83.083,268.483,83,268.2C82.917,267.917,82.833,267.633,82.75,267.35C82.667,267.067,82.583,266.783,82.5,266.5C82.417,266.217,82.333,265.933,82.25,265.65C82.167,265.367,82.083,265.083,82,264.8C81.917,264.517,81.833,264.233,81.75,263.95C81.667,263.667,81.583,263.383,81.5,263.1C81.417,262.817,81.333,262.533,81.25,262.25C81.167,261.967,81.083,261.683,81,261.4C80.917,261.117,80.833,260.833,80.75,260.55C80.667,260.267,80.583,259.983,80.5,259.7C80.417,259.417,80.333,259.133,80.25,258.85C80.167,258.567,80.083,258.283,80,258"
-                          data-series="boc-smartsaver"
-                          data-series-id="boc-smartsaver"
+                          data-series="boc-smartsaver::current"
+                          data-series-id="boc-smartsaver::current"
                           fill="none"
                           opacity="1"
                           stroke="#fb7b70"
@@ -3634,7 +3927,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-maybank-saveup-line-clip"
+                        id="_r_25_-maybank-saveup::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3645,14 +3938,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-maybank-saveup-line-clip)"
+                        clip-path="url(#_r_25_-maybank-saveup::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.358,84.833,273.716,84.75,273.034C84.667,272.353,84.583,271.618,84.5,270.909C84.417,270.201,84.333,269.493,84.25,268.784C84.167,268.076,84.083,267.368,84,266.659C83.917,265.951,83.833,265.331,83.75,264.534C83.667,263.738,83.583,262.764,83.5,261.878C83.417,260.993,83.333,260.107,83.25,259.222C83.167,258.336,83.083,257.451,83,256.566C82.917,255.68,82.833,254.795,82.75,253.909C82.667,253.024,82.583,252.139,82.5,251.253C82.417,250.368,82.333,249.482,82.25,248.597C82.167,247.711,82.083,246.826,82,245.941C81.917,245.055,81.833,244.17,81.75,243.284C81.667,242.399,81.583,241.514,81.5,240.628C81.417,239.743,81.333,238.857,81.25,237.972C81.167,237.086,81.083,236.201,81,235.316C80.917,234.43,80.833,233.545,80.75,232.659C80.667,231.774,80.583,230.889,80.5,230.003C80.417,229.118,80.333,228.232,80.25,227.347C80.167,226.461,80.083,225.576,80,224.691"
-                          data-series="maybank-saveup"
-                          data-series-id="maybank-saveup"
+                          data-series="maybank-saveup::current"
+                          data-series-id="maybank-saveup::current"
                           fill="none"
                           opacity="1"
                           stroke="#93cbfa"
@@ -3661,7 +3954,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-maybank-isavvy-line-clip"
+                        id="_r_25_-maybank-isavvy::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3672,14 +3965,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-maybank-isavvy-line-clip)"
+                        clip-path="url(#_r_25_-maybank-isavvy::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.15,84.833,273.3,84.75,272.45C84.667,271.6,84.583,270.75,84.5,269.9C84.417,269.05,84.333,268.2,84.25,267.35C84.167,266.5,84.083,266.217,84,264.8C83.917,263.383,83.833,260.38,83.75,258.85C83.667,257.32,83.583,256.697,83.5,255.62C83.417,254.543,83.333,253.467,83.25,252.39C83.167,251.313,83.083,250.237,83,249.16C82.917,248.083,82.833,247.007,82.75,245.93C82.667,244.853,82.583,243.777,82.5,242.7C82.417,241.623,82.333,240.547,82.25,239.47C82.167,238.393,82.083,237.317,82,236.24C81.917,235.163,81.833,234.087,81.75,233.01C81.667,231.933,81.583,230.857,81.5,229.78C81.417,228.703,81.333,227.627,81.25,226.55C81.167,225.473,81.083,224.397,81,223.32C80.917,222.243,80.833,221.167,80.75,220.09C80.667,219.013,80.583,217.937,80.5,216.86C80.417,215.783,80.333,214.707,80.25,213.63C80.167,212.553,80.083,211.477,80,210.4"
-                          data-series="maybank-isavvy"
-                          data-series-id="maybank-isavvy"
+                          data-series="maybank-isavvy::current"
+                          data-series-id="maybank-isavvy::current"
                           fill="none"
                           opacity="1"
                           stroke="#8ae39b"
@@ -3688,7 +3981,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-maybank-isavvy-plus-line-clip"
+                        id="_r_25_-maybank-isavvy-plus::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3699,14 +3992,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-maybank-isavvy-plus-line-clip)"
+                        clip-path="url(#_r_25_-maybank-isavvy-plus::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.15,84.833,273.3,84.75,272.45C84.667,271.6,84.583,270.75,84.5,269.9C84.417,269.05,84.333,268.2,84.25,267.35C84.167,266.5,84.083,266.217,84,264.8C83.917,263.383,83.833,260.38,83.75,258.85C83.667,257.32,83.583,256.697,83.5,255.62C83.417,254.543,83.333,253.467,83.25,252.39C83.167,251.313,83.083,250.237,83,249.16C82.917,248.083,82.833,247.007,82.75,245.93C82.667,244.853,82.583,243.777,82.5,242.7C82.417,241.623,82.333,240.547,82.25,239.47C82.167,238.393,82.083,237.317,82,236.24C81.917,235.163,81.833,234.087,81.75,233.01C81.667,231.933,81.583,230.857,81.5,229.78C81.417,228.703,81.333,227.627,81.25,226.55C81.167,225.473,81.083,224.397,81,223.32C80.917,222.243,80.833,221.167,80.75,220.09C80.667,219.013,80.583,217.937,80.5,216.86C80.417,215.783,80.333,214.707,80.25,213.63C80.167,212.553,80.083,211.477,80,210.4"
-                          data-series="maybank-isavvy-plus"
-                          data-series-id="maybank-isavvy-plus"
+                          data-series="maybank-isavvy-plus::current"
+                          data-series-id="maybank-isavvy-plus::current"
                           fill="none"
                           opacity="1"
                           stroke="#fad87a"
@@ -3715,7 +4008,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-citi-wealth-first-account-line-clip"
+                        id="_r_25_-citi-wealth-first-account::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3726,14 +4019,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-citi-wealth-first-account-line-clip)"
+                        clip-path="url(#_r_25_-citi-wealth-first-account::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,275,84.833,275,84.75,275C84.667,275,84.583,275,84.5,275C84.417,275,84.333,275,84.25,275C84.167,275,84.083,275,84,275C83.917,275,83.833,275,83.75,275C83.667,275,83.583,275,83.5,275C83.417,275,83.333,275,83.25,275C83.167,275,83.083,275,83,275C82.917,275,82.833,275,82.75,275C82.667,275,82.583,275,82.5,275C82.417,275,82.333,275,82.25,275C82.167,275,82.083,275,82,275C81.917,275,81.833,275,81.75,275C81.667,275,81.583,275,81.5,275C81.417,275,81.333,275,81.25,275C81.167,275,81.083,275,81,275C80.917,275,80.833,275,80.75,275C80.667,275,80.583,275,80.5,275C80.417,275,80.333,275,80.25,275C80.167,275,80.083,275,80,275"
-                          data-series="citi-wealth-first-account"
-                          data-series-id="citi-wealth-first-account"
+                          data-series="citi-wealth-first-account::current"
+                          data-series-id="citi-wealth-first-account::current"
                           fill="none"
                           opacity="1"
                           stroke="#ffb399"
@@ -3742,7 +4035,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_11_-citi-interest-booster-account-line-clip"
+                        id="_r_25_-citi-interest-booster-account::current-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3753,14 +4046,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_11_-citi-interest-booster-account-line-clip)"
+                        clip-path="url(#_r_25_-citi-interest-booster-account::current-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,275,84.833,275,84.75,275C84.667,275,84.583,275,84.5,275C84.417,275,84.333,275,84.25,275C84.167,275,84.083,275,84,275C83.917,275,83.833,275,83.75,275C83.667,275,83.583,275,83.5,275C83.417,275,83.333,275,83.25,275C83.167,275,83.083,275,83,275C82.917,275,82.833,275,82.75,275C82.667,275,82.583,275,82.5,275C82.417,275,82.333,275,82.25,275C82.167,275,82.083,275,82,275C81.917,275,81.833,275,81.75,275C81.667,275,81.583,275,81.5,275C81.417,275,81.333,275,81.25,275C81.167,275,81.083,275,81,275C80.917,275,80.833,275,80.75,275C80.667,275,80.583,275,80.5,275C80.417,275,80.333,275,80.25,275C80.167,275,80.083,275,80,275"
-                          data-series="citi-interest-booster-account"
-                          data-series-id="citi-interest-booster-account"
+                          data-series="citi-interest-booster-account::current"
+                          data-series-id="citi-interest-booster-account::current"
                           fill="none"
                           opacity="1"
                           stroke="#e0d4fd"
@@ -4012,10 +4305,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   >
                     <g
                       class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
-                    />
+                    >
+                      <g
+                        clip-path="url(#_r_25_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                        data-series="ocbc-360-account::future::2026-12-01__future"
+                      />
+                    </g>
                   </g>
                   <clippath
-                    id="_r_10_-clip-path"
+                    id="_r_24_-clip-path"
                   >
                     <rect
                       height="255"
@@ -4046,6 +4344,10 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           </span>
           <span>
             **** Ask for referrals to get additional bonuses.
+            <br />
+          </span>
+          <span>
+            ***** Dashed lines with diamond markers show announced future rates that are not effective yet.
           </span>
         </span>
       </div>
@@ -4083,7 +4385,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
             aria-hidden="true"
             aria-invalid="false"
             class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-            id="_r_14_"
+            id="_r_28_"
             tabindex="-1"
             value="effectiveInterest"
           />
@@ -4178,11 +4480,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Chocolate Finance
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Chocolate Finance
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -4288,11 +4594,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              GXS Savings
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                GXS Savings
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -4398,11 +4708,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Mari Savings
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Mari Savings
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -4519,11 +4833,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              BOC SuperSaver
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                BOC SuperSaver
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -4629,11 +4947,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Trust Bank (Zen)
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Trust Bank (Zen)
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -4739,11 +5061,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Maybank iSAVvy
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Maybank iSAVvy
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -4849,11 +5175,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Maybank iSAVvy Plus
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Maybank iSAVvy Plus
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -4959,11 +5289,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Maybank SaveUp
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Maybank SaveUp
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -5069,11 +5403,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              BOC SmartSaver
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                BOC SmartSaver
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -5190,11 +5528,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              UOB One
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                UOB One
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -5311,11 +5653,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              OCBC 360
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                OCBC 360 (Current)
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -5432,11 +5778,149 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Standard Chartered Bonus$aver
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                OCBC 360 (2026/12)
+              </h6>
+              <div
+                class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1d8woh9-MuiChip-root"
+              >
+                <span
+                  class="MuiChip-label css-19m61dl-MuiChip-label"
+                >
+                  Future
+                </span>
+              </div>
+            </div>
+            <div
+              class="MuiBox-root css-un2syp"
+            >
+              <div
+                class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+              >
+                <span
+                  class="MuiChip-label css-19m61dl-MuiChip-label"
+                >
+                  Acc Increase
+                </span>
+              </div>
+              <div
+                aria-label="Insurance, Investment, Salary, Savings, Spending"
+                class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
+                data-mui-internal-clone-element="true"
+              >
+                <span
+                  class="MuiChip-label css-19m61dl-MuiChip-label"
+                >
+                  +5
+                </span>
+              </div>
+            </div>
+            <div
+              class="MuiBox-root css-10egq61"
+            >
+              <div
+                class="MuiBox-root css-0"
+              >
+                <span
+                  class="MuiTypography-root MuiTypography-caption css-1omjl91-MuiTypography-root"
+                >
+                  Yearly Interest
+                </span>
+                <p
+                  class="MuiTypography-root MuiTypography-body2 css-13tmbni-MuiTypography-root"
+                >
+                  $25.00
+                </p>
+              </div>
+              <div
+                class="MuiBox-root css-0"
+              >
+                <span
+                  class="MuiTypography-root MuiTypography-caption css-1omjl91-MuiTypography-root"
+                >
+                  EIR
+                </span>
+                <p
+                  class="MuiTypography-root MuiTypography-body2 css-1hylooi-MuiTypography-root"
+                >
+                  0.05%
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="MuiBox-root css-bpyjmg"
+          >
+            <span
+              aria-label="View details"
+              class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-538ptv-MuiButtonBase-root-MuiIconButton-root"
+              data-mui-internal-clone-element="true"
+              role="button"
+              tabindex="0"
+            >
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-120dh41-MuiSvgIcon-root"
+                data-testid="OpenInNewIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
+                />
+              </svg>
+            </span>
+            <span
+              aria-label="Visit official website"
+              class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-538ptv-MuiButtonBase-root-MuiIconButton-root"
+              data-mui-internal-clone-element="true"
+              role="button"
+              tabindex="0"
+            >
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-120dh41-MuiSvgIcon-root"
+                data-testid="LanguageIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2m6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56M12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96M4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56m2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8M12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96M14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2m.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2z"
+                />
+              </svg>
+            </span>
+          </div>
+          <span
+            class="MuiCardActionArea-focusHighlight css-1h5un5t-MuiCardActionArea-focusHighlight"
+          />
+        </button>
+      </div>
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-ol5b67-MuiPaper-root-MuiCard-root"
+        style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
+      >
+        <button
+          class="MuiButtonBase-root MuiCardActionArea-root css-135uucv-MuiButtonBase-root-MuiCardActionArea-root"
+          tabindex="0"
+          type="button"
+        >
+          <div
+            class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
+          >
+            <div
+              class="MuiBox-root css-i4f03q"
+            >
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Standard Chartered Bonus$aver
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -5553,11 +6037,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Trust Bank (Signature)
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Trust Bank (Signature)
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -5674,11 +6162,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Trust Bank (Flex)
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Trust Bank (Flex)
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -5795,11 +6287,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              DBS Multiplier
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                DBS Multiplier
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -5916,11 +6412,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Citi Wealth First
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Citi Wealth First
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >
@@ -6037,11 +6537,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <div
             class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
           >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle1 css-32ggd3-MuiTypography-root"
+            <div
+              class="MuiBox-root css-i4f03q"
             >
-              Citi Interest Booster
-            </h6>
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                Citi Interest Booster
+              </h6>
+            </div>
             <div
               class="MuiBox-root css-un2syp"
             >

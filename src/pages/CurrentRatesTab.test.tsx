@@ -1,5 +1,5 @@
-import { vi, describe, it, expect, beforeEach } from "vitest";
-import { render } from "@testing-library/react";
+import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { CurrentRatesTab } from "./CurrentRatesTab";
 import { NewProfile } from "../types/profile";
@@ -13,6 +13,15 @@ vi.mock("../hooks/useMobile", () => ({
 }));
 
 const profile = NewProfile({ Savings: 50000 });
+
+beforeEach(() => {
+  // Freeze before OCBC's 1 Dec 2026 change so the future node is stable.
+  vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 function renderTab() {
   return render(
@@ -31,6 +40,12 @@ describe("CurrentRatesTab desktop", () => {
     const { asFragment } = renderTab();
     expect(asFragment()).toMatchSnapshot();
   });
+
+  it("renders current and announced future rates as separate nodes", () => {
+    renderTab();
+    expect(screen.getAllByText("OCBC 360 (Current)").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("OCBC 360 (2026/12)").length).toBeGreaterThan(0);
+  });
 });
 
 describe("CurrentRatesTab mobile", () => {
@@ -41,5 +56,24 @@ describe("CurrentRatesTab mobile", () => {
   it("should match snapshot", () => {
     const { asFragment } = renderTab();
     expect(asFragment()).toMatchSnapshot();
+  });
+
+  it("renders current and announced future rates as separate nodes", () => {
+    renderTab();
+    expect(screen.getAllByText("OCBC 360 (Current)").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("OCBC 360 (2026/12)").length).toBeGreaterThan(0);
+  });
+});
+
+describe("CurrentRatesTab rate transition", () => {
+  beforeEach(() => {
+    mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
+  });
+
+  it("removes the future node once the change is effective", () => {
+    vi.setSystemTime(new Date("2026-12-01T06:00:00Z"));
+    renderTab();
+    expect(screen.queryByText("OCBC 360 (2026/12)")).toBeNull();
+    expect(screen.getAllByText("OCBC 360").length).toBeGreaterThan(0);
   });
 });

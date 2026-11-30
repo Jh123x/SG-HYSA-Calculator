@@ -4,7 +4,10 @@ import {
   ocbc_interest_07_2025,
   ocbc_interest_05_2026,
   ocbc_interest_08_2026,
+  ocbc_interest_12_2026,
+  ocbcHistory,
 } from "./ocbc360";
+import { deriveRateNodes } from "./history";
 
 interface testCase {
   caseName: string;
@@ -282,4 +285,183 @@ describe("OCBC 360 — limited-time Save bonus (Aug–Dec 2026)", () => {
       expect(result.toYearlyPercent()).toBeCloseTo(tc.eir, 1);
     });
   }
+});
+
+describe("OCBC 360 — December 2026 rates", () => {
+  /**
+   * From 1 December 2026 OCBC raised the Salary, Save, Spend and Grow
+   * bonuses (Insure/Invest unchanged), taking the maximum EIR on the
+   * first S$100,000 from 4.45% to 5.25%.
+   *
+   * Rate structure (effective 2026-12-01):
+   *   Base: 0.05% on all tiers
+   *   Salary (≥$1,800):  +1.20% first $75K / +2.40% next $25K
+   *   Save (ADB +$500):   +0.85% first $75K / +0.85% next $25K
+   *   Spend (≥$500):      +0.35% first $75K / +0.35% next $25K
+   *   Insure (>$0):       +1.00% first $75K / +2.00% next $25K
+   *   Invest (>$0):       +1.00% first $75K / +2.00% next $25K
+   *   Balance ≥$250K:     +2.00% first $75K / +2.00% next $25K
+   *   Above $100K:        0.05% base rate (no bonus)
+   */
+  const cases: Array<testCase & { eir: number }> = [
+    {
+      caseName: "$100K with all 5 criteria (no $250K bonus)",
+      savings: 100_000,
+      salary: 5_000,
+      balanceIncrease: 1_000,
+      spending: 1_000,
+      insurance: true,
+      investment: true,
+      // T1: 0.05+1.20+0.85+0.35+1.00+1.00 = 4.45% → $75K * 0.0445 = $3,337.50
+      // T2: 0.05+2.40+0.85+0.35+2.00+2.00 = 7.65% → $25K * 0.0765 = $1,912.50
+      // Total = $5,250
+      expectedResult: 5250,
+      eir: 5.25,
+    },
+    {
+      caseName: "$250K with all 6 criteria",
+      savings: 250_000,
+      salary: 5_000,
+      balanceIncrease: 1_000,
+      spending: 1_000,
+      insurance: true,
+      investment: true,
+      // T1: 4.45 + 2.00 = 6.45% → $75K * 0.0645 = $4,837.50
+      // T2: 7.65 + 2.00 = 9.65% → $25K * 0.0965 = $2,412.50
+      // Remaining $150K at 0.05% base = $75
+      // Total = $7,325
+      expectedResult: 7325,
+      eir: 2.93,
+    },
+    {
+      caseName: "$100K salary + save + spend only (no Insure/Invest)",
+      savings: 100_000,
+      salary: 5_000,
+      balanceIncrease: 1_000,
+      spending: 1_000,
+      insurance: false,
+      investment: false,
+      // T1: 0.05+1.20+0.85+0.35 = 2.45% → $75K * 0.0245 = $1,837.50
+      // T2: 0.05+2.40+0.85+0.35 = 3.65% → $25K * 0.0365 = $912.50
+      // Total = $2,750
+      expectedResult: 2750,
+      eir: 2.75,
+    },
+    {
+      caseName: "$75K tier boundary with all 5 criteria",
+      savings: 75_000,
+      salary: 5_000,
+      balanceIncrease: 1_000,
+      spending: 1_000,
+      insurance: true,
+      investment: true,
+      // T1: 4.45% → $75K * 0.0445 = $3,337.50
+      expectedResult: 3337.5,
+      eir: 4.45,
+    },
+    {
+      caseName: "$50K salary only",
+      savings: 50_000,
+      salary: 5_000,
+      balanceIncrease: 0,
+      spending: 0,
+      insurance: false,
+      investment: false,
+      // T1: 0.05+1.20 = 1.25% → $50K * 0.0125 = $625
+      expectedResult: 625,
+      eir: 1.25,
+    },
+    {
+      caseName: "$10K no criteria met",
+      savings: 10_000,
+      salary: 0,
+      balanceIncrease: 0,
+      spending: 0,
+      insurance: false,
+      investment: false,
+      // T1: 0.05% → $10K * 0.0005 = $5
+      expectedResult: 5,
+      eir: 0.05,
+    },
+    {
+      caseName: "0 should return 0",
+      savings: 0,
+      salary: 5_000,
+      balanceIncrease: 1_000,
+      spending: 1_000,
+      insurance: true,
+      investment: true,
+      expectedResult: 0,
+      eir: 0,
+    },
+  ];
+
+  for (const tc of cases) {
+    it(tc.caseName, () => {
+      const result = ocbc_interest_12_2026(
+        NewProfile({
+          Savings: tc.savings,
+          Salary: tc.salary,
+          Spending: tc.spending,
+          Investment: tc.investment ? 100 : 0,
+          Insurance: tc.insurance ? 100 : 0,
+          MonthlyAccIncrease: tc.balanceIncrease,
+        }),
+      );
+
+      expect(result.toYearly()).toBe(tc.expectedResult);
+      expect(result.toYearlyPercent()).toBeCloseTo(tc.eir, 2);
+    });
+  }
+});
+
+describe("OCBC 360 — future-node transition", () => {
+  const fullProfile = NewProfile({
+    Savings: 100_000,
+    Salary: 5_000,
+    MonthlyAccIncrease: 1_000,
+    Spending: 1_000,
+    Insurance: 100,
+    Investment: 100,
+  });
+
+  it("shows current + future nodes before 1 Dec 2026", () => {
+    const nodes = deriveRateNodes(
+      "ocbc-360-account",
+      "OCBC 360",
+      ocbcHistory,
+      "2026-11-30",
+    );
+
+    expect(nodes.map((node) => node.label)).toEqual([
+      "OCBC 360 (Current)",
+      "OCBC 360 (2026/12)",
+    ]);
+    expect(nodes.map((node) => node.isFuture)).toEqual([false, true]);
+    expect(nodes[0].interestFn(fullProfile).toYearlyPercent()).toBeCloseTo(
+      4.7,
+      2,
+    );
+    expect(nodes[1].interestFn(fullProfile).toYearlyPercent()).toBeCloseTo(
+      5.25,
+      2,
+    );
+  });
+
+  it("collapses to one current node on 1 Dec 2026", () => {
+    const nodes = deriveRateNodes(
+      "ocbc-360-account",
+      "OCBC 360",
+      ocbcHistory,
+      "2026-12-01",
+    );
+
+    expect(nodes).toHaveLength(1);
+    expect(nodes[0].label).toBe("OCBC 360");
+    expect(nodes[0].isFuture).toBe(false);
+    expect(nodes[0].interestFn(fullProfile).toYearlyPercent()).toBeCloseTo(
+      5.25,
+      2,
+    );
+  });
 });
