@@ -2,10 +2,7 @@ import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { OptimizePageView } from "./OptimizePage";
-import {
-  formatChange,
-  sourceLabel,
-} from "../Components/OptimizeGraph";
+import { formatChange, sourceLabel } from "../logic/optimizeFormat";
 import { buildOptimizeGraph, clearOptimizeCaches } from "../logic/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "../logic/optimizePriorities";
 import { OPTIMIZE_PRIORITIES_KEY } from "../consts/keys";
@@ -80,7 +77,6 @@ describe("OptimizePage desktop", () => {
     expect(screen.getAllByTestId("optimize-candidate-row")).toHaveLength(
       expectedCandidates,
     );
-    expect(screen.queryByTestId("optimize-graph")).toBeNull();
     expect(screen.getByTestId("optimize-current-row")).toBeTruthy();
     expect(screen.getByText("Chocolate Finance")).toBeTruthy();
     expect(screen.getByText("Your current conditions")).toBeTruthy();
@@ -102,29 +98,6 @@ describe("OptimizePage desktop", () => {
       explore[0].compareDocumentPosition(useProfile[0]) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-  });
-
-  it("can switch to the graph view", () => {
-    clearOptimizeCaches();
-    const expectedCandidates = buildOptimizeGraph(MID_PROFILE).candidates.length;
-    const { container } = renderPage(MID_PROFILE);
-
-    fireEvent.click(screen.getByRole("button", { name: "Graph" }));
-
-    expect(screen.getByTestId("optimize-graph")).toBeTruthy();
-    expect(
-      container.querySelectorAll(".react-flow__node").length,
-    ).toBe(expectedCandidates + 1);
-    expect(screen.getAllByText("Best at this profile").length).toBeGreaterThan(0);
-  });
-
-  it("drills into a candidate and shows the previous layer", () => {
-    renderPage(MID_PROFILE);
-
-    fireEvent.click(screen.getByRole("button", { name: "Graph" }));
-    fireEvent.click(screen.getAllByText("Best at this profile")[0]);
-
-    expect(screen.getByText("Previous")).toBeTruthy();
   });
 
   it("applies a candidate profile from the desktop table", () => {
@@ -153,10 +126,9 @@ describe("OptimizePage mobile", () => {
     mockUseMobile.mockReturnValue({ isMobile: true, isCompact: true });
   });
 
-  it("renders a swipeable card list instead of the graph", () => {
+  it("renders a swipeable card list on mobile", () => {
     renderPage(MID_PROFILE);
 
-    expect(screen.queryByTestId("optimize-graph")).toBeNull();
     expect(screen.getByText("Your current best")).toBeTruthy();
     expect(screen.getAllByTestId("optimize-candidate").length).toBeGreaterThan(
       0,

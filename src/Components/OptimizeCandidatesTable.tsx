@@ -26,7 +26,7 @@ import {
   formatYearly,
   sourceLabel,
   sourceNames,
-} from "./OptimizeGraph";
+} from "../logic/optimizeFormat";
 import type { Profile } from "../types/profile";
 import type { OptimizeGraph } from "../types/optimize";
 

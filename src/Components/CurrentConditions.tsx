@@ -6,7 +6,7 @@ import {
   surfaceColor,
   textColor,
 } from "../consts/theme";
-import { formatFieldValue } from "./OptimizeGraph";
+import { formatFieldValue } from "../logic/optimizeFormat";
 import type { Profile } from "../types/profile";
 
 /** The profile the optimizer is currently working from. */

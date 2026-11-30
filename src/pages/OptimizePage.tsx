@@ -1,18 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 import { useOutletContext } from "react-router";
-import {
-  Box,
-  Button,
-  Paper,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TuneIcon from "@mui/icons-material/Tune";
 import { Helmet } from "react-helmet-async";
-import "@xyflow/react/dist/style.css";
-import { OptimizeGraphView } from "../Components/OptimizeGraph";
 import { OptimizeCandidatesTable } from "../Components/OptimizeCandidatesTable";
 import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
@@ -44,7 +35,7 @@ import {
   formatChange,
   sourceLabel,
   sourceNames,
-} from "../Components/OptimizeGraph";
+} from "../logic/optimizeFormat";
 
 const TITLE = "Optimize — Find a better savings rate";
 
@@ -242,7 +233,6 @@ export const OptimizePageView = ({
     loadActionPriorities(),
   );
   const [priorityDialogOpen, setPriorityDialogOpen] = useState(false);
-  const [view, setView] = useState<"table" | "graph">("table");
 
   const focus = stack[stack.length - 1];
   const parent = stack.length > 1 ? stack[stack.length - 2] : null;
@@ -354,23 +344,6 @@ export const OptimizePageView = ({
               flexWrap: "wrap",
             }}
           >
-            {!isMobile && (
-              <ToggleButtonGroup
-                size="small"
-                exclusive
-                value={view}
-                onChange={(_, next: "table" | "graph" | null) => {
-                  if (next) setView(next);
-                }}
-              >
-                <ToggleButton value="table" sx={{ fontSize: "0.75rem", px: 1.5 }}>
-                  Table
-                </ToggleButton>
-                <ToggleButton value="graph" sx={{ fontSize: "0.75rem", px: 1.5 }}>
-                  Graph
-                </ToggleButton>
-              </ToggleButtonGroup>
-            )}
             <Button
               variant="outlined"
               size="small"
@@ -453,31 +426,6 @@ export const OptimizePageView = ({
               Swipe left or right to step through the current best and each
               candidate.
             </Typography>
-          </>
-        ) : view === "graph" ? (
-          <>
-            <OptimizeGraphView
-              graph={graph}
-              onDrillDown={handleDrillDown}
-              onUseProfile={handleUseProfile}
-              onBack={handleBack}
-            />
-            {empty && (
-              <Paper
-                elevation={0}
-                sx={{
-                  mt: 1.5,
-                  p: 2,
-                  borderRadius: 2,
-                  bgcolor: surfaceColor,
-                  border: `1px solid ${borderColor}`,
-                  color: mutedColor,
-                  textAlign: "center",
-                }}
-              >
-                You're already at the best rate available for your inputs.
-              </Paper>
-            )}
           </>
         ) : (
           <>
