@@ -272,6 +272,13 @@ const optimizeFlow: WalkthroughFlow = {
       highlight: '[data-walkthrough="optimize-candidate-best"]',
     },
     {
+      id: "explore-cta",
+      caption: "Pick a candidate and press Explore to apply it.",
+      narration:
+        "Found a promising change? Press Explore to apply it to your working profile.",
+      highlight: '[data-walkthrough="optimize-explore-best"]',
+    },
+    {
       id: "explore",
       caption: "Explore applies the change and recalculates from there.",
       narration:
@@ -284,6 +291,13 @@ const optimizeFlow: WalkthroughFlow = {
         },
       ],
       highlight: '[data-walkthrough="optimize-current"]',
+    },
+    {
+      id: "keep-exploring",
+      caption: "Your new profile becomes the starting point for the next step.",
+      narration:
+        "The applied change becomes your new profile, and Optimize recalculates the next set of candidates from there.",
+      highlight: '[data-walkthrough="optimize-candidates"]',
     },
     {
       id: "back",

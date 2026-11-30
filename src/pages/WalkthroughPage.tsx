@@ -47,7 +47,7 @@ const DESCRIPTION =
 const HOW_TO_USE = [
   {
     title: "Pick a tour",
-    body: "Choose EIR & yearly interest, Historical rates, or Optimize. Each tour is under a minute and starts on the matching page.",
+    body: "Choose EIR & yearly interest, Historical rates, or Optimize. Each tour is around a minute and starts on the matching page.",
   },
   {
     title: "Press play",

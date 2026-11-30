@@ -14,9 +14,9 @@
       "caption": "Open Rate History to compare accounts over time.",
       "narration": "Open the rate history tab to compare how accounts have changed over time.",
       "image": "/walkthrough/history/step-01-open.jpg",
-      "audio": "/walkthrough/history/audio/open.m4a",
-      "audioDurationMs": 4022,
-      "durationMs": 4922,
+      "audio": "/walkthrough/history/audio/open.mp3",
+      "audioDurationMs": 4968,
+      "durationMs": 5868,
       "focus": null,
       "cursor": null,
       "actionDescription": "Open the rate history page"
@@ -26,9 +26,9 @@
       "caption": "Switch between EIR (%) and yearly interest ($).",
       "narration": "Switch the chart between effective interest rate and the yearly interest in dollars.",
       "image": "/walkthrough/history/step-02-mode.jpg",
-      "audio": "/walkthrough/history/audio/mode.m4a",
-      "audioDurationMs": 4217,
-      "durationMs": 5117,
+      "audio": "/walkthrough/history/audio/mode.mp3",
+      "audioDurationMs": 5424,
+      "durationMs": 6324,
       "focus": {
         "x": 104.125,
         "y": 263.515625,
@@ -46,9 +46,9 @@
       "caption": "Pick up to five accounts to plot together.",
       "narration": "Choose up to five accounts. Here we add UOB One to the comparison.",
       "image": "/walkthrough/history/step-03-select.jpg",
-      "audio": "/walkthrough/history/audio/select.m4a",
-      "audioDurationMs": 4329,
-      "durationMs": 5229,
+      "audio": "/walkthrough/history/audio/select.mp3",
+      "audioDurationMs": 6384,
+      "durationMs": 7284,
       "focus": {
         "x": 40,
         "y": 319.71875,
@@ -66,9 +66,9 @@
       "caption": "The timeline is forward-filled, so every period is covered.",
       "narration": "The chart keeps each account's last known rate, so you can see the full timeline without gaps.",
       "image": "/walkthrough/history/step-04-chart.jpg",
-      "audio": "/walkthrough/history/audio/chart.m4a",
-      "audioDurationMs": 5411,
-      "durationMs": 6311,
+      "audio": "/walkthrough/history/audio/chart.mp3",
+      "audioDurationMs": 6240,
+      "durationMs": 7140,
       "focus": {
         "x": 40,
         "y": 319.71875,
@@ -86,9 +86,9 @@
       "caption": "Every change is listed with its date and what changed.",
       "narration": "The table on the right lists every rate snapshot, with the date and a plain-English summary of what changed.",
       "image": "/walkthrough/history/step-05-logs.jpg",
-      "audio": "/walkthrough/history/audio/logs.m4a",
-      "audioDurationMs": 5771,
-      "durationMs": 6671,
+      "audio": "/walkthrough/history/audio/logs.mp3",
+      "audioDurationMs": 6888,
+      "durationMs": 7788,
       "focus": {
         "x": 726.75,
         "y": 262.71875,
@@ -106,9 +106,9 @@
       "caption": "Open a bank for its complete rate-change log.",
       "narration": "Open a bank to see its complete rate history on one page.",
       "image": "/walkthrough/history/step-06-details.jpg",
-      "audio": "/walkthrough/history/audio/details.m4a",
-      "audioDurationMs": 3441,
-      "durationMs": 4341,
+      "audio": "/walkthrough/history/audio/details.mp3",
+      "audioDurationMs": 4464,
+      "durationMs": 5364,
       "focus": {
         "x": 40,
         "y": 213.09375,
@@ -126,9 +126,9 @@
       "caption": "The bank page charts EIR over time with step-after lines.",
       "narration": "The bank page charts the effective interest rate over time, stepping at each rate change.",
       "image": "/walkthrough/history/step-07-bank-chart.jpg",
-      "audio": "/walkthrough/history/audio/bank-chart.m4a",
-      "audioDurationMs": 5132,
-      "durationMs": 6032,
+      "audio": "/walkthrough/history/audio/bank-chart.mp3",
+      "audioDurationMs": 6216,
+      "durationMs": 7116,
       "focus": {
         "x": 40,
         "y": 213.09375,
@@ -146,9 +146,9 @@
       "caption": "and lists every snapshot, newest first.",
       "narration": "Below the chart, every rate snapshot is listed newest first, with the yearly interest and EIR at your current balance.",
       "image": "/walkthrough/history/step-08-bank-log.jpg",
-      "audio": "/walkthrough/history/audio/bank-log.m4a",
-      "audioDurationMs": 6947,
-      "durationMs": 7847,
+      "audio": "/walkthrough/history/audio/bank-log.mp3",
+      "audioDurationMs": 8376,
+      "durationMs": 9276,
       "focus": {
         "x": 743.75,
         "y": 212.609375,
@@ -162,5 +162,5 @@
       "actionDescription": "Show the current screen"
     }
   ],
-  "totalDurationMs": 46470
+  "totalDurationMs": 56160
 }

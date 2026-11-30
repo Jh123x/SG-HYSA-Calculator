@@ -244,11 +244,10 @@ async function captureFlow(browser, base, flow, viewport) {
     });
 
     const narration = step.narration ?? step.caption;
-    const audio = synthesize({
+    const audio = await synthesize({
       text: narration,
       outDir: audioDir,
       id: step.id,
-      voice: process.env.WALKTHROUGH_TTS_VOICE,
     });
     const durationMs = Math.min(
       16_000,

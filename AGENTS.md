@@ -262,7 +262,9 @@ To add a flow:
 
 The page derives its player length, chapter list and transcript entirely from
 the generated timeline, so no player code changes are needed per flow. Audio
-is generated with macOS `say`, Linux `espeak-ng`, or a silent fallback.
+uses Microsoft Edge neural TTS by default (`en-SG-LunaNeural`, no API key),
+with macOS `say`, Linux `espeak-ng` and a silent track as fallbacks. Set
+`WALKTHROUGH_TTS_PROVIDER=system` to skip the network provider.
 
 ## Testing Patterns
 

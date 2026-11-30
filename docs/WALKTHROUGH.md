@@ -16,14 +16,14 @@ cannot drift apart.
 
 | Flow | Route | Chapters | Runtime |
 | --- | --- | --- | --- |
-| [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 7 | 0:47 |
-| [Track historical rates](#track-historical-rates) | `/history` | 8 | 0:46 |
-| [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 8 | 0:47 |
+| [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 7 | 0:56 |
+| [Track historical rates](#track-historical-rates) | `/history` | 8 | 0:56 |
+| [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 10 | 1:10 |
 
 ## Compare EIR and yearly interest
 
 **Route:** [`/`](https://hysa.jh123x.com)  
-**Runtime:** 0:47 · **Captured:** 2026-12-01
+**Runtime:** 0:56 · **Captured:** 2026-12-01
 
 Start from your profile, rank every supported account by effective interest rate (EIR) or by the dollars you would earn this year, and read the comparison chart.
 
@@ -39,12 +39,12 @@ Start from your profile, rank every supported account by effective interest rate
 | # | Time | Chapter |
 | --- | --- | --- |
 | 1 | `0:00` | Open the calculator. Every number is personalised to your profile. |
-| 2 | `0:08` | Set Savings, Salary and Spending — the comparison updates instantly. |
-| 3 | `0:15` | Sort by EIR — the best effective rate rises to the top. |
-| 4 | `0:22` | The top card is the highest EIR available for your inputs. |
-| 5 | `0:27` | Yearly interest turns that rate into dollars earned this year. |
-| 6 | `0:33` | Compare projected interest across balances up to $200,000. |
-| 7 | `0:40` | Then let Optimize show the one-step changes that could beat it. |
+| 2 | `0:10` | Set Savings, Salary and Spending — the comparison updates instantly. |
+| 3 | `0:19` | Sort by EIR — the best effective rate rises to the top. |
+| 4 | `0:27` | The top card is the highest EIR available for your inputs. |
+| 5 | `0:33` | Yearly interest turns that rate into dollars earned this year. |
+| 6 | `0:41` | Compare projected interest across balances up to $200,000. |
+| 7 | `0:49` | Then let Optimize show the one-step changes that could beat it. |
 
 **Good to know**
 
@@ -55,7 +55,7 @@ Start from your profile, rank every supported account by effective interest rate
 ## Track historical rates
 
 **Route:** [`/history`](https://hysa.jh123x.com/history)  
-**Runtime:** 0:46 · **Captured:** 2026-12-01
+**Runtime:** 0:56 · **Captured:** 2026-12-01
 
 Compare up to five accounts on one timeline, switch between EIR and yearly interest, then open a bank to read every rate snapshot and its change summary.
 
@@ -71,13 +71,13 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 | # | Time | Chapter |
 | --- | --- | --- |
 | 1 | `0:00` | Open Rate History to compare accounts over time. |
-| 2 | `0:05` | Switch between EIR (%) and yearly interest ($). |
-| 3 | `0:10` | Pick up to five accounts to plot together. |
-| 4 | `0:15` | The timeline is forward-filled, so every period is covered. |
-| 5 | `0:22` | Every change is listed with its date and what changed. |
-| 6 | `0:28` | Open a bank for its complete rate-change log. |
-| 7 | `0:33` | The bank page charts EIR over time with step-after lines. |
-| 8 | `0:39` | and lists every snapshot, newest first. |
+| 2 | `0:06` | Switch between EIR (%) and yearly interest ($). |
+| 3 | `0:12` | Pick up to five accounts to plot together. |
+| 4 | `0:19` | The timeline is forward-filled, so every period is covered. |
+| 5 | `0:27` | Every change is listed with its date and what changed. |
+| 6 | `0:34` | Open a bank for its complete rate-change log. |
+| 7 | `0:40` | The bank page charts EIR over time with step-after lines. |
+| 8 | `0:47` | and lists every snapshot, newest first. |
 
 **Good to know**
 
@@ -88,7 +88,7 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 ## Optimize your accounts
 
 **Route:** [`/optimize`](https://hysa.jh123x.com/optimize)  
-**Runtime:** 0:47 · **Captured:** 2026-12-01
+**Runtime:** 1:10 · **Captured:** 2026-12-01
 
 Start from your current best account, read the conditions and net cost of each candidate, explore a change, and set which levers the optimizer should prefer.
 
@@ -105,12 +105,14 @@ Start from your current best account, read the conditions and net cost of each c
 | --- | --- | --- |
 | 1 | `0:00` | Optimize starts from your current best account. |
 | 2 | `0:06` | Each row is one change that could raise your rate. |
-| 3 | `0:11` | Conditions, cost and net yearly gain are shown side by side. |
-| 4 | `0:18` | Explore applies the change and recalculates from there. |
-| 5 | `0:24` | Back one step returns you to the comparison. |
-| 6 | `0:29` | Priorities control which levers the optimizer tries first. |
-| 7 | `0:36` | Your preferred order is saved on this device. |
-| 8 | `0:41` | Rates and conditions change — always verify with the bank. |
+| 3 | `0:13` | Conditions, cost and net yearly gain are shown side by side. |
+| 4 | `0:22` | Pick a candidate and press Explore to apply it. |
+| 5 | `0:29` | Explore applies the change and recalculates from there. |
+| 6 | `0:36` | Your new profile becomes the starting point for the next step. |
+| 7 | `0:44` | Back one step returns you to the comparison. |
+| 8 | `0:50` | Priorities control which levers the optimizer tries first. |
+| 9 | `0:57` | Your preferred order is saved on this device. |
+| 10 | `1:03` | Rates and conditions change — always verify with the bank. |
 
 **Good to know**
 
@@ -147,8 +149,10 @@ npm run docs:check                     # CI: docs, timelines, media and sitemap
 - **Playwright** browser (local Chrome is auto-detected; run
   `npx playwright install chromium` in CI). For `--video`, also install
   Playwright's ffmpeg build (`npx playwright install chromium ffmpeg`).
-- **Text-to-speech**: macOS `say` + `afconvert`, Linux `espeak-ng`, or a
-  silent fallback track when neither is available.
+- **Text-to-speech**: neural Edge TTS by default (`en-SG-LunaNeural`, no
+  API key). Set `WALKTHROUGH_TTS_VOICE` to pick another Edge voice, or
+  `WALKTHROUGH_TTS_PROVIDER=system` to use macOS `say` / Linux `espeak-ng`.
+  A silent track is the final fallback.
 - **Assets** live in `public/walkthrough/<flow>/` and are committed so the
   production site works without a build-time browser.
 

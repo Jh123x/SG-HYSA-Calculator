@@ -14,9 +14,9 @@
       "caption": "Open the calculator. Every number is personalised to your profile.",
       "narration": "Start on the calculator home page. Every number here is based on your own savings profile, not an average.",
       "image": "/walkthrough/eir/step-01-open.jpg",
-      "audio": "/walkthrough/eir/audio/open.m4a",
-      "audioDurationMs": 6771,
-      "durationMs": 7671,
+      "audio": "/walkthrough/eir/audio/open.mp3",
+      "audioDurationMs": 8712,
+      "durationMs": 9612,
       "focus": null,
       "cursor": null,
       "actionDescription": "Open the current rates page"
@@ -26,9 +26,9 @@
       "caption": "Set Savings, Salary and Spending — the comparison updates instantly.",
       "narration": "Begin with your savings balance, monthly salary and card spending. The comparison updates as you type.",
       "image": "/walkthrough/eir/step-02-profile.jpg",
-      "audio": "/walkthrough/eir/audio/profile.m4a",
-      "audioDurationMs": 6239,
-      "durationMs": 7139,
+      "audio": "/walkthrough/eir/audio/profile.mp3",
+      "audioDurationMs": 8592,
+      "durationMs": 9492,
       "focus": {
         "x": 40,
         "y": 77,
@@ -46,9 +46,9 @@
       "caption": "Sort by EIR — the best effective rate rises to the top.",
       "narration": "Use the sort menu to rank accounts by effective interest rate, or by the yearly interest you actually earn.",
       "image": "/walkthrough/eir/step-03-sort.jpg",
-      "audio": "/walkthrough/eir/audio/sort.m4a",
-      "audioDurationMs": 6006,
-      "durationMs": 6906,
+      "audio": "/walkthrough/eir/audio/sort.mp3",
+      "audioDurationMs": 7008,
+      "durationMs": 7908,
       "focus": {
         "x": 754.75,
         "y": 335.390625,
@@ -66,9 +66,9 @@
       "caption": "The top card is the highest EIR available for your inputs.",
       "narration": "The first card is the account with the highest effective interest rate for your inputs.",
       "image": "/walkthrough/eir/step-04-best.jpg",
-      "audio": "/walkthrough/eir/audio/best.m4a",
-      "audioDurationMs": 4319,
-      "durationMs": 5219,
+      "audio": "/walkthrough/eir/audio/best.mp3",
+      "audioDurationMs": 5256,
+      "durationMs": 6156,
       "focus": {
         "x": 726.75,
         "y": 388.859375,
@@ -86,9 +86,9 @@
       "caption": "Yearly interest turns that rate into dollars earned this year.",
       "narration": "Yearly interest translates the rate into the dollars you would earn over a year on your current balance.",
       "image": "/walkthrough/eir/step-05-yearly.jpg",
-      "audio": "/walkthrough/eir/audio/yearly.m4a",
-      "audioDurationMs": 5066,
-      "durationMs": 5966,
+      "audio": "/walkthrough/eir/audio/yearly.mp3",
+      "audioDurationMs": 6480,
+      "durationMs": 7380,
       "focus": {
         "x": 743.75,
         "y": 536.65625,
@@ -106,9 +106,9 @@
       "caption": "Compare projected interest across balances up to $200,000.",
       "narration": "The chart projects yearly interest for every account across balances from zero up to two hundred thousand dollars.",
       "image": "/walkthrough/eir/step-06-graph.jpg",
-      "audio": "/walkthrough/eir/audio/graph.m4a",
-      "audioDurationMs": 6328,
-      "durationMs": 7228,
+      "audio": "/walkthrough/eir/audio/graph.mp3",
+      "audioDurationMs": 7176,
+      "durationMs": 8076,
       "focus": {
         "x": 40,
         "y": 334.46875,
@@ -126,9 +126,9 @@
       "caption": "Then let Optimize show the one-step changes that could beat it.",
       "narration": "When you are ready to improve your rate, Optimize shows the one-step changes that could unlock a better rate.",
       "image": "/walkthrough/eir/step-07-next.jpg",
-      "audio": "/walkthrough/eir/audio/next.m4a",
-      "audioDurationMs": 5679,
-      "durationMs": 6579,
+      "audio": "/walkthrough/eir/audio/next.mp3",
+      "audioDurationMs": 6816,
+      "durationMs": 7716,
       "focus": {
         "x": 48,
         "y": 286.75,
@@ -142,5 +142,5 @@
       "actionDescription": "Open the Optimize page from the CTA"
     }
   ],
-  "totalDurationMs": 46708
+  "totalDurationMs": 56340
 }

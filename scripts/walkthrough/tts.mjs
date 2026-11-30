@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 /**
- * Tiny local text-to-speech helper for the walkthrough capture pipeline.
+ * Narration helper for the walkthrough capture pipeline.
  *
- * macOS: `say` + `afconvert` (AAC in an .m4a container)
- * Linux: `espeak-ng` (WAV)
- * Fallback: a silent WAV of an estimated length, so the pipeline still works
- * on machines without a speech engine.
+ * Preferred provider: Microsoft Edge's neural TTS (`@andresaya/edge-tts`),
+ * which needs no API key and produces a much more natural voice than the
+ * macOS system voices. The audio is generated once at capture time and
+ * committed, so production visitors never need a TTS service.
+ *
+ * Fallbacks: macOS `say` + `afconvert`, Linux `espeak-ng`, then a silent WAV.
+ * Set `WALKTHROUGH_TTS_PROVIDER=system` to skip the network provider.
+ * Set `WALKTHROUGH_TTS_VOICE` to change the Edge voice
+ * (default: en-SG-LunaNeural).
  */
 
 import { execFileSync } from "node:child_process";
@@ -18,6 +23,12 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { EdgeTTS } from "@andresaya/edge-tts";
+
+const PROVIDER = process.env.WALKTHROUGH_TTS_PROVIDER ?? "edge";
+const EDGE_VOICE = process.env.WALKTHROUGH_TTS_VOICE ?? "en-SG-LunaNeural";
+const SAY_VOICE = process.env.WALKTHROUGH_SAY_VOICE ?? "Samantha";
+const EDGE_TIMEOUT_MS = 30_000;
 
 function hasCommand(command) {
   try {
@@ -80,7 +91,9 @@ function parseAfinfo(output) {
   return Math.round(Number(match[1]) * 1000);
 }
 
+/** Human-readable provider description for the capture log. */
 export function ttsEngine() {
+  if (PROVIDER !== "system") return `edge-tts (${EDGE_VOICE})`;
   if (process.platform === "darwin" && hasCommand("say") && hasCommand("afconvert")) {
     return "say";
   }
@@ -88,24 +101,56 @@ export function ttsEngine() {
   return "silent";
 }
 
+async function synthesizeWithEdge(text, outDir, safeId) {
+  if (PROVIDER === "system") return null;
+
+  try {
+    const tts = new EdgeTTS();
+    const result = await tts.generate(text, EDGE_VOICE, {
+      timeout: EDGE_TIMEOUT_MS,
+    });
+    const fileName = `${safeId}.mp3`;
+    writeFileSync(join(outDir, fileName), Buffer.from(result.audio));
+    return {
+      fileName,
+      durationMs:
+        Math.round((result.duration ?? 0) * 1000) || estimateMs(text),
+      engine: `edge-tts (${EDGE_VOICE})`,
+    };
+  } catch (error) {
+    console.warn(
+      `  warning: edge-tts failed for "${safeId}" (${error.message.split("\n")[0]}); falling back to local TTS`,
+    );
+    return null;
+  }
+}
+
 /**
  * Synthesize one step's narration.
  *
- * @param {{ text: string, outDir: string, id: string, voice?: string }} options
- * @returns {{ fileName: string, durationMs: number, engine: string }}
+ * @param {{ text: string, outDir: string, id: string }} options
+ * @returns {Promise<{ fileName: string, durationMs: number, engine: string }>}
  */
-export function synthesize({ text, outDir, id, voice }) {
-  const engine = ttsEngine();
+export async function synthesize({ text, outDir, id }) {
   const safeId = id.replace(/[^a-z0-9_-]/gi, "-");
+
+  const edgeResult = await synthesizeWithEdge(text, outDir, safeId);
+  if (edgeResult) return edgeResult;
+
+  const engine =
+    process.platform === "darwin" && hasCommand("say") && hasCommand("afconvert")
+      ? "say"
+      : hasCommand("espeak-ng")
+        ? "espeak-ng"
+        : "silent";
   const tmp = mkdtempSync(join(tmpdir(), "hysa-tts-"));
 
   try {
     if (engine === "say") {
       const aiff = join(tmp, "speech.aiff");
       const out = join(outDir, `${safeId}.m4a`);
-      const selectedVoice = voice || process.env.WALKTHROUGH_TTS_VOICE || "Samantha";
       try {
-        execFileSync("say", ["-v", selectedVoice, "-r", "180", "-o", aiff, text], {
+        execFileSync("say", ["-v", SAY_VOICE, "-r", "180", "-o", aiff, text], {
           stdio: "ignore",
         });
       } catch {
