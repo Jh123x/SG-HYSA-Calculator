@@ -4,13 +4,14 @@
  *
  * Flow definitions are TypeScript, so we load them through Vite's SSR module
  * runner (the repo already uses this trick for the optimize table generator).
- * Timelines are plain JSON and are read directly, which also lets the check
+ * Timelines are plain YAML and are read directly, which also lets the check
  * script verify the exact files that ship to production.
  */
 
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createServer } from "vite";
+import { parse as parseYaml } from "yaml";
 
 export const ROOT = resolve(import.meta.dirname, "../..");
 export const TIMELINE_DIR = resolve(ROOT, "src/walkthrough/timelines");
@@ -19,14 +20,16 @@ export const TIMELINE_DIR = resolve(ROOT, "src/walkthrough/timelines");
 export function loadTimelines() {
   let files = [];
   try {
-    files = readdirSync(TIMELINE_DIR).filter((file) => file.endsWith(".json"));
+    files = readdirSync(TIMELINE_DIR).filter(
+      (file) => file.endsWith(".yaml") || file.endsWith(".yml"),
+    );
   } catch {
     return {};
   }
 
   const timelines = {};
   for (const file of files) {
-    const timeline = JSON.parse(
+    const timeline = parseYaml(
       readFileSync(resolve(TIMELINE_DIR, file), "utf8"),
     );
     if (timeline && typeof timeline.flowId === "string") {

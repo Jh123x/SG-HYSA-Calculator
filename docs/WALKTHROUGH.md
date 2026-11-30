@@ -130,7 +130,7 @@ Start from your current best account, read the conditions and net cost of each c
    headless Chrome and writes one screenshot per step plus a TTS track.
    Add `-- --video` to also save the raw click-through as a WebM file.
 3. **Compose** in the browser: the `/walkthrough` page reads the generated
-   timeline JSON and plays it through Remotion's `<Player>` with Ken Burns
+   timeline YAML and plays it through Remotion's `<Player>` with Ken Burns
    zooms, a synthetic cursor, captions and per-step audio.
 4. **Regenerate docs** with `npm run walkthrough:docs` and verify everything
    with `npm run docs:check` (also run in CI).

@@ -269,7 +269,7 @@ await withWalkthroughModules(({ flows, docs, timelines }) => {
   for (const [flowId, timeline] of Object.entries(timelines)) {
     if (!flowIds.has(flowId)) {
       fail(
-        `Orphan timeline "${flowId}" (from ${timeline?.capturedAt ?? "unknown"}). Delete src/walkthrough/timelines/${flowId}.json or add the flow.`,
+        `Orphan timeline "${flowId}" (from ${timeline?.capturedAt ?? "unknown"}). Delete src/walkthrough/timelines/${flowId}.yaml or add the flow.`,
       );
     }
   }

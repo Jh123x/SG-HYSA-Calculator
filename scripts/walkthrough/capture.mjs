@@ -17,7 +17,7 @@
  * The generated files are committed:
  *   public/walkthrough/<flow>/step-XX-<id>.jpg
  *   public/walkthrough/<flow>/audio/<step>.m4a
- *   src/walkthrough/timelines/<flow>.json
+ *   src/walkthrough/timelines/<flow>.yaml
  */
 
 import { chromium } from "playwright";
@@ -32,6 +32,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stringify as stringifyYaml } from "yaml";
 import { synthesize, ttsEngine } from "./tts.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -154,7 +155,7 @@ function clampBox(box, viewport) {
 async function captureFlow(browser, base, flow, viewport) {
   const flowPublic = resolve(PUBLIC_ROOT, flow.id);
   const audioDir = resolve(flowPublic, "audio");
-  const timelinePath = resolve(TIMELINE_ROOT, `${flow.id}.json`);
+  const timelinePath = resolve(TIMELINE_ROOT, `${flow.id}.yaml`);
 
   assertInside(PUBLIC_ROOT, flowPublic);
   assertInside(TIMELINE_ROOT, timelinePath);
@@ -316,7 +317,7 @@ async function captureFlow(browser, base, flow, viewport) {
   };
 
   mkdirSync(TIMELINE_ROOT, { recursive: true });
-  writeFileSync(timelinePath, `${JSON.stringify(timeline, null, 2)}\n`, "utf8");
+  writeFileSync(timelinePath, stringifyYaml(timeline, { lineWidth: 0 }), "utf8");
   console.log(
     `  wrote ${flow.steps.length} steps, ${(totalDurationMs / 1000).toFixed(1)}s → ${timelinePath.replace(`${ROOT}/`, "")}`,
   );

@@ -51,7 +51,7 @@ src/
 │   ├── WalkthroughVideo.tsx      # Remotion composition (data-driven)
 │   ├── WalkthroughPlayerCard.tsx # Remotion <Player>, chapters and transcript UI
 │   ├── timeline.ts      # Frame maths + localised timeline lookup
-│   ├── timelines/       # GENERATED timelines (one JSON per flow)
+│   ├── timelines/       # GENERATED timelines (one YAML per flow)
 │   └── docs.ts          # Markdown generators for docs + README block
 ├── hooks/           # Custom React hooks
 │   └── useDocumentTitle.ts  # Sets document.title + restores on unmount
@@ -255,7 +255,7 @@ To add a flow:
 2. Add `data-walkthrough="..."` attributes to any UI the flow clicks or
    highlights. Prefer these over text/class selectors.
 3. Run `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS)
-   and commit `public/walkthrough/<id>/` + `src/walkthrough/timelines/<id>.json`.
+   and commit `public/walkthrough/<id>/` + `src/walkthrough/timelines/<id>.yaml`.
 4. Run `npm run walkthrough:docs` to regenerate `docs/WALKTHROUGH.md` and the
    README block.
 5. Run `npm run docs:check` and `npx vitest run`.
