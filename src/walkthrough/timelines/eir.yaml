@@ -5,7 +5,6 @@ viewport:
   height: 900
 fps: 30
 capturedAt: 2026-12-01
-video: /walkthrough/eir/clickthrough.webm
 steps:
   - id: open
     caption: Open the calculator. This one ah, all the numbers follow your profile one.

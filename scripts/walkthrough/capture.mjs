@@ -12,7 +12,6 @@
  * Usage:
  *   npm run walkthrough:capture
  *   npm run walkthrough:capture -- --only=eir
- *   npm run walkthrough:capture -- --video
  *
  * The generated files are committed:
  *   public/walkthrough/<flow>/step-XX-<id>.jpg
@@ -22,14 +21,7 @@
 
 import { chromium } from "playwright";
 import { createServer } from "vite";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stringify as stringifyYaml } from "yaml";
@@ -50,7 +42,6 @@ const only = onlyArg
       .map((value) => value.trim())
       .filter(Boolean)
   : null;
-const withVideo = args.includes("--video");
 const portArg = args.find((arg) => arg.startsWith("--port="));
 const PORT = Number(
   (portArg ? portArg.slice("--port=".length) : null) ??
@@ -164,10 +155,6 @@ async function captureFlow(browser, base, flow, viewport) {
   mkdirSync(audioDir, { recursive: true });
   rmSync(timelinePath, { force: true });
 
-  const videoTemp = withVideo
-    ? mkdtempSync(join(tmpdir(), `hysa-video-${flow.id}-`))
-    : null;
-
   const context = await browser.newContext({
     viewport,
     deviceScaleFactor: 1,
@@ -175,9 +162,6 @@ async function captureFlow(browser, base, flow, viewport) {
     reducedMotion: "reduce",
     locale: "en-SG",
     timezoneId: "Asia/Singapore",
-    ...(withVideo
-      ? { recordVideo: { dir: videoTemp, size: { width: 1280, height: 800 } } }
-      : {}),
   });
 
   await context.addInitScript(
@@ -291,28 +275,8 @@ async function captureFlow(browser, base, flow, viewport) {
     );
   }
 
-  let videoUrl = null;
-  const video = page.video();
   await page.close();
-  if (withVideo && video) {
-    const videoPath = resolve(flowPublic, "clickthrough.webm");
-    assertInside(flowPublic, videoPath);
-    try {
-      await video.saveAs(videoPath);
-      videoUrl = `/walkthrough/${flow.id}/clickthrough.webm`;
-    } catch (error) {
-      console.warn(
-        `  warning: could not save the raw video (${error.message.split("\n")[0]}).`,
-      );
-      console.warn(
-        "  Install the Playwright ffmpeg build with `npx playwright install ffmpeg`, or omit --video.",
-      );
-    }
-  }
   await context.close();
-  if (videoTemp && existsSync(videoTemp)) {
-    rmSync(videoTemp, { recursive: true, force: true });
-  }
 
   const totalDurationMs = steps.reduce((sum, step) => sum + step.durationMs, 0);
   const timeline = {
@@ -321,7 +285,6 @@ async function captureFlow(browser, base, flow, viewport) {
     viewport,
     fps: 30,
     capturedAt: localDate(),
-    video: videoUrl,
     steps,
     totalDurationMs,
   };
@@ -358,7 +321,7 @@ async function main() {
   const viewport = { width: 1440, height: 900 };
 
   console.log(`Walkthrough capture → ${base}`);
-  console.log(`TTS engine: ${ttsEngine()}${withVideo ? " · video recording on" : ""}`);
+  console.log(`TTS engine: ${ttsEngine()}`);
 
   const browser = await launchBrowser();
   try {

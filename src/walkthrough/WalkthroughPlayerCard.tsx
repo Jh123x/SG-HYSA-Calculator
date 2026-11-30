@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type RefObject } from "react";
 import { Player, type PlayerRef } from "@remotion/player";
-import { Box, Button, Chip, Paper, Typography } from "@mui/material";
+import { Box, Chip, Paper, Typography } from "@mui/material";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import ClosedCaptionIcon from "@mui/icons-material/ClosedCaption";
 import RecordVoiceOverIcon from "@mui/icons-material/RecordVoiceOver";
@@ -173,17 +173,6 @@ export const WalkthroughPlayerCard = ({
             Recorded on {timeline.capturedAt} with a demo profile. Your own
             numbers may differ.
           </Typography>
-          {timeline.video && (
-            <Button
-              size="small"
-              href={timeline.video}
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{ color: primaryColor, fontSize: "0.72rem", textTransform: "none" }}
-            >
-              Raw click-through
-            </Button>
-          )}
         </Box>
       </Paper>
 

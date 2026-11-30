@@ -6,7 +6,7 @@
  *   1. docs/WALKTHROUGH.md matches the encoded flows and timelines,
  *   2. the README walkthrough block matches,
  *   3. every flow has a timeline whose steps, captions and narration match,
- *   4. every screenshot, audio track and video referenced by a timeline exists,
+ *   4. every screenshot and audio track referenced by a timeline exists,
  *   5. public/sitemap.xml contains exactly the expected routes.
  *
  * Usage: npm run docs:check
@@ -156,12 +156,6 @@ function checkTimeline(flow, timeline) {
     fail(`${prefix}: totalDurationMs should be ${sum}, got ${timeline.totalDurationMs}`);
   }
 
-  if (timeline.video) {
-    const file = publicPathToFile(timeline.video);
-    if (!file || !existsSync(file) || statSync(file).size === 0) {
-      fail(`${prefix}: video file is missing or empty (${timeline.video})`);
-    }
-  }
 }
 
 function checkSitemap() {
@@ -280,9 +274,6 @@ await withWalkthroughModules(({ flows, docs, timelines }) => {
     for (const step of timeline?.steps ?? []) {
       if (step.image) referenced.add(resolve(ROOT, "public", step.image.replace(/^\//, "")));
       if (step.audio) referenced.add(resolve(ROOT, "public", step.audio.replace(/^\//, "")));
-    }
-    if (timeline?.video) {
-      referenced.add(resolve(ROOT, "public", timeline.video.replace(/^\//, "")));
     }
   }
   const mediaRoot = resolve(ROOT, "public/walkthrough");

@@ -82,8 +82,6 @@ export interface WalkthroughTimeline {
   fps: number;
   /** Date-only stamp of the last capture, e.g. "2026-12-01". */
   capturedAt: string;
-  /** Optional raw Playwright click-through recording. */
-  video: string | null;
   steps: WalkthroughTimelineStep[];
   totalDurationMs: number;
 }

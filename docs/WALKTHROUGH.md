@@ -129,7 +129,6 @@ Start from your current best account, read the conditions and net cost of each c
 2. **Capture** with `npm run walkthrough:capture`. The script starts Vite,
    seeds the demo profile into `localStorage`, replays every action in
    headless Chrome and writes one screenshot per step plus a TTS track.
-   Add `-- --video` to also save the raw click-through as a WebM file.
 3. **Compose** in the browser: the `/walkthrough` page reads the generated
    timeline YAML and plays it through Remotion's `<Player>` with Ken Burns
    zooms, a synthetic cursor, captions and per-step audio.
@@ -140,7 +139,6 @@ Start from your current best account, read the conditions and net cost of each c
 
 ```bash
 npm run walkthrough:capture            # screenshots + TTS + timelines
-npm run walkthrough:capture -- --video # also record the raw click-through
 npm run walkthrough:docs               # rewrite docs/WALKTHROUGH.md + README block
 npm run docs:check                     # CI: docs, timelines, media and sitemap
 ```
@@ -148,8 +146,7 @@ npm run docs:check                     # CI: docs, timelines, media and sitemap
 ### Requirements
 
 - **Playwright** browser (local Chrome is auto-detected; run
-  `npx playwright install chromium` in CI). For `--video`, also install
-  Playwright's ffmpeg build (`npx playwright install chromium ffmpeg`).
+  `npx playwright install chromium` in CI).
 - **Text-to-speech**: neural Edge TTS by default (`en-SG-LunaNeural`, no
   API key). Set `WALKTHROUGH_TTS_VOICE` to pick another Edge voice, or
   `WALKTHROUGH_TTS_PROVIDER=system` to use macOS `say` / Linux `espeak-ng`.
