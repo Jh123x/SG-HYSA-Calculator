@@ -309,6 +309,24 @@ describe("candidate generation", () => {
     expect(savingsAction!.changedFields[0]!.to).toBe(87_963);
   });
 
+  it("caps the Savings block at the next bracket end", () => {
+    clearOptimizeCaches();
+    const profile = searchToProfile(
+      "Savings=99978&Salary=2000&Spending=500&MonthlyAccIncrease=500",
+    );
+    const graph = buildOptimizeGraph(profile);
+    const savingsAction = graph.candidates.find(
+      (candidate) =>
+        candidate.changedFields.length === 1 &&
+        candidate.changedFields[0]!.field === "Savings",
+    );
+
+    expect(savingsAction).toBeDefined();
+    const change = savingsAction!.changedFields[0]!;
+    expect(change.to).toBe(100_000);
+    expect(Number(change.to) - Number(change.from)).toBe(22);
+  });
+
   it("builds the DBS eligible transaction group at the next tier gap", () => {
     clearOptimizeCaches();
     const graph = buildOptimizeGraph(MID_PROFILE);

@@ -918,21 +918,47 @@ function applySavingsBlock(
   const sourceSlug = candidate.sources[0];
   if (!sourceSlug) return candidate;
 
-  const target = before.Savings + SAVINGS_ACTION_BLOCK;
-  const after = setField(candidate.profile, "Savings", target);
+  const table = getSnapshotTable(sourceSlug);
+  const savingsBreakpoints = Array.isArray(table.Savings)
+    ? (table.Savings as number[])
+    : [];
+  const nextBracket = savingsBreakpoints.find(
+    (breakpoint) => breakpoint > before.Savings,
+  );
+  // Use the fixed block, but never cross the next Savings bracket. At the
+  // top of a bracket the capped amount can be smaller than the block.
+  const fixedTarget = before.Savings + SAVINGS_ACTION_BLOCK;
+  const cappedTarget =
+    nextBracket !== undefined ? Math.min(fixedTarget, nextBracket) : fixedTarget;
 
-  const sourceFn = resolveBank(sourceSlug).interestFn;
-  const sourceEir = sourceFn(candidate.profile).toYearlyPercent();
-  if (sourceFn(after).toYearlyPercent() < sourceEir - EPS) {
-    return candidate;
+  const targets = [cappedTarget];
+  if (
+    nextBracket !== undefined &&
+    cappedTarget === nextBracket &&
+    nextBracket - 1 > candidate.profile.Savings
+  ) {
+    // The boundary itself may change the bank/rate; try the last dollar
+    // inside the current bracket before falling back to the $1 minimum.
+    targets.push(nextBracket - 1);
   }
 
-  const bestAfter = bestBank(after);
-  if (bestAfter.slug !== candidate.bankSlug) return candidate;
-  if (bestAfter.eir < candidate.eir - EPS) return candidate;
+  for (const target of targets) {
+    if (target <= candidate.profile.Savings) continue;
+    const after = setField(candidate.profile, "Savings", target);
 
-  const updated = buildCandidate(sourceSlug, before, after, eir0, yearly0);
-  return updated ?? candidate;
+    const sourceFn = resolveBank(sourceSlug).interestFn;
+    const sourceEir = sourceFn(candidate.profile).toYearlyPercent();
+    if (sourceFn(after).toYearlyPercent() < sourceEir - EPS) continue;
+
+    const bestAfter = bestBank(after);
+    if (bestAfter.slug !== candidate.bankSlug) continue;
+    if (bestAfter.eir < candidate.eir - EPS) continue;
+
+    const updated = buildCandidate(sourceSlug, before, after, eir0, yearly0);
+    if (updated) return updated;
+  }
+
+  return candidate;
 }
 
 function computeCandidates(
