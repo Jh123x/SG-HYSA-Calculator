@@ -10,6 +10,8 @@ export interface ChartLine {
   label: string;
   interestFn: InterestFn;
   color?: string;
+  /** True for announced rates that are not effective yet; rendered dashed. */
+  isFuture?: boolean;
 }
 
 /** Minimal type for MUI x-charts legend slot props (subset of ChartsLegendProps). */
@@ -79,7 +81,9 @@ export const InterestVsSavingsChart = ({
     dataKey: line.dataKey,
     label: line.label,
     showMark: false,
-    hidden: idx >= 5,
+    // Keep future lines visible even when the chart is dense; they are the
+    // whole point of this view.
+    hidden: idx >= 5 && !line.isFuture,
     color: line.color ?? lineColors[idx % lineColors.length],
     valueFormatter: (v: number | null) =>
       v !== null ? `$${v.toFixed(2)}` : "",
@@ -125,6 +129,9 @@ export const InterestVsSavingsChart = ({
           ".MuiChartsAxis-tick": { fill: mutedColor },
           ".MuiChartsAxis-label": { fill: mutedColor, fontSize: 12, fontWeight: 400 },
           ".MuiChartsLegend-label": { fill: mutedColor },
+          "& .MuiLineChart-line[data-series-id*='::future::']": {
+            strokeDasharray: "6 3",
+          },
           "& .MuiChartsSurface-root": { background: "transparent" },
           ...(height === undefined ? { height: "100%", width: "100%" } : {}),
         }}

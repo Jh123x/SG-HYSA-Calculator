@@ -1,7 +1,7 @@
 import { ChartsReferenceLine } from "@mui/x-charts";
 import { Paper, Typography } from "@mui/material";
 import { bankInfo } from "../logic/constants";
-import { deriveCurrentFromHistory } from "../logic/history";
+import { deriveRateNodes } from "../logic/history";
 import { lineColors, textColor } from "../consts/theme";
 import type {Profile} from "../types/profile";
 import {
@@ -41,15 +41,24 @@ export const InterestGraph = ({
 }: InterestGraphProps) => {
   const lines: ChartLine[] = Object.entries(bankInfo)
     .filter(([, value]) => value.history.length > 0)
-    .map(([slug, value], idx) => {
-      const { interestFn } = deriveCurrentFromHistory(value.history);
-      return {
-        dataKey: slug,
-        label: value.name,
-        interestFn,
-        color: lineColors[idx % lineColors.length],
-      };
+    .flatMap(([slug, value], idx) => {
+      const color = lineColors[idx % lineColors.length];
+      return deriveRateNodes(slug, value.name, value.history).map((node) => ({
+        dataKey: node.key,
+        label: node.label,
+        interestFn: node.interestFn,
+        color,
+        isFuture: node.isFuture,
+      }));
     });
+
+  const hasFuture = lines.some((line) => line.isFuture);
+  const notes = hasFuture
+    ? [
+        ...BUILT_IN_NOTES,
+        "Dashed lines show announced future rates that are not effective yet.",
+      ]
+    : BUILT_IN_NOTES;
 
   return (
     <Paper
@@ -87,10 +96,10 @@ export const InterestGraph = ({
       </div>
 
       <Typography variant="caption" sx={ASTERISKS_SX}>
-        {BUILT_IN_NOTES.map((note, i) => (
+        {notes.map((note, i) => (
           <span key={i}>
             {"*".repeat(i + 1)} {note}
-            {i < BUILT_IN_NOTES.length - 1 && <br />}
+            {i < notes.length - 1 && <br />}
           </span>
         ))}
       </Typography>
