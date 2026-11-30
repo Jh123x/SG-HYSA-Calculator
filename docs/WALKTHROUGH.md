@@ -16,14 +16,14 @@ cannot drift apart.
 
 | Flow | Route | Chapters | Runtime |
 | --- | --- | --- | --- |
-| [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 7 | 1:06 |
-| [Track historical rates](#track-historical-rates) | `/history` | 8 | 0:57 |
-| [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 10 | 1:13 |
+| [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 7 | 1:09 |
+| [Track historical rates](#track-historical-rates) | `/history` | 8 | 1:12 |
+| [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 10 | 1:22 |
 
 ## Compare EIR and yearly interest
 
 **Route:** [`/`](https://hysa.jh123x.com)  
-**Runtime:** 1:06 · **Captured:** 2026-12-01
+**Runtime:** 1:09 · **Captured:** 2026-12-01
 
 Start from your profile, rank every supported account by effective interest rate (EIR) or by the dollars you would earn this year, and read the comparison chart.
 
@@ -38,13 +38,13 @@ Start from your profile, rank every supported account by effective interest rate
 
 | # | Time | Chapter |
 | --- | --- | --- |
-| 1 | `0:00` | Open the calculator. All the numbers follow your own profile one. |
-| 2 | `0:10` | Key in Savings, Salary and Spending — everything updates straight away. |
-| 3 | `0:21` | Sort by EIR — the best rate sure go to the top one. |
-| 4 | `0:32` | The top card is the highest EIR for your profile, can already. |
-| 5 | `0:42` | Yearly interest shows the actual dollars you earn in a year. |
-| 6 | `0:50` | See how the interest compares from $0 all the way to $200,000. |
-| 7 | `0:58` | Want to do better? Optimize will show you the next step. |
+| 1 | `0:00` | Open the calculator. This one ah, all the numbers follow your profile one. |
+| 2 | `0:09` | Key in Savings, Salary and Spending — everything update straight away one. |
+| 3 | `0:20` | Sort by EIR — best rate sure go to the top one. |
+| 4 | `0:30` | Top card = highest EIR for your profile. That one best already. |
+| 5 | `0:39` | Yearly interest show the actual dollars you earn in one year. |
+| 6 | `0:49` | See how the interest compare from $0 all the way to $200,000. |
+| 7 | `0:59` | Want better? Optimize will show you the next step one. |
 
 **Good to know**
 
@@ -55,7 +55,7 @@ Start from your profile, rank every supported account by effective interest rate
 ## Track historical rates
 
 **Route:** [`/history`](https://hysa.jh123x.com/history)  
-**Runtime:** 0:57 · **Captured:** 2026-12-01
+**Runtime:** 1:12 · **Captured:** 2026-12-01
 
 Compare up to five accounts on one timeline, switch between EIR and yearly interest, then open a bank to read every rate snapshot and its change summary.
 
@@ -71,13 +71,13 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 | # | Time | Chapter |
 | --- | --- | --- |
 | 1 | `0:00` | Open Rate History to see how the rates move over time. |
-| 2 | `0:06` | Can switch between EIR (%) and yearly interest ($), whichever you prefer. |
-| 3 | `0:14` | Pick up to five accounts to compare together. |
-| 4 | `0:21` | The timeline is forward-filled, so no gaps one. |
-| 5 | `0:27` | Every change got its date and explanation in the table. |
-| 6 | `0:35` | Click a bank to see its full history. |
-| 7 | `0:40` | The bank page charts EIR over time, step by step. |
-| 8 | `0:48` | Below that, every snapshot is listed, newest first. |
+| 2 | `0:08` | Can switch between EIR and yearly interest, whichever you prefer one. |
+| 3 | `0:17` | Pick up to five accounts to compare together. |
+| 4 | `0:27` | Timeline is forward-filled, so no gaps one. |
+| 5 | `0:35` | Every change got its date and explanation inside the table. |
+| 6 | `0:45` | Click a bank to see its full history. |
+| 7 | `0:52` | Bank page chart EIR over time, step by step. |
+| 8 | `1:01` | Below that, every snapshot listed newest first. |
 
 **Good to know**
 
@@ -88,7 +88,7 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 ## Optimize your accounts
 
 **Route:** [`/optimize`](https://hysa.jh123x.com/optimize)  
-**Runtime:** 1:13 · **Captured:** 2026-12-01
+**Runtime:** 1:22 · **Captured:** 2026-12-01
 
 Start from your current best account, read the conditions and net cost of each candidate, explore a change, and set which levers the optimizer should prefer.
 
@@ -103,16 +103,16 @@ Start from your current best account, read the conditions and net cost of each c
 
 | # | Time | Chapter |
 | --- | --- | --- |
-| 1 | `0:00` | Optimize starts from your current best account. |
-| 2 | `0:06` | Each row is one change that can raise your rate one. |
-| 3 | `0:12` | Conditions, cost and net yearly gain — all there to see. |
-| 4 | `0:22` | See something good? Press Explore to try it out. |
-| 5 | `0:29` | Explore applies the change and recalculates from there. |
-| 6 | `0:36` | New profile becomes the starting point for the next step. |
-| 7 | `0:44` | Back one step brings you back to the comparison. |
-| 8 | `0:50` | Priorities decide which levers the optimizer tries first. |
-| 9 | `0:57` | Your preferred order is saved on this device. |
-| 10 | `1:03` | Rates and conditions can change — check with the bank first, okay? |
+| 1 | `0:00` | Optimize starts from your current best account one. |
+| 2 | `0:05` | Each row is one change that can raise your rate one. |
+| 3 | `0:14` | Conditions, cost and net yearly gain — all there, no need to guess. |
+| 4 | `0:23` | See something good? Press Explore to try it out. |
+| 5 | `0:31` | Explore apply the change and recalculate from there. |
+| 6 | `0:40` | New profile become the starting point for the next step. |
+| 7 | `0:49` | Back one step bring you back to the comparison. |
+| 8 | `0:55` | Priorities decide which levers the optimizer try first. |
+| 9 | `1:04` | Your preferred order saved on this device. |
+| 10 | `1:12` | Rates and conditions can change — check with the bank first, okay? |
 
 **Good to know**
 

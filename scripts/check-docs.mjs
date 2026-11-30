@@ -120,6 +120,12 @@ function checkTimeline(flow, timeline) {
     ) {
       fail(`${stepPrefix}: audio is longer than the step`);
     }
+    if (
+      Number.isFinite(recorded.audioDurationMs) &&
+      recorded.durationMs - recorded.audioDurationMs > 1_500
+    ) {
+      fail(`${stepPrefix}: more than 1.5s of silence after the narration`);
+    }
     sum += recorded.durationMs;
 
     for (const key of ["image", "audio", "video"]) {

@@ -251,7 +251,7 @@ async function captureFlow(browser, base, flow, viewport) {
     });
     const durationMs = Math.min(
       16_000,
-      Math.max(step.holdMs ?? 2_400, audio.durationMs + 900, 2_000),
+      Math.max(step.holdMs ?? 2_200, audio.durationMs + 400, 1_800),
     );
 
     const cursor = focus
@@ -362,7 +362,13 @@ async function main() {
   console.log("Done. Run `npm run walkthrough:docs` to refresh generated docs.");
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+main()
+  .then(() => {
+    // Some TTS transports keep sockets open after the work is done; exit
+    // explicitly so CI does not wait for the event loop to drain.
+    process.exit(0);
+  })
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });

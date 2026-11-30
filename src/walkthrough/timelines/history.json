@@ -12,23 +12,23 @@
     {
       "id": "open",
       "caption": "Open Rate History to see how the rates move over time.",
-      "narration": "Open the rate history tab to see how the accounts move over time.",
+      "narration": "Open the rate history tab to see how the accounts move over time. Got up and down one.",
       "image": "/walkthrough/history/step-01-open.jpg",
       "audio": "/walkthrough/history/audio/open.mp3",
-      "audioDurationMs": 4728,
-      "durationMs": 5628,
+      "audioDurationMs": 7176,
+      "durationMs": 7576,
       "focus": null,
       "cursor": null,
       "actionDescription": "Open the rate history page"
     },
     {
       "id": "mode",
-      "caption": "Can switch between EIR (%) and yearly interest ($), whichever you prefer.",
-      "narration": "Can switch the chart between effective interest rate and yearly interest in dollars, whichever you prefer one.",
+      "caption": "Can switch between EIR and yearly interest, whichever you prefer one.",
+      "narration": "Can switch the chart between effective interest rate and yearly interest in dollars, whichever you prefer one. Both also can.",
       "image": "/walkthrough/history/step-02-mode.jpg",
       "audio": "/walkthrough/history/audio/mode.mp3",
-      "audioDurationMs": 7152,
-      "durationMs": 8052,
+      "audioDurationMs": 9336,
+      "durationMs": 9736,
       "focus": {
         "x": 104.125,
         "y": 263.515625,
@@ -44,11 +44,11 @@
     {
       "id": "select",
       "caption": "Pick up to five accounts to compare together.",
-      "narration": "Pick up to five accounts to compare. Here we add UOB One to the chart.",
+      "narration": "Pick up to five accounts to compare. Here we add UOB One to the chart. Don't need to open five tabs.",
       "image": "/walkthrough/history/step-03-select.jpg",
       "audio": "/walkthrough/history/audio/select.mp3",
-      "audioDurationMs": 6120,
-      "durationMs": 7020,
+      "audioDurationMs": 8952,
+      "durationMs": 9352,
       "focus": {
         "x": 40,
         "y": 319.71875,
@@ -63,12 +63,12 @@
     },
     {
       "id": "chart",
-      "caption": "The timeline is forward-filled, so no gaps one.",
-      "narration": "The chart keeps each account's last known rate, so the timeline no gaps one.",
+      "caption": "Timeline is forward-filled, so no gaps one.",
+      "narration": "The chart keeps each account's last known rate, so the timeline no gaps one. Every period got covered.",
       "image": "/walkthrough/history/step-04-chart.jpg",
       "audio": "/walkthrough/history/audio/chart.mp3",
-      "audioDurationMs": 5568,
-      "durationMs": 6468,
+      "audioDurationMs": 8016,
+      "durationMs": 8416,
       "focus": {
         "x": 40,
         "y": 319.71875,
@@ -83,12 +83,12 @@
     },
     {
       "id": "logs",
-      "caption": "Every change got its date and explanation in the table.",
-      "narration": "The table on the right lists every rate snapshot, with the date and a plain-English explanation of what changed.",
+      "caption": "Every change got its date and explanation inside the table.",
+      "narration": "The table on the right got every rate snapshot, with the date and a plain-English explanation of what changed. No need to guess.",
       "image": "/walkthrough/history/step-05-logs.jpg",
       "audio": "/walkthrough/history/audio/logs.mp3",
-      "audioDurationMs": 7080,
-      "durationMs": 7980,
+      "audioDurationMs": 9192,
+      "durationMs": 9592,
       "focus": {
         "x": 726.75,
         "y": 262.71875,
@@ -104,11 +104,11 @@
     {
       "id": "details",
       "caption": "Click a bank to see its full history.",
-      "narration": "Click a bank to see its complete rate history on one page.",
+      "narration": "Click a bank to see its complete rate history on one page. One click only.",
       "image": "/walkthrough/history/step-06-details.jpg",
       "audio": "/walkthrough/history/audio/details.mp3",
-      "audioDurationMs": 4368,
-      "durationMs": 5268,
+      "audioDurationMs": 6480,
+      "durationMs": 6880,
       "focus": {
         "x": 40,
         "y": 213.09375,
@@ -123,12 +123,12 @@
     },
     {
       "id": "bank-chart",
-      "caption": "The bank page charts EIR over time, step by step.",
-      "narration": "The bank page charts the effective interest rate over time, stepping at each rate change.",
+      "caption": "Bank page chart EIR over time, step by step.",
+      "narration": "The bank page chart the effective interest rate over time, stepping at each rate change. Very easy to see the pattern.",
       "image": "/walkthrough/history/step-07-bank-chart.jpg",
       "audio": "/walkthrough/history/audio/bank-chart.mp3",
-      "audioDurationMs": 6216,
-      "durationMs": 7116,
+      "audioDurationMs": 9024,
+      "durationMs": 9424,
       "focus": {
         "x": 40,
         "y": 213.09375,
@@ -143,12 +143,12 @@
     },
     {
       "id": "bank-log",
-      "caption": "Below that, every snapshot is listed, newest first.",
-      "narration": "Below the chart, every rate snapshot is listed newest first, with the yearly interest and EIR at your current balance.",
+      "caption": "Below that, every snapshot listed newest first.",
+      "narration": "Below the chart, every rate snapshot is listed newest first, with the yearly interest and EIR at your current balance. Latest one on top.",
       "image": "/walkthrough/history/step-08-bank-log.jpg",
       "audio": "/walkthrough/history/audio/bank-log.mp3",
-      "audioDurationMs": 8376,
-      "durationMs": 9276,
+      "audioDurationMs": 10680,
+      "durationMs": 11080,
       "focus": {
         "x": 743.75,
         "y": 212.609375,
@@ -162,5 +162,5 @@
       "actionDescription": "Show the current screen"
     }
   ],
-  "totalDurationMs": 56808
+  "totalDurationMs": 72056
 }

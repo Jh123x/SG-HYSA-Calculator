@@ -36,6 +36,18 @@ describe("walkthrough timeline helpers", () => {
     }
   });
 
+  it("keeps each chapter close to its narration length", () => {
+    for (const flow of WALKTHROUGH_FLOWS) {
+      const timeline = getTimeline(flow.id);
+      if (!timeline) continue;
+      for (const step of timeline.steps) {
+        const tail = step.durationMs - step.audioDurationMs;
+        expect(tail).toBeGreaterThanOrEqual(0);
+        expect(tail).toBeLessThanOrEqual(1_500);
+      }
+    }
+  });
+
   it("keeps timeline captions and step ids in sync with the flows", () => {
     for (const flow of WALKTHROUGH_FLOWS) {
       const timeline = getTimeline(flow.id);

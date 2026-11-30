@@ -48,16 +48,16 @@ const eirFlow: WalkthroughFlow = {
   steps: [
     {
       id: "open",
-      caption: "Open the calculator. All the numbers follow your own profile one.",
+      caption: "Open the calculator. This one ah, all the numbers follow your profile one.",
       narration:
-        "Start at the calculator home page. All the numbers here follow your own savings profile one, not some average.",
+        "Open the calculator. This one ah, all the numbers follow your own savings profile one, not some average.",
       actions: [{ kind: "goto", path: "/", description: "Open the current rates page" }],
     },
     {
       id: "profile",
-      caption: "Key in Savings, Salary and Spending — everything updates straight away.",
+      caption: "Key in Savings, Salary and Spending — everything update straight away one.",
       narration:
-        "Just key in your savings balance, monthly salary and card spending. Everything updates straight away — no need to press anything one.",
+        "Just key in your savings, monthly salary and card spending. Everything update straight away one, no need to press anything.",
       actions: [
         {
           kind: "fill",
@@ -70,9 +70,9 @@ const eirFlow: WalkthroughFlow = {
     },
     {
       id: "sort",
-      caption: "Sort by EIR — the best rate sure go to the top one.",
+      caption: "Sort by EIR — best rate sure go to the top one.",
       narration:
-        "Use the sort menu to rank by effective interest rate, or by the yearly interest you actually earn. The best rate sure go to the top one.",
+        "Use the sort menu to rank by effective interest rate, or by the yearly interest you actually earn. Best rate sure go to the top one.",
       actions: [
         { kind: "click", selector: '[data-walkthrough="sort-select"]', description: "Open the sort menu" },
         {
@@ -85,30 +85,30 @@ const eirFlow: WalkthroughFlow = {
     },
     {
       id: "best",
-      caption: "The top card is the highest EIR for your profile, can already.",
+      caption: "Top card = highest EIR for your profile. That one best already.",
       narration:
         "The first card is the account with the highest effective interest rate for your inputs. That one is your best pick already, can already.",
       highlight: '[data-walkthrough="rate-card-best"]',
     },
     {
       id: "yearly",
-      caption: "Yearly interest shows the actual dollars you earn in a year.",
+      caption: "Yearly interest show the actual dollars you earn in one year.",
       narration:
-        "Yearly interest turns that rate into actual dollars you earn over a year, based on your current balance.",
+        "Yearly interest show the actual dollars you earn over one year, based on your current balance. Not just the percentage.",
       highlight: '[data-walkthrough="rate-yearly-best"]',
     },
     {
       id: "graph",
-      caption: "See how the interest compares from $0 all the way to $200,000.",
+      caption: "See how the interest compare from $0 all the way to $200,000.",
       narration:
-        "The chart compares projected interest for every account, from zero all the way up to two hundred thousand dollars.",
+        "The chart compare projected interest for every account, from zero all the way up to two hundred thousand dollars. One glance can see already.",
       highlight: '[data-walkthrough="interest-graph"]',
     },
     {
       id: "next",
-      caption: "Want to do better? Optimize will show you the next step.",
+      caption: "Want better? Optimize will show you the next step one.",
       narration:
-        "When you're ready to improve your rate, Optimize will show you the one-step changes that can unlock a better rate one.",
+        "Want to do better? Optimize will show you the one-step changes that can unlock a better rate one. Steady lah.",
       actions: [
         {
           kind: "click",
@@ -146,14 +146,14 @@ const historyFlow: WalkthroughFlow = {
       id: "open",
       caption: "Open Rate History to see how the rates move over time.",
       narration:
-        "Open the rate history tab to see how the accounts move over time.",
+        "Open the rate history tab to see how the accounts move over time. Got up and down one.",
       actions: [{ kind: "goto", path: "/history", description: "Open the rate history page" }],
     },
     {
       id: "mode",
-      caption: "Can switch between EIR (%) and yearly interest ($), whichever you prefer.",
+      caption: "Can switch between EIR and yearly interest, whichever you prefer one.",
       narration:
-        "Can switch the chart between effective interest rate and yearly interest in dollars, whichever you prefer one.",
+        "Can switch the chart between effective interest rate and yearly interest in dollars, whichever you prefer one. Both also can.",
       actions: [
         {
           kind: "click",
@@ -167,7 +167,7 @@ const historyFlow: WalkthroughFlow = {
       id: "select",
       caption: "Pick up to five accounts to compare together.",
       narration:
-        "Pick up to five accounts to compare. Here we add UOB One to the chart.",
+        "Pick up to five accounts to compare. Here we add UOB One to the chart. Don't need to open five tabs.",
       actions: [
         {
           kind: "click",
@@ -185,23 +185,23 @@ const historyFlow: WalkthroughFlow = {
     },
     {
       id: "chart",
-      caption: "The timeline is forward-filled, so no gaps one.",
+      caption: "Timeline is forward-filled, so no gaps one.",
       narration:
-        "The chart keeps each account's last known rate, so the timeline no gaps one.",
+        "The chart keeps each account's last known rate, so the timeline no gaps one. Every period got covered.",
       highlight: '[data-walkthrough="history-chart"]',
     },
     {
       id: "logs",
-      caption: "Every change got its date and explanation in the table.",
+      caption: "Every change got its date and explanation inside the table.",
       narration:
-        "The table on the right lists every rate snapshot, with the date and a plain-English explanation of what changed.",
+        "The table on the right got every rate snapshot, with the date and a plain-English explanation of what changed. No need to guess.",
       highlight: '[data-walkthrough="history-table"]',
     },
     {
       id: "details",
       caption: "Click a bank to see its full history.",
       narration:
-        "Click a bank to see its complete rate history on one page.",
+        "Click a bank to see its complete rate history on one page. One click only.",
       actions: [
         {
           kind: "click",
@@ -213,16 +213,16 @@ const historyFlow: WalkthroughFlow = {
     },
     {
       id: "bank-chart",
-      caption: "The bank page charts EIR over time, step by step.",
+      caption: "Bank page chart EIR over time, step by step.",
       narration:
-        "The bank page charts the effective interest rate over time, stepping at each rate change.",
+        "The bank page chart the effective interest rate over time, stepping at each rate change. Very easy to see the pattern.",
       highlight: '[data-walkthrough="bank-detail-chart"]',
     },
     {
       id: "bank-log",
-      caption: "Below that, every snapshot is listed, newest first.",
+      caption: "Below that, every snapshot listed newest first.",
       narration:
-        "Below the chart, every rate snapshot is listed newest first, with the yearly interest and EIR at your current balance.",
+        "Below the chart, every rate snapshot is listed newest first, with the yearly interest and EIR at your current balance. Latest one on top.",
       highlight: '[data-walkthrough="bank-detail-log"]',
     },
   ],
@@ -252,7 +252,7 @@ const optimizeFlow: WalkthroughFlow = {
   steps: [
     {
       id: "open",
-      caption: "Optimize starts from your current best account.",
+      caption: "Optimize starts from your current best account one.",
       narration:
         "Optimize starts from your current profile and the account that pays you the most now.",
       actions: [{ kind: "goto", path: "/optimize", description: "Open the Optimize page" }],
@@ -261,12 +261,12 @@ const optimizeFlow: WalkthroughFlow = {
       id: "candidates",
       caption: "Each row is one change that can raise your rate one.",
       narration:
-        "Each candidate row is one change that can raise your effective interest rate one.",
+        "Each candidate row is one change that can raise your effective interest rate one. One step at a time.",
       highlight: '[data-walkthrough="optimize-candidates"]',
     },
     {
       id: "cost",
-      caption: "Conditions, cost and net yearly gain — all there to see.",
+      caption: "Conditions, cost and net yearly gain — all there, no need to guess.",
       narration:
         "For every option, you can see the conditions, the cost and the net yearly gain — so you can judge whether worth it or not.",
       highlight: '[data-walkthrough="optimize-candidate-best"]',
@@ -275,14 +275,14 @@ const optimizeFlow: WalkthroughFlow = {
       id: "explore-cta",
       caption: "See something good? Press Explore to try it out.",
       narration:
-        "See something promising? Press Explore to apply it to your working profile.",
+        "See something promising? Press Explore to apply it to your working profile. Don't shy.",
       highlight: '[data-walkthrough="optimize-explore-best"]',
     },
     {
       id: "explore",
-      caption: "Explore applies the change and recalculates from there.",
+      caption: "Explore apply the change and recalculate from there.",
       narration:
-        "Explore applies the change to your working profile and recalculates the next round of opportunities.",
+        "Explore apply the change to your working profile and recalculate the next round of opportunities. Straight away one.",
       actions: [
         {
           kind: "click",
@@ -294,16 +294,16 @@ const optimizeFlow: WalkthroughFlow = {
     },
     {
       id: "keep-exploring",
-      caption: "New profile becomes the starting point for the next step.",
+      caption: "New profile become the starting point for the next step.",
       narration:
-        "The applied change becomes your new profile, and Optimize recalculates the next set of candidates from there.",
+        "The applied change become your new profile, and Optimize recalculate the next set of candidates from there. Keep going can already.",
       highlight: '[data-walkthrough="optimize-candidates"]',
     },
     {
       id: "back",
-      caption: "Back one step brings you back to the comparison.",
+      caption: "Back one step bring you back to the comparison.",
       narration:
-        "Use Back one step to return to the comparison and try another path.",
+        "Use Back one step to return to the comparison and try another path lah.",
       actions: [
         {
           kind: "click",
@@ -315,9 +315,9 @@ const optimizeFlow: WalkthroughFlow = {
     },
     {
       id: "priorities",
-      caption: "Priorities decide which levers the optimizer tries first.",
+      caption: "Priorities decide which levers the optimizer try first.",
       narration:
-        "Open Priorities to choose which requirements the optimizer should try first for each account.",
+        "Open Priorities to choose which requirements the optimizer should try first for each account. Set until you happy.",
       actions: [
         {
           kind: "click",
@@ -329,9 +329,9 @@ const optimizeFlow: WalkthroughFlow = {
     },
     {
       id: "save",
-      caption: "Your preferred order is saved on this device.",
+      caption: "Your preferred order saved on this device.",
       narration:
-        "Your preferred order is saved on this device and used for future suggestions.",
+        "Your preferred order is saved on this device and used for future suggestions. Next time no need to set again.",
       actions: [
         {
           kind: "click",
@@ -345,7 +345,7 @@ const optimizeFlow: WalkthroughFlow = {
       id: "disclaimer",
       caption: "Rates and conditions can change — check with the bank first, okay?",
       narration:
-        "Rates and conditions can change, so check the latest terms with the bank before acting. Better verify first, okay?",
+        "Rates and conditions can change, so check the latest terms with the bank before acting. Better verify first, can or not?",
       highlight: '[data-walkthrough="optimize-disclaimer"]',
     },
   ],

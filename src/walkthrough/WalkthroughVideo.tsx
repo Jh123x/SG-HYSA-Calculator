@@ -171,6 +171,28 @@ const StepScene = ({
 
   const cursorPulse = 0.5 + 0.5 * Math.sin((frame / fps) * Math.PI * 2 * 0.8);
 
+  // Use the exact spoken words as the subtitle so the caption can never drift
+  // away from the narration. The shorter `caption` stays in the chapter rail.
+  const subtitle = step.narration.trim() || step.caption;
+  const subtitleFontSize =
+    subtitle.length > 150 ? 21 : subtitle.length > 105 ? 24 : 27;
+
+  // Fade the subtitle with the voice-over rather than leaving it on screen
+  // through the short post-roll gap before the next chapter.
+  const audioFrames = Math.max(
+    1,
+    Math.round((step.audioDurationMs / 1000) * fps),
+  );
+  const subtitleOpacity = interpolate(
+    frame,
+    [0, 4, Math.max(5, audioFrames - 4), Math.max(6, audioFrames)],
+    [0, 1, 1, 0.6],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
   return (
     <AbsoluteFill style={{ opacity }}>
       {step.audio ? <Audio src={step.audio} /> : null}
@@ -319,6 +341,7 @@ const StepScene = ({
           padding: "110px 110px 84px",
           background:
             "linear-gradient(180deg, rgba(7,7,10,0) 0%, rgba(7,7,10,0.72) 45%, rgba(7,7,10,0.94) 100%)",
+          opacity: subtitleOpacity,
           zIndex: 15,
         }}
       >
@@ -333,7 +356,9 @@ const StepScene = ({
             boxShadow: "0 12px 40px rgba(0,0,0,0.35)",
           }}
         >
-          <div style={captionStyle}>{step.caption}</div>
+          <div style={{ ...captionStyle, fontSize: subtitleFontSize }}>
+            {subtitle}
+          </div>
         </div>
       </div>
     </AbsoluteFill>
