@@ -29,6 +29,7 @@ import { bankInfo } from "../logic/constants";
 import { slugToBankName, ERROR_SLUG } from "../logic/slugs";
 import { resolveHistoryForChart, deriveCurrentFromHistory } from "../logic/history";
 import { formatDate, parseISODate, todayISO } from "../logic/dates";
+import { dateFormatter } from "../consts/formatter";
 import type { Profile } from "../types/profile";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
@@ -235,11 +236,52 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       : []),
   ];
 
+  const simpleSeries = [
+    {
+      dataKey: isYearly ? "yearlyInterest" : "eir",
+      label: info.name,
+      color: lineColors[0],
+      showMark: false,
+      curve: "stepAfter" as const,
+      valueFormatter: seriesValueFormatter,
+    },
+  ];
+  const pointXAxis = [
+    {
+      scaleType: "point" as const,
+      data: categories,
+      label: "Date",
+      height: 60,
+      tickLabelStyle: {
+        angle: 0,
+        textAnchor: "middle" as const,
+        fontSize: 10,
+      },
+    },
+  ];
+
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const todayStr = `${months[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
 
   const renderChart = () => {
     if (chartData.length === 0) return null;
+    const latestDate = chartData[chartData.length - 1].date;
+    const xMax = new Date(latestDate);
+    xMax.setDate(xMax.getDate() + 1);
+    const timeXAxis = [
+      {
+        dataKey: "date",
+        label: "Date",
+        scaleType: "time" as const,
+        max: xMax,
+        tickLabelStyle: {
+          angle: 45,
+          textAnchor: "start" as const,
+          fontSize: 11,
+        },
+        valueFormatter: dateFormatter,
+      },
+    ];
     return (
       <Paper
         component="section"
@@ -262,12 +304,13 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
         </Box>
         <Box sx={{ flex: 1, minHeight: 0 }}>
           <LineChart
-            xAxis={[{ scaleType: "point" as const, data: categories, label: "Date", height: 60, tickLabelStyle: { angle: 0, textAnchor: "middle" as const, fontSize: 10 } }]}
-            series={chartSeries}
+            {...(hasFuture ? {} : { dataset: chartData })}
+            xAxis={hasFuture ? pointXAxis : timeXAxis}
+            series={hasFuture ? chartSeries : simpleSeries}
             yAxis={[{ label: yLabel, scaleType: "linear", min: 0, valueFormatter: yFormatter }]}
-            margin={{ right: 80 }}
+            margin={hasFuture ? { right: 80 } : undefined}
             height={isMobile ? 180 : undefined}
-            skipAnimation
+            skipAnimation={hasFuture}
             grid={{ vertical: true, horizontal: true }}
             sx={{
               ".MuiChartsAxis-label": { fill: textColor },
@@ -295,7 +338,10 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
           </LineChart>
         </Box>
         <Typography variant="caption" sx={{ color: textColor, display: "block", textAlign: "left", mt: 1, opacity: 0.6 }}>
-          * Rate changes are evenly spaced by change date; horizontal spacing is not time-proportional. EIR is calculated based on your current savings amount (${profile.Savings.toLocaleString()}).
+          {hasFuture
+            ? "* Rate changes are evenly spaced by change date; horizontal spacing is not time-proportional."
+            : "* Interest rate changes over time."}{" "}
+          EIR is calculated based on your current savings amount (${profile.Savings.toLocaleString()}).
           <br />
           ** The &ldquo;updated at&rdquo; date reflects when this calculator was updated, which may differ from the date the bank published the change.
         </Typography>

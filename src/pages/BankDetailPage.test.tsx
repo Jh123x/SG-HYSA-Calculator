@@ -133,15 +133,16 @@ describe("BankDetailPage desktop", () => {
       "01/12/26",
       "02/12/26",
     ]);
+    expect(xAxis[0]?.max).toBeUndefined();
     vi.useRealTimers();
   });
 
-  it("ends the x-axis categories one day after today without a future rate", () => {
+  it("keeps the normal time axis without a future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
     renderAt("/bank/uob-one-account");
-    const data = chartXAxes[chartXAxes.length - 1][0]?.data ?? [];
-    expect(data[data.length - 1]).toBe("01/12/26");
-    expect(data).toContain("30/11/26");
+    const xAxis = chartXAxes[chartXAxes.length - 1][0];
+    expect(xAxis?.data).toBeUndefined();
+    expect(xAxis?.max).toEqual(new Date(2026, 11, 1));
     vi.useRealTimers();
   });
 
