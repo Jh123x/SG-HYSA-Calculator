@@ -158,17 +158,7 @@ export const WalkthroughPlayerCard = ({
           />
         </Box>
 
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 1,
-            flexWrap: "wrap",
-            px: 0.5,
-            pt: 1,
-          }}
-        >
+        <Box sx={{ px: 0.5, pt: 1 }}>
           <Typography sx={{ color: mutedColor, fontSize: "0.72rem" }}>
             Recorded on {timeline.capturedAt} with a demo profile. Your own
             numbers may differ.

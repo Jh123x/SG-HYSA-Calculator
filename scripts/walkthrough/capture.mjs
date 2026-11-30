@@ -15,14 +15,14 @@
  *
  * The generated files are committed:
  *   public/walkthrough/<flow>/step-XX-<id>.jpg
- *   public/walkthrough/<flow>/audio/<step>.m4a
+ *   public/walkthrough/<flow>/audio/<step>.<ext>
  *   src/walkthrough/timelines/<flow>.yaml
  */
 
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve, sep } from "node:path";
+import { dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stringify as stringifyYaml } from "yaml";
 import { synthesize, ttsEngine } from "./tts.mjs";

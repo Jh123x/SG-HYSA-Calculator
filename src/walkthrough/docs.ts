@@ -91,7 +91,10 @@ export function renderWalkthroughDocs(
     const captured = timeline?.capturedAt ?? null;
 
     lines.push(`## ${flow.title}`, "");
-    lines.push(`**Route:** [\`${flow.route}\`](${SITE_URL}${flow.route === "/" ? "" : flow.route})  `);
+    lines.push(
+      `**Route:** [\`${flow.route}\`](${SITE_URL}${flow.route === "/" ? "" : flow.route})`,
+    );
+    lines.push("");
     lines.push(
       `**Runtime:** ${runtime(timeline)}${captured ? ` · **Captured:** ${captured}` : ""}`,
       "",

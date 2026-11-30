@@ -58,7 +58,7 @@ const DESCRIPTION =
 const HOW_TO_USE = [
   {
     title: "Pick a tour",
-    body: "Choose EIR & yearly interest, Historical rates, or Optimize. Each tour is around a minute and starts on the matching page.",
+    body: `Choose ${WALKTHROUGH_FLOWS.map((flow) => flow.shortTitle).join(", ")}. Each tour is around a minute and starts on the matching page.`,
   },
   {
     title: "Press play",
@@ -172,11 +172,11 @@ export const WalkthroughPage = () => {
               maxWidth: 820,
             }}
           >
-            Three short, Singlish-narrated tours of the flows that matter most:
-            finding the best EIR for your balance, reading how rates changed
-            over time, and using Optimize to find one-step improvements. Every
-            tour is generated from the same encoded script that this page
-            documents.
+            {WALKTHROUGH_FLOWS.length} short, Singlish-narrated tours of the
+            flows that matter most: finding the best EIR for your balance,
+            reading how rates changed over time, and using Optimize to find
+            one-step improvements. Every tour is generated from the same
+            encoded script that this page documents.
           </Typography>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 2 }}>
             <Chip label={`${WALKTHROUGH_FLOWS.length} tours`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
