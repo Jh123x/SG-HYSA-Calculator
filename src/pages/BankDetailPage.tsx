@@ -178,6 +178,9 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
 
   const renderChart = () => {
     if (chartData.length === 0) return null;
+    const latestDate = chartData[chartData.length - 1].date;
+    const xMax = new Date(latestDate);
+    xMax.setDate(xMax.getDate() + 1);
     return (
       <Paper
         component="section"
@@ -201,7 +204,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
         <Box sx={{ flex: 1, minHeight: 0 }}>
           <LineChart
             dataset={chartData}
-            xAxis={[{ dataKey: "date", label: "Date", scaleType: "time" as const, tickLabelStyle: { angle: 45, textAnchor: "start" as const, fontSize: 11 }, valueFormatter: dateFormatter }]}
+            xAxis={[{ dataKey: "date", label: "Date", scaleType: "time" as const, max: xMax, tickLabelStyle: { angle: 45, textAnchor: "start" as const, fontSize: 11 }, valueFormatter: dateFormatter }]}
             series={[{ dataKey, label: info.name, color: lineColors[0], showMark: false, curve: "stepAfter", valueFormatter: (v: number | null) => v !== null ? (isYearly ? `$${v.toFixed(2)}` : `${v.toFixed(2)}%`) : "" }]}
             yAxis={[{ label: yLabel, scaleType: "linear", min: 0, valueFormatter: yFormatter }]}
             height={isMobile ? 180 : undefined}

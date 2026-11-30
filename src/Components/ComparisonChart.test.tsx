@@ -9,6 +9,7 @@ import { bankInfo } from "../logic/constants";
 interface MockChartProps {
   series: Array<{ dataKey: string; label: string }>;
   dataset: Array<Record<string, unknown>>;
+  xAxis: Array<{ max?: Date }>;
   children?: ReactNode;
 }
 
@@ -108,6 +109,36 @@ describe("Comparison Chart", () => {
 
     const props = chartProps[chartProps.length - 1];
     expect(props.children).toBeFalsy();
+    vi.useRealTimers();
+  });
+
+  it("extends the x-axis one day past a future rate", () => {
+    vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+    render(
+      <ComparisonChart
+        selectedBanks={["ocbc-360-account"]}
+        profile={profile}
+        chartMode="yearly"
+      />,
+    );
+
+    const props = chartProps[chartProps.length - 1];
+    expect(props.xAxis[0].max).toEqual(new Date(2026, 11, 2));
+    vi.useRealTimers();
+  });
+
+  it("extends the x-axis one day past today without a future rate", () => {
+    vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+    render(
+      <ComparisonChart
+        selectedBanks={["uob-one-account"]}
+        profile={profile}
+        chartMode="yearly"
+      />,
+    );
+
+    const props = chartProps[chartProps.length - 1];
+    expect(props.xAxis[0].max).toEqual(new Date(2026, 11, 1));
     vi.useRealTimers();
   });
 

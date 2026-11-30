@@ -124,7 +124,7 @@ const ComparisonChartContent = ({
 
   const today = todayISO();
 
-  const { dataset, yearlySeries, eirSeries, hasFuture } = useMemo(() => {
+  const { dataset, yearlySeries, eirSeries, hasFuture, xMax } = useMemo(() => {
     const bankPoints = collectBankPoints(selectedBanks, profile);
     const allDates = collectAllDates(bankPoints);
 
@@ -134,6 +134,7 @@ const ComparisonChartContent = ({
         yearlySeries: [],
         eirSeries: [],
         hasFuture: false,
+        xMax: new Date(),
       };
 
     const hasFuture = selectedBanks.some((slug) =>
@@ -147,6 +148,12 @@ const ComparisonChartContent = ({
       allDates.push(today);
       allDates.sort();
     }
+
+    // Always leave one day of padding after the latest point so the final
+    // label and future step are not clipped at the right edge.
+    const latestDate = parseISODate(allDates[allDates.length - 1]);
+    const xMax = new Date(latestDate);
+    xMax.setDate(xMax.getDate() + 1);
 
     const datasetArr = buildComparisonDataset(
       selectedBanks,
@@ -165,6 +172,7 @@ const ComparisonChartContent = ({
       yearlySeries: yearlySeriesArr,
       eirSeries: eirSeriesArr,
       hasFuture,
+      xMax,
     };
   }, [selectedBanks, profile, today]);
 
@@ -208,7 +216,7 @@ const ComparisonChartContent = ({
           <div style={{ height: "100%" }}>
             <LineChart
               dataset={dataset}
-              xAxis={X_AXIS}
+              xAxis={[{ ...X_AXIS[0], max: xMax }]}
               series={activeSeries}
               yAxis={[
                 {
