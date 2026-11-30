@@ -41,7 +41,7 @@ export function totalFrames(
   );
 }
 
-export interface Chapter {
+interface Chapter {
   step: WalkthroughTimelineStep;
   index: number;
   /** 0-based frame where the chapter starts. */

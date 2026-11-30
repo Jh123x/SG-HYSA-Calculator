@@ -7,7 +7,7 @@ import type { Profile } from "../types/profile";
  * the same flow definitions to render the docs, while the capture script
  * replays the actions in a real browser.
  */
-export type WalkthroughAction =
+type WalkthroughAction =
   | { kind: "goto"; path: string; description: string }
   | { kind: "click"; selector: string; description: string }
   | { kind: "fill"; selector: string; value: string; description: string }

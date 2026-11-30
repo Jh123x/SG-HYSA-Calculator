@@ -9,7 +9,7 @@ export const README_PATH = "README.md";
 
 const SITE_URL = "https://hysa.jh123x.com";
 
-export type TimelineMap = Record<string, WalkthroughTimeline | null | undefined>;
+type TimelineMap = Record<string, WalkthroughTimeline | null | undefined>;
 
 function escapeCell(value: string): string {
   return value
@@ -29,12 +29,6 @@ function anchor(title: string): string {
 
 function runtime(timeline: WalkthroughTimeline | null | undefined): string {
   return timeline ? formatRuntime(timeline.totalDurationMs) : "—";
-}
-
-function capturedAt(
-  timeline: WalkthroughTimeline | null | undefined,
-): string | null {
-  return timeline?.capturedAt ?? null;
 }
 
 /** Markdown table of the flows, shared by the docs and the README excerpt. */
@@ -94,7 +88,7 @@ export function renderWalkthroughDocs(
   for (const flow of flows) {
     const timeline = timelines[flow.id];
     const chapters = timeline ? buildChapters(timeline) : [];
-    const captured = capturedAt(timeline);
+    const captured = timeline?.capturedAt ?? null;
 
     lines.push(`## ${flow.title}`, "");
     lines.push(`**Route:** [\`${flow.route}\`](${SITE_URL}${flow.route === "/" ? "" : flow.route})  `);

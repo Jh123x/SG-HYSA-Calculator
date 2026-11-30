@@ -128,8 +128,8 @@ function checkTimeline(flow, timeline) {
     }
     sum += recorded.durationMs;
 
-    for (const key of ["image", "audio", "video"]) {
-      const value = recorded[key] ?? (key === "video" ? timeline.video : null);
+    for (const key of ["image", "audio"]) {
+      const value = recorded[key];
       if (!value) continue;
       const file = publicPathToFile(value);
       if (!file) {
@@ -158,8 +158,8 @@ function checkTimeline(flow, timeline) {
 
   if (timeline.video) {
     const file = publicPathToFile(timeline.video);
-    if (!file || !existsSync(file)) {
-      fail(`${prefix}: video file is missing (${timeline.video})`);
+    if (!file || !existsSync(file) || statSync(file).size === 0) {
+      fail(`${prefix}: video file is missing or empty (${timeline.video})`);
     }
   }
 }

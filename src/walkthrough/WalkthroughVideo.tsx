@@ -9,13 +9,13 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { buildChapters, stepFrames } from "./timeline";
+import { buildChapters } from "./timeline";
 import type {
   WalkthroughTimeline,
   WalkthroughTimelineStep,
 } from "./types";
 
-export interface WalkthroughVideoProps {
+interface WalkthroughVideoProps {
   timeline: WalkthroughTimeline;
 }
 
@@ -374,12 +374,3 @@ function focusCenter(
     y: step.focus.y + step.focus.height / 2,
   };
 }
-
-/** Exported for the optional Remotion CLI render check. */
-export const walkthroughDurationInFrames = (
-  timeline: WalkthroughTimeline,
-): number =>
-  buildChapters(timeline).reduce(
-    (sum, chapter) => sum + stepFrames(chapter.step),
-    0,
-  );

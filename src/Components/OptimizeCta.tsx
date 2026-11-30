@@ -9,7 +9,7 @@ import {
   textColor,
 } from "../consts/theme";
 
-export interface OptimizeCtaProps {
+interface OptimizeCtaProps {
   /** Display name of the current best bank, when known. */
   bestBankName?: string;
   /** Current best EIR as a percentage (e.g. 1.96). */

@@ -7,7 +7,7 @@ import { useMediaQuery } from "@mui/material";
  * isMobile  — viewport ≤900px (architectural: stacked layouts, cards instead of tables)
  * isCompact — viewport ≤600px (cosmetic: icon vs text, reduced margins, dot indicators)
  */
-export interface MobileCtx {
+interface MobileCtx {
   isMobile: boolean;
   isCompact: boolean;
 }

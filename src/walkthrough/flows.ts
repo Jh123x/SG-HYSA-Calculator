@@ -7,7 +7,7 @@ import type { WalkthroughFlow } from "./types";
  * It is deliberately mid-range: several banks have actions to offer, but the
  * "best account" is not maxed out, so the Optimize flow has candidates.
  */
-export const WALKTHROUGH_DEMO_PROFILE: Profile = {
+const WALKTHROUGH_DEMO_PROFILE: Profile = {
   Savings: 60_000,
   Age: 30,
   Salary: 4_500,
@@ -364,8 +364,6 @@ export const WALKTHROUGH_FLOWS: WalkthroughFlow[] = [
   historyFlow,
   optimizeFlow,
 ];
-
-export const DEFAULT_WALKTHROUGH_FLOW_ID = WALKTHROUGH_FLOWS[0].id;
 
 export function getWalkthroughFlow(
   id: string | null | undefined,

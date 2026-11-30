@@ -8,7 +8,7 @@
 
 - **Stack**: React 19, MUI 9, TypeScript, Vite, Vitest
 - **Theme**: Dark mode (`bgColor: #282828`, `textColor: #FFFFFF`, `primaryColor: #9550ff`)
-- **Tests**: 250 test cases across all bank files + components
+- **Tests**: 500+ test cases across all bank files + components
 - **CI**: GitHub Actions (`node.yml`) — runs `tsc`, `docs:check`, `npm test` + `npm run build` on push/PR to `main`
 
 ## Directory Structure

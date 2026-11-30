@@ -3,7 +3,7 @@ import { bankInfo } from "../../logic/constants";
 import { parseISODate } from "../../logic/dates";
 
 /** A single (date, yearlyInterest, eir) point for one bank. */
-export interface BankPoint {
+interface BankPoint {
   date: string;
   yearlyInterest: number;
   eir: number;

@@ -47,8 +47,6 @@ import {
   formatDelta,
   formatMoney,
   formatYearly,
-  sourceLabel,
-  sourceNames,
 } from "../logic/optimizeFormat";
 
 const TITLE =
@@ -148,9 +146,6 @@ const CandidateCard = ({
   onChoiceChange: (candidateId: string, field: keyof Profile) => void;
 }) => {
   const negative = candidate.cost.net < 0;
-  const otherSources = candidate.sources.filter(
-    (slug) => slug !== candidate.bankSlug,
-  );
 
   return (
     <Paper

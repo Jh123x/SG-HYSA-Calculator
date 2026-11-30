@@ -46,7 +46,7 @@ const DBS_ELIGIBLE_CATEGORIES: { field: keyof Profile; label: string }[] = [
   { field: "Investment", label: "Investment" },
 ];
 
-export interface BankChoice {
+interface BankChoice {
   slug: string;
   name: string;
   /** Best EIR at the profile, as a percentage (e.g. 1.96). */
@@ -85,7 +85,7 @@ const optimizeTables = optimizeTablesJson as unknown as OptimizeTablesFile;
  * If a snapshot is missing (should be unreachable: the coverage test guards
  * every history entry), probe it on demand and log a warning.
  */
-export function getSnapshotTable(slug: string): SnapshotTable {
+function getSnapshotTable(slug: string): SnapshotTable {
   const { interestFn, lastUpdated } = resolveBank(slug);
   const cacheKey = `${slug}@${lastUpdated}`;
   const cached = snapshotTables.get(cacheKey);

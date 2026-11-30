@@ -33,7 +33,7 @@ import type { OptimizeGraph } from "../types/optimize";
 import { BankWebsiteLink } from "./BankWebsiteLink";
 import { EligibleTransactionChoice } from "./EligibleTransactionChoice";
 
-export interface OptimizeCandidatesTableProps {
+interface OptimizeCandidatesTableProps {
   graph: OptimizeGraph;
   onDrillDown: (profile: Profile) => void;
   onChoiceChange: (candidateId: string, field: keyof Profile) => void;

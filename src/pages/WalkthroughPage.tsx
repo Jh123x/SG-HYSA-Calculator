@@ -35,9 +35,20 @@ import {
   textColor,
 } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
+import type { WalkthroughTimeline } from "../walkthrough/types";
 
 const WalkthroughPlayerCard = lazy(
   () => import("../walkthrough/WalkthroughPlayerCard"),
+);
+
+const FLOW_TIMELINES: Record<string, WalkthroughTimeline | null> =
+  Object.fromEntries(
+    WALKTHROUGH_FLOWS.map((entry) => [entry.id, getTimeline(entry.id)]),
+  );
+
+const TOTAL_RUNTIME_MS = Object.values(FLOW_TIMELINES).reduce(
+  (sum, entry) => sum + (entry?.totalDurationMs ?? 0),
+  0,
 );
 
 const TITLE = "Walkthrough — See the HYSA Calculator in Action";
@@ -67,7 +78,7 @@ export const WalkthroughPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedFlow = searchParams.get("flow");
   const flow = getWalkthroughFlow(requestedFlow);
-  const timeline = getTimeline(flow.id);
+  const timeline = FLOW_TIMELINES[flow.id] ?? null;
   const playerRef = useRef<PlayerRef | null>(null);
   const { isMobile } = useMobile();
 
@@ -103,11 +114,6 @@ export const WalkthroughPage = () => {
     },
     [timeline],
   );
-
-  const totalRuntime = WALKTHROUGH_FLOWS.reduce((sum, entry) => {
-    const entryTimeline = getTimeline(entry.id);
-    return sum + (entryTimeline?.totalDurationMs ?? 0);
-  }, 0);
 
   return (
     <>
@@ -176,8 +182,8 @@ export const WalkthroughPage = () => {
             <Chip label={`${WALKTHROUGH_FLOWS.length} tours`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             <Chip label="Captions on" size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             <Chip label="Singlish narration" size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
-            {totalRuntime > 0 && (
-              <Chip label={`${formatRuntime(totalRuntime)} total`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
+            {TOTAL_RUNTIME_MS > 0 && (
+              <Chip label={`${formatRuntime(TOTAL_RUNTIME_MS)} total`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             )}
           </Box>
         </Box>
@@ -192,7 +198,7 @@ export const WalkthroughPage = () => {
           }}
         >
           {WALKTHROUGH_FLOWS.map((entry) => {
-            const entryTimeline = getTimeline(entry.id);
+            const entryTimeline = FLOW_TIMELINES[entry.id];
             const selected = entry.id === flow.id;
             return (
               <Box

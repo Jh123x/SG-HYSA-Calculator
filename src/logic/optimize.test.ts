@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BANK_SLUGS, banks } from "../data/banks";
 import optimizeTablesJson from "../data/optimizeTables.json";
 import { FIELDS } from "../consts/fields";
-import { NewProfile, type Profile } from "../types/profile";
+import { NewProfile } from "../types/profile";
 import {
   generateTablesInMemory,
   serializeTables,

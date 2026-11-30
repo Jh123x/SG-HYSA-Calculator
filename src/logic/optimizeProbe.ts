@@ -30,14 +30,14 @@ export interface OptimizeTablesFile {
   bySlug: Record<string, Record<string, SnapshotTable>>;
 }
 
-export const OPTIMIZE_MAX_VALUE = 5_000_000;
+const OPTIMIZE_MAX_VALUE = 5_000_000;
 
 /**
  * Round constants appearing in the bank logic (and the values from the task
  * brief). The generator additionally unions every integer literal found in
  * `src/logic/*.ts`, so this list only needs to cover the runtime fallback.
  */
-export const RUNTIME_ROUND_CONSTANTS: number[] = [
+const RUNTIME_ROUND_CONSTANTS: number[] = [
   150, 200, 250, 300, 500, 750, 1000, 1200, 1500, 1600, 1800, 2000, 2500,
   3000, 5000, 10000, 12000, 15000, 20000, 24000, 25000, 30000, 35000, 47000,
   50000, 60000, 75000, 80000, 85000, 95000, 100000, 120000, 125000, 130000,
@@ -135,7 +135,7 @@ function almostEqual(a: number, b: number): boolean {
  * computed thresholds (e.g. the cumulative 125,000 from 75,000 + 50,000) are
  * tightened to the exact integer even though they are not literals.
  */
-export function probeFieldBreakpoints(
+function probeFieldBreakpoints(
   interestFn: InterestFn,
   field: keyof Profile,
   baseline: Profile,

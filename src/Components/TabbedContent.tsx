@@ -8,7 +8,7 @@ import { prefetchRoute } from "../data/prefetch";
 import type {Profile} from "../types/profile";
 
 /** Single source of truth for tab labels — kept concise for mobile screen widths */
-export const TAB_LABELS = {
+const TAB_LABELS = {
   current: "Current Rates",
   history: "History",
 } as const;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type RefObject } from "react";
 import { Player, type PlayerRef } from "@remotion/player";
 import { Box, Button, Chip, Paper, Typography } from "@mui/material";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
@@ -24,7 +24,7 @@ import {
 
 export interface WalkthroughPlayerCardProps {
   timeline: WalkthroughTimeline;
-  playerRef: React.RefObject<PlayerRef | null>;
+  playerRef: RefObject<PlayerRef | null>;
 }
 
 /**
@@ -38,7 +38,7 @@ export const WalkthroughPlayerCard = ({
   playerRef,
 }: WalkthroughPlayerCardProps) => {
   const chapters = useMemo(() => buildChapters(timeline), [timeline]);
-  const frames = useMemo(() => totalFrames(timeline), [timeline]);
+  const frames = totalFrames(timeline);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {

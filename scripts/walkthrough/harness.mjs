@@ -14,10 +14,10 @@ import { createServer } from "vite";
 import { parse as parseYaml } from "yaml";
 
 export const ROOT = resolve(import.meta.dirname, "../..");
-export const TIMELINE_DIR = resolve(ROOT, "src/walkthrough/timelines");
+const TIMELINE_DIR = resolve(ROOT, "src/walkthrough/timelines");
 
 /** Read every generated timeline, keyed by flow id. */
-export function loadTimelines() {
+function loadTimelines() {
   let files = [];
   try {
     files = readdirSync(TIMELINE_DIR).filter(

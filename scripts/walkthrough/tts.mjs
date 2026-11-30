@@ -91,14 +91,17 @@ function parseAfinfo(output) {
   return Math.round(Number(match[1]) * 1000);
 }
 
-/** Human-readable provider description for the capture log. */
-export function ttsEngine() {
-  if (PROVIDER !== "system") return `edge-tts (${EDGE_VOICE})`;
+function systemEngine() {
   if (process.platform === "darwin" && hasCommand("say") && hasCommand("afconvert")) {
     return "say";
   }
   if (hasCommand("espeak-ng")) return "espeak-ng";
   return "silent";
+}
+
+/** Human-readable provider description for the capture log. */
+export function ttsEngine() {
+  return PROVIDER === "system" ? systemEngine() : `edge-tts (${EDGE_VOICE})`;
 }
 
 async function synthesizeWithEdge(text, outDir, safeId) {
@@ -137,12 +140,7 @@ export async function synthesize({ text, outDir, id }) {
   const edgeResult = await synthesizeWithEdge(text, outDir, safeId);
   if (edgeResult) return edgeResult;
 
-  const engine =
-    process.platform === "darwin" && hasCommand("say") && hasCommand("afconvert")
-      ? "say"
-      : hasCommand("espeak-ng")
-        ? "espeak-ng"
-        : "silent";
+  const engine = systemEngine();
   const tmp = mkdtempSync(join(tmpdir(), "hysa-tts-"));
 
   try {

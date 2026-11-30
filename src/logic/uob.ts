@@ -41,7 +41,7 @@ const ir_2024_05_cutoff: Array<Interest> = [
   },
 ];
 
-export const uob_interest_2024_05 = (profile: Profile): ResultInterest => {
+const uob_interest_2024_05 = (profile: Profile): ResultInterest => {
   const { Savings, Spending, GiroTransactions, Salary } = profile;
 
   if (Spending >= 500 && Salary >= 1600) {
@@ -89,7 +89,7 @@ const ir_2025_05_cutoff: Array<Interest> = [
   },
 ];
 
-export const uob_interest_2025_05 = (profile: Profile): ResultInterest => {
+const uob_interest_2025_05 = (profile: Profile): ResultInterest => {
   const { Savings, Spending, GiroTransactions, Salary } = profile;
 
   if (Spending >= 500 && Salary >= 1600) {

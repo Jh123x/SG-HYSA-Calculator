@@ -27,7 +27,7 @@ export const citi_wealth_first_05_2025 = (profile: Profile): ResultInterest => {
   return result;
 };
 
-export const citi_wealth_first_10_2025 = (profile: Profile): ResultInterest => {
+const citi_wealth_first_10_2025 = (profile: Profile): ResultInterest => {
   // Minimum 250k savings and 18 year old
   if (profile.Savings < 250_000 || profile.Age < 18)
     return new ResultInterest(0, profile.Savings);

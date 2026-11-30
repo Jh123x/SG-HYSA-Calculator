@@ -5,7 +5,7 @@ import { calculate_ir } from "./common";
 
 const baseInterest = 0.75;
 
-export const trust_bank_05_2025 = (profile: Profile): ResultInterest => {
+const trust_bank_05_2025 = (profile: Profile): ResultInterest => {
   const { Savings, Salary, Spending, IsNTUCMember } = profile;
 
   var currentInterest = baseInterest;
@@ -39,7 +39,7 @@ export const trust_bank_06_2025 = (profile: Profile): ResultInterest => {
   });
 };
 
-export const trust_bank_08_2025 = (profile: Profile): ResultInterest => {
+const trust_bank_08_2025 = (profile: Profile): ResultInterest => {
   const { Savings, Salary, Spending, IsNTUCMember } = profile;
 
   var currentInterest = newbaseInterest;
@@ -55,7 +55,7 @@ export const trust_bank_08_2025 = (profile: Profile): ResultInterest => {
   });
 };
 
-export const trust_bank_signature_10_2025 = (
+const trust_bank_signature_10_2025 = (
   profile: Profile,
 ): ResultInterest => {
   const { Savings, Salary, Spending, IsNTUCMember } = profile;
