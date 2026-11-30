@@ -3,7 +3,7 @@ import {
   ReactFlow,
   EdgeLabelRenderer,
   BaseEdge,
-  getSmoothStepPath,
+  getStraightPath,
   Handle,
   MarkerType,
   Position,
@@ -19,12 +19,14 @@ import {
   bgColor,
   borderColor,
   dangerColor,
+  lineColors,
   mutedColor,
   primaryColor,
   surfaceColor,
   textColor,
 } from "../consts/theme";
 import { FIELDS } from "../consts/fields";
+import { banks } from "../data/banks";
 import type { Profile } from "../types/profile";
 import type {
   CandidateNode,
@@ -137,10 +139,12 @@ const rateSx = {
 interface CurrentData {
   node: OptimizeNode;
   caption: string;
+  outgoingCount: number;
 }
 
 interface CandidateData {
   candidate: CandidateNode;
+  color: string;
   onDrillDown: (profile: Profile) => void;
   onUseProfile: (profile: Profile) => void;
 }
@@ -151,7 +155,7 @@ interface PreviousData {
 }
 
 const CurrentNodeView = ({ data }: NodeProps) => {
-  const { node, caption } = data as unknown as CurrentData;
+  const { node, caption, outgoingCount } = data as unknown as CurrentData;
   return (
     <Paper elevation={0} sx={{ ...nodePaperSx, borderColor: primaryColor }}>
       <Handle
@@ -166,18 +170,25 @@ const CurrentNodeView = ({ data }: NodeProps) => {
       <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
         ${money(node.yearly)}/yr
       </Typography>
-      <Handle
-        type="source"
-        position={Position.Top}
-        isConnectable={false}
-        style={hiddenHandleSx}
-      />
+      {Array.from({ length: outgoingCount }).map((_, index) => (
+        <Handle
+          key={`out-${index}`}
+          id={`out-${index}`}
+          type="source"
+          position={Position.Top}
+          isConnectable={false}
+          style={{
+            ...hiddenHandleSx,
+            left: `${((index + 1) / (outgoingCount + 1)) * 100}%`,
+          }}
+        />
+      ))}
     </Paper>
   );
 };
 
 const CandidateNodeView = ({ data }: NodeProps) => {
-  const { candidate, onDrillDown, onUseProfile } =
+  const { candidate, color, onDrillDown, onUseProfile } =
     data as unknown as CandidateData;
   const negative = candidate.cost.net < 0;
 
@@ -189,9 +200,9 @@ const CandidateNodeView = ({ data }: NodeProps) => {
         ...nodePaperSx,
         px: 1.25,
         py: 1,
-        borderColor: `${primaryColor}55`,
+        borderColor: `${color}88`,
         cursor: "pointer",
-        "&:hover": { borderColor: primaryColor },
+        "&:hover": { borderColor: color },
       }}
     >
       <Handle
@@ -200,7 +211,18 @@ const CandidateNodeView = ({ data }: NodeProps) => {
         isConnectable={false}
         style={hiddenHandleSx}
       />
-      <Typography sx={captionSx}>Best at this profile</Typography>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+        <Box
+          sx={{
+            width: 6,
+            height: 6,
+            borderRadius: "50%",
+            bgcolor: color,
+            flexShrink: 0,
+          }}
+        />
+        <Typography sx={captionSx}>Best at this profile</Typography>
+      </Box>
       <Typography sx={bankTitleSx}>{candidate.bankName}</Typography>
       <Typography sx={rateSx}>{candidate.eir.toFixed(2)}% p.a.</Typography>
       <Typography
@@ -315,6 +337,7 @@ const PreviousNodeView = ({ data }: NodeProps) => {
 
 interface EdgeData {
   candidate: CandidateNode;
+  color: string;
 }
 
 const OptimizeEdge = ({
@@ -323,20 +346,21 @@ const OptimizeEdge = ({
   sourceY,
   targetX,
   targetY,
-  sourcePosition,
-  targetPosition,
   markerEnd,
   data,
 }: EdgeProps) => {
-  const [path, labelX, labelY] = getSmoothStepPath({
-    sourceX,
-    sourceY,
-    sourcePosition,
-    targetX,
-    targetY,
-    targetPosition,
-  });
-  const candidate = (data as unknown as EdgeData).candidate;
+  // Straight, colour-coded edges fan out from one source handle per candidate;
+  // smoothstep edges would share a horizontal segment at the same y and
+  // visually merge into one line.
+  const [path] = getStraightPath({ sourceX, sourceY, targetX, targetY });
+  const { candidate, color } = data as unknown as EdgeData;
+  const sourceNames = candidate.sources.map(
+    (slug) => banks[slug]?.name ?? slug,
+  );
+  const sourceText =
+    sourceNames.length === 1
+      ? sourceNames[0]
+      : `${sourceNames[0]} +${Math.max(sourceNames.length - 1, 0)}`;
 
   return (
     <>
@@ -344,16 +368,16 @@ const OptimizeEdge = ({
         id={id}
         path={path}
         markerEnd={markerEnd}
-        style={{ stroke: `${primaryColor}aa`, strokeWidth: 1.5 }}
+        style={{ stroke: color, strokeWidth: 1.5 }}
       />
       <EdgeLabelRenderer>
         <Box
           sx={{
             position: "absolute",
-            transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
+            transform: `translate(-50%, 0) translate(${targetX}px, ${targetY + 8}px)`,
             pointerEvents: "none",
             bgcolor: surfaceColor,
-            border: `1px solid ${borderColor}`,
+            border: `1px solid ${color}66`,
             borderRadius: 1.5,
             px: 0.75,
             py: 0.5,
@@ -362,6 +386,31 @@ const OptimizeEdge = ({
             zIndex: 10,
           }}
         >
+          <Typography
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 0.4,
+              fontSize: "0.55rem",
+              fontWeight: 600,
+              color: mutedColor,
+              lineHeight: 1.2,
+              mb: 0.25,
+            }}
+          >
+            <Box
+              component="span"
+              sx={{
+                width: 5,
+                height: 5,
+                borderRadius: "50%",
+                bgcolor: color,
+                flexShrink: 0,
+              }}
+            />
+            via {sourceText}
+          </Typography>
           {candidate.changedFields.map((change, index) => (
             <Typography
               key={`${String(change.field)}-${index}`}
@@ -434,20 +483,25 @@ export const OptimizeGraphView = ({
     const currentX =
       candidates.length > 0 ? ((candidates.length - 1) / 2) * X_GAP : 0;
 
-    const nextNodes: Node[] = candidates.map((candidate, index) => ({
-      id: candidate.id,
-      type: "candidate",
-      position: { x: index * X_GAP, y: Y_NEXT },
-      data: { candidate, onDrillDown, onUseProfile } as unknown as Record<
-        string,
-        unknown
-      >,
-      style: { width: NODE_WIDTH },
-      targetPosition: Position.Bottom,
-      draggable: false,
-      connectable: false,
-      zIndex: 1,
-    }));
+    const nextNodes: Node[] = candidates.map((candidate, index) => {
+      const color = lineColors[index % lineColors.length];
+      return {
+        id: candidate.id,
+        type: "candidate",
+        position: { x: index * X_GAP, y: Y_NEXT },
+        data: {
+          candidate,
+          color,
+          onDrillDown,
+          onUseProfile,
+        } as unknown as Record<string, unknown>,
+        style: { width: NODE_WIDTH },
+        targetPosition: Position.Bottom,
+        draggable: false,
+        connectable: false,
+        zIndex: 1,
+      };
+    });
 
     const previousNodes: Node[] = graph.previous
       ? [
@@ -475,6 +529,7 @@ export const OptimizeGraphView = ({
       data: {
         node: graph.current,
         caption: graph.previous ? "Current" : "Your current best",
+        outgoingCount: candidates.length,
       } as unknown as Record<string, unknown>,
       style: { width: NODE_WIDTH },
       sourcePosition: Position.Top,
@@ -484,19 +539,23 @@ export const OptimizeGraphView = ({
       zIndex: 10,
     };
 
-    const edges: Edge[] = candidates.map((candidate) => ({
-      id: `current->${candidate.id}`,
-      source: "current",
-      target: candidate.id,
-      type: "optimize",
-      data: { candidate } as unknown as Record<string, unknown>,
-      markerEnd: {
-        type: MarkerType.ArrowClosed,
-        color: primaryColor,
-        width: 18,
-        height: 18,
-      },
-    }));
+    const edges: Edge[] = candidates.map((candidate, index) => {
+      const color = lineColors[index % lineColors.length];
+      return {
+        id: `current->${candidate.id}`,
+        source: "current",
+        target: candidate.id,
+        sourceHandle: `out-${index}`,
+        type: "optimize",
+        data: { candidate, color } as unknown as Record<string, unknown>,
+        markerEnd: {
+          type: MarkerType.ArrowClosed,
+          color,
+          width: 18,
+          height: 18,
+        },
+      };
+    });
 
     if (graph.previous) {
       edges.push({
