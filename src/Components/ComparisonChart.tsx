@@ -5,10 +5,11 @@ import {
   Box,
 } from "@mui/material";
 import { LineChart } from "@mui/x-charts/LineChart";
-import { textColor, bgColor, mutedColor, borderColor } from "../consts/theme";
+import { ChartsReferenceLine } from "@mui/x-charts";
+import { textColor, bgColor, mutedColor, borderColor, primaryColor } from "../consts/theme";
 import { bankInfo } from "../logic/constants";
 import type {Profile} from "../types/profile";
-import { todayISO } from "../logic/dates";
+import { parseISODate, todayISO } from "../logic/dates";
 import {
   collectBankPoints,
   collectAllDates,
@@ -121,17 +122,39 @@ const ComparisonChartContent = ({
 }: ComparisonChartProps) => {
   const { isMobile } = useMobile();
 
-  const { dataset, yearlySeries, eirSeries } = useMemo(() => {
+  const today = todayISO();
+
+  const { dataset, yearlySeries, eirSeries, hasFuture, xMax } = useMemo(() => {
     const bankPoints = collectBankPoints(selectedBanks, profile);
     const allDates = collectAllDates(bankPoints);
 
     if (allDates.length === 0)
-      return { dataset: [], yearlySeries: [], eirSeries: [] };
+      return {
+        dataset: [],
+        yearlySeries: [],
+        eirSeries: [],
+        hasFuture: false,
+        xMax: new Date(),
+      };
 
-    const today = todayISO();
-    if (allDates.length > 0 && allDates[allDates.length - 1] !== today) {
+    const hasFuture = selectedBanks.some((slug) =>
+      (bankInfo[slug]?.history ?? []).some(
+        (snapshot) => snapshot.effectiveDate > today,
+      ),
+    );
+
+    // Keep the time axis ordered when future rates exist.
+    if (!allDates.includes(today)) {
       allDates.push(today);
+      allDates.sort();
     }
+
+    // Always leave one day of padding after the latest point so the final
+    // label and future step are not clipped at the right edge.
+    const latestDate = parseISODate(allDates[allDates.length - 1]);
+    const xMax = new Date(latestDate);
+    xMax.setDate(xMax.getDate() + 1);
+
     const datasetArr = buildComparisonDataset(
       selectedBanks,
       bankPoints,
@@ -148,8 +171,10 @@ const ComparisonChartContent = ({
       dataset: datasetArr,
       yearlySeries: yearlySeriesArr,
       eirSeries: eirSeriesArr,
+      hasFuture,
+      xMax,
     };
-  }, [selectedBanks, profile]);
+  }, [selectedBanks, profile, today]);
 
   if (dataset.length === 0) {
     return (
@@ -191,7 +216,7 @@ const ComparisonChartContent = ({
           <div style={{ height: "100%" }}>
             <LineChart
               dataset={dataset}
-              xAxis={X_AXIS}
+              xAxis={[{ ...X_AXIS[0], max: xMax }]}
               series={activeSeries}
               yAxis={[
                 {
@@ -214,7 +239,19 @@ const ComparisonChartContent = ({
                 ...AXIS_SX,
                 ...(isMobile ? {} : { height: "100%", width: "100%" }),
               }}
-            />
+            >
+              {hasFuture && (
+                <ChartsReferenceLine
+                  x={parseISODate(today)}
+                  label="Today"
+                  lineStyle={{
+                    stroke: primaryColor,
+                    strokeWidth: 1,
+                    strokeDasharray: "6 3",
+                  }}
+                />
+              )}
+            </LineChart>
           </div>
         </Box>
         <Typography

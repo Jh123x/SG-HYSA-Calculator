@@ -22,17 +22,18 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import LanguageIcon from "@mui/icons-material/Language";
 import { LineChart } from "@mui/x-charts/LineChart";
+import { ChartsReferenceLine } from "@mui/x-charts";
 import { textColor, bgColor, primaryColor, lineColors,  TOGGLE_SX, FACTOR_CHIP_SX } from "../consts/theme";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
 import { bankInfo } from "../logic/constants";
 import { slugToBankName, ERROR_SLUG } from "../logic/slugs";
 import { resolveHistoryForChart, deriveCurrentFromHistory } from "../logic/history";
-import { formatDate } from "../logic/dates";
+import { formatDate, parseISODate, todayISO } from "../logic/dates";
+import { dateFormatter } from "../consts/formatter";
 import type { Profile } from "../types/profile";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
 import { jaroWinkler } from "../logic/fuzzyMatch";
-import { dateFormatter } from "../consts/formatter";
 
 interface BankDetailPageProps {
   profile: Profile;
@@ -63,10 +64,6 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       ? `${bankInfo[slug ?? ""]!.name} Interest Rate History & EIR Trends`
       : "Bank Detail — SG HYSA Calculator",
   );
-
-  const bankDisplayName = bankName !== ERROR_SLUG && bankInfo[slug ?? ""]
-    ? bankInfo[slug ?? ""]!.name
-    : "Bank Detail";
 
   const seoDescription = bankName !== ERROR_SLUG && bankInfo[slug ?? ""]
     ? `Track ${bankInfo[slug ?? ""]!.name} interest rate history and calculate your effective interest rate (EIR). View rate changes over time for ${bankInfo[slug ?? ""]!.name}.`
@@ -149,27 +146,129 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       eir: r.eir,
     }));
 
-  // Add today's point
+  const todayIso = todayISO();
+  const today = parseISODate(todayIso);
+  const hasFuture = info.history.some(
+    (snapshot) => snapshot.effectiveDate > todayIso,
+  );
+
+  // Add today's point (unless a snapshot is already effective today).
   const { interestFn: latestFn } = deriveCurrentFromHistory(info.history);
   const todayVal = latestFn(profile);
-  chartData.push({
-    date: new Date(),
-    yearlyInterest: todayVal.toYearly(),
-    eir: todayVal.toYearlyPercent(),
-  });
+  if (!chartData.some((point) => point.date.getTime() === today.getTime())) {
+    chartData.push({
+      date: today,
+      yearlyInterest: todayVal.toYearly(),
+      eir: todayVal.toYearlyPercent(),
+    });
+  }
+  // Keep the time axis ordered when future rates exist.
+  chartData.sort((a, b) => a.date.getTime() - b.date.getTime());
 
-  const d = new Date();
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const todayStr = `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
   const isYearly = chartMode === "yearly";
-  const dataKey = isYearly ? "yearlyInterest" : "eir";
   const yLabel = isYearly ? "Yearly Interest ($)" : "EIR (%)";
   const yFormatter = isYearly
     ? (v: number) => `$${v.toFixed(0)}`
     : (v: number) => `${v.toFixed(2)}%`;
+  const seriesValueFormatter = (v: number | null) =>
+    v !== null ? (isYearly ? `$${v.toFixed(2)}` : `${v.toFixed(2)}%`) : "";
+
+  // Use evenly spaced rate-change categories instead of a continuous time
+  // axis: a one-day gap between today and a future rate would otherwise
+  // collapse into a single pixel on a multi-year chart.
+  const formatCategory = (date: Date) => {
+    const iso = formatDate(date);
+    return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(2, 4)}`;
+  };
+  const categories = chartData.map((point) => formatCategory(point.date));
+  const latestDate = chartData[chartData.length - 1].date;
+  const paddingDate = new Date(latestDate);
+  paddingDate.setDate(paddingDate.getDate() + 1);
+  categories.push(formatCategory(paddingDate));
+
+  const categoryValues = chartData.map((point) =>
+    isYearly ? point.yearlyInterest : point.eir,
+  );
+  categoryValues.push(categoryValues[categoryValues.length - 1] ?? null);
+  const futureStartIndex = hasFuture
+    ? chartData.findIndex((point) => point.date > today)
+    : -1;
+
+  const categorySeries = [
+    {
+      id: "rate",
+      data: categoryValues,
+      label: info.name,
+      color: lineColors[0],
+      showMark: (params: { index: number }) =>
+        params.index >= futureStartIndex &&
+        params.index < categoryValues.length - 1,
+      shape: "diamond" as const,
+      labelMarkType: "line" as const,
+      curve: "stepAfter" as const,
+      valueFormatter: seriesValueFormatter,
+    },
+  ];
+
+  const timeSeries = [
+    {
+      dataKey: isYearly ? "yearlyInterest" : "eir",
+      label: info.name,
+      color: lineColors[0],
+      showMark: false,
+      curve: "stepAfter" as const,
+      valueFormatter: seriesValueFormatter,
+    },
+  ];
+
+  const pointXAxis = [
+    {
+      scaleType: "point" as const,
+      data: categories,
+      label: "Date",
+      height: 60,
+      tickLabelStyle: {
+        angle: 0,
+        textAnchor: "middle" as const,
+        fontSize: 10,
+      },
+    },
+  ];
+
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const todayStr = `${months[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
 
   const renderChart = () => {
     if (chartData.length === 0) return null;
+    const latestDate = chartData[chartData.length - 1].date;
+    const xMax = new Date(latestDate);
+    xMax.setDate(xMax.getDate() + 1);
+    const timeXAxis = [
+      {
+        dataKey: "date",
+        label: "Date",
+        scaleType: "time" as const,
+        max: xMax,
+        tickLabelStyle: {
+          angle: 45,
+          textAnchor: "start" as const,
+          fontSize: 11,
+        },
+        valueFormatter: dateFormatter,
+      },
+    ];
+    const chartProps = hasFuture
+      ? {
+          xAxis: pointXAxis,
+          series: categorySeries,
+          margin: { right: 80 },
+          skipAnimation: true,
+        }
+      : {
+          dataset: chartData,
+          xAxis: timeXAxis,
+          series: timeSeries,
+        };
     return (
       <Paper
         component="section"
@@ -192,9 +291,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
         </Box>
         <Box sx={{ flex: 1, minHeight: 0 }}>
           <LineChart
-            dataset={chartData}
-            xAxis={[{ dataKey: "date", label: "Date", scaleType: "time" as const, tickLabelStyle: { angle: 45, textAnchor: "start" as const, fontSize: 11 }, valueFormatter: dateFormatter }]}
-            series={[{ dataKey, label: info.name, color: lineColors[0], showMark: false, curve: "stepAfter", valueFormatter: (v: number | null) => v !== null ? (isYearly ? `$${v.toFixed(2)}` : `${v.toFixed(2)}%`) : "" }]}
+            {...chartProps}
             yAxis={[{ label: yLabel, scaleType: "linear", min: 0, valueFormatter: yFormatter }]}
             height={isMobile ? 180 : undefined}
             grid={{ vertical: true, horizontal: true }}
@@ -205,10 +302,25 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
               "& .MuiChartsSurface-root": { background: "transparent" },
               ...(isMobile ? {} : { height: "100%", width: "100%" }),
             }}
-          />
+          >
+            {hasFuture && (
+              <ChartsReferenceLine
+                x={formatCategory(today)}
+                label="Today"
+                lineStyle={{
+                  stroke: primaryColor,
+                  strokeWidth: 1,
+                  strokeDasharray: "6 3",
+                }}
+              />
+            )}
+          </LineChart>
         </Box>
         <Typography variant="caption" sx={{ color: textColor, display: "block", textAlign: "left", mt: 1, opacity: 0.6 }}>
-          * Interest rate changes over time. EIR is calculated based on your current savings amount (${profile.Savings.toLocaleString()}).
+          {hasFuture
+            ? "* Rate changes are evenly spaced by change date; horizontal spacing is not time-proportional."
+            : "* Interest rate changes over time."}{" "}
+          EIR is calculated based on your current savings amount (${profile.Savings.toLocaleString()}).
           <br />
           ** The &ldquo;updated at&rdquo; date reflects when this calculator was updated, which may differ from the date the bank published the change.
         </Typography>

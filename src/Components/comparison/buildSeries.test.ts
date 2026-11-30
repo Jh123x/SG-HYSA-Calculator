@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildComparisonSeries, type ChartSeriesItem } from "./buildSeries";
+import { buildComparisonSeries } from "./buildSeries";
 
 describe("buildComparisonSeries", () => {
   it("returns empty array for empty bank list", () => {

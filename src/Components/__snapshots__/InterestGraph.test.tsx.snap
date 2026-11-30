@@ -13,14 +13,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
         class="MuiBox-root css-0"
       >
         <div
-          class="css-rzfp3q-MuiChartsWrapper-root"
+          class="css-bpey27-MuiChartsWrapper-root"
         >
           <ul
             class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
           >
             <li
               class="MuiChartsLegend-item"
-              data-series="uob-one-account"
+              data-series="uob-one-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -53,7 +53,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="ocbc-360-account"
+              data-series="ocbc-360-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -80,13 +80,53 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                 <span
                   class="MuiChartsLabel-root MuiChartsLegend-label"
                 >
-                  OCBC 360
+                  OCBC 360 (Current)
                 </span>
               </button>
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="mari-savings-account"
+              data-series="ocbc-360-account::future::2026-12-01__future"
+            >
+              <button
+                class="MuiChartsLegend-series"
+                type="button"
+              >
+                <div
+                  aria-hidden="true"
+                  class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                >
+                  <svg
+                    preserveAspectRatio="none"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      class="MuiChartsLabelMark-fill"
+                      d="M 1 8 L 15 8"
+                      stroke="#34d058"
+                      stroke-linecap="round"
+                      stroke-width="2"
+                      vector-effect="non-scaling-stroke"
+                    />
+                    <path
+                      d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                      fill="#fff"
+                      stroke="#34d058"
+                      stroke-width="2"
+                      transform="translate(8, 8) "
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="MuiChartsLabel-root MuiChartsLegend-label"
+                >
+                  OCBC 360 (2026/12)
+                </span>
+              </button>
+            </li>
+            <li
+              class="MuiChartsLegend-item"
+              data-series="mari-savings-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -119,7 +159,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="standard-chartered-bonus-saver"
+              data-series="standard-chartered-bonus-saver::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -152,7 +192,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="trust-bank-signature"
+              data-series="trust-bank-signature::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -185,7 +225,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="trust-bank-zen"
+              data-series="trust-bank-zen::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -218,7 +258,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="trust-bank-flex"
+              data-series="trust-bank-flex::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -251,7 +291,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="dbs-multiplier-account"
+              data-series="dbs-multiplier-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -284,7 +324,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="gxs-savings-account"
+              data-series="gxs-savings-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -317,7 +357,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="chocolate-finance"
+              data-series="chocolate-finance::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -350,7 +390,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="boc-supersaver"
+              data-series="boc-supersaver::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -383,7 +423,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="boc-smartsaver"
+              data-series="boc-smartsaver::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -416,7 +456,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="maybank-saveup"
+              data-series="maybank-saveup::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -449,7 +489,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="maybank-isavvy"
+              data-series="maybank-isavvy::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -482,7 +522,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="maybank-isavvy-plus"
+              data-series="maybank-isavvy-plus::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -515,7 +555,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="citi-wealth-first-account"
+              data-series="citi-wealth-first-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -548,7 +588,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="citi-interest-booster-account"
+              data-series="citi-interest-booster-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -676,7 +716,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                   class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                 >
                   <clippath
-                    id="_r_1_-uob-one-account-line-clip"
+                    id="_r_1_-uob-one-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -687,14 +727,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-uob-one-account-line-clip)"
+                    clip-path="url(#_r_1_-uob-one-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,434.769,84.167,434.539,83.75,434.308C83.333,434.078,82.917,433.847,82.5,433.617C82.083,433.386,81.667,433.156,81.25,432.925C80.833,432.694,80.417,432.464,80,432.233C79.583,432.003,79.167,431.772,78.75,431.542C78.333,431.311,77.917,431.081,77.5,430.85C77.083,430.619,76.667,430.389,76.25,430.158C75.833,429.928,75.417,429.697,75,429.467C74.583,429.236,74.167,429.006,73.75,428.775C73.333,428.544,72.917,428.314,72.5,428.083C72.083,427.853,71.667,427.622,71.25,427.392C70.833,427.161,70.417,426.931,70,426.7C69.583,426.469,69.167,426.239,68.75,426.008C68.333,425.778,67.917,425.547,67.5,425.317C67.083,425.086,66.667,424.856,66.25,424.625C65.833,424.394,65.417,424.164,65,423.933C64.583,423.703,64.167,423.472,63.75,423.242C63.333,423.011,62.917,422.781,62.5,422.55C62.083,422.319,61.667,422.089,61.25,421.858C60.833,421.628,60.417,421.397,60,421.167"
-                      data-series="uob-one-account"
-                      data-series-id="uob-one-account"
+                      data-series="uob-one-account::current"
+                      data-series-id="uob-one-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#5b5bd6"
@@ -703,7 +743,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-ocbc-360-account-line-clip"
+                    id="_r_1_-ocbc-360-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -714,14 +754,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-ocbc-360-account-line-clip)"
+                    clip-path="url(#_r_1_-ocbc-360-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,434.769,84.167,434.539,83.75,434.308C83.333,434.078,82.917,433.847,82.5,433.617C82.083,433.386,81.667,433.156,81.25,432.925C80.833,432.694,80.417,432.464,80,432.233C79.583,432.003,79.167,431.772,78.75,431.542C78.333,431.311,77.917,431.081,77.5,430.85C77.083,430.619,76.667,430.389,76.25,430.158C75.833,429.928,75.417,429.697,75,429.467C74.583,429.236,74.167,429.006,73.75,428.775C73.333,428.544,72.917,428.314,72.5,428.083C72.083,427.853,71.667,427.622,71.25,427.392C70.833,427.161,70.417,426.931,70,426.7C69.583,426.469,69.167,426.239,68.75,426.008C68.333,425.778,67.917,425.547,67.5,425.317C67.083,425.086,66.667,424.856,66.25,424.625C65.833,424.394,65.417,424.164,65,423.933C64.583,423.703,64.167,423.472,63.75,423.242C63.333,423.011,62.917,422.781,62.5,422.55C62.083,422.319,61.667,422.089,61.25,421.858C60.833,421.628,60.417,421.397,60,421.167"
-                      data-series="ocbc-360-account"
-                      data-series-id="ocbc-360-account"
+                      data-series="ocbc-360-account::current"
+                      data-series-id="ocbc-360-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#34d058"
@@ -730,7 +770,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-mari-savings-account-line-clip"
+                    id="_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -741,14 +781,41 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-mari-savings-account-line-clip)"
+                    clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                  >
+                    <path
+                      class="MuiLineChart-line"
+                      cursor="unset"
+                      d="M85,435C84.583,434.769,84.167,434.539,83.75,434.308C83.333,434.078,82.917,433.847,82.5,433.617C82.083,433.386,81.667,433.156,81.25,432.925C80.833,432.694,80.417,432.464,80,432.233C79.583,432.003,79.167,431.772,78.75,431.542C78.333,431.311,77.917,431.081,77.5,430.85C77.083,430.619,76.667,430.389,76.25,430.158C75.833,429.928,75.417,429.697,75,429.467C74.583,429.236,74.167,429.006,73.75,428.775C73.333,428.544,72.917,428.314,72.5,428.083C72.083,427.853,71.667,427.622,71.25,427.392C70.833,427.161,70.417,426.931,70,426.7C69.583,426.469,69.167,426.239,68.75,426.008C68.333,425.778,67.917,425.547,67.5,425.317C67.083,425.086,66.667,424.856,66.25,424.625C65.833,424.394,65.417,424.164,65,423.933C64.583,423.703,64.167,423.472,63.75,423.242C63.333,423.011,62.917,422.781,62.5,422.55C62.083,422.319,61.667,422.089,61.25,421.858C60.833,421.628,60.417,421.397,60,421.167"
+                      data-series="ocbc-360-account::future::2026-12-01__future"
+                      data-series-id="ocbc-360-account::future::2026-12-01__future"
+                      fill="none"
+                      opacity="1"
+                      stroke="#34d058"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    />
+                  </g>
+                  <clippath
+                    id="_r_1_-mari-savings-account::current-line-clip"
+                  >
+                    <rect
+                      class="css-dbuw8t"
+                      height="500"
+                      width="100"
+                      x="0"
+                      y="0"
+                    />
+                  </clippath>
+                  <g
+                    clip-path="url(#_r_1_-mari-savings-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,430.942,84.167,426.884,83.75,422.827C83.333,418.769,82.917,414.711,82.5,410.653C82.083,406.596,81.667,402.538,81.25,398.48C80.833,394.422,80.417,390.364,80,386.307C79.583,382.249,79.167,378.191,78.75,374.133C78.333,370.076,77.917,366.018,77.5,361.96C77.083,357.902,76.667,353.844,76.25,349.787C75.833,345.729,75.417,341.671,75,337.613C74.583,333.556,74.167,329.498,73.75,325.44C73.333,321.382,72.917,313.267,72.5,313.267C72.083,313.267,71.667,313.267,71.25,313.267C70.833,313.267,70.417,313.267,70,313.267C69.583,313.267,69.167,313.267,68.75,313.267C68.333,313.267,67.917,313.267,67.5,313.267C67.083,313.267,66.667,313.267,66.25,313.267C65.833,313.267,65.417,313.267,65,313.267C64.583,313.267,64.167,313.267,63.75,313.267C63.333,313.267,62.917,313.267,62.5,313.267C62.083,313.267,61.667,313.267,61.25,313.267C60.833,313.267,60.417,313.267,60,313.267"
-                      data-series="mari-savings-account"
-                      data-series-id="mari-savings-account"
+                      data-series="mari-savings-account::current"
+                      data-series-id="mari-savings-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#f5a623"
@@ -757,7 +824,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-standard-chartered-bonus-saver-line-clip"
+                    id="_r_1_-standard-chartered-bonus-saver::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -768,14 +835,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-standard-chartered-bonus-saver-line-clip)"
+                    clip-path="url(#_r_1_-standard-chartered-bonus-saver::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,434.769,84.167,434.539,83.75,434.308C83.333,434.078,82.917,433.847,82.5,433.617C82.083,433.386,81.667,433.156,81.25,432.925C80.833,432.694,80.417,432.464,80,432.233C79.583,432.003,79.167,431.772,78.75,431.542C78.333,431.311,77.917,431.081,77.5,430.85C77.083,430.619,76.667,430.389,76.25,430.158C75.833,429.928,75.417,429.697,75,429.467C74.583,429.236,74.167,429.006,73.75,428.775C73.333,428.544,72.917,428.314,72.5,428.083C72.083,427.853,71.667,427.622,71.25,427.392C70.833,427.161,70.417,426.931,70,426.7C69.583,426.469,69.167,426.239,68.75,426.008C68.333,425.778,67.917,425.547,67.5,425.317C67.083,425.086,66.667,424.856,66.25,424.625C65.833,424.394,65.417,424.164,65,423.933C64.583,423.703,64.167,423.472,63.75,423.242C63.333,423.011,62.917,422.781,62.5,422.55C62.083,422.319,61.667,422.089,61.25,421.858C60.833,421.628,60.417,421.397,60,421.167"
-                      data-series="standard-chartered-bonus-saver"
-                      data-series-id="standard-chartered-bonus-saver"
+                      data-series="standard-chartered-bonus-saver::current"
+                      data-series-id="standard-chartered-bonus-saver::current"
                       fill="none"
                       opacity="1"
                       stroke="#ff6b4a"
@@ -784,7 +851,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-trust-bank-signature-line-clip"
+                    id="_r_1_-trust-bank-signature::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -795,14 +862,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-trust-bank-signature-line-clip)"
+                    clip-path="url(#_r_1_-trust-bank-signature::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,434.769,84.167,434.539,83.75,434.308C83.333,434.078,82.917,433.847,82.5,433.617C82.083,433.386,81.667,433.156,81.25,432.925C80.833,432.694,80.417,432.464,80,432.233C79.583,432.003,79.167,431.772,78.75,431.542C78.333,431.311,77.917,431.081,77.5,430.85C77.083,430.619,76.667,430.389,76.25,430.158C75.833,429.928,75.417,429.697,75,429.467C74.583,429.236,74.167,429.236,73.75,428.775C73.333,428.314,72.917,389.811,72.5,386.583C72.083,383.356,71.667,383.356,71.25,381.742C70.833,380.128,70.417,378.514,70,376.9C69.583,375.286,69.167,373.672,68.75,372.058C68.333,370.444,67.917,368.831,67.5,367.217C67.083,365.603,66.667,363.989,66.25,362.375C65.833,360.761,65.417,359.147,65,357.533C64.583,355.919,64.167,354.306,63.75,352.692C63.333,351.078,62.917,349.464,62.5,347.85C62.083,346.236,61.667,344.622,61.25,343.008C60.833,341.394,60.417,339.781,60,338.167"
-                      data-series="trust-bank-signature"
-                      data-series-id="trust-bank-signature"
+                      data-series="trust-bank-signature::current"
+                      data-series-id="trust-bank-signature::current"
                       fill="none"
                       opacity="1"
                       stroke="#a78bfa"
@@ -811,7 +878,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-trust-bank-zen-line-clip"
+                    id="_r_1_-trust-bank-zen::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -822,14 +889,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-trust-bank-zen-line-clip)"
+                    clip-path="url(#_r_1_-trust-bank-zen::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,433.156,84.167,431.311,83.75,429.467C83.333,427.622,82.917,425.778,82.5,423.933C82.083,422.089,81.667,420.244,81.25,418.4C80.833,416.556,80.417,414.711,80,412.867C79.583,411.022,79.167,409.178,78.75,407.333C78.333,405.489,77.917,403.644,77.5,401.8C77.083,399.956,76.667,398.111,76.25,396.267C75.833,394.422,75.417,392.578,75,390.733C74.583,388.889,74.167,387.044,73.75,385.2C73.333,383.356,72.917,381.511,72.5,379.667C72.083,377.822,71.667,375.978,71.25,374.133C70.833,372.289,70.417,370.444,70,368.6C69.583,366.756,69.167,364.911,68.75,363.067C68.333,361.222,67.917,359.378,67.5,357.533C67.083,355.689,66.667,353.844,66.25,352C65.833,350.156,65.417,348.311,65,346.467C64.583,344.622,64.167,342.778,63.75,340.933C63.333,339.089,62.917,337.244,62.5,335.4C62.083,333.556,61.667,331.711,61.25,329.867C60.833,328.022,60.417,326.178,60,324.333"
-                      data-series="trust-bank-zen"
-                      data-series-id="trust-bank-zen"
+                      data-series="trust-bank-zen::current"
+                      data-series-id="trust-bank-zen::current"
                       fill="none"
                       opacity="1"
                       stroke="#f44b42"
@@ -838,7 +905,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-trust-bank-flex-line-clip"
+                    id="_r_1_-trust-bank-flex::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -849,14 +916,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-trust-bank-flex-line-clip)"
+                    clip-path="url(#_r_1_-trust-bank-flex::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,434.769,84.167,434.539,83.75,434.308C83.333,434.078,82.917,433.847,82.5,433.617C82.083,433.386,81.667,433.156,81.25,432.925C80.833,432.694,80.417,432.464,80,432.233C79.583,432.003,79.167,431.772,78.75,431.542C78.333,431.311,77.917,431.081,77.5,430.85C77.083,430.619,76.667,430.389,76.25,430.158C75.833,429.928,75.417,429.697,75,429.467C74.583,429.236,74.167,429.236,73.75,428.775C73.333,428.314,72.917,389.811,72.5,386.583C72.083,383.356,71.667,383.356,71.25,381.742C70.833,380.128,70.417,378.514,70,376.9C69.583,375.286,69.167,373.672,68.75,372.058C68.333,370.444,67.917,368.831,67.5,367.217C67.083,365.603,66.667,363.989,66.25,362.375C65.833,360.761,65.417,359.147,65,357.533C64.583,355.919,64.167,354.306,63.75,352.692C63.333,351.078,62.917,349.464,62.5,347.85C62.083,346.236,61.667,344.622,61.25,343.008C60.833,341.394,60.417,339.781,60,338.167"
-                      data-series="trust-bank-flex"
-                      data-series-id="trust-bank-flex"
+                      data-series="trust-bank-flex::current"
+                      data-series-id="trust-bank-flex::current"
                       fill="none"
                       opacity="1"
                       stroke="#67b8f7"
@@ -865,7 +932,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-dbs-multiplier-account-line-clip"
+                    id="_r_1_-dbs-multiplier-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -876,14 +943,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-dbs-multiplier-account-line-clip)"
+                    clip-path="url(#_r_1_-dbs-multiplier-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,435,84.167,435,83.75,435C83.333,435,82.917,435,82.5,435C82.083,435,81.667,435,81.25,435C80.833,435,80.417,435,80,435C79.583,435,79.167,435,78.75,435C78.333,435,77.917,435,77.5,435C77.083,435,76.667,435,76.25,435C75.833,435,75.417,435,75,435C74.583,435,74.167,435,73.75,435C73.333,435,72.917,435,72.5,435C72.083,435,71.667,435,71.25,435C70.833,435,70.417,435,70,435C69.583,435,69.167,435,68.75,435C68.333,435,67.917,435,67.5,435C67.083,435,66.667,435,66.25,435C65.833,435,65.417,435,65,435C64.583,435,64.167,435,63.75,435C63.333,435,62.917,435,62.5,435C62.083,435,61.667,435,61.25,435C60.833,435,60.417,435,60,435"
-                      data-series="dbs-multiplier-account"
-                      data-series-id="dbs-multiplier-account"
+                      data-series="dbs-multiplier-account::current"
+                      data-series-id="dbs-multiplier-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#56d470"
@@ -892,7 +959,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-gxs-savings-account-line-clip"
+                    id="_r_1_-gxs-savings-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -903,14 +970,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-gxs-savings-account-line-clip)"
+                    clip-path="url(#_r_1_-gxs-savings-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,428.083,84.167,421.167,83.75,414.25C83.333,407.333,82.917,400.417,82.5,393.5C82.083,386.583,81.667,379.667,81.25,372.75C80.833,365.833,80.417,358.917,80,352C79.583,345.083,79.167,338.167,78.75,331.25C78.333,324.333,77.917,317.417,77.5,310.5C77.083,303.583,76.667,296.667,76.25,289.75C75.833,282.833,75.417,275.202,75,269C74.583,262.798,74.167,256.296,73.75,252.538C73.333,248.78,72.917,246.452,72.5,246.452C72.083,246.452,71.667,246.452,71.25,246.452C70.833,246.452,70.417,246.452,70,246.452C69.583,246.452,69.167,246.452,68.75,246.452C68.333,246.452,67.917,246.452,67.5,246.452C67.083,246.452,66.667,246.452,66.25,246.452C65.833,246.452,65.417,246.452,65,246.452C64.583,246.452,64.167,246.452,63.75,246.452C63.333,246.452,62.917,246.452,62.5,246.452C62.083,246.452,61.667,246.452,61.25,246.452C60.833,246.452,60.417,246.452,60,246.452"
-                      data-series="gxs-savings-account"
-                      data-series-id="gxs-savings-account"
+                      data-series="gxs-savings-account::current"
+                      data-series-id="gxs-savings-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#f7c948"
@@ -919,7 +986,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-chocolate-finance-line-clip"
+                    id="_r_1_-chocolate-finance::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -930,14 +997,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-chocolate-finance-line-clip)"
+                    clip-path="url(#_r_1_-chocolate-finance::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,424.856,84.167,414.711,83.75,404.567C83.333,394.422,82.917,383.586,82.5,374.133C82.083,364.681,81.667,356.611,81.25,347.85C80.833,339.089,80.417,330.328,80,321.567C79.583,312.806,79.167,304.044,78.75,295.283C78.333,286.522,77.917,277.761,77.5,269C77.083,260.239,76.667,251.478,76.25,242.717C75.833,233.956,75.417,225.194,75,216.433C74.583,207.672,74.167,198.911,73.75,190.15C73.333,181.389,72.917,172.628,72.5,163.867C72.083,155.106,71.667,146.344,71.25,137.583C70.833,128.822,70.417,120.061,70,111.3C69.583,102.539,69.167,93.778,68.75,85.017C68.333,76.256,67.917,67.494,67.5,58.733C67.083,49.972,66.667,32.45,66.25,32.45C65.833,32.45,65.417,32.45,65,32.45C64.583,32.45,64.167,32.45,63.75,32.45C63.333,32.45,62.917,32.45,62.5,32.45C62.083,32.45,61.667,32.45,61.25,32.45C60.833,32.45,60.417,32.45,60,32.45"
-                      data-series="chocolate-finance"
-                      data-series-id="chocolate-finance"
+                      data-series="chocolate-finance::current"
+                      data-series-id="chocolate-finance::current"
                       fill="none"
                       opacity="1"
                       stroke="#ff9175"
@@ -946,7 +1013,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-boc-supersaver-line-clip"
+                    id="_r_1_-boc-supersaver::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -957,14 +1024,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-boc-supersaver-line-clip)"
+                    clip-path="url(#_r_1_-boc-supersaver::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,432.694,84.167,430.389,83.75,428.083C83.333,425.778,82.917,424.164,82.5,421.167C82.083,418.169,81.667,413.789,81.25,410.1C80.833,406.411,80.417,402.722,80,399.033C79.583,395.344,79.167,391.656,78.75,387.967C78.333,384.278,77.917,381.05,77.5,376.9C77.083,372.75,76.667,367.678,76.25,363.067C75.833,358.456,75.417,353.844,75,349.233C74.583,344.622,74.167,340.011,73.75,335.4C73.333,330.789,72.917,325.025,72.5,321.567C72.083,318.108,71.667,316.956,71.25,314.65C70.833,312.344,70.417,310.039,70,307.733C69.583,305.428,69.167,303.122,68.75,300.817C68.333,298.511,67.917,296.206,67.5,293.9C67.083,291.594,66.667,289.289,66.25,286.983C65.833,284.678,65.417,282.372,65,280.067C64.583,277.761,64.167,275.456,63.75,273.15C63.333,270.844,62.917,268.539,62.5,266.233C62.083,263.928,61.667,261.622,61.25,259.317C60.833,257.011,60.417,254.706,60,252.4"
-                      data-series="boc-supersaver"
-                      data-series-id="boc-supersaver"
+                      data-series="boc-supersaver::current"
+                      data-series-id="boc-supersaver::current"
                       fill="none"
                       opacity="1"
                       stroke="#c4b5fd"
@@ -973,7 +1040,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-boc-smartsaver-line-clip"
+                    id="_r_1_-boc-smartsaver::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -984,14 +1051,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-boc-smartsaver-line-clip)"
+                    clip-path="url(#_r_1_-boc-smartsaver::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,434.539,84.167,434.078,83.75,433.617C83.333,433.156,82.917,432.694,82.5,432.233C82.083,431.772,81.667,431.311,81.25,430.85C80.833,430.389,80.417,429.928,80,429.467C79.583,429.006,79.167,428.544,78.75,428.083C78.333,427.622,77.917,427.161,77.5,426.7C77.083,426.239,76.667,425.778,76.25,425.317C75.833,424.856,75.417,424.394,75,423.933C74.583,423.472,74.167,423.011,73.75,422.55C73.333,422.089,72.917,421.628,72.5,421.167C72.083,420.706,71.667,420.244,71.25,419.783C70.833,419.322,70.417,418.861,70,418.4C69.583,417.939,69.167,417.478,68.75,417.017C68.333,416.556,67.917,416.094,67.5,415.633C67.083,415.172,66.667,414.711,66.25,414.25C65.833,413.789,65.417,413.328,65,412.867C64.583,412.406,64.167,411.944,63.75,411.483C63.333,411.022,62.917,410.561,62.5,410.1C62.083,409.639,61.667,409.178,61.25,408.717C60.833,408.256,60.417,407.794,60,407.333"
-                      data-series="boc-smartsaver"
-                      data-series-id="boc-smartsaver"
+                      data-series="boc-smartsaver::current"
+                      data-series-id="boc-smartsaver::current"
                       fill="none"
                       opacity="1"
                       stroke="#fb7b70"
@@ -1000,7 +1067,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-maybank-saveup-line-clip"
+                    id="_r_1_-maybank-saveup::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -1011,14 +1078,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-maybank-saveup-line-clip)"
+                    clip-path="url(#_r_1_-maybank-saveup::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,433.955,84.167,432.911,83.75,431.801C83.333,430.691,82.917,429.495,82.5,428.343C82.083,427.19,81.667,426.037,81.25,424.884C80.833,423.732,80.417,422.579,80,421.426C79.583,420.273,79.167,419.265,78.75,417.968C78.333,416.671,77.917,415.086,77.5,413.645C77.083,412.204,76.667,410.763,76.25,409.322C75.833,407.881,75.417,406.44,75,404.999C74.583,403.558,74.167,402.117,73.75,400.676C73.333,399.235,72.917,397.794,72.5,396.353C72.083,394.912,71.667,393.471,71.25,392.03C70.833,390.589,70.417,389.148,70,387.707C69.583,386.266,69.167,384.825,68.75,383.384C68.333,381.943,67.917,380.502,67.5,379.061C67.083,377.62,66.667,376.18,66.25,374.739C65.833,373.298,65.417,371.857,65,370.416C64.583,368.975,64.167,367.534,63.75,366.093C63.333,364.652,62.917,363.211,62.5,361.77C62.083,360.329,61.667,358.888,61.25,357.447C60.833,356.006,60.417,354.565,60,353.124"
-                      data-series="maybank-saveup"
-                      data-series-id="maybank-saveup"
+                      data-series="maybank-saveup::current"
+                      data-series-id="maybank-saveup::current"
                       fill="none"
                       opacity="1"
                       stroke="#93cbfa"
@@ -1027,7 +1094,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-maybank-isavvy-line-clip"
+                    id="_r_1_-maybank-isavvy::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -1038,14 +1105,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-maybank-isavvy-line-clip)"
+                    clip-path="url(#_r_1_-maybank-isavvy::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,433.617,84.167,432.233,83.75,430.85C83.333,429.467,82.917,428.083,82.5,426.7C82.083,425.317,81.667,423.933,81.25,422.55C80.833,421.167,80.417,420.706,80,418.4C79.583,416.094,79.167,411.207,78.75,408.717C78.333,406.227,77.917,405.212,77.5,403.46C77.083,401.708,76.667,399.956,76.25,398.203C75.833,396.451,75.417,394.699,75,392.947C74.583,391.194,74.167,389.442,73.75,387.69C73.333,385.938,72.917,384.186,72.5,382.433C72.083,380.681,71.667,378.929,71.25,377.177C70.833,375.424,70.417,373.672,70,371.92C69.583,370.168,69.167,368.416,68.75,366.663C68.333,364.911,67.917,363.159,67.5,361.407C67.083,359.654,66.667,357.902,66.25,356.15C65.833,354.398,65.417,352.646,65,350.893C64.583,349.141,64.167,347.389,63.75,345.637C63.333,343.884,62.917,342.132,62.5,340.38C62.083,338.628,61.667,336.876,61.25,335.123C60.833,333.371,60.417,331.619,60,329.867"
-                      data-series="maybank-isavvy"
-                      data-series-id="maybank-isavvy"
+                      data-series="maybank-isavvy::current"
+                      data-series-id="maybank-isavvy::current"
                       fill="none"
                       opacity="1"
                       stroke="#8ae39b"
@@ -1054,7 +1121,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-maybank-isavvy-plus-line-clip"
+                    id="_r_1_-maybank-isavvy-plus::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -1065,14 +1132,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-maybank-isavvy-plus-line-clip)"
+                    clip-path="url(#_r_1_-maybank-isavvy-plus::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,433.617,84.167,432.233,83.75,430.85C83.333,429.467,82.917,428.083,82.5,426.7C82.083,425.317,81.667,423.933,81.25,422.55C80.833,421.167,80.417,420.706,80,418.4C79.583,416.094,79.167,411.207,78.75,408.717C78.333,406.227,77.917,405.212,77.5,403.46C77.083,401.708,76.667,399.956,76.25,398.203C75.833,396.451,75.417,394.699,75,392.947C74.583,391.194,74.167,389.442,73.75,387.69C73.333,385.938,72.917,384.186,72.5,382.433C72.083,380.681,71.667,378.929,71.25,377.177C70.833,375.424,70.417,373.672,70,371.92C69.583,370.168,69.167,368.416,68.75,366.663C68.333,364.911,67.917,363.159,67.5,361.407C67.083,359.654,66.667,357.902,66.25,356.15C65.833,354.398,65.417,352.646,65,350.893C64.583,349.141,64.167,347.389,63.75,345.637C63.333,343.884,62.917,342.132,62.5,340.38C62.083,338.628,61.667,336.876,61.25,335.123C60.833,333.371,60.417,331.619,60,329.867"
-                      data-series="maybank-isavvy-plus"
-                      data-series-id="maybank-isavvy-plus"
+                      data-series="maybank-isavvy-plus::current"
+                      data-series-id="maybank-isavvy-plus::current"
                       fill="none"
                       opacity="1"
                       stroke="#fad87a"
@@ -1081,7 +1148,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-citi-wealth-first-account-line-clip"
+                    id="_r_1_-citi-wealth-first-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -1092,14 +1159,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-citi-wealth-first-account-line-clip)"
+                    clip-path="url(#_r_1_-citi-wealth-first-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,435,84.167,435,83.75,435C83.333,435,82.917,435,82.5,435C82.083,435,81.667,435,81.25,435C80.833,435,80.417,435,80,435C79.583,435,79.167,435,78.75,435C78.333,435,77.917,435,77.5,435C77.083,435,76.667,435,76.25,435C75.833,435,75.417,435,75,435C74.583,435,74.167,435,73.75,435C73.333,435,72.917,435,72.5,435C72.083,435,71.667,435,71.25,435C70.833,435,70.417,435,70,435C69.583,435,69.167,435,68.75,435C68.333,435,67.917,435,67.5,435C67.083,435,66.667,435,66.25,435C65.833,435,65.417,435,65,435C64.583,435,64.167,435,63.75,435C63.333,435,62.917,435,62.5,435C62.083,435,61.667,435,61.25,435C60.833,435,60.417,435,60,435"
-                      data-series="citi-wealth-first-account"
-                      data-series-id="citi-wealth-first-account"
+                      data-series="citi-wealth-first-account::current"
+                      data-series-id="citi-wealth-first-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#ffb399"
@@ -1108,7 +1175,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-citi-interest-booster-account-line-clip"
+                    id="_r_1_-citi-interest-booster-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -1119,14 +1186,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-citi-interest-booster-account-line-clip)"
+                    clip-path="url(#_r_1_-citi-interest-booster-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,435,84.167,435,83.75,435C83.333,435,82.917,435,82.5,435C82.083,435,81.667,435,81.25,435C80.833,435,80.417,435,80,435C79.583,435,79.167,435,78.75,435C78.333,435,77.917,435,77.5,435C77.083,435,76.667,435,76.25,435C75.833,435,75.417,435,75,435C74.583,435,74.167,435,73.75,435C73.333,435,72.917,435,72.5,435C72.083,435,71.667,435,71.25,435C70.833,435,70.417,435,70,435C69.583,435,69.167,435,68.75,435C68.333,435,67.917,435,67.5,435C67.083,435,66.667,435,66.25,435C65.833,435,65.417,435,65,435C64.583,435,64.167,435,63.75,435C63.333,435,62.917,435,62.5,435C62.083,435,61.667,435,61.25,435C60.833,435,60.417,435,60,435"
-                      data-series="citi-interest-booster-account"
-                      data-series-id="citi-interest-booster-account"
+                      data-series="citi-interest-booster-account::current"
+                      data-series-id="citi-interest-booster-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#e0d4fd"
@@ -1378,7 +1445,12 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
               >
                 <g
                   class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
-                />
+                >
+                  <g
+                    clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                    data-series="ocbc-360-account::future::2026-12-01__future"
+                  />
+                </g>
               </g>
               <clippath
                 id="_r_0_-clip-path"
@@ -1412,6 +1484,10 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
       </span>
       <span>
         **** Ask for referrals to get additional bonuses.
+        <br />
+      </span>
+      <span>
+        ***** Dashed lines with diamond markers show announced future rates that are not effective yet.
       </span>
     </span>
   </div>
@@ -1431,14 +1507,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
         class="MuiBox-root css-0"
       >
         <div
-          class="css-rzfp3q-MuiChartsWrapper-root"
+          class="css-bpey27-MuiChartsWrapper-root"
         >
           <ul
             class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
           >
             <li
               class="MuiChartsLegend-item"
-              data-series="uob-one-account"
+              data-series="uob-one-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1471,7 +1547,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="ocbc-360-account"
+              data-series="ocbc-360-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1498,13 +1574,53 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                 <span
                   class="MuiChartsLabel-root MuiChartsLegend-label"
                 >
-                  OCBC 360
+                  OCBC 360 (Current)
                 </span>
               </button>
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="mari-savings-account"
+              data-series="ocbc-360-account::future::2026-12-01__future"
+            >
+              <button
+                class="MuiChartsLegend-series"
+                type="button"
+              >
+                <div
+                  aria-hidden="true"
+                  class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                >
+                  <svg
+                    preserveAspectRatio="none"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      class="MuiChartsLabelMark-fill"
+                      d="M 1 8 L 15 8"
+                      stroke="#34d058"
+                      stroke-linecap="round"
+                      stroke-width="2"
+                      vector-effect="non-scaling-stroke"
+                    />
+                    <path
+                      d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                      fill="#fff"
+                      stroke="#34d058"
+                      stroke-width="2"
+                      transform="translate(8, 8) "
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="MuiChartsLabel-root MuiChartsLegend-label"
+                >
+                  OCBC 360 (2026/12)
+                </span>
+              </button>
+            </li>
+            <li
+              class="MuiChartsLegend-item"
+              data-series="mari-savings-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1537,7 +1653,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="standard-chartered-bonus-saver"
+              data-series="standard-chartered-bonus-saver::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1570,7 +1686,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="trust-bank-signature"
+              data-series="trust-bank-signature::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1603,7 +1719,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="trust-bank-zen"
+              data-series="trust-bank-zen::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1636,7 +1752,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="trust-bank-flex"
+              data-series="trust-bank-flex::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1669,7 +1785,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="dbs-multiplier-account"
+              data-series="dbs-multiplier-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1702,7 +1818,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="gxs-savings-account"
+              data-series="gxs-savings-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1735,7 +1851,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="chocolate-finance"
+              data-series="chocolate-finance::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1768,7 +1884,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="boc-supersaver"
+              data-series="boc-supersaver::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1801,7 +1917,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="boc-smartsaver"
+              data-series="boc-smartsaver::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1834,7 +1950,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="maybank-saveup"
+              data-series="maybank-saveup::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1867,7 +1983,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="maybank-isavvy"
+              data-series="maybank-isavvy::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1900,7 +2016,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="maybank-isavvy-plus"
+              data-series="maybank-isavvy-plus::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1933,7 +2049,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="citi-wealth-first-account"
+              data-series="citi-wealth-first-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -1966,7 +2082,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="citi-interest-booster-account"
+              data-series="citi-interest-booster-account::current"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -2008,20 +2124,20 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
               tabindex="0"
             >
               <div
-                id="voiceover-_r_4_-1"
+                id="voiceover-_r_7_-1"
                 style="display: none;"
               />
               <div
-                id="voiceover-_r_4_-2"
+                id="voiceover-_r_7_-2"
                 style="display: none;"
               />
               <div
-                aria-labelledby="voiceover-_r_4_-1"
+                aria-labelledby="voiceover-_r_7_-1"
                 role="img"
                 style="width: 100%; height: 100%; outline: none;"
               />
               <div
-                aria-labelledby="voiceover-_r_4_-2"
+                aria-labelledby="voiceover-_r_7_-2"
                 role="img"
                 style="width: 100%; height: 100%; outline: none;"
               />
@@ -2085,7 +2201,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                 />
               </g>
               <g
-                clip-path="url(#_r_3_-clip-path)"
+                clip-path="url(#_r_6_-clip-path)"
               >
                 <g
                   class="MuiLineChart-areaPlot css-94vonx-MuiAreaPlot-root"
@@ -2094,7 +2210,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                   class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                 >
                   <clippath
-                    id="_r_4_-uob-one-account-line-clip"
+                    id="_r_7_-uob-one-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2105,14 +2221,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-uob-one-account-line-clip)"
+                    clip-path="url(#_r_7_-uob-one-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,430.389,84.167,425.778,83.75,421.167C83.333,416.556,82.917,411.944,82.5,407.333C82.083,402.722,81.667,398.111,81.25,393.5C80.833,388.889,80.417,384.278,80,379.667C79.583,375.056,79.167,370.444,78.75,365.833C78.333,361.222,77.917,356.611,77.5,352C77.083,347.389,76.667,344.507,76.25,338.167C75.833,331.826,75.417,323.757,75,313.958C74.583,304.16,74.167,290.903,73.75,279.375C73.333,267.847,72.917,256.319,72.5,244.792C72.083,233.264,71.667,221.736,71.25,210.208C70.833,198.681,70.417,188.19,70,175.625C69.583,163.06,69.167,149.457,68.75,134.817C68.333,120.176,67.917,103.461,67.5,87.783C67.083,72.106,66.667,41.211,66.25,40.75C65.833,40.289,65.417,40.289,65,40.058C64.583,39.828,64.167,39.597,63.75,39.367C63.333,39.136,62.917,38.906,62.5,38.675C62.083,38.444,61.667,38.214,61.25,37.983C60.833,37.753,60.417,37.522,60,37.292"
-                      data-series="uob-one-account"
-                      data-series-id="uob-one-account"
+                      data-series="uob-one-account::current"
+                      data-series-id="uob-one-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#5b5bd6"
@@ -2121,7 +2237,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-ocbc-360-account-line-clip"
+                    id="_r_7_-ocbc-360-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2132,14 +2248,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-ocbc-360-account-line-clip)"
+                    clip-path="url(#_r_7_-ocbc-360-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,426.7,84.167,418.4,83.75,410.1C83.333,401.8,82.917,393.5,82.5,385.2C82.083,376.9,81.667,368.6,81.25,360.3C80.833,352,80.417,343.7,80,335.4C79.583,327.1,79.167,318.8,78.75,310.5C78.333,302.2,77.917,293.9,77.5,285.6C77.083,277.3,76.667,270.844,76.25,260.7C75.833,250.556,75.417,238.567,75,224.733C74.583,210.9,74.167,193.378,73.75,177.7C73.333,162.022,72.917,131.128,72.5,130.667C72.083,130.206,71.667,130.206,71.25,129.975C70.833,129.744,70.417,129.514,70,129.283C69.583,129.053,69.167,128.822,68.75,128.592C68.333,128.361,67.917,128.131,67.5,127.9C67.083,127.669,66.667,127.439,66.25,127.208C65.833,126.978,65.417,126.747,65,126.517C64.583,126.286,64.167,126.056,63.75,125.825C63.333,125.594,62.917,125.364,62.5,125.133C62.083,124.903,61.667,124.672,61.25,124.442C60.833,124.211,60.417,123.981,60,123.75"
-                      data-series="ocbc-360-account"
-                      data-series-id="ocbc-360-account"
+                      data-series="ocbc-360-account::current"
+                      data-series-id="ocbc-360-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#34d058"
@@ -2148,7 +2264,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-mari-savings-account-line-clip"
+                    id="_r_7_-ocbc-360-account::future::2026-12-01__future-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2159,14 +2275,41 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-mari-savings-account-line-clip)"
+                    clip-path="url(#_r_7_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                  >
+                    <path
+                      class="MuiLineChart-line"
+                      cursor="unset"
+                      d="M85,435C84.583,423.703,84.167,412.406,83.75,401.108C83.333,389.811,82.917,378.514,82.5,367.217C82.083,355.919,81.667,344.622,81.25,333.325C80.833,322.028,80.417,310.731,80,299.433C79.583,288.136,79.167,276.839,78.75,265.542C78.333,254.244,77.917,242.947,77.5,231.65C77.083,220.353,76.667,210.439,76.25,197.758C75.833,185.078,75.417,171.014,75,155.567C74.583,140.119,74.167,121.906,73.75,105.075C73.333,88.244,72.917,55.044,72.5,54.583C72.083,54.122,71.667,54.122,71.25,53.892C70.833,53.661,70.417,53.431,70,53.2C69.583,52.969,69.167,52.739,68.75,52.508C68.333,52.278,67.917,52.047,67.5,51.817C67.083,51.586,66.667,51.356,66.25,51.125C65.833,50.894,65.417,50.664,65,50.433C64.583,50.203,64.167,49.972,63.75,49.742C63.333,49.511,62.917,49.281,62.5,49.05C62.083,48.819,61.667,48.589,61.25,48.358C60.833,48.128,60.417,47.897,60,47.667"
+                      data-series="ocbc-360-account::future::2026-12-01__future"
+                      data-series-id="ocbc-360-account::future::2026-12-01__future"
+                      fill="none"
+                      opacity="1"
+                      stroke="#34d058"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    />
+                  </g>
+                  <clippath
+                    id="_r_7_-mari-savings-account::current-line-clip"
+                  >
+                    <rect
+                      class="css-dbuw8t"
+                      height="500"
+                      width="100"
+                      x="0"
+                      y="0"
+                    />
+                  </clippath>
+                  <g
+                    clip-path="url(#_r_7_-mari-savings-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,430.02,84.167,425.04,83.75,420.06C83.333,415.08,82.917,410.1,82.5,405.12C82.083,400.14,81.667,395.16,81.25,390.18C80.833,385.2,80.417,380.22,80,375.24C79.583,370.26,79.167,365.28,78.75,360.3C78.333,355.32,77.917,350.34,77.5,345.36C77.083,340.38,76.667,335.4,76.25,330.42C75.833,325.44,75.417,320.46,75,315.48C74.583,310.5,74.167,305.52,73.75,300.54C73.333,295.56,72.917,285.6,72.5,285.6C72.083,285.6,71.667,285.6,71.25,285.6C70.833,285.6,70.417,285.6,70,285.6C69.583,285.6,69.167,285.6,68.75,285.6C68.333,285.6,67.917,285.6,67.5,285.6C67.083,285.6,66.667,285.6,66.25,285.6C65.833,285.6,65.417,285.6,65,285.6C64.583,285.6,64.167,285.6,63.75,285.6C63.333,285.6,62.917,285.6,62.5,285.6C62.083,285.6,61.667,285.6,61.25,285.6C60.833,285.6,60.417,285.6,60,285.6"
-                      data-series="mari-savings-account"
-                      data-series-id="mari-savings-account"
+                      data-series="mari-savings-account::current"
+                      data-series-id="mari-savings-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#f5a623"
@@ -2175,7 +2318,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-standard-chartered-bonus-saver-line-clip"
+                    id="_r_7_-standard-chartered-bonus-saver::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2186,14 +2329,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-standard-chartered-bonus-saver-line-clip)"
+                    clip-path="url(#_r_7_-standard-chartered-bonus-saver::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,426.469,84.167,417.939,83.75,409.408C83.333,400.878,82.917,392.347,82.5,383.817C82.083,375.286,81.667,366.756,81.25,358.225C80.833,349.694,80.417,341.164,80,332.633C79.583,324.103,79.167,315.572,78.75,307.042C78.333,298.511,77.917,289.981,77.5,281.45C77.083,272.919,76.667,264.389,76.25,255.858C75.833,247.328,75.417,238.797,75,230.267C74.583,221.736,74.167,213.206,73.75,204.675C73.333,196.144,72.917,179.544,72.5,179.083C72.083,178.622,71.667,178.622,71.25,178.392C70.833,178.161,70.417,177.931,70,177.7C69.583,177.469,69.167,177.239,68.75,177.008C68.333,176.778,67.917,176.547,67.5,176.317C67.083,176.086,66.667,175.856,66.25,175.625C65.833,175.394,65.417,175.164,65,174.933C64.583,174.703,64.167,174.472,63.75,174.242C63.333,174.011,62.917,173.781,62.5,173.55C62.083,173.319,61.667,173.089,61.25,172.858C60.833,172.628,60.417,172.397,60,172.167"
-                      data-series="standard-chartered-bonus-saver"
-                      data-series-id="standard-chartered-bonus-saver"
+                      data-series="standard-chartered-bonus-saver::current"
+                      data-series-id="standard-chartered-bonus-saver::current"
                       fill="none"
                       opacity="1"
                       stroke="#ff6b4a"
@@ -2202,7 +2345,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-trust-bank-signature-line-clip"
+                    id="_r_7_-trust-bank-signature::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2213,14 +2356,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-trust-bank-signature-line-clip)"
+                    clip-path="url(#_r_7_-trust-bank-signature::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,432.233,84.167,429.467,83.75,426.7C83.333,423.933,82.917,421.167,82.5,418.4C82.083,415.633,81.667,412.867,81.25,410.1C80.833,407.333,80.417,404.567,80,401.8C79.583,399.033,79.167,396.267,78.75,393.5C78.333,390.733,77.917,387.967,77.5,385.2C77.083,382.433,76.667,379.667,76.25,376.9C75.833,374.133,75.417,371.367,75,368.6C74.583,365.833,74.167,365.833,73.75,360.3C73.333,354.767,72.917,318.8,72.5,310.5C72.083,302.2,71.667,302.2,71.25,298.05C70.833,293.9,70.417,289.75,70,285.6C69.583,281.45,69.167,277.3,68.75,273.15C68.333,269,67.917,264.85,67.5,260.7C67.083,256.55,66.667,252.4,66.25,248.25C65.833,244.1,65.417,239.95,65,235.8C64.583,231.65,64.167,227.5,63.75,223.35C63.333,219.2,62.917,215.05,62.5,210.9C62.083,206.75,61.667,202.6,61.25,198.45C60.833,194.3,60.417,190.15,60,186"
-                      data-series="trust-bank-signature"
-                      data-series-id="trust-bank-signature"
+                      data-series="trust-bank-signature::current"
+                      data-series-id="trust-bank-signature::current"
                       fill="none"
                       opacity="1"
                       stroke="#a78bfa"
@@ -2229,7 +2372,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-trust-bank-zen-line-clip"
+                    id="_r_7_-trust-bank-zen::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2240,14 +2383,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-trust-bank-zen-line-clip)"
+                    clip-path="url(#_r_7_-trust-bank-zen::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,433.156,84.167,431.311,83.75,429.467C83.333,427.622,82.917,425.778,82.5,423.933C82.083,422.089,81.667,420.244,81.25,418.4C80.833,416.556,80.417,414.711,80,412.867C79.583,411.022,79.167,409.178,78.75,407.333C78.333,405.489,77.917,403.644,77.5,401.8C77.083,399.956,76.667,398.111,76.25,396.267C75.833,394.422,75.417,392.578,75,390.733C74.583,388.889,74.167,387.044,73.75,385.2C73.333,383.356,72.917,381.511,72.5,379.667C72.083,377.822,71.667,375.978,71.25,374.133C70.833,372.289,70.417,370.444,70,368.6C69.583,366.756,69.167,364.911,68.75,363.067C68.333,361.222,67.917,359.378,67.5,357.533C67.083,355.689,66.667,353.844,66.25,352C65.833,350.156,65.417,348.311,65,346.467C64.583,344.622,64.167,342.778,63.75,340.933C63.333,339.089,62.917,337.244,62.5,335.4C62.083,333.556,61.667,331.711,61.25,329.867C60.833,328.022,60.417,326.178,60,324.333"
-                      data-series="trust-bank-zen"
-                      data-series-id="trust-bank-zen"
+                      data-series="trust-bank-zen::current"
+                      data-series-id="trust-bank-zen::current"
                       fill="none"
                       opacity="1"
                       stroke="#f44b42"
@@ -2256,7 +2399,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-trust-bank-flex-line-clip"
+                    id="_r_7_-trust-bank-flex::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2267,14 +2410,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-trust-bank-flex-line-clip)"
+                    clip-path="url(#_r_7_-trust-bank-flex::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,432.233,84.167,429.467,83.75,426.7C83.333,423.933,82.917,421.167,82.5,418.4C82.083,415.633,81.667,412.867,81.25,410.1C80.833,407.333,80.417,404.567,80,401.8C79.583,399.033,79.167,396.267,78.75,393.5C78.333,390.733,77.917,387.967,77.5,385.2C77.083,382.433,76.667,379.667,76.25,376.9C75.833,374.133,75.417,371.367,75,368.6C74.583,365.833,74.167,365.833,73.75,360.3C73.333,354.767,72.917,318.8,72.5,310.5C72.083,302.2,71.667,302.2,71.25,298.05C70.833,293.9,70.417,289.75,70,285.6C69.583,281.45,69.167,277.3,68.75,273.15C68.333,269,67.917,264.85,67.5,260.7C67.083,256.55,66.667,252.4,66.25,248.25C65.833,244.1,65.417,239.95,65,235.8C64.583,231.65,64.167,227.5,63.75,223.35C63.333,219.2,62.917,215.05,62.5,210.9C62.083,206.75,61.667,202.6,61.25,198.45C60.833,194.3,60.417,190.15,60,186"
-                      data-series="trust-bank-flex"
-                      data-series-id="trust-bank-flex"
+                      data-series="trust-bank-flex::current"
+                      data-series-id="trust-bank-flex::current"
                       fill="none"
                       opacity="1"
                       stroke="#67b8f7"
@@ -2283,7 +2426,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-dbs-multiplier-account-line-clip"
+                    id="_r_7_-dbs-multiplier-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2294,14 +2437,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-dbs-multiplier-account-line-clip)"
+                    clip-path="url(#_r_7_-dbs-multiplier-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,435,84.167,435,83.75,435C83.333,435,82.917,435,82.5,435C82.083,435,81.667,435,81.25,435C80.833,435,80.417,435,80,435C79.583,435,79.167,435,78.75,435C78.333,435,77.917,435,77.5,435C77.083,435,76.667,435,76.25,435C75.833,435,75.417,435,75,435C74.583,435,74.167,435,73.75,435C73.333,435,72.917,435,72.5,435C72.083,435,71.667,435,71.25,435C70.833,435,70.417,435,70,435C69.583,435,69.167,435,68.75,435C68.333,435,67.917,435,67.5,435C67.083,435,66.667,435,66.25,435C65.833,435,65.417,435,65,435C64.583,435,64.167,435,63.75,435C63.333,435,62.917,435,62.5,435C62.083,435,61.667,435,61.25,435C60.833,435,60.417,435,60,435"
-                      data-series="dbs-multiplier-account"
-                      data-series-id="dbs-multiplier-account"
+                      data-series="dbs-multiplier-account::current"
+                      data-series-id="dbs-multiplier-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#56d470"
@@ -2310,7 +2453,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-gxs-savings-account-line-clip"
+                    id="_r_7_-gxs-savings-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2321,14 +2464,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-gxs-savings-account-line-clip)"
+                    clip-path="url(#_r_7_-gxs-savings-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,428.083,84.167,421.167,83.75,414.25C83.333,407.333,82.917,400.417,82.5,393.5C82.083,386.583,81.667,379.667,81.25,372.75C80.833,365.833,80.417,358.917,80,352C79.583,345.083,79.167,338.167,78.75,331.25C78.333,324.333,77.917,317.417,77.5,310.5C77.083,303.583,76.667,296.667,76.25,289.75C75.833,282.833,75.417,275.202,75,269C74.583,262.798,74.167,256.296,73.75,252.538C73.333,248.78,72.917,246.452,72.5,246.452C72.083,246.452,71.667,246.452,71.25,246.452C70.833,246.452,70.417,246.452,70,246.452C69.583,246.452,69.167,246.452,68.75,246.452C68.333,246.452,67.917,246.452,67.5,246.452C67.083,246.452,66.667,246.452,66.25,246.452C65.833,246.452,65.417,246.452,65,246.452C64.583,246.452,64.167,246.452,63.75,246.452C63.333,246.452,62.917,246.452,62.5,246.452C62.083,246.452,61.667,246.452,61.25,246.452C60.833,246.452,60.417,246.452,60,246.452"
-                      data-series="gxs-savings-account"
-                      data-series-id="gxs-savings-account"
+                      data-series="gxs-savings-account::current"
+                      data-series-id="gxs-savings-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#f7c948"
@@ -2337,7 +2480,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-chocolate-finance-line-clip"
+                    id="_r_7_-chocolate-finance::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2348,14 +2491,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-chocolate-finance-line-clip)"
+                    clip-path="url(#_r_7_-chocolate-finance::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,424.856,84.167,414.711,83.75,404.567C83.333,394.422,82.917,383.586,82.5,374.133C82.083,364.681,81.667,356.611,81.25,347.85C80.833,339.089,80.417,330.328,80,321.567C79.583,312.806,79.167,304.044,78.75,295.283C78.333,286.522,77.917,277.761,77.5,269C77.083,260.239,76.667,251.478,76.25,242.717C75.833,233.956,75.417,225.194,75,216.433C74.583,207.672,74.167,198.911,73.75,190.15C73.333,181.389,72.917,172.628,72.5,163.867C72.083,155.106,71.667,146.344,71.25,137.583C70.833,128.822,70.417,120.061,70,111.3C69.583,102.539,69.167,93.778,68.75,85.017C68.333,76.256,67.917,67.494,67.5,58.733C67.083,49.972,66.667,32.45,66.25,32.45C65.833,32.45,65.417,32.45,65,32.45C64.583,32.45,64.167,32.45,63.75,32.45C63.333,32.45,62.917,32.45,62.5,32.45C62.083,32.45,61.667,32.45,61.25,32.45C60.833,32.45,60.417,32.45,60,32.45"
-                      data-series="chocolate-finance"
-                      data-series-id="chocolate-finance"
+                      data-series="chocolate-finance::current"
+                      data-series-id="chocolate-finance::current"
                       fill="none"
                       opacity="1"
                       stroke="#ff9175"
@@ -2364,7 +2507,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-boc-supersaver-line-clip"
+                    id="_r_7_-boc-supersaver::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2375,14 +2518,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-boc-supersaver-line-clip)"
+                    clip-path="url(#_r_7_-boc-supersaver::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,432.694,84.167,430.389,83.75,428.083C83.333,425.778,82.917,424.164,82.5,421.167C82.083,418.169,81.667,413.789,81.25,410.1C80.833,406.411,80.417,402.722,80,399.033C79.583,395.344,79.167,391.656,78.75,387.967C78.333,384.278,77.917,381.05,77.5,376.9C77.083,372.75,76.667,367.678,76.25,363.067C75.833,358.456,75.417,353.844,75,349.233C74.583,344.622,74.167,340.011,73.75,335.4C73.333,330.789,72.917,325.025,72.5,321.567C72.083,318.108,71.667,316.956,71.25,314.65C70.833,312.344,70.417,310.039,70,307.733C69.583,305.428,69.167,303.122,68.75,300.817C68.333,298.511,67.917,296.206,67.5,293.9C67.083,291.594,66.667,289.289,66.25,286.983C65.833,284.678,65.417,282.372,65,280.067C64.583,277.761,64.167,275.456,63.75,273.15C63.333,270.844,62.917,268.539,62.5,266.233C62.083,263.928,61.667,261.622,61.25,259.317C60.833,257.011,60.417,254.706,60,252.4"
-                      data-series="boc-supersaver"
-                      data-series-id="boc-supersaver"
+                      data-series="boc-supersaver::current"
+                      data-series-id="boc-supersaver::current"
                       fill="none"
                       opacity="1"
                       stroke="#c4b5fd"
@@ -2391,7 +2534,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-boc-smartsaver-line-clip"
+                    id="_r_7_-boc-smartsaver::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2402,14 +2545,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-boc-smartsaver-line-clip)"
+                    clip-path="url(#_r_7_-boc-smartsaver::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,429.467,84.167,423.933,83.75,418.4C83.333,412.867,82.917,407.333,82.5,401.8C82.083,396.267,81.667,390.733,81.25,385.2C80.833,379.667,80.417,374.133,80,368.6C79.583,363.067,79.167,357.533,78.75,352C78.333,346.467,77.917,340.933,77.5,335.4C77.083,329.867,76.667,324.333,76.25,318.8C75.833,313.267,75.417,307.733,75,302.2C74.583,296.667,74.167,291.133,73.75,285.6C73.333,280.067,72.917,269.922,72.5,269C72.083,268.078,71.667,268.078,71.25,267.617C70.833,267.156,70.417,266.694,70,266.233C69.583,265.772,69.167,265.311,68.75,264.85C68.333,264.389,67.917,263.928,67.5,263.467C67.083,263.006,66.667,262.544,66.25,262.083C65.833,261.622,65.417,261.161,65,260.7C64.583,260.239,64.167,259.778,63.75,259.317C63.333,258.856,62.917,258.394,62.5,257.933C62.083,257.472,61.667,257.011,61.25,256.55C60.833,256.089,60.417,255.628,60,255.167"
-                      data-series="boc-smartsaver"
-                      data-series-id="boc-smartsaver"
+                      data-series="boc-smartsaver::current"
+                      data-series-id="boc-smartsaver::current"
                       fill="none"
                       opacity="1"
                       stroke="#fb7b70"
@@ -2418,7 +2561,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-maybank-saveup-line-clip"
+                    id="_r_7_-maybank-saveup::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2429,14 +2572,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-maybank-saveup-line-clip)"
+                    clip-path="url(#_r_7_-maybank-saveup::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,433.955,84.167,432.911,83.75,431.801C83.333,430.691,82.917,429.495,82.5,428.343C82.083,427.19,81.667,426.037,81.25,424.884C80.833,423.732,80.417,422.579,80,421.426C79.583,420.273,79.167,419.265,78.75,417.968C78.333,416.671,77.917,415.086,77.5,413.645C77.083,412.204,76.667,410.763,76.25,409.322C75.833,407.881,75.417,406.44,75,404.999C74.583,403.558,74.167,402.117,73.75,400.676C73.333,399.235,72.917,397.794,72.5,396.353C72.083,394.912,71.667,393.471,71.25,392.03C70.833,390.589,70.417,389.148,70,387.707C69.583,386.266,69.167,384.825,68.75,383.384C68.333,381.943,67.917,380.502,67.5,379.061C67.083,377.62,66.667,376.18,66.25,374.739C65.833,373.298,65.417,371.857,65,370.416C64.583,368.975,64.167,367.534,63.75,366.093C63.333,364.652,62.917,363.211,62.5,361.77C62.083,360.329,61.667,358.888,61.25,357.447C60.833,356.006,60.417,354.565,60,353.124"
-                      data-series="maybank-saveup"
-                      data-series-id="maybank-saveup"
+                      data-series="maybank-saveup::current"
+                      data-series-id="maybank-saveup::current"
                       fill="none"
                       opacity="1"
                       stroke="#93cbfa"
@@ -2445,7 +2588,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-maybank-isavvy-line-clip"
+                    id="_r_7_-maybank-isavvy::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2456,14 +2599,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-maybank-isavvy-line-clip)"
+                    clip-path="url(#_r_7_-maybank-isavvy::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,433.617,84.167,432.233,83.75,430.85C83.333,429.467,82.917,428.083,82.5,426.7C82.083,425.317,81.667,423.933,81.25,422.55C80.833,421.167,80.417,420.706,80,418.4C79.583,416.094,79.167,411.207,78.75,408.717C78.333,406.227,77.917,405.212,77.5,403.46C77.083,401.708,76.667,399.956,76.25,398.203C75.833,396.451,75.417,394.699,75,392.947C74.583,391.194,74.167,389.442,73.75,387.69C73.333,385.938,72.917,384.186,72.5,382.433C72.083,380.681,71.667,378.929,71.25,377.177C70.833,375.424,70.417,373.672,70,371.92C69.583,370.168,69.167,368.416,68.75,366.663C68.333,364.911,67.917,363.159,67.5,361.407C67.083,359.654,66.667,357.902,66.25,356.15C65.833,354.398,65.417,352.646,65,350.893C64.583,349.141,64.167,347.389,63.75,345.637C63.333,343.884,62.917,342.132,62.5,340.38C62.083,338.628,61.667,336.876,61.25,335.123C60.833,333.371,60.417,331.619,60,329.867"
-                      data-series="maybank-isavvy"
-                      data-series-id="maybank-isavvy"
+                      data-series="maybank-isavvy::current"
+                      data-series-id="maybank-isavvy::current"
                       fill="none"
                       opacity="1"
                       stroke="#8ae39b"
@@ -2472,7 +2615,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-maybank-isavvy-plus-line-clip"
+                    id="_r_7_-maybank-isavvy-plus::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2483,14 +2626,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-maybank-isavvy-plus-line-clip)"
+                    clip-path="url(#_r_7_-maybank-isavvy-plus::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,433.617,84.167,432.233,83.75,430.85C83.333,429.467,82.917,428.083,82.5,426.7C82.083,425.317,81.667,423.933,81.25,422.55C80.833,421.167,80.417,420.706,80,418.4C79.583,416.094,79.167,411.207,78.75,408.717C78.333,406.227,77.917,405.212,77.5,403.46C77.083,401.708,76.667,399.956,76.25,398.203C75.833,396.451,75.417,394.699,75,392.947C74.583,391.194,74.167,389.442,73.75,387.69C73.333,385.938,72.917,384.186,72.5,382.433C72.083,380.681,71.667,378.929,71.25,377.177C70.833,375.424,70.417,373.672,70,371.92C69.583,370.168,69.167,368.416,68.75,366.663C68.333,364.911,67.917,363.159,67.5,361.407C67.083,359.654,66.667,357.902,66.25,356.15C65.833,354.398,65.417,352.646,65,350.893C64.583,349.141,64.167,347.389,63.75,345.637C63.333,343.884,62.917,342.132,62.5,340.38C62.083,338.628,61.667,336.876,61.25,335.123C60.833,333.371,60.417,331.619,60,329.867"
-                      data-series="maybank-isavvy-plus"
-                      data-series-id="maybank-isavvy-plus"
+                      data-series="maybank-isavvy-plus::current"
+                      data-series-id="maybank-isavvy-plus::current"
                       fill="none"
                       opacity="1"
                       stroke="#fad87a"
@@ -2499,7 +2642,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-citi-wealth-first-account-line-clip"
+                    id="_r_7_-citi-wealth-first-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2510,14 +2653,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-citi-wealth-first-account-line-clip)"
+                    clip-path="url(#_r_7_-citi-wealth-first-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,435,84.167,435,83.75,435C83.333,435,82.917,435,82.5,435C82.083,435,81.667,435,81.25,435C80.833,435,80.417,435,80,435C79.583,435,79.167,435,78.75,435C78.333,435,77.917,435,77.5,435C77.083,435,76.667,435,76.25,435C75.833,435,75.417,435,75,435C74.583,435,74.167,435,73.75,435C73.333,435,72.917,435,72.5,435C72.083,435,71.667,435,71.25,435C70.833,435,70.417,435,70,435C69.583,435,69.167,435,68.75,435C68.333,435,67.917,435,67.5,435C67.083,435,66.667,435,66.25,435C65.833,435,65.417,435,65,435C64.583,435,64.167,435,63.75,435C63.333,435,62.917,435,62.5,435C62.083,435,61.667,435,61.25,435C60.833,435,60.417,435,60,435"
-                      data-series="citi-wealth-first-account"
-                      data-series-id="citi-wealth-first-account"
+                      data-series="citi-wealth-first-account::current"
+                      data-series-id="citi-wealth-first-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#ffb399"
@@ -2526,7 +2669,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_4_-citi-interest-booster-account-line-clip"
+                    id="_r_7_-citi-interest-booster-account::current-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2537,14 +2680,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_4_-citi-interest-booster-account-line-clip)"
+                    clip-path="url(#_r_7_-citi-interest-booster-account::current-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,435,84.167,435,83.75,435C83.333,435,82.917,435,82.5,435C82.083,435,81.667,435,81.25,435C80.833,435,80.417,435,80,435C79.583,435,79.167,435,78.75,435C78.333,435,77.917,435,77.5,435C77.083,435,76.667,435,76.25,435C75.833,435,75.417,435,75,435C74.583,435,74.167,435,73.75,435C73.333,435,72.917,435,72.5,435C72.083,435,71.667,435,71.25,435C70.833,435,70.417,435,70,435C69.583,435,69.167,435,68.75,435C68.333,435,67.917,435,67.5,435C67.083,435,66.667,435,66.25,435C65.833,435,65.417,435,65,435C64.583,435,64.167,435,63.75,435C63.333,435,62.917,435,62.5,435C62.083,435,61.667,435,61.25,435C60.833,435,60.417,435,60,435"
-                      data-series="citi-interest-booster-account"
-                      data-series-id="citi-interest-booster-account"
+                      data-series="citi-interest-booster-account::current"
+                      data-series-id="citi-interest-booster-account::current"
                       fill="none"
                       opacity="1"
                       stroke="#e0d4fd"
@@ -2796,10 +2939,15 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
               >
                 <g
                   class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
-                />
+                >
+                  <g
+                    clip-path="url(#_r_7_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                    data-series="ocbc-360-account::future::2026-12-01__future"
+                  />
+                </g>
               </g>
               <clippath
-                id="_r_3_-clip-path"
+                id="_r_6_-clip-path"
               >
                 <rect
                   height="415"
@@ -2830,6 +2978,10 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
       </span>
       <span>
         **** Ask for referrals to get additional bonuses.
+        <br />
+      </span>
+      <span>
+        ***** Dashed lines with diamond markers show announced future rates that are not effective yet.
       </span>
     </span>
   </div>

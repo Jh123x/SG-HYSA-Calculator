@@ -1,5 +1,3 @@
-import { beforeEach } from 'vitest';
-
 // Explicitly define standard mock functions if the environment misses them
 const localStorageMock = (() => {
   let store: Record<string, string> = {};

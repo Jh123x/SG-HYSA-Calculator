@@ -5,7 +5,9 @@ import {
   ocbc_interest_05_2026,
   ocbc_interest_08_2026,
   ocbc_interest_12_2026,
+  ocbcHistory,
 } from "./ocbc360";
+import { deriveRateNodes } from "./history";
 
 interface testCase {
   caseName: string;
@@ -411,4 +413,55 @@ describe("OCBC 360 — December 2026 rates", () => {
       expect(result.toYearlyPercent()).toBeCloseTo(tc.eir, 2);
     });
   }
+});
+
+describe("OCBC 360 — future-node transition", () => {
+  const fullProfile = NewProfile({
+    Savings: 100_000,
+    Salary: 5_000,
+    MonthlyAccIncrease: 1_000,
+    Spending: 1_000,
+    Insurance: 100,
+    Investment: 100,
+  });
+
+  it("shows current + future nodes before 1 Dec 2026", () => {
+    const nodes = deriveRateNodes(
+      "ocbc-360-account",
+      "OCBC 360",
+      ocbcHistory,
+      "2026-11-30",
+    );
+
+    expect(nodes.map((node) => node.label)).toEqual([
+      "OCBC 360 (Current)",
+      "OCBC 360 (2026/12)",
+    ]);
+    expect(nodes.map((node) => node.isFuture)).toEqual([false, true]);
+    expect(nodes[0].interestFn(fullProfile).toYearlyPercent()).toBeCloseTo(
+      4.7,
+      2,
+    );
+    expect(nodes[1].interestFn(fullProfile).toYearlyPercent()).toBeCloseTo(
+      5.25,
+      2,
+    );
+  });
+
+  it("collapses to one current node on 1 Dec 2026", () => {
+    const nodes = deriveRateNodes(
+      "ocbc-360-account",
+      "OCBC 360",
+      ocbcHistory,
+      "2026-12-01",
+    );
+
+    expect(nodes).toHaveLength(1);
+    expect(nodes[0].label).toBe("OCBC 360");
+    expect(nodes[0].isFuture).toBe(false);
+    expect(nodes[0].interestFn(fullProfile).toYearlyPercent()).toBeCloseTo(
+      5.25,
+      2,
+    );
+  });
 });

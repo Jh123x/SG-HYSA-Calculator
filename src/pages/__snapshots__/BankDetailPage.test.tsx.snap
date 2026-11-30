@@ -62,7 +62,7 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-11nzu0x-MuiTypography-root"
             >
-              * Interest rate changes over time. EIR is calculated based on your current savings amount ($50,000).
+              * Rate changes are evenly spaced by change date; horizontal spacing is not time-proportional. EIR is calculated based on your current savings amount ($50,000).
               <br />
               ** The “updated at” date reflects when this calculator was updated, which may differ from the date the bank published the change.
             </span>
@@ -547,7 +547,7 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
           <span
             class="MuiTypography-root MuiTypography-caption css-11nzu0x-MuiTypography-root"
           >
-            * Interest rate changes over time. EIR is calculated based on your current savings amount ($50,000).
+            * Rate changes are evenly spaced by change date; horizontal spacing is not time-proportional. EIR is calculated based on your current savings amount ($50,000).
             <br />
             ** The “updated at” date reflects when this calculator was updated, which may differ from the date the bank published the change.
           </span>

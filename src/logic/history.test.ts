@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { resolveHistoryForChart, deriveCurrentFromHistory } from "./history";
+import {
+  resolveHistoryForChart,
+  deriveCurrentFromHistory,
+  deriveRateNodes,
+} from "./history";
 import { ResultInterest } from "../types/interest_result";
 import type {Profile} from "../types/profile";
 import type { RateSnapshot } from "../types/history";
@@ -175,6 +179,131 @@ describe("deriveCurrentFromHistory", () => {
     // Should not throw
     const result = deriveCurrentFromHistory(history);
     expect(result.lastUpdated).toBe("2024-02-29");
+  });
+});
+
+
+describe("deriveRateNodes", () => {
+  const history: RateSnapshot[] = [
+    {
+      effectiveDate: "2024-06-01",
+      interestFn: () => makeResult(2.0),
+      changeSummary: "Old",
+    },
+    {
+      effectiveDate: "2025-03-01",
+      interestFn: () => makeResult(3.0),
+      changeSummary: "Current",
+    },
+    {
+      effectiveDate: "2035-01-01",
+      interestFn: () => makeResult(5.0),
+      changeSummary: "Future",
+    },
+    {
+      effectiveDate: "2036-06-01",
+      interestFn: () => makeResult(7.0),
+      changeSummary: "Far future",
+    },
+  ];
+
+  it("returns current and future nodes with distinct labels and keys", () => {
+    const nodes = deriveRateNodes(
+      "ocbc-360-account",
+      "OCBC 360",
+      history,
+      "2025-06-01",
+    );
+
+    expect(nodes.map((n) => n.label)).toEqual([
+      "OCBC 360 (Current)",
+      "OCBC 360 (2035/01)",
+      "OCBC 360 (2036/06)",
+    ]);
+    expect(nodes.map((n) => n.isFuture)).toEqual([false, true, true]);
+    expect(nodes.map((n) => n.key)).toEqual([
+      "ocbc-360-account::current",
+      "ocbc-360-account::future::2035-01-01",
+      "ocbc-360-account::future::2036-06-01",
+    ]);
+    expect(
+      nodes.map((n) =>
+        Number(n.interestFn(emptyProfile).toYearlyPercent().toFixed(6)),
+      ),
+    ).toEqual([3.0, 5.0, 7.0]);
+  });
+
+  it("uses the plain bank name when there are no future snapshots", () => {
+    const nodes = deriveRateNodes(
+      "ocbc-360-account",
+      "OCBC 360",
+      history.slice(0, 2),
+      "2025-06-01",
+    );
+
+    expect(nodes).toHaveLength(1);
+    expect(nodes[0].label).toBe("OCBC 360");
+    expect(nodes[0].isFuture).toBe(false);
+  });
+
+  it("returns only future nodes when no snapshot is effective yet", () => {
+    const nodes = deriveRateNodes(
+      "ocbc-360-account",
+      "OCBC 360",
+      history.slice(2),
+      "2025-06-01",
+    );
+
+    expect(nodes.map((n) => n.label)).toEqual([
+      "OCBC 360 (2035/01)",
+      "OCBC 360 (2036/06)",
+    ]);
+    expect(nodes.every((n) => n.isFuture)).toBe(true);
+  });
+
+  it("treats a snapshot effective today as current", () => {
+    const nodes = deriveRateNodes(
+      "today-bank",
+      "Today Bank",
+      [
+        {
+          effectiveDate: "2025-06-01",
+          interestFn: () => makeResult(4.0),
+          changeSummary: "Today",
+        },
+      ],
+      "2025-06-01",
+    );
+
+    expect(nodes).toHaveLength(1);
+    expect(nodes[0].isFuture).toBe(false);
+    expect(nodes[0].label).toBe("Today Bank");
+  });
+
+  it("keeps the zero-interest fallback for empty history", () => {
+    const nodes = deriveRateNodes("empty", "Empty Bank", [], "2025-06-01");
+
+    expect(nodes).toHaveLength(1);
+    expect(nodes[0].label).toBe("Empty Bank");
+    expect(nodes[0].isFuture).toBe(false);
+    expect(nodes[0].interestFn(emptyProfile).toYearlyPercent()).toBe(0);
+  });
+
+  it("throws on malformed effective dates", () => {
+    expect(() =>
+      deriveRateNodes(
+        "bad",
+        "Bad Bank",
+        [
+          {
+            effectiveDate: "not-a-date",
+            interestFn: () => makeResult(1.0),
+            changeSummary: "bad",
+          },
+        ],
+        "2025-06-01",
+      ),
+    ).toThrow("Invalid date string");
   });
 });
 

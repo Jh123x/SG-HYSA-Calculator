@@ -2,6 +2,7 @@ import { LineChart } from "@mui/x-charts/LineChart";
 import { Box, type SxProps, type Theme } from "@mui/material";
 import { lineColors, mutedColor, borderColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
+import { todayISO } from "../logic/dates";
 import type {Profile }from "../types/profile";
 import type { InterestFn } from "../types/interest";
 
@@ -10,6 +11,8 @@ export interface ChartLine {
   label: string;
   interestFn: InterestFn;
   color?: string;
+  /** ISO effective date of this rate snapshot. */
+  effectiveDate: string;
 }
 
 /** Minimal type for MUI x-charts legend slot props (subset of ChartsLegendProps). */
@@ -74,16 +77,25 @@ export const InterestVsSavingsChart = ({
     data.push(userPoint);
   }
 
-  const series = lines.map((line, idx) => ({
-    id: line.dataKey,
-    dataKey: line.dataKey,
-    label: line.label,
-    showMark: false,
-    hidden: idx >= 5,
-    color: line.color ?? lineColors[idx % lineColors.length],
-    valueFormatter: (v: number | null) =>
-      v !== null ? `$${v.toFixed(2)}` : "",
-  }));
+  const today = todayISO();
+  const series = lines.map((line, idx) => {
+    const isFuture = line.effectiveDate > today;
+    return {
+      id: isFuture ? `${line.dataKey}__future` : line.dataKey,
+      dataKey: line.dataKey,
+      label: line.label,
+      // Future lines get diamond markers so they stay distinguishable even
+      // when the current and future values are close together.
+      showMark: isFuture,
+      shape: isFuture ? ("diamond" as const) : undefined,
+      // Keep future lines visible even when the chart is dense; they are the
+      // whole point of this view.
+      hidden: idx >= 5 && !isFuture,
+      color: line.color ?? lineColors[idx % lineColors.length],
+      valueFormatter: (v: number | null) =>
+        v !== null ? `$${v.toFixed(2)}` : "",
+    };
+  });
 
   const legendSlotProps: LegendSlotProps = {
     direction: "vertical",
@@ -125,6 +137,11 @@ export const InterestVsSavingsChart = ({
           ".MuiChartsAxis-tick": { fill: mutedColor },
           ".MuiChartsAxis-label": { fill: mutedColor, fontSize: 12, fontWeight: 400 },
           ".MuiChartsLegend-label": { fill: mutedColor },
+          "& .MuiLineChart-line[data-series-id$='__future']": {
+            strokeDasharray: "10 6",
+            strokeWidth: 3,
+            strokeLinecap: "round",
+          },
           "& .MuiChartsSurface-root": { background: "transparent" },
           ...(height === undefined ? { height: "100%", width: "100%" } : {}),
         }}
