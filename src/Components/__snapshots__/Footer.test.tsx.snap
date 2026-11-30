@@ -10,6 +10,13 @@ exports[`Footer > should match snapshot 1`] = `
     >
       © Jh123x 2026
     </p>
+    <button
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-z8nt8y-MuiButtonBase-root-MuiButton-root"
+      tabindex="0"
+      type="button"
+    >
+      Optimize
+    </button>
     <div
       class="MuiBox-root css-171onha"
     >

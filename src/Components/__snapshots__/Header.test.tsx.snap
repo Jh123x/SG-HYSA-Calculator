@@ -38,13 +38,6 @@ exports[`Header > should match snapshot 1`] = `
         tabindex="0"
         type="button"
       >
-        Optimize
-      </button>
-      <button
-        class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-vd5mnj-MuiButtonBase-root-MuiButton-root"
-        tabindex="0"
-        type="button"
-      >
         FAQs
       </button>
     </div>

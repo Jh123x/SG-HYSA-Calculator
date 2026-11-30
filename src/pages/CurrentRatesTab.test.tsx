@@ -46,6 +46,14 @@ describe("CurrentRatesTab desktop", () => {
     expect(screen.getAllByText("OCBC 360 (Current)").length).toBeGreaterThan(0);
     expect(screen.getAllByText("OCBC 360 (2026/12)").length).toBeGreaterThan(0);
   });
+
+  it("offers Optimize with the current best rate", () => {
+    renderTab();
+    expect(
+      screen.getByRole("button", { name: /Optimize my rate/ }),
+    ).toBeTruthy();
+    expect(screen.getByText(/Your current best is/)).toBeTruthy();
+  });
 });
 
 describe("CurrentRatesTab mobile", () => {
@@ -62,6 +70,14 @@ describe("CurrentRatesTab mobile", () => {
     renderTab();
     expect(screen.getAllByText("OCBC 360 (Current)").length).toBeGreaterThan(0);
     expect(screen.getAllByText("OCBC 360 (2026/12)").length).toBeGreaterThan(0);
+  });
+
+  it("offers Optimize with the current best rate", () => {
+    renderTab();
+    expect(
+      screen.getByRole("button", { name: /Optimize my rate/ }),
+    ).toBeTruthy();
+    expect(screen.getByText(/Your current best is/)).toBeTruthy();
   });
 });
 
