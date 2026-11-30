@@ -5,6 +5,7 @@
 
 const routeLoaders: Record<string, () => Promise<unknown>> = {
   "/faq": () => import("../pages/FaqPage"),
+  "/optimize": () => import("../pages/OptimizePage"),
   "/history": () => import("../pages/HistoryTab"),
   "/": () => import("../pages/CurrentRatesTab"),
   "/bank": () => import("../pages/BankDetailPage"),

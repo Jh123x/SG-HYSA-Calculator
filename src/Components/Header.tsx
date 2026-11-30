@@ -9,7 +9,7 @@ import { prefetchRoute } from "../data/prefetch";
  * Minimalist Geckoboard-style Header:
  * - 44px compact Box with bottom border
  * - Left: diamond icon + "HYSA Calculator" text (icon only on mobile)
- * - Right: "FAQs" text button (no icon)
+ * - Right: "Optimize" + "FAQs" text buttons (no icons)
  */
 export const Header = () => {
   const navigate = useNavigate();
@@ -57,6 +57,21 @@ export const Header = () => {
         </Box>
       </Box>
       <Box sx={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+        <Button
+          onClick={() => navigate("/optimize")}
+          onMouseEnter={() => prefetchRoute("/optimize")}
+          size={isCompact ? "small" : "small"}
+          sx={{
+            color: mutedColor,
+            textTransform: "none",
+            fontWeight: 500,
+            fontSize: "0.85rem",
+            minWidth: 0,
+            "&:hover": { color: primaryColor },
+          }}
+        >
+          Optimize
+        </Button>
         <Button
           onClick={() => navigate("/faq")}
           onMouseEnter={() => prefetchRoute("/faq")}
