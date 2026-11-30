@@ -1,0 +1,563 @@
+import { useEffect, useMemo, useRef } from "react";
+import {
+  ReactFlow,
+  EdgeLabelRenderer,
+  BaseEdge,
+  getSmoothStepPath,
+  Handle,
+  MarkerType,
+  Position,
+  type Edge,
+  type EdgeProps,
+  type Node,
+  type NodeProps,
+} from "@xyflow/react";
+import { Box, Button, Paper, Typography } from "@mui/material";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import {
+  accentGreen,
+  bgColor,
+  borderColor,
+  dangerColor,
+  mutedColor,
+  primaryColor,
+  surfaceColor,
+  textColor,
+} from "../consts/theme";
+import { FIELDS } from "../consts/fields";
+import type { Profile } from "../types/profile";
+import type {
+  CandidateNode,
+  ChangedField,
+  OptimizeGraph,
+  OptimizeNode,
+} from "../types/optimize";
+
+const NODE_WIDTH = 264;
+const X_GAP = NODE_WIDTH + 200;
+const GRAPH_HEIGHT = 620;
+// Product decision: better states above, current in the middle, and the
+// immediate parent below when drilled in. React Flow's y axis grows downward.
+const Y_NEXT = 0;
+const Y_CURRENT = 260;
+const Y_PREVIOUS = 520;
+
+// ── Formatting shared with the mobile list ─────────────────────────
+
+const MONTHLY_FIELDS = new Set<keyof Profile>([
+  "Spending",
+  "Salary",
+  "MonthlyAccIncrease",
+  "LoanInstallment",
+  "PayNowReceived",
+  "FXSpend",
+]);
+
+const COUNT_FIELDS = new Set<keyof Profile>(["GiroTransactions"]);
+
+function money(value: number): string {
+  return Math.round(value).toLocaleString("en-SG");
+}
+
+export function fieldLabel(field: keyof Profile): string {
+  return FIELDS.find((f) => f.key === field)?.label ?? String(field);
+}
+
+/** Human-readable one-line description of a single field change. */
+export function formatChange(change: ChangedField): string {
+  const label = fieldLabel(change.field);
+  if (typeof change.to === "boolean") {
+    return `${label} = ${change.to ? "true" : "false"}`;
+  }
+  const from = Number(change.from);
+  const to = Number(change.to);
+  const delta = to - from;
+  const sign = delta >= 0 ? "+" : "−";
+  if (COUNT_FIELDS.has(change.field)) {
+    return `${label} ${sign}${Math.abs(delta)}`;
+  }
+  const amount = `${sign}$${money(Math.abs(delta))}${MONTHLY_FIELDS.has(change.field) ? "/mo" : ""}`;
+  return `${label} ${amount}`;
+}
+
+function formatDelta(value: number, suffix: string): string {
+  const sign = value >= 0 ? "+" : "−";
+  return `${sign}${Math.abs(value).toFixed(2)}${suffix}`;
+}
+
+function formatYearly(value: number): string {
+  const sign = value >= 0 ? "+" : "−";
+  return `${sign}$${money(Math.abs(value))}/yr`;
+}
+
+// ── Node views ──────────────────────────────────────────────────────
+
+const nodePaperSx = {
+  width: NODE_WIDTH,
+  px: 1.5,
+  py: 1.25,
+  borderRadius: 2,
+  bgcolor: surfaceColor,
+  border: `1px solid ${borderColor}`,
+  color: textColor,
+} as const;
+
+const hiddenHandleSx = {
+  opacity: 0,
+  width: 6,
+  height: 6,
+  border: "none",
+  background: "transparent",
+  pointerEvents: "none" as const,
+} as const;
+
+const bankTitleSx = {
+  fontSize: "0.8rem",
+  fontWeight: 700,
+  color: textColor,
+  lineHeight: 1.25,
+} as const;
+
+const captionSx = {
+  fontSize: "0.62rem",
+  textTransform: "uppercase" as const,
+  letterSpacing: "0.06em",
+  color: mutedColor,
+  fontWeight: 600,
+} as const;
+
+const rateSx = {
+  fontSize: "1rem",
+  fontWeight: 700,
+  color: accentGreen,
+} as const;
+
+interface CurrentData {
+  node: OptimizeNode;
+  caption: string;
+}
+
+interface CandidateData {
+  candidate: CandidateNode;
+  onDrillDown: (profile: Profile) => void;
+  onUseProfile: (profile: Profile) => void;
+}
+
+interface PreviousData {
+  node: OptimizeNode;
+  onBack: () => void;
+}
+
+const CurrentNodeView = ({ data }: NodeProps) => {
+  const { node, caption } = data as unknown as CurrentData;
+  return (
+    <Paper elevation={0} sx={{ ...nodePaperSx, borderColor: primaryColor }}>
+      <Handle
+        type="target"
+        position={Position.Bottom}
+        isConnectable={false}
+        style={hiddenHandleSx}
+      />
+      <Typography sx={captionSx}>{caption}</Typography>
+      <Typography sx={bankTitleSx}>{node.bankName}</Typography>
+      <Typography sx={rateSx}>{node.eir.toFixed(2)}% p.a.</Typography>
+      <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
+        ${money(node.yearly)}/yr
+      </Typography>
+      <Handle
+        type="source"
+        position={Position.Top}
+        isConnectable={false}
+        style={hiddenHandleSx}
+      />
+    </Paper>
+  );
+};
+
+const CandidateNodeView = ({ data }: NodeProps) => {
+  const { candidate, onDrillDown, onUseProfile } =
+    data as unknown as CandidateData;
+  const negative = candidate.cost.net < 0;
+
+  return (
+    <Paper
+      elevation={0}
+      onClick={() => onDrillDown(candidate.profile)}
+      sx={{
+        ...nodePaperSx,
+        borderColor: `${primaryColor}55`,
+        cursor: "pointer",
+        "&:hover": { borderColor: primaryColor },
+      }}
+    >
+      <Handle
+        type="target"
+        position={Position.Bottom}
+        isConnectable={false}
+        style={hiddenHandleSx}
+      />
+      <Typography sx={captionSx}>Best at this profile</Typography>
+      <Typography sx={bankTitleSx}>{candidate.bankName}</Typography>
+      <Typography sx={rateSx}>{candidate.eir.toFixed(2)}% p.a.</Typography>
+      <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
+        ${money(candidate.yearly)}/yr · {formatYearly(candidate.deltaYearly)} ·{" "}
+        {formatDelta(candidate.deltaEir, "%")} EIR
+      </Typography>
+
+      <Box
+        component="ul"
+        sx={{ listStyle: "none", m: 0, mt: 0.75, p: 0 }}
+      >
+        {candidate.changedFields.map((change, index) => (
+          <li key={`${String(change.field)}-${index}`}>
+            <Typography sx={{ fontSize: "0.68rem", color: textColor }}>
+              {formatChange(change)}
+            </Typography>
+          </li>
+        ))}
+      </Box>
+
+      <Typography
+        sx={{
+          mt: 0.75,
+          fontSize: "0.64rem",
+          color: negative ? dangerColor : mutedColor,
+        }}
+      >
+        {candidate.cost.label}
+      </Typography>
+      <Typography
+        sx={{
+          fontSize: "0.64rem",
+          color: negative ? dangerColor : accentGreen,
+          fontWeight: 600,
+        }}
+      >
+        Net {formatYearly(candidate.cost.net)}
+        {negative ? " — costs more than it earns" : ""}
+      </Typography>
+
+      <Box sx={{ mt: 1 }}>
+        <Button
+          size="small"
+          variant="outlined"
+          onClick={(event) => {
+            event.stopPropagation();
+            onUseProfile(candidate.profile);
+          }}
+          sx={{
+            color: primaryColor,
+            borderColor: `${primaryColor}66`,
+            fontSize: "0.62rem",
+            py: 0.25,
+            "&:hover": { borderColor: primaryColor },
+          }}
+        >
+          Use this profile
+        </Button>
+      </Box>
+
+      <Typography
+        sx={{ mt: 0.5, fontSize: "0.58rem", color: mutedColor, opacity: 0.8 }}
+      >
+        Sources: {candidate.sources.join(", ")}
+      </Typography>
+    </Paper>
+  );
+};
+
+const PreviousNodeView = ({ data }: NodeProps) => {
+  const { node, onBack } = data as unknown as PreviousData;
+  return (
+    <Paper
+      elevation={0}
+      onClick={onBack}
+      sx={{
+        ...nodePaperSx,
+        opacity: 0.55,
+        cursor: "pointer",
+        "&:hover": { opacity: 0.8 },
+      }}
+    >
+      <Handle
+        type="source"
+        position={Position.Top}
+        isConnectable={false}
+        style={hiddenHandleSx}
+      />
+      <Typography sx={captionSx}>Previous</Typography>
+      <Typography sx={bankTitleSx}>{node.bankName}</Typography>
+      <Typography sx={{ ...rateSx, fontSize: "0.9rem" }}>
+        {node.eir.toFixed(2)}% p.a.
+      </Typography>
+      <Typography
+        sx={{
+          fontSize: "0.68rem",
+          color: primaryColor,
+          display: "flex",
+          alignItems: "center",
+          gap: 0.5,
+          mt: 0.5,
+        }}
+      >
+        <ArrowBackIcon sx={{ fontSize: "0.8rem" }} /> Back
+      </Typography>
+    </Paper>
+  );
+};
+
+// ── Edge view ───────────────────────────────────────────────────────
+
+interface EdgeData {
+  candidate: CandidateNode;
+}
+
+const OptimizeEdge = ({
+  id,
+  sourceX,
+  sourceY,
+  targetX,
+  targetY,
+  sourcePosition,
+  targetPosition,
+  markerEnd,
+  data,
+}: EdgeProps) => {
+  const [path, labelX, labelY] = getSmoothStepPath({
+    sourceX,
+    sourceY,
+    sourcePosition,
+    targetX,
+    targetY,
+    targetPosition,
+  });
+  const candidate = (data as unknown as EdgeData).candidate;
+
+  return (
+    <>
+      <BaseEdge
+        id={id}
+        path={path}
+        markerEnd={markerEnd}
+        style={{ stroke: `${primaryColor}aa`, strokeWidth: 1.5 }}
+      />
+      <EdgeLabelRenderer>
+        <Box
+          sx={{
+            position: "absolute",
+            transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
+            pointerEvents: "none",
+            bgcolor: surfaceColor,
+            border: `1px solid ${borderColor}`,
+            borderRadius: 1.5,
+            px: 0.75,
+            py: 0.5,
+            maxWidth: 230,
+            textAlign: "center",
+            zIndex: 10,
+          }}
+        >
+          {candidate.changedFields.map((change, index) => (
+            <Typography
+              key={`${String(change.field)}-${index}`}
+              sx={{ fontSize: "0.6rem", color: textColor, lineHeight: 1.35 }}
+            >
+              {formatChange(change)}
+            </Typography>
+          ))}
+          <Typography
+            sx={{
+              fontSize: "0.62rem",
+              fontWeight: 700,
+              color: accentGreen,
+              lineHeight: 1.35,
+            }}
+          >
+            {formatDelta(candidate.deltaEir, "%")} EIR ·{" "}
+            {formatYearly(candidate.deltaYearly)}
+          </Typography>
+          <Typography
+            sx={{
+              fontSize: "0.56rem",
+              color: candidate.cost.net < 0 ? dangerColor : mutedColor,
+              lineHeight: 1.35,
+            }}
+          >
+            {candidate.cost.label}
+          </Typography>
+        </Box>
+      </EdgeLabelRenderer>
+    </>
+  );
+};
+
+const nodeTypes = {
+  current: CurrentNodeView,
+  candidate: CandidateNodeView,
+  previous: PreviousNodeView,
+};
+
+const edgeTypes = {
+  optimize: OptimizeEdge,
+};
+
+export interface OptimizeGraphViewProps {
+  graph: OptimizeGraph;
+  onDrillDown: (profile: Profile) => void;
+  onUseProfile: (profile: Profile) => void;
+  onBack: () => void;
+}
+
+/**
+ * Desktop layered graph:
+ *   previous (y=0, only when drilled in)
+ *   current  (y=260)
+ *   next     (y=520, one node per surviving candidate)
+ *
+ * Positions are computed here — the layout is fixed rows, so no layout engine.
+ */
+export const OptimizeGraphView = ({
+  graph,
+  onDrillDown,
+  onUseProfile,
+  onBack,
+}: OptimizeGraphViewProps) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const { nodes, edges, width } = useMemo(() => {
+    const candidates = graph.candidates;
+    const currentX =
+      candidates.length > 0 ? ((candidates.length - 1) / 2) * X_GAP : 0;
+
+    const nextNodes: Node[] = candidates.map((candidate, index) => ({
+      id: candidate.id,
+      type: "candidate",
+      position: { x: index * X_GAP, y: Y_NEXT },
+      data: { candidate, onDrillDown, onUseProfile } as unknown as Record<
+        string,
+        unknown
+      >,
+      style: { width: NODE_WIDTH },
+      targetPosition: Position.Bottom,
+      draggable: false,
+      connectable: false,
+      zIndex: 1,
+    }));
+
+    const previousNodes: Node[] = graph.previous
+      ? [
+          {
+            id: "previous",
+            type: "previous",
+            position: { x: currentX, y: Y_PREVIOUS },
+            data: { node: graph.previous, onBack } as unknown as Record<
+              string,
+              unknown
+            >,
+            style: { width: NODE_WIDTH },
+            sourcePosition: Position.Top,
+            draggable: false,
+            connectable: false,
+            zIndex: 5,
+          },
+        ]
+      : [];
+
+    const current: Node = {
+      id: "current",
+      type: "current",
+      position: { x: currentX, y: Y_CURRENT },
+      data: {
+        node: graph.current,
+        caption: graph.previous ? "Current" : "Your current best",
+      } as unknown as Record<string, unknown>,
+      style: { width: NODE_WIDTH },
+      sourcePosition: Position.Top,
+      targetPosition: Position.Bottom,
+      draggable: false,
+      connectable: false,
+      zIndex: 10,
+    };
+
+    const edges: Edge[] = candidates.map((candidate) => ({
+      id: `current->${candidate.id}`,
+      source: "current",
+      target: candidate.id,
+      type: "optimize",
+      data: { candidate } as unknown as Record<string, unknown>,
+      markerEnd: {
+        type: MarkerType.ArrowClosed,
+        color: primaryColor,
+        width: 18,
+        height: 18,
+      },
+    }));
+
+    if (graph.previous) {
+      edges.push({
+        id: "previous->current",
+        source: "previous",
+        target: "current",
+        type: "smoothstep",
+        markerEnd: {
+          type: MarkerType.ArrowClosed,
+          color: `${primaryColor}88`,
+          width: 16,
+          height: 16,
+        },
+        style: { stroke: `${primaryColor}55`, strokeWidth: 1.5 },
+      });
+    }
+
+    const totalWidth = Math.max(candidates.length, 1) * X_GAP + 80;
+
+    return {
+      nodes: [...previousNodes, current, ...nextNodes],
+      edges,
+      width: totalWidth,
+    };
+  }, [graph, onDrillDown, onUseProfile, onBack]);
+
+  // Keep the current node (the row midpoint) in view on mount / drill-down.
+  useEffect(() => {
+    const element = scrollRef.current;
+    if (!element) return;
+    element.scrollLeft = Math.max(
+      0,
+      (element.scrollWidth - element.clientWidth) / 2,
+    );
+  }, [graph, width]);
+
+  return (
+    <Box
+      ref={scrollRef}
+      data-testid="optimize-graph"
+      sx={{ width: "100%", overflowX: "auto", overflowY: "hidden" }}
+    >
+      <Box
+        sx={{
+          width,
+          minWidth: "100%",
+          height: GRAPH_HEIGHT,
+          bgcolor: bgColor,
+        }}
+      >
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          nodesFocusable={false}
+          edgesFocusable={false}
+          elementsSelectable
+          fitView
+          fitViewOptions={{ padding: 0.15, maxZoom: 1 }}
+          minZoom={0.35}
+          style={{ backgroundColor: bgColor }}
+        />
+      </Box>
+    </Box>
+  );
+};
