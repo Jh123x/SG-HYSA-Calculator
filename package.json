@@ -8,6 +8,7 @@
     "@mui/icons-material": "^9.2.0",
     "@mui/material": "^9.2.0",
     "@mui/x-charts": "^9.9.0",
+    "@xyflow/react": "^12.12.1",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "react-helmet-async": "^3.0.0",
@@ -30,7 +31,8 @@
     "serve": "vite preview",
     "test": "vitest",
     "test:dev": "vitest --standalone",
-    "generate-sitemap": "node scripts/generate-sitemap.mjs"
+    "generate-sitemap": "node scripts/generate-sitemap.mjs",
+    "generate-optimize-tables": "node scripts/run-generate-optimize-tables.mjs"
   },
   "browserslist": {
     "production": [

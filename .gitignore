@@ -23,4 +23,8 @@ yarn-debug.log*
 yarn-error.log*
 **/*.sh
 /logs
-/scripts
+/scripts/*
+!/scripts/generate-sitemap.mjs
+!/scripts/generate-optimize-tables.ts
+!/scripts/run-generate-optimize-tables.mjs
+!/scripts/node-shims.d.ts
