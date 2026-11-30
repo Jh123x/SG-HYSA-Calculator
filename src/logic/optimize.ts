@@ -317,22 +317,38 @@ export function buildCost(
   );
 
   const parts: string[] = [];
-  if (spendDelta > 0) parts.push(`Spends $${formatMoney(spendAnnual)}/yr more`);
-  if (insuranceDelta > 0) {
+  if (spendDelta !== 0) {
+    parts.push(
+      `Spends $${formatMoney(Math.abs(spendAnnual))}/yr ${
+        spendDelta > 0 ? "more" : "less"
+      }`,
+    );
+  }
+  if (insuranceDelta !== 0) {
     parts.push(
       insurancePurchase
         ? "Buy insurance"
-        : `Pays $${formatMoney(insuranceDelta)}/yr more in premiums`,
+        : `Pays $${formatMoney(Math.abs(insuranceDelta))}/yr ${
+            insuranceDelta > 0 ? "more" : "less"
+          } in premiums`,
     );
   }
-  if (capital > 0) {
+  if (capital !== 0) {
     parts.push(
       investmentPurchase
         ? "Buy investment"
-        : `Commits $${formatMoney(capital)} capital`,
+        : `${capital > 0 ? "Commits" : "Frees"} $${formatMoney(
+            Math.abs(capital),
+          )} capital`,
     );
   }
-  if (transfer > 0) parts.push(`Moves $${formatMoney(transfer)} in`);
+  if (transfer !== 0) {
+    parts.push(
+      `Moves $${formatMoney(Math.abs(transfer))} ${
+        transfer > 0 ? "in" : "out"
+      }`,
+    );
+  }
   if (loanPurchase) parts.push("Take a loan");
 
   let label: string;
@@ -667,6 +683,111 @@ function dedupeAndSort(candidates: CandidateNode[]): CandidateNode[] {
 
 const candidateCache = new Map<string, CandidateNode[]>();
 
+const OFFSET_FIELDS: (keyof Profile)[] = [
+  "Spending",
+  "Insurance",
+  "Investment",
+  "OneTimeLoan",
+];
+
+interface CostOffset {
+  profile: Profile;
+  annualSaving: number;
+  capitalSaving: number;
+}
+
+/**
+ * Look for a single other cost-bearing field that can be reduced without
+ * losing the candidate's source-bank rate. The reduction is folded into the
+ * same action so its saving offsets the action's cost.
+ *
+ * Savings is never reduced. The source rate and self-best status must remain
+ * unchanged; only the cost/commitment should improve.
+ */
+function addCostOffset(
+  candidate: CandidateNode,
+  before: Profile,
+  eir0: number,
+  yearly0: number,
+  sourceSlug: string,
+): CandidateNode {
+  if (candidate.bankSlug !== sourceSlug) return candidate;
+
+  const hasCostToOffset =
+    candidate.cost.annualCost > EPS ||
+    candidate.cost.kind === "capital" ||
+    candidate.cost.kind === "mixed";
+  if (!hasCostToOffset) return candidate;
+
+  const sourceFn = resolveBank(sourceSlug).interestFn;
+  const sourceEir = sourceFn(candidate.profile).toYearlyPercent();
+  const table = getSnapshotTable(sourceSlug);
+  const changedFields = new Set(
+    candidate.changedFields.map((change) => change.field),
+  );
+
+  let best: CostOffset | null = null;
+
+  for (const field of OFFSET_FIELDS) {
+    if (changedFields.has(field)) continue;
+
+    const current = numericValue(candidate.profile, field);
+    if (current <= 0) continue;
+
+    const values = new Set<number>([0]);
+    const breakpoints = table[field];
+    if (Array.isArray(breakpoints)) {
+      for (const breakpoint of breakpoints as number[]) {
+        if (breakpoint < current) values.add(breakpoint);
+      }
+    }
+
+    for (const value of values) {
+      const after = setField(candidate.profile, field, value);
+      if (Math.abs(sourceFn(after).toYearlyPercent() - sourceEir) > EPS) {
+        continue;
+      }
+
+      const bestAfter = bestBank(after);
+      if (bestAfter.slug !== sourceSlug) continue;
+      if (!(bestAfter.eir > eir0 + EPS)) continue;
+      if (!(bestAfter.yearly >= yearly0 - EPS)) continue;
+
+      const delta = current - value;
+      const annualSaving =
+        field === "Spending"
+          ? delta * 12
+          : field === "Insurance"
+            ? delta
+            : 0;
+      const capitalSaving =
+        field === "Investment" || field === "OneTimeLoan" ? delta : 0;
+
+      if (annualSaving <= 0 && capitalSaving <= 0) continue;
+
+      if (
+        !best ||
+        annualSaving > best.annualSaving + EPS ||
+        (Math.abs(annualSaving - best.annualSaving) <= EPS &&
+          capitalSaving > best.capitalSaving + EPS)
+      ) {
+        best = { profile: after, annualSaving, capitalSaving };
+      }
+    }
+  }
+
+  if (!best) return candidate;
+
+  const updated = buildCandidate(
+    sourceSlug,
+    before,
+    best.profile,
+    eir0,
+    yearly0,
+  );
+  return updated ?? candidate;
+}
+
 function computeCandidates(
   profile: Profile,
   priorities: ActionPriorities,
@@ -684,7 +805,13 @@ function computeCandidates(
       base.yearly,
       priority,
     );
-    if (candidate) perProduct.push(candidate);
+    if (candidate) {
+      perProduct.push(
+        candidate.bankSlug === slug
+          ? addCostOffset(candidate, profile, base.eir, base.yearly, slug)
+          : candidate,
+      );
+    }
   }
 
   // Only keep actions where the account whose requirement produced the

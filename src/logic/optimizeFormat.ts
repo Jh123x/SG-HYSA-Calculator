@@ -53,6 +53,16 @@ export function formatChange(change: ChangedField): string {
   return `${label} ${amount}`;
 }
 
+/** Direction of a single profile-field change. */
+export function changeTrend(change: ChangedField): "up" | "down" | "flat" {
+  if (typeof change.to === "boolean") {
+    if (change.to === change.from) return "flat";
+    return change.to ? "up" : "down";
+  }
+  const delta = Number(change.to) - Number(change.from);
+  return delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+}
+
 export function formatDelta(value: number, suffix: string): string {
   const sign = value >= 0 ? "+" : "−";
   return `${sign}${Math.abs(value).toFixed(2)}${suffix}`;

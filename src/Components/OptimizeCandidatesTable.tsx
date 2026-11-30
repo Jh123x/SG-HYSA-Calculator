@@ -20,6 +20,7 @@ import {
   textColor,
 } from "../consts/theme";
 import {
+  changeTrend,
   formatChange,
   formatDelta,
   formatMoney,
@@ -282,19 +283,28 @@ export const OptimizeCandidatesTable = ({
                 </TableCell>
 
                 <TableCell sx={bodyCellSx}>
-                  {candidate.changedFields.map((change, changeIndex) => (
-                    <Typography
-                      key={`${String(change.field)}-${changeIndex}`}
-                      sx={{
-                        color: textColor,
-                        fontSize: "0.72rem",
-                        lineHeight: 1.3,
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {formatChange(change)}
-                    </Typography>
-                  ))}
+                  {candidate.changedFields.map((change, changeIndex) => {
+                    const trend = changeTrend(change);
+                    return (
+                      <Typography
+                        key={`${String(change.field)}-${changeIndex}`}
+                        data-trend={trend === "flat" ? undefined : trend}
+                        sx={{
+                          color:
+                            trend === "up"
+                              ? accentGreen
+                              : trend === "down"
+                                ? dangerColor
+                                : textColor,
+                          fontSize: "0.72rem",
+                          lineHeight: 1.3,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {formatChange(change)}
+                      </Typography>
+                    );
+                  })}
                 </TableCell>
 
                 <TableCell align="right" sx={bodyCellSx}>

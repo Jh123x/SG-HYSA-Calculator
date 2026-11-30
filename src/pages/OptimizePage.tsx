@@ -32,6 +32,7 @@ import type {
 } from "../types/optimize";
 import type { LayoutContext } from "../Layout";
 import {
+  changeTrend,
   formatChange,
   sourceLabel,
   sourceNames,
@@ -167,13 +168,27 @@ const CandidateCard = ({
       </Typography>
 
       <Box component="ul" sx={{ listStyle: "none", m: 0, mt: 1, p: 0 }}>
-        {candidate.changedFields.map((change, index) => (
-          <li key={`${String(change.field)}-${index}`}>
-            <Typography sx={{ fontSize: "0.78rem" }}>
-              {formatChange(change)}
-            </Typography>
-          </li>
-        ))}
+        {candidate.changedFields.map((change, index) => {
+          const trend = changeTrend(change);
+          return (
+            <li key={`${String(change.field)}-${index}`}>
+              <Typography
+                data-trend={trend === "flat" ? undefined : trend}
+                sx={{
+                  fontSize: "0.78rem",
+                  color:
+                    trend === "up"
+                      ? accentGreen
+                      : trend === "down"
+                        ? dangerColor
+                        : textColor,
+                }}
+              >
+                {formatChange(change)}
+              </Typography>
+            </li>
+          );
+        })}
       </Box>
 
       {candidate.changedFields.some(
@@ -327,7 +342,9 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
               current rate function for the next requirement it cares about,
               keep only changes that raise your effective rate without lowering
               your yearly interest, and verify each one against the real
-              calculation. One step is shown at a time.
+              calculation. We also reduce one other cost-bearing field when that
+              keeps the resulting rate and offsets the action's cost. One step
+              is shown at a time.
             </Typography>
           </Box>
           <Box

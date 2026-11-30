@@ -287,6 +287,38 @@ describe("candidate generation", () => {
     }
   });
 
+  it("folds a rate-preserving decrease into a candidate cost offset", () => {
+    clearOptimizeCaches();
+    const profile = NewProfile({
+      Savings: 1_200_000,
+      Age: 30,
+      Salary: 1_500,
+      Spending: 0,
+      Insurance: 50_000,
+    });
+
+    const graph = buildOptimizeGraph(profile);
+    const candidate = graph.candidates.find(
+      (entry) => entry.bankSlug === "trust-bank-signature",
+    );
+
+    expect(candidate).toBeTruthy();
+    expect(candidate!.changedFields).toEqual(
+      expect.arrayContaining([
+        { field: "Spending", from: 0, to: 150 },
+        { field: "Insurance", from: 50_000, to: 0 },
+      ]),
+    );
+    expect(candidate!.profile.Insurance).toBe(0);
+    expect(candidate!.profile.Spending).toBe(150);
+    expect(candidate!.cost.label).toContain(
+      "Pays $50,000/yr less in premiums",
+    );
+    expect(candidate!.cost.annualCost).toBeLessThan(0);
+    expect(candidate!.cost.net).toBeGreaterThan(0);
+    expect(candidate!.bankSlug).toBe(candidate!.sources[0]);
+  });
+
   it("never loses money and never suggests withdrawing savings", () => {
     const profiles = [
       NewProfile({}),

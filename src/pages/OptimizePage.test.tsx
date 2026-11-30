@@ -24,6 +24,14 @@ const MID_PROFILE = NewProfile({
   GiroTransactions: 3,
 });
 
+const OFFSET_PROFILE = NewProfile({
+  Savings: 1_200_000,
+  Age: 30,
+  Salary: 1_500,
+  Spending: 0,
+  Insurance: 50_000,
+});
+
 const MAXED_PROFILE = NewProfile({
   Savings: 300_000,
   Age: 30,
@@ -86,6 +94,26 @@ describe("OptimizePage desktop", () => {
     expect(
       screen.queryByRole("button", { name: "Use this profile" }),
     ).toBeNull();
+  });
+
+  it("folds a rate-preserving decrease into the candidate cost", () => {
+    renderPage(OFFSET_PROFILE);
+
+    expect(
+      screen.getByText(/Pays \$50,000\/yr less in premiums/),
+    ).toBeTruthy();
+    expect(
+      document.querySelectorAll('[data-trend="down"]').length,
+    ).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore" })[0]);
+
+    expect(
+      document.querySelectorAll('[data-trend="down"]').length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("button", { name: /Back one step/ }),
+    ).toBeTruthy();
   });
 
   it("does not drill when a table row is clicked", () => {
