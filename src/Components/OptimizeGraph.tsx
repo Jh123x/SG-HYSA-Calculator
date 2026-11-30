@@ -60,7 +60,7 @@ const MONTHLY_FIELDS = new Set<keyof Profile>([
 
 const COUNT_FIELDS = new Set<keyof Profile>(["GiroTransactions"]);
 
-function money(value: number): string {
+export function formatMoney(value: number): string {
   return Math.round(value).toLocaleString("en-SG");
 }
 
@@ -98,18 +98,36 @@ export function formatChange(change: ChangedField): string {
   if (COUNT_FIELDS.has(change.field)) {
     return `${label} ${sign}${Math.abs(delta)}`;
   }
-  const amount = `${sign}$${money(Math.abs(delta))}${MONTHLY_FIELDS.has(change.field) ? "/mo" : ""}`;
+  const amount = `${sign}$${formatMoney(Math.abs(delta))}${MONTHLY_FIELDS.has(change.field) ? "/mo" : ""}`;
   return `${label} ${amount}`;
 }
 
-function formatDelta(value: number, suffix: string): string {
+export function formatDelta(value: number, suffix: string): string {
   const sign = value >= 0 ? "+" : "−";
   return `${sign}${Math.abs(value).toFixed(2)}${suffix}`;
 }
 
-function formatYearly(value: number): string {
+export function formatYearly(value: number): string {
   const sign = value >= 0 ? "+" : "−";
-  return `${sign}$${money(Math.abs(value))}/yr`;
+  return `${sign}$${formatMoney(Math.abs(value))}/yr`;
+}
+
+const ANNUAL_FIELDS = new Set<keyof Profile>(["Investment", "Insurance"]);
+const TOTAL_FIELDS = new Set<keyof Profile>(["Savings", "OneTimeLoan"]);
+
+/** Human-readable value for a profile field in the current-conditions panel. */
+export function formatFieldValue(
+  field: keyof Profile,
+  value: number | boolean,
+): string {
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (COUNT_FIELDS.has(field) || field === "Age") return String(value);
+
+  const amount = `$${formatMoney(value)}`;
+  if (MONTHLY_FIELDS.has(field)) return `${amount}/mo`;
+  if (ANNUAL_FIELDS.has(field)) return `${amount}/yr`;
+  if (TOTAL_FIELDS.has(field)) return amount;
+  return amount;
 }
 
 // ── Node views ──────────────────────────────────────────────────────
@@ -186,7 +204,7 @@ const CurrentNodeView = ({ data }: NodeProps) => {
       <Typography sx={bankTitleSx}>{node.bankName}</Typography>
       <Typography sx={rateSx}>{node.eir.toFixed(2)}% p.a.</Typography>
       <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
-        ${money(node.yearly)}/yr
+        ${formatMoney(node.yearly)}/yr
       </Typography>
       {Array.from({ length: outgoingCount }).map((_, index) => (
         <Handle
@@ -246,7 +264,7 @@ const CandidateNodeView = ({ data }: NodeProps) => {
       <Typography
         sx={{ fontSize: "0.66rem", color: mutedColor, lineHeight: 1.3 }}
       >
-        ${money(candidate.yearly)}/yr · {formatYearly(candidate.deltaYearly)} ·{" "}
+        ${formatMoney(candidate.yearly)}/yr · {formatYearly(candidate.deltaYearly)} ·{" "}
         {formatDelta(candidate.deltaEir, "%")} EIR
       </Typography>
 

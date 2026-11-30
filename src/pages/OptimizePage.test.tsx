@@ -71,17 +71,33 @@ afterEach(() => {
 });
 
 describe("OptimizePage desktop", () => {
-  it("renders the current node, candidates and connecting edges", () => {
+  it("renders the candidate table and current conditions by default", () => {
+    clearOptimizeCaches();
+    const expectedCandidates = buildOptimizeGraph(MID_PROFILE).candidates.length;
+    renderPage(MID_PROFILE);
+
+    expect(screen.getByTestId("optimize-table")).toBeTruthy();
+    expect(screen.getAllByTestId("optimize-candidate-row")).toHaveLength(
+      expectedCandidates,
+    );
+    expect(screen.queryByTestId("optimize-graph")).toBeNull();
+    expect(screen.getByText("Your current best")).toBeTruthy();
+    expect(screen.getByText("Chocolate Finance")).toBeTruthy();
+    expect(screen.getByText("Your current conditions")).toBeTruthy();
+    expect(screen.getByText("$100,000")).toBeTruthy();
+  });
+
+  it("can switch to the graph view", () => {
     clearOptimizeCaches();
     const expectedCandidates = buildOptimizeGraph(MID_PROFILE).candidates.length;
     const { container } = renderPage(MID_PROFILE);
+
+    fireEvent.click(screen.getByRole("button", { name: "Graph" }));
 
     expect(screen.getByTestId("optimize-graph")).toBeTruthy();
     expect(
       container.querySelectorAll(".react-flow__node").length,
     ).toBe(expectedCandidates + 1);
-    expect(screen.getByText("Your current best")).toBeTruthy();
-    expect(screen.getByText("Chocolate Finance")).toBeTruthy();
     expect(screen.getAllByText("Best at this profile").length).toBeGreaterThan(
       0,
     );
@@ -90,12 +106,13 @@ describe("OptimizePage desktop", () => {
   it("drills into a candidate and shows the previous layer", () => {
     renderPage(MID_PROFILE);
 
+    fireEvent.click(screen.getByRole("button", { name: "Graph" }));
     fireEvent.click(screen.getAllByText("Best at this profile")[0]);
 
     expect(screen.getByText("Previous")).toBeTruthy();
   });
 
-  it("applies a candidate profile from a desktop node", () => {
+  it("applies a candidate profile from the desktop table", () => {
     const { onApplyProfile } = renderPage(MID_PROFILE);
 
     fireEvent.click(screen.getAllByText("Use this profile")[0]);

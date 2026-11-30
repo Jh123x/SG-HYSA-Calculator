@@ -1,11 +1,20 @@
 import { useCallback, useMemo, useState } from "react";
 import { useOutletContext } from "react-router";
-import { Box, Button, Paper, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Paper,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TuneIcon from "@mui/icons-material/Tune";
 import { Helmet } from "react-helmet-async";
 import "@xyflow/react/dist/style.css";
 import { OptimizeGraphView } from "../Components/OptimizeGraph";
+import { OptimizeCandidatesTable } from "../Components/OptimizeCandidatesTable";
+import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
 import { buildOptimizeGraph, normalizeProfile } from "../logic/optimize";
 import {
@@ -212,6 +221,7 @@ export const OptimizePageView = ({
     loadActionPriorities(),
   );
   const [priorityDialogOpen, setPriorityDialogOpen] = useState(false);
+  const [view, setView] = useState<"table" | "graph">("table");
 
   const focus = stack[stack.length - 1];
   const parent = stack.length > 1 ? stack[stack.length - 2] : null;
@@ -299,20 +309,46 @@ export const OptimizePageView = ({
               from there, or apply a profile to the calculator.
             </Typography>
           </Box>
-          <Button
-            variant="outlined"
-            size="small"
-            startIcon={<TuneIcon />}
-            onClick={() => setPriorityDialogOpen(true)}
+          <Box
             sx={{
-              color: primaryColor,
-              borderColor: `${primaryColor}55`,
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
               flexShrink: 0,
-              "&:hover": { borderColor: primaryColor },
+              flexWrap: "wrap",
             }}
           >
-            Priorities
-          </Button>
+            {!isMobile && (
+              <ToggleButtonGroup
+                size="small"
+                exclusive
+                value={view}
+                onChange={(_, next: "table" | "graph" | null) => {
+                  if (next) setView(next);
+                }}
+              >
+                <ToggleButton value="table" sx={{ fontSize: "0.75rem", px: 1.5 }}>
+                  Table
+                </ToggleButton>
+                <ToggleButton value="graph" sx={{ fontSize: "0.75rem", px: 1.5 }}>
+                  Graph
+                </ToggleButton>
+              </ToggleButtonGroup>
+            )}
+            <Button
+              variant="outlined"
+              size="small"
+              startIcon={<TuneIcon />}
+              onClick={() => setPriorityDialogOpen(true)}
+              sx={{
+                color: primaryColor,
+                borderColor: `${primaryColor}55`,
+                "&:hover": { borderColor: primaryColor },
+              }}
+            >
+              Priorities
+            </Button>
+          </Box>
         </Box>
 
         {stack.length > 1 && (
@@ -357,7 +393,7 @@ export const OptimizePageView = ({
               ))
             )}
           </Box>
-        ) : (
+        ) : view === "graph" ? (
           <>
             <OptimizeGraphView
               graph={graph}
@@ -382,7 +418,40 @@ export const OptimizePageView = ({
               </Paper>
             )}
           </>
+        ) : (
+          <>
+            <CurrentCard
+              node={graph.current}
+              caption={graph.previous ? "Current" : "Your current best"}
+            />
+            {empty ? (
+              <Paper
+                elevation={0}
+                sx={{
+                  mt: 1.5,
+                  p: 2,
+                  borderRadius: 2,
+                  bgcolor: surfaceColor,
+                  border: `1px solid ${borderColor}`,
+                  color: mutedColor,
+                  textAlign: "center",
+                }}
+              >
+                You're already at the best rate available for your inputs.
+              </Paper>
+            ) : (
+              <Box sx={{ mt: 1.5 }}>
+                <OptimizeCandidatesTable
+                  graph={graph}
+                  onDrillDown={handleDrillDown}
+                  onUseProfile={handleUseProfile}
+                />
+              </Box>
+            )}
+          </>
         )}
+
+        <CurrentConditions profile={focus} />
       </Box>
 
       <ActionPriorityDialog
