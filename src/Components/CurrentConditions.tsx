@@ -17,10 +17,10 @@ import type { Profile } from "../types/profile";
 /** The profile the optimizer is currently working from. */
 export const CurrentConditions = ({
   profile,
-  previousProfile,
+  baselineProfile,
 }: {
   profile: Profile;
-  previousProfile?: Profile | null;
+  baselineProfile?: Profile | null;
 }) => (
   <Paper
     elevation={0}
@@ -43,9 +43,9 @@ export const CurrentConditions = ({
       The profile these suggestions are based on. Edit them in the calculator
       to start from a different position.
     </Typography>
-    {previousProfile && (
+    {baselineProfile && (
       <Typography sx={{ mt: 0.25, fontSize: "0.7rem", color: mutedColor }}>
-        Green values increased from the previous step; red values decreased.
+        Green values increased from your starting profile; red values decreased.
       </Typography>
     )}
 
@@ -63,19 +63,19 @@ export const CurrentConditions = ({
     >
       {FIELDS.map((field) => {
         const currentValue = profile[field.key];
-        const previousValue = previousProfile?.[field.key];
+        const baselineValue = baselineProfile?.[field.key];
         const changed =
-          previousProfile != null && currentValue !== previousValue;
+          baselineProfile != null && currentValue !== baselineValue;
         const currentNumber =
           typeof currentValue === "number" ? currentValue : currentValue ? 1 : 0;
-        const previousNumber =
-          typeof previousValue === "number"
-            ? previousValue
-            : previousValue
+        const baselineNumber =
+          typeof baselineValue === "number"
+            ? baselineValue
+            : baselineValue
               ? 1
               : 0;
-        const increased = changed && currentNumber > previousNumber;
-        const decreased = changed && currentNumber < previousNumber;
+        const increased = changed && currentNumber > baselineNumber;
+        const decreased = changed && currentNumber < baselineNumber;
         const color = increased
           ? accentGreen
           : decreased
@@ -83,7 +83,7 @@ export const CurrentConditions = ({
             : textColor;
         const delta =
           changed && typeof currentValue === "number"
-            ? formatFieldDelta(field.key, previousValue!, currentValue)
+            ? formatFieldDelta(field.key, baselineValue!, currentValue)
             : "";
 
         return (

@@ -7,7 +7,12 @@ import { Helmet } from "react-helmet-async";
 import { OptimizeCandidatesTable } from "../Components/OptimizeCandidatesTable";
 import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
-import { buildOptimizeGraph, normalizeProfile } from "../logic/optimize";
+import { BankWebsiteLink } from "../Components/BankWebsiteLink";
+import {
+  bestBank,
+  buildOptimizeGraph,
+  normalizeProfile,
+} from "../logic/optimize";
 import {
   loadActionPriorities,
   saveActionPriorities,
@@ -54,20 +59,20 @@ const deltaYearly = (value: number): string =>
 const CurrentCard = ({
   node,
   caption,
-  previous,
+  baseline,
 }: {
   node: OptimizeNode;
   caption: string;
-  previous?: OptimizeNode | null;
+  baseline?: { eir: number; yearly: number } | null;
 }) => {
-  const eirDelta = previous ? node.eir - previous.eir : 0;
-  const yearlyDelta = previous ? node.yearly - previous.yearly : 0;
-  const eirColor = previous
+  const eirDelta = baseline ? node.eir - baseline.eir : 0;
+  const yearlyDelta = baseline ? node.yearly - baseline.yearly : 0;
+  const eirColor = baseline
     ? eirDelta >= 0
       ? accentGreen
       : dangerColor
     : accentGreen;
-  const yearlyColor = previous
+  const yearlyColor = baseline
     ? yearlyDelta >= 0
       ? accentGreen
       : dangerColor
@@ -105,9 +110,9 @@ const CurrentCard = ({
           ${money(node.yearly)}/yr
         </Box>
       </Typography>
-      {previous && (
+      {baseline && (
         <Typography sx={{ fontSize: "0.68rem", color: mutedColor, mt: 0.25 }}>
-          vs previous:{" "}
+          vs start:{" "}
           <Box component="span" sx={{ color: eirColor, fontWeight: 600 }}>
             {deltaEir(eirDelta)} EIR
           </Box>
@@ -117,6 +122,9 @@ const CurrentCard = ({
           </Box>
         </Typography>
       )}
+      <Box sx={{ mt: 0.5 }}>
+        <BankWebsiteLink bankSlug={node.bankSlug} />
+      </Box>
     </Paper>
   );
 };
@@ -145,17 +153,6 @@ const CandidateCard = ({
         color: textColor,
       }}
     >
-      <Typography
-        sx={{
-          fontSize: "0.62rem",
-          textTransform: "uppercase",
-          letterSpacing: "0.06em",
-          color: mutedColor,
-          fontWeight: 600,
-        }}
-      >
-        Best at this profile
-      </Typography>
       <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
         {candidate.bankName}
       </Typography>
@@ -230,6 +227,7 @@ const CandidateCard = ({
         >
           Explore
         </Button>
+        <BankWebsiteLink bankSlug={candidate.bankSlug} />
       </Box>
     </Paper>
   );
@@ -255,6 +253,11 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
   const focus = stack[stack.length - 1];
   const parent = stack.length > 1 ? stack[stack.length - 2] : null;
+  const baseline = useMemo(
+    () => (stack.length > 1 ? bestBank(stack[0]) : null),
+    [stack],
+  );
+  const baselineProfile = stack.length > 1 ? stack[0] : null;
 
   const graph = useMemo(
     () => buildOptimizeGraph(focus, parent, priorities),
@@ -383,14 +386,17 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
           </Button>
         )}
 
-        <CurrentConditions profile={focus} previousProfile={parent} />
+        <CurrentConditions
+          profile={focus}
+          baselineProfile={baselineProfile}
+        />
 
         {isMobile ? (
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
             <CurrentCard
               node={graph.current}
               caption={graph.previous ? "Current" : "Your current best"}
-              previous={graph.previous}
+              baseline={baseline}
             />
 
             {stack.length > 1 && (
@@ -437,6 +443,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
               <OptimizeCandidatesTable
                 graph={graph}
                 onDrillDown={handleDrillDown}
+                baseline={baseline}
               />
             </Box>
             {empty && (

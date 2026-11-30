@@ -30,10 +30,12 @@ import {
 } from "../logic/optimizeFormat";
 import type { Profile } from "../types/profile";
 import type { OptimizeGraph } from "../types/optimize";
+import { BankWebsiteLink } from "./BankWebsiteLink";
 
 export interface OptimizeCandidatesTableProps {
   graph: OptimizeGraph;
   onDrillDown: (profile: Profile) => void;
+  baseline?: { eir: number; yearly: number } | null;
 }
 
 const headerCellSx = {
@@ -64,13 +66,13 @@ const bodyCellSx = {
 export const OptimizeCandidatesTable = ({
   graph,
   onDrillDown,
+  baseline,
 }: OptimizeCandidatesTableProps) => {
-  const previous = graph.previous;
-  const currentEirDelta = previous
-    ? graph.current.eir - previous.eir
+  const currentEirDelta = baseline
+    ? graph.current.eir - baseline.eir
     : null;
-  const currentYearlyDelta = previous
-    ? graph.current.yearly - previous.yearly
+  const currentYearlyDelta = baseline
+    ? graph.current.yearly - baseline.yearly
     : null;
   const currentEirColor =
     currentEirDelta !== null && currentEirDelta < 0
@@ -148,6 +150,11 @@ export const OptimizeCandidatesTable = ({
               <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
                 Current profile
               </Typography>
+              {baseline && (
+                <Typography sx={{ color: mutedColor, fontSize: "0.58rem" }}>
+                  Deltas vs start
+                </Typography>
+              )}
             </TableCell>
             <TableCell align="right" sx={bodyCellSx}>
               <Typography
@@ -209,13 +216,23 @@ export const OptimizeCandidatesTable = ({
               </Typography>
             </TableCell>
             <TableCell align="right" sx={bodyCellSx}>
-              <Typography sx={{ color: mutedColor, fontSize: "0.68rem" }}>
-                You are here
-              </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-end",
+                  gap: 0.25,
+                }}
+              >
+                <Typography sx={{ color: mutedColor, fontSize: "0.68rem" }}>
+                  You are here
+                </Typography>
+                <BankWebsiteLink bankSlug={graph.current.bankSlug} compact />
+              </Box>
             </TableCell>
           </TableRow>
 
-          {graph.candidates.map((candidate, index) => {
+          {graph.candidates.map((candidate) => {
             const negative = candidate.cost.net < 0;
             const costIsDuplicate = candidate.changedFields.some(
               (change) => formatChange(change) === candidate.cost.label,
@@ -239,9 +256,6 @@ export const OptimizeCandidatesTable = ({
                     }}
                   >
                     {candidate.bankName}
-                  </Typography>
-                  <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
-                    #{index + 1} · best at this profile
                   </Typography>
                   {otherSources.length > 0 && (
                     <Typography
@@ -390,6 +404,7 @@ export const OptimizeCandidatesTable = ({
                     >
                       Explore
                     </Button>
+                    <BankWebsiteLink bankSlug={candidate.bankSlug} compact />
                   </Box>
                 </TableCell>
               </TableRow>

@@ -17,7 +17,7 @@ describe("CurrentConditions", () => {
     render(
       <CurrentConditions
         profile={current}
-        previousProfile={previous}
+        baselineProfile={previous}
       />,
     );
 
@@ -29,7 +29,7 @@ describe("CurrentConditions", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("does not highlight anything without a previous step", () => {
+  it("does not highlight anything without a baseline", () => {
     render(<CurrentConditions profile={NewProfile({ Savings: 100_000 })} />);
 
     expect(document.querySelectorAll("[data-trend]")).toHaveLength(0);

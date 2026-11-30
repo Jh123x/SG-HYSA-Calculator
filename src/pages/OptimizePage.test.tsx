@@ -80,6 +80,7 @@ describe("OptimizePage desktop", () => {
       expectedCandidates,
     );
     expect(screen.getByTestId("optimize-current-row")).toBeTruthy();
+    expect(screen.queryByText(/best at this profile/i)).toBeNull();
     expect(screen.getByText("Chocolate Finance")).toBeTruthy();
     expect(screen.getByText("Your current conditions")).toBeTruthy();
     expect(screen.getByText("$100,000")).toBeTruthy();
@@ -94,6 +95,15 @@ describe("OptimizePage desktop", () => {
     expect(
       screen.queryByRole("button", { name: "Use this profile" }),
     ).toBeNull();
+  });
+
+  it("links each bank to its official website", () => {
+    renderPage(MID_PROFILE);
+
+    const links = screen.getAllByRole("link", { name: /Visit website/i });
+    expect(links.length).toBeGreaterThan(0);
+    expect(links[0].getAttribute("target")).toBe("_blank");
+    expect(links[0].getAttribute("href")).toMatch(/^https?:\/\//);
   });
 
   it("folds a rate-preserving decrease into the candidate cost", () => {
@@ -216,7 +226,20 @@ describe("OptimizePage mobile", () => {
     expect(
       document.querySelectorAll('[data-trend="up"]').length,
     ).toBeGreaterThan(0);
-    expect(screen.getAllByText(/vs previous:/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/vs start:/i).length).toBeGreaterThan(0);
+  });
+
+  it("accumulates deltas from the starting profile", () => {
+    renderPage(MID_PROFILE);
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore" })[0]);
+    const firstStep = screen.getByText(/vs start:/i).textContent;
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore" })[0]);
+    const secondStep = screen.getByText(/vs start:/i).textContent;
+
+    expect(secondStep).not.toBe(firstStep);
+    expect(secondStep).toMatch(/vs start:/i);
   });
 
   it("shows requirement source bank names instead of slugs", () => {
