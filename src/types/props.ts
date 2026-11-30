@@ -6,4 +6,12 @@ export interface ResultProp {
   url: string;
   remarks: string | ReactElement;
   lastUpdated: string;
+  /** Bank registry slug (needed because current/future nodes share it). */
+  slug: string;
+  /** Base bank display name, without the current/future suffix. */
+  name: string;
+  /** Display label, e.g. "OCBC 360 (Current)" or "OCBC 360 (2026/12)". */
+  label: string;
+  /** True when this node is an announced future rate. */
+  isFuture: boolean;
 }

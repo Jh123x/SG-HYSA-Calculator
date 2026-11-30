@@ -26,7 +26,7 @@ import { primaryColor, mutedColor, bgColor, textColor, TOGGLE_SX, FACTOR_CHIP_SX
 import { useMobile } from "../hooks/useMobile";
 import type {Profile} from "../types/profile";
 import { bankInfo } from "../logic/constants";
-import { deriveCurrentFromHistory } from "../logic/history";
+import { deriveRateNodes } from "../logic/history";
 import { InterestGraph } from "../Components/InterestGraph";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
 
@@ -159,8 +159,8 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
             gap: 2,
             pb: 1,
           }}>
-            {sortedResults.map(([slug, interest]) => (
-              <Card key={slug} sx={{
+            {sortedResults.map(([key, interest]) => (
+              <Card key={key} sx={{
                 backgroundColor: bgColor,
                 border: `1px solid ${textColor}10`,
                 borderRadius: 2,
@@ -169,15 +169,25 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                 transition: "transform 0.15s ease, box-shadow 0.15s ease",
                 "&:hover": { transform: "scale(1)", boxShadow: `0 4px 20px ${primaryColor}20` },
               }}>
-                <CardActionArea onClick={() => navigate(`/bank/${slug}`)} sx={{ p: 2, display: "flex", flexDirection: "column", alignItems: "flex-start", height: "100%" }}>
-                  {/* Bank name */}
-                  <Typography sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem", mb: 0.5 }}>
-                    {bankInfo[slug]?.name ?? slug}
-                  </Typography>
+                <CardActionArea onClick={() => navigate(`/bank/${interest.slug}`)} sx={{ p: 2, display: "flex", flexDirection: "column", alignItems: "flex-start", height: "100%" }}>
+                  {/* Bank name + current/future label */}
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.5 }}>
+                    <Typography sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
+                      {interest.label}
+                    </Typography>
+                    {interest.isFuture && (
+                      <Chip
+                        label="Future"
+                        size="small"
+                        variant="outlined"
+                        sx={{ height: 18, fontSize: "0.6rem", color: primaryColor, borderColor: `${primaryColor}60`, "& .MuiChip-label": { px: 0.75 } }}
+                      />
+                    )}
+                  </Box>
 
                   {/* Factor chips — single row with dynamic overflow */}
-                  {bankInfo[slug]?.factors && bankInfo[slug].factors.length > 0 && (
-                    <ChipRow factors={bankInfo[slug].factors} />
+                  {(bankInfo[interest.slug]?.factors ?? []).length > 0 && (
+                    <ChipRow factors={bankInfo[interest.slug]?.factors ?? []} />
                   )}
 
                   {/* EIR large */}
@@ -196,10 +206,10 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                   </Typography>
 
                   {/* Remarks — truncated */}
-                  {bankInfo[slug]?.remarks && (
-                    <Tooltip title={bankInfo[slug].remarks} placement="top">
+                  {interest.remarks && (
+                    <Tooltip title={interest.remarks} placement="top">
                       <Typography sx={{ color: mutedColor, fontSize: "0.65rem", mt: 0.5, textAlign: "center", width: "100%", overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
-                        {bankInfo[slug].remarks}
+                        {interest.remarks}
                       </Typography>
                     </Tooltip>
                   )}
@@ -289,9 +299,9 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
 
       {/* Cards — stacked */}
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1, width: "100%", overflow: "hidden" }}>
-        {mobileSorted.map(([slug, interest]) => (
+        {mobileSorted.map(([key, interest]) => (
           <Card
-            key={slug}
+            key={key}
             sx={{
               backgroundColor: bgColor,
               border: "1px solid rgba(255,255,255,0.08)",
@@ -299,15 +309,25 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
             }}
           >
             <CardActionArea
-              onClick={() => navigate(`/bank/${slug}`)}
+              onClick={() => navigate(`/bank/${interest.slug}`)}
               sx={{ display: "flex", justifyContent: "space-between", alignItems: "stretch", minWidth: 0 }}
             >
               <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 }, flex: 1, minWidth: 0 }}>
-                <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, mb: 0.25, fontSize: "0.9rem" }}>
-                  {bankInfo[slug]?.name ?? slug}
-                </Typography>
-                {bankInfo[slug]?.factors && bankInfo[slug].factors.length > 0 && (
-                  <ChipRow factors={bankInfo[slug].factors} />
+                <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.25 }}>
+                  <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
+                    {interest.label}
+                  </Typography>
+                  {interest.isFuture && (
+                    <Chip
+                      label="Future"
+                      size="small"
+                      variant="outlined"
+                      sx={{ height: 18, fontSize: "0.6rem", color: primaryColor, borderColor: `${primaryColor}60`, "& .MuiChip-label": { px: 0.75 } }}
+                    />
+                  )}
+                </Box>
+                {(bankInfo[interest.slug]?.factors ?? []).length > 0 && (
+                  <ChipRow factors={bankInfo[interest.slug]?.factors ?? []} />
                 )}
                 <Box sx={{ display: "flex", gap: 2 }}>
                   <Box>
@@ -333,7 +353,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                 onClick={(e) => e.stopPropagation()}
               >
                 <Tooltip title="View details" placement="left">
-                  <IconButton component="span" size="small" onClick={(e) => { e.stopPropagation(); navigate(`/bank/${slug}`); }} sx={{ color: primaryColor }}>
+                  <IconButton component="span" size="small" onClick={(e) => { e.stopPropagation(); navigate(`/bank/${interest.slug}`); }} sx={{ color: primaryColor }}>
                     <OpenInNewIcon fontSize="small" />
                   </IconButton>
                 </Tooltip>
@@ -462,13 +482,18 @@ function useResults(profile: Profile): Record<string, ResultProp> {
   return useMemo(() => {
     const map: Record<string, ResultProp> = {};
     for (const [slug, info] of Object.entries(bankInfo)) {
-      const { interestFn, lastUpdated } = deriveCurrentFromHistory(info.history);
-      map[slug] = {
-        interest: interestFn(profile),
-        url: info.url,
-        remarks: info.remarks,
-        lastUpdated,
-      };
+      for (const node of deriveRateNodes(slug, info.name, info.history)) {
+        map[node.key] = {
+          interest: node.interestFn(profile),
+          url: info.url,
+          remarks: info.remarks,
+          lastUpdated: node.effectiveDate,
+          slug,
+          name: node.name,
+          label: node.label,
+          isFuture: node.isFuture,
+        };
+      }
     }
     return map;
   }, [profile]);
@@ -485,7 +510,15 @@ function sortEntries(
     let cmp = 0;
     switch (sortBy) {
       case "name":
-        cmp = (bankInfo[a[0]]?.name ?? a[0]).localeCompare(bankInfo[b[0]]?.name ?? b[0]);
+        cmp = a[1].name.localeCompare(b[1].name);
+        if (cmp === 0) {
+          // Keep the current rate above its announced future rates.
+          if (a[1].isFuture !== b[1].isFuture) {
+            cmp = a[1].isFuture ? 1 : -1;
+          } else {
+            cmp = a[1].lastUpdated.localeCompare(b[1].lastUpdated);
+          }
+        }
         break;
       case "yearlyInterest":
         cmp = a[1].interest.toYearly() - b[1].interest.toYearly();
