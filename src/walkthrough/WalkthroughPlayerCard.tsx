@@ -110,7 +110,7 @@ export const WalkthroughPlayerCard = ({
             />
             <Chip
               icon={<RecordVoiceOverIcon sx={{ fontSize: "14px !important" }} />}
-              label="Narrated"
+              label="Singlish"
               size="small"
               variant="outlined"
               sx={{ color: mutedColor, borderColor, fontSize: "0.66rem", height: 22 }}

@@ -11,24 +11,24 @@
   "steps": [
     {
       "id": "open",
-      "caption": "Open the calculator. Every number is personalised to your profile.",
-      "narration": "Start on the calculator home page. Every number here is based on your own savings profile, not an average.",
+      "caption": "Open the calculator. All the numbers follow your own profile one.",
+      "narration": "Start at the calculator home page. All the numbers here follow your own savings profile one, not some average.",
       "image": "/walkthrough/eir/step-01-open.jpg",
       "audio": "/walkthrough/eir/audio/open.mp3",
-      "audioDurationMs": 8712,
-      "durationMs": 9612,
+      "audioDurationMs": 8784,
+      "durationMs": 9684,
       "focus": null,
       "cursor": null,
       "actionDescription": "Open the current rates page"
     },
     {
       "id": "profile",
-      "caption": "Set Savings, Salary and Spending — the comparison updates instantly.",
-      "narration": "Begin with your savings balance, monthly salary and card spending. The comparison updates as you type.",
+      "caption": "Key in Savings, Salary and Spending — everything updates straight away.",
+      "narration": "Just key in your savings balance, monthly salary and card spending. Everything updates straight away — no need to press anything one.",
       "image": "/walkthrough/eir/step-02-profile.jpg",
       "audio": "/walkthrough/eir/audio/profile.mp3",
-      "audioDurationMs": 8592,
-      "durationMs": 9492,
+      "audioDurationMs": 10512,
+      "durationMs": 11412,
       "focus": {
         "x": 40,
         "y": 77,
@@ -43,12 +43,12 @@
     },
     {
       "id": "sort",
-      "caption": "Sort by EIR — the best effective rate rises to the top.",
-      "narration": "Use the sort menu to rank accounts by effective interest rate, or by the yearly interest you actually earn.",
+      "caption": "Sort by EIR — the best rate sure go to the top one.",
+      "narration": "Use the sort menu to rank by effective interest rate, or by the yearly interest you actually earn. The best rate sure go to the top one.",
       "image": "/walkthrough/eir/step-03-sort.jpg",
       "audio": "/walkthrough/eir/audio/sort.mp3",
-      "audioDurationMs": 7008,
-      "durationMs": 7908,
+      "audioDurationMs": 9768,
+      "durationMs": 10668,
       "focus": {
         "x": 754.75,
         "y": 335.390625,
@@ -63,12 +63,12 @@
     },
     {
       "id": "best",
-      "caption": "The top card is the highest EIR available for your inputs.",
-      "narration": "The first card is the account with the highest effective interest rate for your inputs.",
+      "caption": "The top card is the highest EIR for your profile, can already.",
+      "narration": "The first card is the account with the highest effective interest rate for your inputs. That one is your best pick already, can already.",
       "image": "/walkthrough/eir/step-04-best.jpg",
       "audio": "/walkthrough/eir/audio/best.mp3",
-      "audioDurationMs": 5256,
-      "durationMs": 6156,
+      "audioDurationMs": 9216,
+      "durationMs": 10116,
       "focus": {
         "x": 726.75,
         "y": 388.859375,
@@ -83,12 +83,12 @@
     },
     {
       "id": "yearly",
-      "caption": "Yearly interest turns that rate into dollars earned this year.",
-      "narration": "Yearly interest translates the rate into the dollars you would earn over a year on your current balance.",
+      "caption": "Yearly interest shows the actual dollars you earn in a year.",
+      "narration": "Yearly interest turns that rate into actual dollars you earn over a year, based on your current balance.",
       "image": "/walkthrough/eir/step-05-yearly.jpg",
       "audio": "/walkthrough/eir/audio/yearly.mp3",
-      "audioDurationMs": 6480,
-      "durationMs": 7380,
+      "audioDurationMs": 6984,
+      "durationMs": 7884,
       "focus": {
         "x": 743.75,
         "y": 536.65625,
@@ -103,12 +103,12 @@
     },
     {
       "id": "graph",
-      "caption": "Compare projected interest across balances up to $200,000.",
-      "narration": "The chart projects yearly interest for every account across balances from zero up to two hundred thousand dollars.",
+      "caption": "See how the interest compares from $0 all the way to $200,000.",
+      "narration": "The chart compares projected interest for every account, from zero all the way up to two hundred thousand dollars.",
       "image": "/walkthrough/eir/step-06-graph.jpg",
       "audio": "/walkthrough/eir/audio/graph.mp3",
-      "audioDurationMs": 7176,
-      "durationMs": 8076,
+      "audioDurationMs": 7392,
+      "durationMs": 8292,
       "focus": {
         "x": 40,
         "y": 334.46875,
@@ -123,12 +123,12 @@
     },
     {
       "id": "next",
-      "caption": "Then let Optimize show the one-step changes that could beat it.",
-      "narration": "When you are ready to improve your rate, Optimize shows the one-step changes that could unlock a better rate.",
+      "caption": "Want to do better? Optimize will show you the next step.",
+      "narration": "When you're ready to improve your rate, Optimize will show you the one-step changes that can unlock a better rate one.",
       "image": "/walkthrough/eir/step-07-next.jpg",
       "audio": "/walkthrough/eir/audio/next.mp3",
-      "audioDurationMs": 6816,
-      "durationMs": 7716,
+      "audioDurationMs": 7176,
+      "durationMs": 8076,
       "focus": {
         "x": 48,
         "y": 286.75,
@@ -142,5 +142,5 @@
       "actionDescription": "Open the Optimize page from the CTA"
     }
   ],
-  "totalDurationMs": 56340
+  "totalDurationMs": 66132
 }

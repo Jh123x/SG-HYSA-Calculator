@@ -39,7 +39,7 @@ describe("WalkthroughPage", () => {
       screen.getByRole("heading", { name: "Compare EIR and yearly interest" }),
     ).toBeTruthy();
     expect(
-      screen.getAllByText(/the best effective rate rises to the top/i).length,
+      screen.getAllByText(/the best rate sure go to the top/i).length,
     ).toBeGreaterThan(0);
     expect((await screen.findByTestId("stub-player")).textContent).toContain(
       "player:eir",

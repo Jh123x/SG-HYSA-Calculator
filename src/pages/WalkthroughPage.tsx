@@ -166,15 +166,16 @@ export const WalkthroughPage = () => {
               maxWidth: 820,
             }}
           >
-            Three short, narrated tours of the flows that matter most: finding
-            the best EIR for your balance, reading how rates changed over time,
-            and using Optimize to find one-step improvements. Every tour is
-            generated from the same encoded script that this page documents.
+            Three short, Singlish-narrated tours of the flows that matter most:
+            finding the best EIR for your balance, reading how rates changed
+            over time, and using Optimize to find one-step improvements. Every
+            tour is generated from the same encoded script that this page
+            documents.
           </Typography>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 2 }}>
             <Chip label={`${WALKTHROUGH_FLOWS.length} tours`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             <Chip label="Captions on" size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
-            <Chip label="Narrated" size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
+            <Chip label="Singlish narration" size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             {totalRuntime > 0 && (
               <Chip label={`${formatRuntime(totalRuntime)} total`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             )}

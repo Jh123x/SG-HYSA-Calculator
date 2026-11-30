@@ -12,23 +12,23 @@
     {
       "id": "open",
       "caption": "Optimize starts from your current best account.",
-      "narration": "Optimize starts from your current profile and the account that currently pays you the most.",
+      "narration": "Optimize starts from your current profile and the account that pays you the most now.",
       "image": "/walkthrough/optimize/step-01-open.jpg",
       "audio": "/walkthrough/optimize/audio/open.mp3",
-      "audioDurationMs": 5400,
-      "durationMs": 6300,
+      "audioDurationMs": 4944,
+      "durationMs": 5844,
       "focus": null,
       "cursor": null,
       "actionDescription": "Open the Optimize page"
     },
     {
       "id": "candidates",
-      "caption": "Each row is one change that could raise your rate.",
-      "narration": "Each candidate row is a single change that could raise your effective interest rate.",
+      "caption": "Each row is one change that can raise your rate one.",
+      "narration": "Each candidate row is one change that can raise your effective interest rate one.",
       "image": "/walkthrough/optimize/step-02-candidates.jpg",
       "audio": "/walkthrough/optimize/audio/candidates.mp3",
-      "audioDurationMs": 5544,
-      "durationMs": 6444,
+      "audioDurationMs": 5592,
+      "durationMs": 6492,
       "focus": {
         "x": 48,
         "y": 563.3125,
@@ -43,12 +43,12 @@
     },
     {
       "id": "cost",
-      "caption": "Conditions, cost and net yearly gain are shown side by side.",
-      "narration": "For every option you can see the conditions, the cost and the net yearly gain, so you can judge whether it is worth it.",
+      "caption": "Conditions, cost and net yearly gain — all there to see.",
+      "narration": "For every option, you can see the conditions, the cost and the net yearly gain — so you can judge whether worth it or not.",
       "image": "/walkthrough/optimize/step-03-cost.jpg",
       "audio": "/walkthrough/optimize/audio/cost.mp3",
-      "audioDurationMs": 8256,
-      "durationMs": 9156,
+      "audioDurationMs": 8856,
+      "durationMs": 9756,
       "focus": {
         "x": 49,
         "y": 667.0625,
@@ -63,12 +63,12 @@
     },
     {
       "id": "explore-cta",
-      "caption": "Pick a candidate and press Explore to apply it.",
-      "narration": "Found a promising change? Press Explore to apply it to your working profile.",
+      "caption": "See something good? Press Explore to try it out.",
+      "narration": "See something promising? Press Explore to apply it to your working profile.",
       "image": "/walkthrough/optimize/step-04-explore-cta.jpg",
       "audio": "/walkthrough/optimize/audio/explore-cta.mp3",
-      "audioDurationMs": 6168,
-      "durationMs": 7068,
+      "audioDurationMs": 6192,
+      "durationMs": 7092,
       "focus": {
         "x": 1313,
         "y": 675.5625,
@@ -84,11 +84,11 @@
     {
       "id": "explore",
       "caption": "Explore applies the change and recalculates from there.",
-      "narration": "Explore applies the change to your working profile and recalculates the next set of opportunities.",
+      "narration": "Explore applies the change to your working profile and recalculates the next round of opportunities.",
       "image": "/walkthrough/optimize/step-05-explore.jpg",
       "audio": "/walkthrough/optimize/audio/explore.mp3",
-      "audioDurationMs": 6192,
-      "durationMs": 7092,
+      "audioDurationMs": 6216,
+      "durationMs": 7116,
       "focus": {
         "x": 49,
         "y": 712.109375,
@@ -103,7 +103,7 @@
     },
     {
       "id": "keep-exploring",
-      "caption": "Your new profile becomes the starting point for the next step.",
+      "caption": "New profile becomes the starting point for the next step.",
       "narration": "The applied change becomes your new profile, and Optimize recalculates the next set of candidates from there.",
       "image": "/walkthrough/optimize/step-06-keep-exploring.jpg",
       "audio": "/walkthrough/optimize/audio/keep-exploring.mp3",
@@ -123,12 +123,12 @@
     },
     {
       "id": "back",
-      "caption": "Back one step returns you to the comparison.",
-      "narration": "Use Back one step to return to the comparison and try a different path.",
+      "caption": "Back one step brings you back to the comparison.",
+      "narration": "Use Back one step to return to the comparison and try another path.",
       "image": "/walkthrough/optimize/step-07-back.jpg",
       "audio": "/walkthrough/optimize/audio/back.mp3",
-      "audioDurationMs": 4944,
-      "durationMs": 5844,
+      "audioDurationMs": 4800,
+      "durationMs": 5700,
       "focus": {
         "x": 48,
         "y": 546.3125,
@@ -143,7 +143,7 @@
     },
     {
       "id": "priorities",
-      "caption": "Priorities control which levers the optimizer tries first.",
+      "caption": "Priorities decide which levers the optimizer tries first.",
       "narration": "Open Priorities to choose which requirements the optimizer should try first for each account.",
       "image": "/walkthrough/optimize/step-08-priorities.jpg",
       "audio": "/walkthrough/optimize/audio/priorities.mp3",
@@ -183,12 +183,12 @@
     },
     {
       "id": "disclaimer",
-      "caption": "Rates and conditions change — always verify with the bank.",
-      "narration": "Rates and conditions change, so always verify the latest terms with the bank before acting.",
+      "caption": "Rates and conditions can change — check with the bank first, okay?",
+      "narration": "Rates and conditions can change, so check the latest terms with the bank before acting. Better verify first, okay?",
       "image": "/walkthrough/optimize/step-10-disclaimer.jpg",
       "audio": "/walkthrough/optimize/audio/disclaimer.mp3",
-      "audioDurationMs": 6384,
-      "durationMs": 7284,
+      "audioDurationMs": 9072,
+      "durationMs": 9972,
       "focus": {
         "x": 48,
         "y": 211.75,
@@ -202,5 +202,5 @@
       "actionDescription": "Show the current screen"
     }
   ],
-  "totalDurationMs": 70056
+  "totalDurationMs": 72840
 }

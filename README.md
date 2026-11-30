@@ -30,16 +30,16 @@
 <!-- walkthrough:start -->
 ### Walkthrough demos
 
-Narrated, captioned product tours for the main flows are available at
+Singlish-narrated, captioned product tours for the main flows are available at
 [hysa.jh123x.com/walkthrough](https://hysa.jh123x.com/walkthrough). They are generated from
 the encoded flows in `src/walkthrough/flows.ts` using Playwright, local TTS
 and a Remotion player.
 
 | Flow | Route | Chapters | Runtime |
 | --- | --- | --- | --- |
-| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 7 | 0:56 |
-| [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 8 | 0:56 |
-| [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 10 | 1:10 |
+| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 7 | 1:06 |
+| [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 8 | 0:57 |
+| [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 10 | 1:13 |
 
 See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full chapter list and the
 capture/regeneration workflow. Run `npm run docs:check` after changing a
