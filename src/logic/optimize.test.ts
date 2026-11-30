@@ -278,6 +278,20 @@ describe("candidate generation", () => {
     expect(spend!.bankSlug).toBe("trust-bank-signature");
   });
 
+  it("promotes a tiny Savings step to a block when the rate is unchanged", () => {
+    clearOptimizeCaches();
+    const graph = buildOptimizeGraph(NewProfile({}));
+    const savingsAction = graph.candidates.find(
+      (candidate) =>
+        candidate.changedFields.length === 1 &&
+        candidate.changedFields[0]!.field === "Savings",
+    );
+
+    expect(savingsAction).toBeDefined();
+    const change = savingsAction!.changedFields[0]!;
+    expect(Number(change.to) - Number(change.from)).toBe(1_000);
+  });
+
   it("builds the DBS eligible transaction group at the next tier gap", () => {
     clearOptimizeCaches();
     const graph = buildOptimizeGraph(MID_PROFILE);

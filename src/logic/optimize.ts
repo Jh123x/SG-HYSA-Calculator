@@ -895,6 +895,45 @@ function dbsEligibleCandidate(
   };
 }
 
+const SAVINGS_ACTION_BLOCK = 1_000;
+
+/**
+ * A tiny Savings bump (usually the $1 minimum used to cross a rate threshold)
+ * is not an actionable amount. If increasing the balance by a round block
+ * leaves the source bank's rate unchanged, promote it to that block so the row
+ * has a meaningful yearly interest impact.
+ */
+function applySavingsBlock(
+  candidate: CandidateNode,
+  before: Profile,
+  eir0: number,
+  yearly0: number,
+): CandidateNode {
+  if (candidate.changedFields.length !== 1) return candidate;
+  const change = candidate.changedFields[0];
+  if (change.field !== "Savings") return candidate;
+  if (Number(change.to) - Number(change.from) > 1 + EPS) return candidate;
+
+  const sourceSlug = candidate.sources[0];
+  if (!sourceSlug) return candidate;
+
+  const target = before.Savings + SAVINGS_ACTION_BLOCK;
+  const after = setField(candidate.profile, "Savings", target);
+
+  const sourceFn = resolveBank(sourceSlug).interestFn;
+  const sourceEir = sourceFn(candidate.profile).toYearlyPercent();
+  if (Math.abs(sourceFn(after).toYearlyPercent() - sourceEir) > EPS) {
+    return candidate;
+  }
+
+  const bestAfter = bestBank(after);
+  if (bestAfter.slug !== candidate.bankSlug) return candidate;
+  if (Math.abs(bestAfter.eir - candidate.eir) > EPS) return candidate;
+
+  const updated = buildCandidate(sourceSlug, before, after, eir0, yearly0);
+  return updated ?? candidate;
+}
+
 function computeCandidates(
   profile: Profile,
   priorities: ActionPriorities,
@@ -925,10 +964,16 @@ function computeCandidates(
       priority,
     );
     if (candidate) {
+      const blocked = applySavingsBlock(
+        candidate,
+        profile,
+        base.eir,
+        base.yearly,
+      );
       perProduct.push(
         candidate.bankSlug === slug
-          ? addCostOffset(candidate, profile, base.eir, base.yearly, slug)
-          : candidate,
+          ? addCostOffset(blocked, profile, base.eir, base.yearly, slug)
+          : blocked,
       );
     }
   }
