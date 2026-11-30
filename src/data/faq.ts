@@ -1,11 +1,8 @@
 /**
- * FAQ content — single source of truth shared by FaqAccordion and FaqPage.
+ * FAQ content — the single source of truth for the full FAQ page.
  *
- * `accordion` entries appear in the compact accordion on the main calculator
- * page.  `full` entries are everything (includes accordion entries).
- *
- * To avoid divergence, define the full list here and reference by index in
- * the accordion subset.
+ * The Optimize-specific questions are included in FULL_FAQ so they live with
+ * the rest of the FAQs rather than in a separate section on the Optimize page.
  *
  * Sources: Verified against official bank pages, SDIC, IRAS, and SingPass
  * documentation as of June 2026. Individual source URLs are embedded in
@@ -645,17 +642,49 @@ const FULL: FaqEntry[] = [
 ];
 
 /**
- * Indices (into FULL) for the accordion subset.
- * Add or remove indices here to control which Qs appear in the compact view.
+ * Optimize-specific questions, included at the end of the full FAQ list.
  */
-export const ACCORDION_INDICES: number[] = [0, 1, 2, 3, 4];
+const OPTIMIZE_FAQ: FaqEntry[] = [
+  {
+    question: "How do I optimize my high-yield savings account?",
+    answer:
+      "Start with the bank that already offers the highest EIR for your current profile. " +
+      "Then use Explore to find the smallest change that unlocks the next bonus tier — for example, increasing your salary credit, eligible spending, or savings balance — and compare that gain with the cost of the change. " +
+      "A higher headline rate is not always better if it requires spending more than you earn in extra interest.",
+    sources: [],
+  },
+  {
+    question: "Which bank has the best high-yield savings account rate?",
+    answer:
+      "The best bank depends on your savings balance, salary, spending and existing insurance or investment commitments. " +
+      "Use the calculator to compare all supported banks with your own inputs, then use the optimizer to see what could improve your rate. " +
+      "Bank rates and terms can change, so verify the latest details with the bank.",
+    sources: [],
+  },
+  {
+    question: "What does Eligible Transaction mean for DBS Multiplier?",
+    answer:
+      "DBS Multiplier counts salary, loan instalments, spending, insurance and investment towards its eligible-transaction total. " +
+      "The Optimize page shows the amount needed to reach the next tier and lets you choose which eligible category supplies it. " +
+      "Only categories that keep DBS as the best bank at the resulting profile are listed.",
+    sources: [
+      {
+        label: "DBS Multiplier",
+        url: "https://www.dbs.com.sg/personal/deposits/bank-earn/multiplier",
+        confirms:
+          "DBS's eligible transaction and category rules for Multiplier bonus interest.",
+      },
+    ],
+  },
+  {
+    question: "Why does the optimizer sometimes reduce another item?",
+    answer:
+      "A rate-preserving reduction in another cost-bearing field can offset the cost of the next upgrade. " +
+      "For example, reducing an unused insurance commitment can offset a spending increase while keeping the bank's rate conditions. " +
+      "Savings is never reduced, and any decrease is shown in red in the current profile.",
+    sources: [],
+  },
+];
 
-/**
- * The short list used by FaqAccordion.
- */
-export const ACCORDION_FAQ: FaqEntry[] = ACCORDION_INDICES.map((i) => FULL[i]);
-
-/**
- * The complete list used by FaqPage.
- */
-export const FULL_FAQ: FaqEntry[] = FULL;
+/** The complete list used by FaqPage, including Optimize-specific questions. */
+export const FULL_FAQ: FaqEntry[] = [...FULL, ...OPTIMIZE_FAQ];

@@ -1,0 +1,585 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { BANK_SLUGS, banks } from "../data/banks";
+import optimizeTablesJson from "../data/optimizeTables.json";
+import { FIELDS } from "../consts/fields";
+import { NewProfile, type Profile } from "../types/profile";
+import {
+  generateTablesInMemory,
+  serializeTables,
+} from "../../scripts/generate-optimize-tables";
+import {
+  PROBE_BASELINES,
+  type OptimizeTablesFile,
+} from "./optimizeProbe";
+import {
+  bestBank,
+  buildCost,
+  buildOptimizeGraph,
+  clearOptimizeCaches,
+  profileKey,
+} from "./optimize";
+import type {
+  ActionPriorities,
+  CandidateNode,
+  OptimizeGraph,
+} from "../types/optimize";
+import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
+import { searchToProfile } from "./profileUrl";
+
+const tables = optimizeTablesJson as unknown as OptimizeTablesFile;
+const NUMERIC_FIELDS = FIELDS.filter((f) => !f.isBoolean && f.key !== "Age");
+const NON_SAVINGS_FIELDS = NUMERIC_FIELDS.filter((f) => f.key !== "Savings");
+
+beforeEach(() => {
+  // Pin the snapshot set used by the candidate assertions. The tables
+  // themselves cover every snapshot, including future-dated ones.
+  vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const MID_PROFILE = NewProfile({
+  Savings: 100_000,
+  Age: 30,
+  Salary: 3_000,
+  Spending: 500,
+  GiroTransactions: 3,
+});
+
+const MAXED_PROFILE = NewProfile({
+  Savings: 300_000,
+  Age: 30,
+  Salary: 5_000,
+  Spending: 1_000,
+  Investment: 50_000,
+  Insurance: 50_000,
+  GiroTransactions: 3,
+  MonthlyAccIncrease: 3_000,
+  LoanInstallment: 1_000,
+  OneTimeLoan: 500_000,
+  PayNowReceived: 2_000,
+  FXSpend: 600,
+  IsNTUCMember: true,
+  ReferredCustomer: true,
+  IsShopeeVip: true,
+});
+
+function expectWithin(
+  actual: number,
+  expected: number,
+  context: string,
+): void {
+  const tolerance = 1e-6 * Math.max(1, Math.abs(actual), Math.abs(expected));
+  expect(
+    Math.abs(actual - expected),
+    `${context}: got ${actual}, expected ${expected}`,
+  ).toBeLessThanOrEqual(tolerance);
+}
+
+function sourcesOf(graph: OptimizeGraph): string[] {
+  return graph.candidates.flatMap((candidate) => candidate.sources);
+}
+
+function assertNoLosses(graph: OptimizeGraph): void {
+  for (const candidate of graph.candidates) {
+    expect(candidate.eir).toBeGreaterThan(graph.current.eir + 1e-9);
+    expect(candidate.yearly).toBeGreaterThanOrEqual(
+      graph.current.yearly - 1e-9,
+    );
+    expect(candidate.profile.Savings).toBeGreaterThanOrEqual(
+      graph.current.profile.Savings,
+    );
+    expect(candidate.changedFields.length).toBeGreaterThan(0);
+    expect(candidate.sources.length).toBeGreaterThan(0);
+  }
+}
+
+function findCandidate(
+  graph: OptimizeGraph,
+  predicate: (candidate: CandidateNode) => boolean,
+): CandidateNode | undefined {
+  return graph.candidates.find(predicate);
+}
+
+describe("optimize tables", () => {
+  it("covers every product snapshot", () => {
+    for (const slug of BANK_SLUGS) {
+      for (const snapshot of banks[slug].history) {
+        const entry = tables.bySlug?.[slug]?.[snapshot.effectiveDate];
+        expect(
+          entry,
+          `missing optimize table for ${slug} @ ${snapshot.effectiveDate}`,
+        ).toBeDefined();
+        expect(Array.isArray(entry.booleans)).toBe(true);
+      }
+    }
+  });
+
+  it("drifts from the checked-in JSON when rates change", () => {
+    const regenerated = generateTablesInMemory();
+    const checkedIn = `${JSON.stringify(optimizeTablesJson, null, 2)}\n`;
+    expect(serializeTables(regenerated)).toBe(checkedIn);
+  });
+
+  it("only changes rate between the recorded breakpoints", () => {
+    for (const slug of BANK_SLUGS) {
+      for (const snapshot of banks[slug].history) {
+        const table = tables.bySlug[slug][snapshot.effectiveDate];
+
+        for (const meta of NON_SAVINGS_FIELDS) {
+          const raw = table[meta.key];
+          const breakpoints = Array.isArray(raw) ? (raw as number[]) : [];
+
+          const samples = new Set<number>([
+            0, 1, 2, 3, 10, 100, 150, 300, 500, 750, 1000, 3000, 15000,
+            50_000, 100_000, 250_000, 1_000_000,
+          ]);
+          for (const breakpoint of breakpoints) {
+            samples.add(Math.max(0, breakpoint - 1));
+            samples.add(breakpoint);
+            samples.add(breakpoint + 1);
+          }
+
+          for (const baseline of PROBE_BASELINES) {
+            const yearlyAt = (value: number): number =>
+              snapshot.interestFn({
+                ...baseline,
+                [meta.key]: value,
+              }).toYearly();
+
+            // Historical Citi (2025-05) models the account increase as a
+            // continuous multiplier, not a step function. There is no
+            // meaningful breakpoint table for it; skip the "constant between
+            // breakpoints" assertion for genuinely continuous fields only.
+            const continuous =
+              breakpoints.length === 0 &&
+              [1, 2, 3, 4].every(
+                (value) =>
+                  Math.abs(yearlyAt(value + 1) - yearlyAt(value)) > 1e-9,
+              );
+            if (continuous) continue;
+
+            for (const sample of samples) {
+              const atSample = yearlyAt(sample);
+
+              let anchor = 0;
+              for (const breakpoint of breakpoints) {
+                if (breakpoint <= sample) anchor = breakpoint;
+              }
+              const atAnchor = yearlyAt(anchor);
+
+              expectWithin(
+                atSample,
+                atAnchor,
+                `${slug} @ ${snapshot.effectiveDate} ${String(meta.key)}=${sample} (baseline ${PROBE_BASELINES.indexOf(baseline)})`,
+              );
+            }
+          }
+        }
+      }
+    }
+  });
+});
+
+describe("bestBank", () => {
+  it("tie-breaks by earlier registry position when nothing earns interest", () => {
+    clearOptimizeCaches();
+    const best = bestBank(NewProfile({}));
+    expect(best.slug).toBe(BANK_SLUGS[0]);
+    expect(best.eir).toBe(0);
+    expect(best.yearly).toBe(0);
+  });
+});
+
+describe("purchase wording", () => {
+  it("presents one-unit insurance/investment as buying the product", () => {
+    const insurance = buildCost(
+      [{ field: "Insurance", from: 0, to: 1 }],
+      100,
+    );
+    expect(insurance.label).toBe("Buy insurance");
+    expect(insurance.caveat).toContain("Insurance costs may vary");
+    expect(
+      buildCost([{ field: "Investment", from: 0, to: 1 }], 100).label,
+    ).toBe("Buy investment");
+    expect(
+      buildCost([{ field: "LoanInstallment", from: 0, to: 1 }], 100).label,
+    ).toBe("Take a loan");
+
+    // Larger, real amounts keep the existing cost wording.
+    expect(
+      buildCost([{ field: "Insurance", from: 0, to: 12_000 }], 100).label,
+    ).toContain("premiums");
+    expect(
+      buildCost([{ field: "Investment", from: 0, to: 20_000 }], 100).label,
+    ).toContain("capital");
+  });
+});
+
+describe("candidate generation", () => {
+  it("suggests the OCBC Grow top-up but not an arbitrary $300k raise", () => {
+    clearOptimizeCaches();
+    const profile = NewProfile({
+      Savings: 240_000,
+      Age: 30,
+      Salary: 3_000,
+      Spending: 500,
+      MonthlyAccIncrease: 500,
+      Insurance: 1,
+      Investment: 1,
+    });
+    const graph = buildOptimizeGraph(profile);
+
+    expect(graph.current.bankSlug).toBe("ocbc-360-account");
+    const ocbc = findCandidate(
+      graph,
+      (candidate) => candidate.sources.includes("ocbc-360-account"),
+    );
+    expect(ocbc).toBeDefined();
+    expect(ocbc!.changedFields).toEqual([
+      { field: "Savings", from: 240_000, to: 250_000 },
+    ]);
+    expect(ocbc!.eir).toBeGreaterThan(graph.current.eir + 1e-9);
+
+    const raisesTo300k = graph.candidates.filter((candidate) =>
+      candidate.changedFields.some(
+        (change) => change.field === "Savings" && change.to === 300_000,
+      ),
+    );
+    expect(raisesTo300k).toHaveLength(0);
+  });
+
+  it("shows a spend increase as an increase, not a bank switch", () => {
+    // UOB is no longer the best bank at $100k on current rates, so this profile
+    // exercises the same invariant with Trust Signature as the best bank:
+    // Spending 0 -> 150 improves the current best bank's EIR and is labelled
+    // as a spend increase rather than a switch.
+    clearOptimizeCaches();
+    const profile = NewProfile({
+      Savings: 1_200_000,
+      Age: 30,
+      Salary: 1_500,
+      Spending: 0,
+    });
+    const graph = buildOptimizeGraph(profile);
+
+    const spend = findCandidate(graph, (candidate) =>
+      candidate.changedFields.some(
+        (change) =>
+          change.field === "Spending" && change.from === 0 && change.to === 150,
+      ),
+    );
+    expect(spend).toBeDefined();
+    expect(spend!.cost.kind).toBe("spend");
+    expect(spend!.cost.amount).toBe(150 * 12);
+    expect(spend!.cost.label).toContain("Spends");
+    expect(spend!.eir).toBeGreaterThan(graph.current.eir + 1e-9);
+    // The best bank at P1 is the same bank as at P0 — an improvement, not a
+    // switch to a different product.
+    expect(spend!.bankSlug).toBe(graph.current.bankSlug);
+    expect(spend!.bankSlug).toBe("trust-bank-signature");
+  });
+
+  it("promotes a tiny Savings step to a block when the bank stays best", () => {
+    clearOptimizeCaches();
+    const graph = buildOptimizeGraph(NewProfile({}));
+    const savingsAction = graph.candidates.find(
+      (candidate) =>
+        candidate.changedFields.length === 1 &&
+        candidate.changedFields[0]!.field === "Savings",
+    );
+
+    expect(savingsAction).toBeDefined();
+    const change = savingsAction!.changedFields[0]!;
+    expect(Number(change.to) - Number(change.from)).toBe(1_000);
+  });
+
+  it("promotes the reported Savings +$1 case to a $1,000 block", () => {
+    clearOptimizeCaches();
+    const profile = searchToProfile(
+      "Savings=86963&Salary=2000&Spending=500&MonthlyAccIncrease=500",
+    );
+    const graph = buildOptimizeGraph(profile);
+    const savingsAction = graph.candidates.find(
+      (candidate) =>
+        candidate.changedFields.length === 1 &&
+        candidate.changedFields[0]!.field === "Savings",
+    );
+
+    expect(savingsAction).toBeDefined();
+    expect(savingsAction!.changedFields[0]!.to).toBe(87_963);
+  });
+
+  it("caps the Savings block at the next bracket end", () => {
+    clearOptimizeCaches();
+    const profile = searchToProfile(
+      "Savings=99978&Salary=2000&Spending=500&MonthlyAccIncrease=500",
+    );
+    const graph = buildOptimizeGraph(profile);
+    const savingsAction = graph.candidates.find(
+      (candidate) =>
+        candidate.changedFields.length === 1 &&
+        candidate.changedFields[0]!.field === "Savings",
+    );
+
+    expect(savingsAction).toBeDefined();
+    const change = savingsAction!.changedFields[0]!;
+    expect(change.to).toBe(100_000);
+    expect(Number(change.to) - Number(change.from)).toBe(22);
+  });
+
+  it("builds the DBS eligible transaction group at the next tier gap", () => {
+    clearOptimizeCaches();
+    const graph = buildOptimizeGraph(MID_PROFILE);
+    const dbs = graph.candidates.find(
+      (candidate) => candidate.bankSlug === "dbs-multiplier-account",
+    );
+
+    expect(dbs?.choice?.label).toBe("Eligible Transaction");
+    expect(dbs?.choice?.amount).toBe(11_500);
+    expect(dbs?.choice?.options.length).toBeGreaterThan(0);
+    for (const option of dbs!.choice!.options) {
+      expect(option.changedFields).toHaveLength(1);
+      expect(option.changedFields[0]!.field).toBe(option.field);
+      expect(bestBank(option.profile).slug).toBe("dbs-multiplier-account");
+    }
+  });
+
+  it("only shows rows where the source account is the best bank", () => {
+    for (const profile of [MID_PROFILE, MAXED_PROFILE]) {
+      clearOptimizeCaches();
+      for (const candidate of buildOptimizeGraph(profile).candidates) {
+        expect(candidate.sources).toContain(candidate.bankSlug);
+      }
+    }
+  });
+
+  it("folds a rate-preserving decrease into a candidate cost offset", () => {
+    clearOptimizeCaches();
+    const profile = NewProfile({
+      Savings: 1_200_000,
+      Age: 30,
+      Salary: 1_500,
+      Spending: 0,
+      Insurance: 50_000,
+    });
+
+    const graph = buildOptimizeGraph(profile);
+    const candidate = graph.candidates.find(
+      (entry) => entry.bankSlug === "trust-bank-signature",
+    );
+
+    expect(candidate).toBeTruthy();
+    expect(candidate!.changedFields).toEqual(
+      expect.arrayContaining([
+        { field: "Spending", from: 0, to: 150 },
+        { field: "Insurance", from: 50_000, to: 0 },
+      ]),
+    );
+    expect(candidate!.profile.Insurance).toBe(0);
+    expect(candidate!.profile.Spending).toBe(150);
+    expect(candidate!.cost.label).toContain(
+      "Pays $50,000/yr less in premiums",
+    );
+    expect(candidate!.cost.annualCost).toBeLessThan(0);
+    expect(candidate!.cost.net).toBeGreaterThan(0);
+    expect(candidate!.bankSlug).toBe(candidate!.sources[0]);
+  });
+
+  it("never loses money and never suggests withdrawing savings", () => {
+    const profiles = [
+      NewProfile({}),
+      MID_PROFILE,
+      NewProfile({
+        Savings: 240_000,
+        Age: 30,
+        Salary: 3_000,
+        Spending: 500,
+        MonthlyAccIncrease: 500,
+        Insurance: 1,
+        Investment: 1,
+      }),
+      NewProfile({
+        Savings: 1_200_000,
+        Age: 30,
+        Salary: 1_500,
+        Spending: 0,
+      }),
+      MAXED_PROFILE,
+    ];
+
+    for (const profile of profiles) {
+      clearOptimizeCaches();
+      assertNoLosses(buildOptimizeGraph(profile));
+    }
+  });
+
+  it("produces at most one candidate per registered product", () => {
+    for (const profile of [MID_PROFILE, MAXED_PROFILE]) {
+      clearOptimizeCaches();
+      const graph = buildOptimizeGraph(profile);
+      const sources = sourcesOf(graph);
+      expect(new Set(sources).size).toBe(sources.length);
+      expect(graph.candidates.length).toBeLessThanOrEqual(BANK_SLUGS.length);
+      expect(new Set(graph.candidates.map((c) => c.id)).size).toBe(
+        graph.candidates.length,
+      );
+    }
+  });
+
+  it("renders boolean toggles as eligibility-dependent arrows", () => {
+    clearOptimizeCaches();
+    const profile = NewProfile({
+      Savings: 800_000,
+      Age: 30,
+      Salary: 1_500,
+      Spending: 200,
+      IsNTUCMember: false,
+    });
+    const graph = buildOptimizeGraph(profile);
+
+    const toggle = findCandidate(graph, (candidate) =>
+      candidate.changedFields.some(
+        (change) => change.field === "IsNTUCMember" && change.to === true,
+      ),
+    );
+    expect(toggle).toBeDefined();
+    expect(toggle!.sources).toContain("trust-bank-signature");
+    expect(toggle!.cost.kind).toBe("eligibility");
+    expect(toggle!.cost.amount).toBeNull();
+    expect(toggle!.cost.label).toContain("Eligibility-dependent");
+    expect(toggle!.eir).toBeGreaterThan(graph.current.eir + 1e-9);
+    expect(toggle!.yearly).toBeGreaterThanOrEqual(graph.current.yearly);
+  });
+
+  it("uses each account's priority list to choose its action", () => {
+    clearOptimizeCaches();
+    const defaultGraph = buildOptimizeGraph(MID_PROFILE);
+    const defaultOcbc = findCandidate(defaultGraph, (candidate) =>
+      candidate.sources.includes("ocbc-360-account"),
+    );
+    expect(defaultOcbc).toBeDefined();
+    // The default OCBC list tries MonthlyAccIncrease before Insurance.
+    expect(
+      defaultOcbc!.changedFields.some(
+        (change) => change.field === "MonthlyAccIncrease",
+      ),
+    ).toBe(true);
+
+    clearOptimizeCaches();
+    const base = DEFAULT_ACTION_PRIORITIES["ocbc-360-account"] ?? [];
+    const custom: ActionPriorities = {
+      ...DEFAULT_ACTION_PRIORITIES,
+      "ocbc-360-account": [
+        "Insurance",
+        ...base.filter((field) => field !== "Insurance"),
+      ],
+    };
+    const customGraph = buildOptimizeGraph(MID_PROFILE, null, custom);
+    const customOcbc = findCandidate(customGraph, (candidate) =>
+      candidate.sources.includes("ocbc-360-account"),
+    );
+    expect(customOcbc).toBeDefined();
+    expect(
+      customOcbc!.changedFields.some(
+        (change) => change.field === "Insurance",
+      ),
+    ).toBe(true);
+  });
+
+  it("keeps net-negative actions visible", () => {
+    clearOptimizeCaches();
+    const graph = buildOptimizeGraph(MID_PROFILE);
+    const negative = graph.candidates.filter(
+      (candidate) => candidate.cost.net < 0,
+    );
+    expect(negative.length).toBeGreaterThan(0);
+    for (const candidate of negative) {
+      expect(candidate.cost.annualCost).toBeGreaterThan(0);
+      expect(candidate.yearly).toBeGreaterThanOrEqual(graph.current.yearly);
+    }
+  });
+});
+
+describe("drill-down", () => {
+  it("reproduces the focused profile and preserves every invariant", () => {
+    clearOptimizeCaches();
+    const graph = buildOptimizeGraph(MID_PROFILE);
+    expect(graph.candidates.length).toBeGreaterThan(0);
+
+    for (const candidate of graph.candidates.slice(0, 3)) {
+      const focused = buildOptimizeGraph(
+        candidate.profile,
+        graph.current.profile,
+      );
+
+      expect(profileKey(focused.current.profile)).toBe(
+        profileKey(candidate.profile),
+      );
+      expect(focused.current.eir).toBeCloseTo(candidate.eir, 9);
+      expect(focused.previous).not.toBeNull();
+      expect(focused.previous!.bankSlug).toBe(graph.current.bankSlug);
+      assertNoLosses(focused);
+    }
+  });
+});
+
+describe("determinism and dedupe", () => {
+  it("returns identical results on a cold recomputation", () => {
+    clearOptimizeCaches();
+    const first = buildOptimizeGraph(MID_PROFILE);
+    clearOptimizeCaches();
+    const second = buildOptimizeGraph(MID_PROFILE);
+
+    expect(second.current).toEqual(first.current);
+    expect(second.candidates).toEqual(first.candidates);
+  });
+
+  it("dedupes converging actions by canonical profile key", () => {
+    clearOptimizeCaches();
+    const graph = buildOptimizeGraph(NewProfile({}));
+    const ids = graph.candidates.map((candidate) => candidate.id);
+    expect(new Set(ids).size).toBe(ids.length);
+
+    const merged = graph.candidates.find(
+      (candidate) => candidate.sources.length > 1,
+    );
+    expect(merged).toBeDefined();
+    expect(new Set(merged!.sources).size).toBe(merged!.sources.length);
+  });
+});
+
+describe("empty state", () => {
+  it("returns no candidates for a maxed-out profile", () => {
+    clearOptimizeCaches();
+    const graph = buildOptimizeGraph(MAXED_PROFILE);
+    expect(graph.candidates).toHaveLength(0);
+    expect(graph.current.bankSlug).toBeTruthy();
+  });
+});
+
+describe("performance", () => {
+  it("builds a cold graph quickly and serves a cached graph instantly", () => {
+    clearOptimizeCaches();
+
+    const coldStart = performance.now();
+    const coldGraph = buildOptimizeGraph(MID_PROFILE);
+    const cold = performance.now() - coldStart;
+
+    const warmStart = performance.now();
+    const warmGraph = buildOptimizeGraph(MID_PROFILE);
+    const warm = performance.now() - warmStart;
+
+    // eslint-disable-next-line no-console
+    console.log(
+      `optimize cold=${cold.toFixed(2)}ms warm=${warm.toFixed(2)}ms candidates=${coldGraph.candidates.length}`,
+    );
+
+    expect(coldGraph.candidates.length).toBeGreaterThan(0);
+    expect(warmGraph.candidates).toBe(coldGraph.candidates);
+    expect(cold).toBeLessThan(250);
+    expect(warm).toBeLessThan(5);
+  });
+});

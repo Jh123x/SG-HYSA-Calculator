@@ -12,6 +12,7 @@ const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
 const HistoryTab = lazy(() => import("./pages/HistoryTab"));
 const BankDetailPage = lazy(() => import("./pages/BankDetailPage"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
+const OptimizePage = lazy(() => import("./pages/OptimizePage"));
 
 const defaults = NewProfile({});
 
@@ -122,6 +123,15 @@ export const App = () => {
               </Box>
             }>
               <FaqPage />
+            </Suspense>
+          } />
+          <Route path="/optimize" element={
+            <Suspense fallback={
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                <CircularProgress sx={{ color: primaryColor }} />
+              </Box>
+            }>
+              <OptimizePage />
             </Suspense>
           } />
         </Route>

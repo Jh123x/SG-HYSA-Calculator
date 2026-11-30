@@ -29,6 +29,7 @@ import { bankInfo } from "../logic/constants";
 import { deriveRateNodes } from "../logic/history";
 import { InterestGraph } from "../Components/InterestGraph";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
+import { OptimizeCta } from "../Components/OptimizeCta";
 
 type SortableColumns = "name" | "yearlyInterest" | "effectiveInterest";
 
@@ -83,6 +84,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
   const [order, setOrder] = useState<"asc" | "desc">("desc");
 
   const results = useResults(profile);
+  const best = useMemo(() => pickBestCurrentResult(results), [results]);
 
   const sortedResults = useMemo(() => {
     return sortEntries(results, orderBy, order);
@@ -98,7 +100,13 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
         Rate Comparison
       </Typography>
       <ThreePanelLayout
-      aria-label="Current interest rates comparison"
+        aria-label="Current interest rates comparison"
+        top={
+          <OptimizeCta
+            bestBankName={best?.name}
+            bestEir={best?.interest.toYearlyPercent()}
+          />
+        }
         bottomLeft={
           <Box sx={{ height: "40vh", minHeight: 0 }}>
             <InterestGraph
@@ -232,6 +240,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
   const [mobileOrder, setMobileOrder] = useState<"asc" | "desc">("desc");
 
   const results = useResults(profile);
+  const best = useMemo(() => pickBestCurrentResult(results), [results]);
 
   const mobileSorted = useMemo(() => {
     return sortEntries(results, mobileSort, mobileOrder);
@@ -246,6 +255,12 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
       >
         Rate Comparison
       </Typography>
+
+      <OptimizeCta
+        bestBankName={best?.name}
+        bestEir={best?.interest.toYearlyPercent()}
+      />
+
       {/* Graph + asterisks together */}
       <Box sx={{ mb: 2.5 }}>
         <InterestGraph
@@ -477,6 +492,33 @@ function ChipRow({ factors }: { factors: string[] }) {
 }
 
 // ── Shared helpers ─────────────────────────────────────────────────
+
+/** Best currently-effective result, used by the Optimize CTA. */
+function pickBestCurrentResult(
+  results: Record<string, ResultProp>,
+): ResultProp | null {
+  let best: ResultProp | null = null;
+
+  for (const result of Object.values(results)) {
+    if (result.isFuture) continue;
+    if (!best) {
+      best = result;
+      continue;
+    }
+
+    const eir = result.interest.toYearlyPercent();
+    const bestEir = best.interest.toYearlyPercent();
+    if (
+      eir > bestEir + 1e-9 ||
+      (Math.abs(eir - bestEir) <= 1e-9 &&
+        result.interest.toYearly() > best.interest.toYearly() + 1e-9)
+    ) {
+      best = result;
+    }
+  }
+
+  return best;
+}
 
 function useResults(profile: Profile): Record<string, ResultProp> {
   return useMemo(() => {

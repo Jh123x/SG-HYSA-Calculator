@@ -14,7 +14,6 @@
     "react-router": "^8.3.0"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
@@ -30,7 +29,8 @@
     "serve": "vite preview",
     "test": "vitest",
     "test:dev": "vitest --standalone",
-    "generate-sitemap": "node scripts/generate-sitemap.mjs"
+    "generate-sitemap": "node scripts/generate-sitemap.mjs",
+    "generate-optimize-tables": "node scripts/run-generate-optimize-tables.mjs"
   },
   "browserslist": {
     "production": [
