@@ -538,6 +538,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
             {stack.length > 1 && (
               <Button
+                data-walkthrough="optimize-back"
                 onClick={handleBack}
                 startIcon={<ArrowBackIcon />}
                 size="small"

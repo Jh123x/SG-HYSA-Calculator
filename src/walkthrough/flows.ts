@@ -300,6 +300,13 @@ const optimizeFlow: WalkthroughFlow = {
       highlight: '[data-walkthrough="optimize-candidates"]',
     },
     {
+      id: "back-cta",
+      caption: "Need to compare another path? Press Back one step.",
+      narration:
+        "Can go back anytime. Press Back one step to return to the comparison.",
+      highlight: '[data-walkthrough="optimize-back"]',
+    },
+    {
       id: "back",
       caption: "Back one step bring you back to the comparison.",
       narration:
