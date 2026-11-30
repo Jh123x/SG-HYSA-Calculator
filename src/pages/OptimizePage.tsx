@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useOutletContext } from "react-router";
+import { useOutletContext } from "react-router";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TuneIcon from "@mui/icons-material/Tune";
@@ -10,10 +10,8 @@ import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
 import { BankWebsiteLink } from "../Components/BankWebsiteLink";
 import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoice";
-import { FaqAccordion } from "../Components/FaqAccordion";
 import { ShareButton } from "../Components/ShareButton";
 import { SharedProfileDialog } from "../Components/SharedProfileDialog";
-import { OPTIMIZE_FAQ } from "../data/faq";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -590,75 +588,6 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
             )}
           </>
         )}
-
-        <Box
-          component="section"
-          aria-labelledby="optimize-seo-heading"
-          sx={{ mt: 3, maxWidth: 900 }}
-        >
-          <Typography
-            id="optimize-seo-heading"
-            component="h2"
-            variant="h6"
-            sx={{ fontWeight: 700, mb: 1 }}
-          >
-            How to optimize your high-yield savings account in Singapore
-          </Typography>
-          <Typography
-            sx={{
-              color: mutedColor,
-              fontSize: "0.82rem",
-              lineHeight: 1.7,
-              mb: 1,
-            }}
-          >
-            A high-yield savings account (HYSA) in Singapore usually pays a base
-            rate plus bonus interest for salary crediting, eligible spending,
-            savings growth, insurance or investments. Because every bank uses
-            different thresholds, the best account for your profile can change
-            when one of your inputs changes.
-          </Typography>
-          <Typography
-            sx={{
-              color: mutedColor,
-              fontSize: "0.82rem",
-              lineHeight: 1.7,
-              mb: 1,
-            }}
-          >
-            This optimizer checks each bank's current rate function against your
-            profile, then finds the next requirement that could raise your
-            effective interest rate (EIR) without lowering your yearly interest.
-            It also shows what each change costs, so you can compare the net
-            gain. Explore one step at a time to see how the best bank and your
-            total improvement accumulate.
-          </Typography>
-          <Typography
-            sx={{
-              color: mutedColor,
-              fontSize: "0.82rem",
-              lineHeight: 1.7,
-            }}
-          >
-            Use the{" "}
-            <Link to="/" style={{ color: primaryColor }}>
-              high-yield savings account calculator
-            </Link>{" "}
-            to compare current rates, or read the{" "}
-            <Link to="/faq" style={{ color: primaryColor }}>
-              HYSA FAQ
-            </Link>{" "}
-            for common questions about bonus interest and eligibility.
-          </Typography>
-          <Typography
-            component="h3"
-            variant="subtitle1"
-            sx={{ fontWeight: 700, mt: 2, mb: 0.5 }}
-          >
-            Optimize FAQ
-          </Typography>
-          <FaqAccordion entries={OPTIMIZE_FAQ} />
-        </Box>
 
       </Box>
 

@@ -1,9 +1,8 @@
 /**
- * FAQ content — the single source of truth for the full FAQ page and the
- * focused Optimize FAQ accordion.
+ * FAQ content — the single source of truth for the full FAQ page.
  *
- * The full list stays comprehensive; OPTIMIZE_FAQ is the smaller,
- * page-specific subset used by the Optimize page.
+ * The Optimize-specific questions are included in FULL_FAQ so they live with
+ * the rest of the FAQs rather than in a separate section on the Optimize page.
  *
  * Sources: Verified against official bank pages, SDIC, IRAS, and SingPass
  * documentation as of June 2026. Individual source URLs are embedded in
@@ -643,15 +642,9 @@ const FULL: FaqEntry[] = [
 ];
 
 /**
- * The complete list used by FaqPage.
+ * Optimize-specific questions, included at the end of the full FAQ list.
  */
-export const FULL_FAQ: FaqEntry[] = FULL;
-
-/**
- * Page-specific questions for the Optimize page. Kept as a focused subset so
- * the page does not duplicate the full general FAQ.
- */
-export const OPTIMIZE_FAQ: FaqEntry[] = [
+const OPTIMIZE_FAQ: FaqEntry[] = [
   {
     question: "How do I optimize my high-yield savings account?",
     answer:
@@ -692,3 +685,6 @@ export const OPTIMIZE_FAQ: FaqEntry[] = [
     sources: [],
   },
 ];
+
+/** The complete list used by FaqPage, including Optimize-specific questions. */
+export const FULL_FAQ: FaqEntry[] = [...FULL, ...OPTIMIZE_FAQ];

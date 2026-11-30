@@ -123,19 +123,6 @@ describe("OptimizePage desktop", () => {
     expect(screen.getByText("Yearly")).toBeTruthy();
   });
 
-  it("collapses the optimize-specific FAQs", () => {
-    renderPage(MID_PROFILE);
-
-    const faq = screen.getByRole("button", {
-      name: "How do I optimize my high-yield savings account?",
-    });
-    expect(faq.getAttribute("aria-expanded")).toBe("false");
-
-    fireEvent.click(faq);
-
-    expect(faq.getAttribute("aria-expanded")).toBe("true");
-  });
-
   it("syncs the current Explore step to the URL for sharing", () => {
     renderPage(MID_PROFILE);
 
