@@ -4,9 +4,24 @@ import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import QuestionMarkOutlinedIcon from "@mui/icons-material/QuestionMarkOutlined";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
-import { primaryColor, mutedColor, borderColor, textColor } from "../consts/theme";
+import { primaryColor, mutedColor, borderColor, textColor, bgColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { prefetchRoute } from "../data/prefetch";
+
+/** Outline treatment shared by the secondary header actions, matching Share. */
+const headerOutlineButtonSx = {
+  backgroundColor: bgColor,
+  color: textColor,
+  border: `1px solid ${primaryColor}`,
+  borderRadius: "8px",
+  textTransform: "none",
+  fontWeight: 500,
+  fontSize: { xs: "0.75rem", sm: "0.8rem" },
+  minWidth: 0,
+  px: { xs: 0.9, sm: 1.1 },
+  py: 0.4,
+  "&:hover": { backgroundColor: "rgba(255,255,255,0.08)" },
+} as const;
 
 /**
  * Minimalist Geckoboard-style Header:
@@ -104,16 +119,8 @@ export const Header = () => {
           aria-label="Walkthrough"
           startIcon={<PlayCircleOutlineIcon />}
           sx={{
-            color: mutedColor,
-            textTransform: "none",
-            fontWeight: 500,
-            fontSize: "0.85rem",
-            minWidth: 0,
-            px: { xs: 0.75, sm: 1 },
-            "&:hover": { color: primaryColor },
-            "& .MuiButton-startIcon": {
-              mr: { xs: 0, sm: 0.75 },
-            },
+            ...headerOutlineButtonSx,
+            "& .MuiButton-startIcon": { mr: { xs: 0, sm: 0.6 } },
           }}
         >
           {!isCompact && "Walkthrough"}
@@ -124,15 +131,8 @@ export const Header = () => {
           size="small"
           startIcon={<QuestionMarkOutlinedIcon />}
           sx={{
-            color: mutedColor,
-            textTransform: "none",
-            fontWeight: 500,
-            fontSize: "0.85rem",
-            minWidth: 0,
-            "&:hover": { color: primaryColor },
-            "& .MuiButton-startIcon": {
-              mr: { xs: 0.5, sm: 0.75 },
-            },
+            ...headerOutlineButtonSx,
+            "& .MuiButton-startIcon": { mr: { xs: 0.5, sm: 0.6 } },
           }}
         >
           FAQs

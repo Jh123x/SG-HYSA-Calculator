@@ -57,7 +57,7 @@ exports[`Header > should match snapshot 1`] = `
       </button>
       <button
         aria-label="Walkthrough"
-        class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-16dkizi-MuiButtonBase-root-MuiButton-root"
+        class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-skynjx-MuiButtonBase-root-MuiButton-root"
         tabindex="0"
         type="button"
       >
@@ -79,7 +79,7 @@ exports[`Header > should match snapshot 1`] = `
         Walkthrough
       </button>
       <button
-        class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-kgei8u-MuiButtonBase-root-MuiButton-root"
+        class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-86sp4u-MuiButtonBase-root-MuiButton-root"
         tabindex="0"
         type="button"
       >

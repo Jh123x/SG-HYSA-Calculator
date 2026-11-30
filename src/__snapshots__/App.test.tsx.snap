@@ -60,7 +60,7 @@ exports[`App > should render correctly 1`] = `
         </button>
         <button
           aria-label="Walkthrough"
-          class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-6avqex-MuiButtonBase-root-MuiButton-root"
+          class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-pu2t1m-MuiButtonBase-root-MuiButton-root"
           tabindex="0"
           type="button"
         >
@@ -82,7 +82,7 @@ exports[`App > should render correctly 1`] = `
           Walkthrough
         </button>
         <button
-          class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-bqzj5i-MuiButtonBase-root-MuiButton-root"
+          class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-c7og1g-MuiButtonBase-root-MuiButton-root"
           tabindex="0"
           type="button"
         >
