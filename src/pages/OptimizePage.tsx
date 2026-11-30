@@ -131,15 +131,19 @@ const CandidateCard = ({
         ))}
       </Box>
 
-      <Typography
-        sx={{
-          mt: 1,
-          fontSize: "0.72rem",
-          color: negative ? dangerColor : mutedColor,
-        }}
-      >
-        {candidate.cost.label}
-      </Typography>
+      {candidate.changedFields.some(
+        (change) => formatChange(change) === candidate.cost.label,
+      ) ? null : (
+        <Typography
+          sx={{
+            mt: 1,
+            fontSize: "0.72rem",
+            color: negative ? dangerColor : mutedColor,
+          }}
+        >
+          {candidate.cost.label}
+        </Typography>
+      )}
       <Typography
         sx={{
           fontSize: "0.72rem",

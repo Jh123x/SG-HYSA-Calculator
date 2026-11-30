@@ -171,6 +171,13 @@ describe("OptimizePage mobile", () => {
     ).toBeNull();
   });
 
+  it("uses purchase wording for +$1 insurance actions", () => {
+    renderPage(MID_PROFILE);
+
+    expect(screen.getAllByText("Buy insurance")).toHaveLength(1);
+    expect(screen.queryByText("Insurance +$1")).toBeNull();
+  });
+
   it("marks net-negative actions", () => {
     renderPage(MID_PROFILE);
     expect(

@@ -135,6 +135,21 @@ function numericValue(profile: Profile, field: keyof Profile): number {
   return profile[field] as number;
 }
 
+/**
+ * A one-unit increase to Insurance or Investment is the minimium value that
+ * crosses a `> 0` threshold in the bank logic. Present it as buying the
+ * product rather than as a $1 premium / $1 outlay.
+ */
+export function isSingleUnitPurchase(change: ChangedField): boolean {
+  if (change.field !== "Insurance" && change.field !== "Investment") {
+    return false;
+  }
+  if (typeof change.from !== "number" || typeof change.to !== "number") {
+    return false;
+  }
+  return change.to - change.from === 1;
+}
+
 function totalChange(candidate: CandidateNode): number {
   return candidate.changedFields.reduce((total, change) => {
     if (typeof change.to === "boolean") return total + 1;
@@ -276,11 +291,34 @@ export function buildCost(
       amount = null;
   }
 
+  const insurancePurchase = changedFields.some(
+    (change) =>
+      change.field === "Insurance" && isSingleUnitPurchase(change),
+  );
+  const capitalChanges = changedFields.filter(
+    (change) =>
+      change.field === "Investment" || change.field === "OneTimeLoan",
+  );
+  const investmentPurchase =
+    capitalChanges.length === 1 &&
+    isSingleUnitPurchase(capitalChanges[0]);
+
   const parts: string[] = [];
   if (spendDelta > 0) parts.push(`Spends $${formatMoney(spendAnnual)}/yr more`);
-  if (insuranceDelta > 0)
-    parts.push(`Pays $${formatMoney(insuranceDelta)}/yr more in premiums`);
-  if (capital > 0) parts.push(`Commits $${formatMoney(capital)} capital`);
+  if (insuranceDelta > 0) {
+    parts.push(
+      insurancePurchase
+        ? "Buy insurance"
+        : `Pays $${formatMoney(insuranceDelta)}/yr more in premiums`,
+    );
+  }
+  if (capital > 0) {
+    parts.push(
+      investmentPurchase
+        ? "Buy investment"
+        : `Commits $${formatMoney(capital)} capital`,
+    );
+  }
   if (transfer > 0) parts.push(`Moves $${formatMoney(transfer)} in`);
 
   let label: string;

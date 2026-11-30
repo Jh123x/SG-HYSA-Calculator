@@ -13,6 +13,7 @@ import {
 } from "./optimizeProbe";
 import {
   bestBank,
+  buildCost,
   buildOptimizeGraph,
   clearOptimizeCaches,
   profileKey,
@@ -183,6 +184,25 @@ describe("bestBank", () => {
     expect(best.slug).toBe(BANK_SLUGS[0]);
     expect(best.eir).toBe(0);
     expect(best.yearly).toBe(0);
+  });
+});
+
+describe("purchase wording", () => {
+  it("presents one-unit insurance/investment as buying the product", () => {
+    expect(
+      buildCost([{ field: "Insurance", from: 0, to: 1 }], 100).label,
+    ).toBe("Buy insurance");
+    expect(
+      buildCost([{ field: "Investment", from: 0, to: 1 }], 100).label,
+    ).toBe("Buy investment");
+
+    // Larger, real amounts keep the existing cost wording.
+    expect(
+      buildCost([{ field: "Insurance", from: 0, to: 12_000 }], 100).label,
+    ).toContain("premiums");
+    expect(
+      buildCost([{ field: "Investment", from: 0, to: 20_000 }], 100).label,
+    ).toContain("capital");
   });
 });
 

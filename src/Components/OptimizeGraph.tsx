@@ -27,6 +27,7 @@ import {
 } from "../consts/theme";
 import { FIELDS } from "../consts/fields";
 import { banks } from "../data/banks";
+import { isSingleUnitPurchase } from "../logic/optimize";
 import type { Profile } from "../types/profile";
 import type {
   CandidateNode,
@@ -69,6 +70,9 @@ export function fieldLabel(field: keyof Profile): string {
 
 /** Human-readable one-line description of a single field change. */
 export function formatChange(change: ChangedField): string {
+  if (isSingleUnitPurchase(change)) {
+    return change.field === "Insurance" ? "Buy insurance" : "Buy investment";
+  }
   const label = fieldLabel(change.field);
   if (typeof change.to === "boolean") {
     return `${label} = ${change.to ? "true" : "false"}`;
@@ -252,7 +256,12 @@ const CandidateNodeView = ({ data }: NodeProps) => {
           color: negative ? dangerColor : mutedColor,
         }}
       >
-        {candidate.cost.label} · Net {formatYearly(candidate.cost.net)}
+        {candidate.changedFields.some(
+          (change) => formatChange(change) === candidate.cost.label,
+        )
+          ? ""
+          : `${candidate.cost.label} · `}
+        Net {formatYearly(candidate.cost.net)}
         {negative ? " — costs more than it earns" : ""}
       </Typography>
 
@@ -430,15 +439,19 @@ const OptimizeEdge = ({
             {formatDelta(candidate.deltaEir, "%")} EIR ·{" "}
             {formatYearly(candidate.deltaYearly)}
           </Typography>
-          <Typography
-            sx={{
-              fontSize: "0.55rem",
-              color: candidate.cost.net < 0 ? dangerColor : mutedColor,
-              lineHeight: 1.25,
-            }}
-          >
-            {candidate.cost.label}
-          </Typography>
+          {candidate.changedFields.some(
+            (change) => formatChange(change) === candidate.cost.label,
+          ) ? null : (
+            <Typography
+              sx={{
+                fontSize: "0.55rem",
+                color: candidate.cost.net < 0 ? dangerColor : mutedColor,
+                lineHeight: 1.25,
+              }}
+            >
+              {candidate.cost.label}
+            </Typography>
+          )}
         </Box>
       </EdgeLabelRenderer>
     </>
