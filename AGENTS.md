@@ -197,6 +197,7 @@ the compact accordion on the main page and the full FAQ page.
 export interface FaqEntry {
   question: string;
   answer: string;
+  walkthroughs?: string[]; // e.g. ["eir"], ["history"], ["optimize"]
 }
 
 const FULL: FaqEntry[] = [
@@ -212,7 +213,7 @@ export const ACCORDION_FAQ: FaqEntry[] = ACCORDION_INDICES.map((i) => FULL[i]);
 export const FULL_FAQ: FaqEntry[] = FULL;
 ```
 
-**To add a new FAQ**: append to `FULL[]`. If you want it in the accordion too, add its index to `ACCORDION_INDICES`.
+**To add a new FAQ**: append to `FULL[]`. If it maps to a demo, add `walkthroughs: ["eir"]`, `["history"]` and/or `["optimize"]`; the FAQ page renders these as walkthrough links.
 
 **To change accordion questions**: edit `ACCORDION_INDICES` only. Keep it at 4–6 entries.
 

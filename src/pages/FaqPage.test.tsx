@@ -43,6 +43,18 @@ describe("FaqPage desktop", () => {
     const { asFragment } = renderPage();
     expect(asFragment()).toMatchSnapshot();
   });
+
+  it("links questions to their relevant walkthroughs", () => {
+    const { getAllByRole } = renderPage();
+    const links = getAllByRole("link", {
+      name: /Watch the .* walkthrough/i,
+    });
+    expect(links.length).toBeGreaterThan(0);
+    const hrefs = links.map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain("/walkthrough?flow=eir");
+    expect(hrefs).toContain("/walkthrough?flow=history");
+    expect(hrefs).toContain("/walkthrough?flow=optimize");
+  });
 });
 
 describe("FaqPage mobile", () => {

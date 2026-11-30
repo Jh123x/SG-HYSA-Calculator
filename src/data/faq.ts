@@ -21,6 +21,8 @@ export interface FaqSource {
 export interface FaqEntry {
   question: string;
   answer: string;
+  /** Walkthrough flow ids that demonstrate this answer. */
+  walkthroughs?: string[];
   /** Verified citations backing up the claims in this answer */
   sources: FaqSource[];
   /** Optional links for deeper reading / context */
@@ -34,6 +36,7 @@ const FULL: FaqEntry[] = [
       "The calculator applies the tiered interest rate structure published by each bank to the balance and monthly deposit you enter. " +
       "For accounts with bonus criteria, it assumes you meet the qualifying conditions (e.g., salary crediting, credit card spend, GIRO payments). " +
       "The total yearly interest is divided by the average monthly balance to produce the Effective Interest Rate (EIR).",
+    walkthroughs: ["eir"],
     sources: [
       {
         label: "DBS Multiplier Interest Rates",
@@ -69,6 +72,7 @@ const FULL: FaqEntry[] = [
       "Banks advertise the maximum possible rate — often requiring a high balance, salary crediting, credit card spend, and multiple GIRO bill payments. " +
       "The EIR shown here reflects what you actually earn given your specific balance and whether you meet the bonus criteria. " +
       "If you don't meet all criteria, your effective rate will be lower.",
+    walkthroughs: ["eir"],
     sources: [
       {
         label: "OCBC 360 Interest Rates",
@@ -96,6 +100,7 @@ const FULL: FaqEntry[] = [
       "Each account has a different sweet spot. Some (like OCBC 360) cap bonus interest at the first S$100,000, while others (like UOB One) cap at S$150,000. " +
       "Use the calculator to try different balances and see which bank gives you the best EIR for your specific situation. " +
       "Generally, spreading money across multiple accounts to capture each bank's best tier is more optimal than putting everything into one account.",
+    walkthroughs: ["eir"],
     sources: [
       {
         label: "OCBC 360 — Balance Cap",
@@ -132,6 +137,7 @@ const FULL: FaqEntry[] = [
       "Banks typically revise rates monthly or quarterly, though some have held rates steady for over a year. " +
       'The "Updated at" column in the comparison table shows the last confirmed date for each bank. ' +
       "You can also view the full rate history on the Rate History page or each bank's detail page.",
+    walkthroughs: ["history"],
     sources: [
       {
         label: "OCBC 360 Rate Revision (May 2026)",
@@ -162,6 +168,7 @@ const FULL: FaqEntry[] = [
       "The rates shown are based on publicly available information and are intended as a guide only. " +
       "Always verify the latest rates on the bank's official website before making decisions. " +
       "This tool is not financial advice.",
+    walkthroughs: ["history"],
     sources: [
       {
         label: "OCBC 360 — Terms & Conditions",
@@ -185,6 +192,7 @@ const FULL: FaqEntry[] = [
       "DBS Multiplier requires S$3,000 ADB (S$5/month fee), OCBC 360 requires S$3,000 ADB (S$2/month fee), " +
       "UOB One requires S$1,000 ADB (S$5/month fee). Trust Bank and GXS Bank have no fall-below fees. " +
       "Check each bank's fee schedule on the detail page.",
+    walkthroughs: ["eir"],
     sources: [
       {
         label: "DBS — Fall Below Fee",
@@ -256,6 +264,7 @@ const FULL: FaqEntry[] = [
       "The nominal rate is the base rate before accounting for compounding. The Effective Interest Rate (EIR) includes the effect of monthly compounding. " +
       "For the same nominal rate, monthly compounding produces a slightly higher EIR. " +
       "This calculator shows EIR because it's the apples-to-apples way to compare accounts — it's what you actually earn over a year.",
+    walkthroughs: ["eir"],
     sources: [
       {
         label: "MAS — Interest Rate Disclosure Guidelines",
@@ -329,6 +338,7 @@ const FULL: FaqEntry[] = [
       "Yes, and many people do. Having multiple accounts lets you capture the best bonus tiers from different banks. " +
       "However, most bonus interest categories (like salary crediting) can usually only be applied to one account at a time. " +
       "Some banks also require a minimum balance to avoid fall-below fees, so factor that into your calculation.",
+    walkthroughs: ["eir"],
     sources: [
       {
         label: "DBS Multiplier FAQs",
@@ -396,6 +406,7 @@ const FULL: FaqEntry[] = [
       "(3) making at least 3 GIRO bill payments, (4) purchasing an insurance or investment product, " +
       "(5) maintaining a minimum account balance, and (6) using PayNow or the bank's mobile app. " +
       "The calculator assumes you meet the criteria for each account. Check each bank's detail page for the exact requirements.",
+    walkthroughs: ["eir", "optimize"],
     sources: [
       {
         label: "DBS Multiplier — Eligible Transactions",
@@ -430,6 +441,7 @@ const FULL: FaqEntry[] = [
       "GIRO Bill Payments (0.3–0.5% bonus), and Account Balance Growth (0.5–1.0% bonus). " +
       "Some accounts like DBS Multiplier bundle these into tiers and calculate a blended rate, while others like OCBC 360 stack individual bonuses additively. " +
       "Use the comparison table to see which categories matter most for your lifestyle.",
+    walkthroughs: ["eir", "optimize"],
     sources: [
       {
         label: "DBS Multiplier — Blended Tier System",
@@ -457,6 +469,7 @@ const FULL: FaqEntry[] = [
       "For newcomers (EP/S-Pass holders): DBS Multiplier and OCBC 360 are the most accessible — both allow opening with a FIN number and SingPass. " +
       "Trust Bank and GXS Bank are also good options with no minimum balance and simple bonus structures, though they have lower rate caps. " +
       "If you don't have salary crediting set up in Singapore yet, some accounts (like CIMB FastSaver) offer good base rates without bonus criteria.",
+    walkthroughs: ["eir", "history"],
     sources: [
       {
         label: "DBS — For Foreigners: New to Singapore",
@@ -493,6 +506,7 @@ const FULL: FaqEntry[] = [
       "If you withdraw mid-month, you still earn interest for the days your money was in the account (at the applicable rate for that month). " +
       "To minimize lost interest, time your transfer for the 1st of the month after your previous month's interest has been credited. " +
       "Also ensure your new account is fully set up (salary crediting, GIRO) before closing the old one.",
+    walkthroughs: ["history"],
     sources: [
       {
         label: "DBS — Interest Calculation Method",
@@ -543,6 +557,7 @@ const FULL: FaqEntry[] = [
       "you lose the bonus interest for that month only. Your base interest still applies. " +
       "For most accounts, bonus interest is calculated monthly and resets each month — missing one month does not affect the next. " +
       "The exception is accounts with quarterly or annual bonus structures (less common), where missing one month can affect the entire period.",
+    walkthroughs: ["history", "optimize"],
     sources: [
       {
         label: "DBS Multiplier — Bonus Interest Calculation",
@@ -565,6 +580,7 @@ const FULL: FaqEntry[] = [
       'The salary must be credited via GIRO with the transaction code "SAL" to qualify as salary crediting. ' +
       "Manual transfers or PayNow transfers labeled as salary typically do not qualify. " +
       "If you switch jobs or are self-employed, you may need to check with the bank on acceptable alternatives.",
+    walkthroughs: ["eir", "optimize"],
     sources: [
       {
         label: "DBS Multiplier — Eligible Salary Transactions",
@@ -651,6 +667,7 @@ const OPTIMIZE_FAQ: FaqEntry[] = [
       "Start with the bank that already offers the highest EIR for your current profile. " +
       "Then use Explore to find the smallest change that unlocks the next bonus tier — for example, increasing your salary credit, eligible spending, or savings balance — and compare that gain with the cost of the change. " +
       "A higher headline rate is not always better if it requires spending more than you earn in extra interest.",
+    walkthroughs: ["optimize"],
     sources: [],
   },
   {
@@ -659,6 +676,7 @@ const OPTIMIZE_FAQ: FaqEntry[] = [
       "The best bank depends on your savings balance, salary, spending and existing insurance or investment commitments. " +
       "Use the calculator to compare all supported banks with your own inputs, then use the optimizer to see what could improve your rate. " +
       "Bank rates and terms can change, so verify the latest details with the bank.",
+    walkthroughs: ["eir", "optimize"],
     sources: [],
   },
   {
@@ -667,6 +685,7 @@ const OPTIMIZE_FAQ: FaqEntry[] = [
       "DBS Multiplier counts salary, loan instalments, spending, insurance and investment towards its eligible-transaction total. " +
       "The Optimize page shows the amount needed to reach the next tier and lets you choose which eligible category supplies it. " +
       "Only categories that keep DBS as the best bank at the resulting profile are listed.",
+    walkthroughs: ["optimize"],
     sources: [
       {
         label: "DBS Multiplier",
@@ -682,6 +701,7 @@ const OPTIMIZE_FAQ: FaqEntry[] = [
       "A rate-preserving reduction in another cost-bearing field can offset the cost of the next upgrade. " +
       "For example, reducing an unused insurance commitment can offset a spending increase while keeping the bank's rate conditions. " +
       "Savings is never reduced, and any decrease is shown in red in the current profile.",
+    walkthroughs: ["optimize"],
     sources: [],
   },
 ];

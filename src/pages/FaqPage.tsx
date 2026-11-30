@@ -1,15 +1,21 @@
 import { useRef, useEffect } from "react";
-import { Container, Typography, Box, Link as MuiLink, Button } from "@mui/material";
+import { Chip, Container, Typography, Box, Link as MuiLink, Button } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import { useNavigate } from "react-router";
+import PlayCircleOutlineOutlinedIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
+import { Link as RouterLink, useNavigate } from "react-router";
 import { Helmet } from "react-helmet-async";
 import { FULL_FAQ } from "../data/faq";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
 import { bgColor, textColor, primaryColor } from "../consts/theme";
 import { FaqToc, questionId } from "../Components/FaqToc";
+import { WALKTHROUGH_FLOWS } from "../walkthrough/flows";
 import type { FaqEntry } from "../data/faq";
+
+const WALKTHROUGH_BY_ID = new Map(
+  WALKTHROUGH_FLOWS.map((flow) => [flow.id, flow]),
+);
 
 /**
  * FAQPage structured data — visible Q&A that Google can surface as rich results.
@@ -64,6 +70,57 @@ const FaqEntrySection = ({ entry }: { entry: FaqEntry }) => (
     <Typography variant="body1" sx={answerSx}>
       {entry.answer}
     </Typography>
+
+    {/* Related walkthroughs */}
+    {entry.walkthroughs && entry.walkthroughs.length > 0 && (
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 0.75,
+          mb: 1.5,
+        }}
+      >
+        <Typography
+          component="span"
+          variant="caption"
+          sx={{ color: textColor, opacity: 0.6, fontWeight: 600, mr: 0.25 }}
+        >
+          Watch:
+        </Typography>
+        {entry.walkthroughs.map((id) => {
+          const flow = WALKTHROUGH_BY_ID.get(id);
+          if (!flow) return null;
+          return (
+            <Chip
+              key={id}
+              component={RouterLink}
+              to={`/walkthrough?flow=${id}`}
+              clickable
+              size="small"
+              variant="outlined"
+              icon={
+                <PlayCircleOutlineOutlinedIcon
+                  sx={{ fontSize: "15px !important" }}
+                />
+              }
+              label={flow.shortTitle}
+              aria-label={`Watch the ${flow.shortTitle} walkthrough`}
+              sx={{
+                color: primaryColor,
+                borderColor: `${primaryColor}55`,
+                fontWeight: 500,
+                "&:hover": {
+                  backgroundColor: `${primaryColor}18`,
+                  borderColor: primaryColor,
+                },
+              }}
+            />
+          );
+        })}
+      </Box>
+    )}
 
     {/* Sources */}
     {entry.sources.length > 0 && (
