@@ -13,7 +13,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
         class="MuiBox-root css-0"
       >
         <div
-          class="css-1a2yfsv-MuiChartsWrapper-root"
+          class="css-bpey27-MuiChartsWrapper-root"
         >
           <ul
             class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
@@ -107,6 +107,13 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       stroke-linecap="round"
                       stroke-width="2"
                       vector-effect="non-scaling-stroke"
+                    />
+                    <path
+                      d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                      fill="#fff"
+                      stroke="#34d058"
+                      stroke-width="2"
+                      transform="translate(8, 8) "
                     />
                   </svg>
                 </div>
@@ -1438,7 +1445,12 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
               >
                 <g
                   class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
-                />
+                >
+                  <g
+                    clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                    data-series="ocbc-360-account::future::2026-12-01__future"
+                  />
+                </g>
               </g>
               <clippath
                 id="_r_0_-clip-path"
@@ -1475,7 +1487,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
         <br />
       </span>
       <span>
-        ***** Dashed lines show announced future rates that are not effective yet.
+        ***** Dashed lines with diamond markers show announced future rates that are not effective yet.
       </span>
     </span>
   </div>
@@ -1495,7 +1507,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
         class="MuiBox-root css-0"
       >
         <div
-          class="css-1a2yfsv-MuiChartsWrapper-root"
+          class="css-bpey27-MuiChartsWrapper-root"
         >
           <ul
             class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
@@ -1589,6 +1601,13 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       stroke-linecap="round"
                       stroke-width="2"
                       vector-effect="non-scaling-stroke"
+                    />
+                    <path
+                      d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                      fill="#fff"
+                      stroke="#34d058"
+                      stroke-width="2"
+                      transform="translate(8, 8) "
                     />
                   </svg>
                 </div>
@@ -2920,7 +2939,12 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
               >
                 <g
                   class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
-                />
+                >
+                  <g
+                    clip-path="url(#_r_7_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                    data-series="ocbc-360-account::future::2026-12-01__future"
+                  />
+                </g>
               </g>
               <clippath
                 id="_r_6_-clip-path"
@@ -2957,7 +2981,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
         <br />
       </span>
       <span>
-        ***** Dashed lines show announced future rates that are not effective yet.
+        ***** Dashed lines with diamond markers show announced future rates that are not effective yet.
       </span>
     </span>
   </div>

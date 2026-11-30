@@ -84,7 +84,10 @@ export const InterestVsSavingsChart = ({
       id: isFuture ? `${line.dataKey}__future` : line.dataKey,
       dataKey: line.dataKey,
       label: line.label,
-      showMark: false,
+      // Future lines get diamond markers so they stay distinguishable even
+      // when the current and future values are close together.
+      showMark: isFuture,
+      shape: isFuture ? ("diamond" as const) : undefined,
       // Keep future lines visible even when the chart is dense; they are the
       // whole point of this view.
       hidden: idx >= 5 && !isFuture,
@@ -135,7 +138,9 @@ export const InterestVsSavingsChart = ({
           ".MuiChartsAxis-label": { fill: mutedColor, fontSize: 12, fontWeight: 400 },
           ".MuiChartsLegend-label": { fill: mutedColor },
           "& .MuiLineChart-line[data-series-id$='__future']": {
-            strokeDasharray: "6 3",
+            strokeDasharray: "10 6",
+            strokeWidth: 3,
+            strokeLinecap: "round",
           },
           "& .MuiChartsSurface-root": { background: "transparent" },
           ...(height === undefined ? { height: "100%", width: "100%" } : {}),

@@ -58,7 +58,7 @@ export const InterestGraph = ({
   const notes = hasFuture
     ? [
         ...BUILT_IN_NOTES,
-        "Dashed lines show announced future rates that are not effective yet.",
+        "Dashed lines with diamond markers show announced future rates that are not effective yet.",
       ]
     : BUILT_IN_NOTES;
 
