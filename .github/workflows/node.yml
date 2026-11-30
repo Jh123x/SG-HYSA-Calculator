@@ -6,9 +6,8 @@ on:
   push:
     branches:
       - main
+  # Run on stacked PRs too, not only PRs targeting main.
   pull_request:
-    branches:
-      - main
 
 jobs:
   build:
