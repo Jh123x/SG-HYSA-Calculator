@@ -35,12 +35,14 @@ import type {
 
 const NODE_WIDTH = 264;
 const X_GAP = NODE_WIDTH + 200;
-const GRAPH_HEIGHT = 620;
+// Rows are spaced by more than the tallest candidate card so handles and
+// edge labels never collide with the neighbouring row.
+const GRAPH_HEIGHT = 880;
 // Product decision: better states above, current in the middle, and the
 // immediate parent below when drilled in. React Flow's y axis grows downward.
 const Y_NEXT = 0;
-const Y_CURRENT = 260;
-const Y_PREVIOUS = 520;
+const Y_CURRENT = 360;
+const Y_PREVIOUS = 720;
 
 // ── Formatting shared with the mobile list ─────────────────────────
 
@@ -185,6 +187,8 @@ const CandidateNodeView = ({ data }: NodeProps) => {
       onClick={() => onDrillDown(candidate.profile)}
       sx={{
         ...nodePaperSx,
+        px: 1.25,
+        py: 1,
         borderColor: `${primaryColor}55`,
         cursor: "pointer",
         "&:hover": { borderColor: primaryColor },
@@ -199,18 +203,19 @@ const CandidateNodeView = ({ data }: NodeProps) => {
       <Typography sx={captionSx}>Best at this profile</Typography>
       <Typography sx={bankTitleSx}>{candidate.bankName}</Typography>
       <Typography sx={rateSx}>{candidate.eir.toFixed(2)}% p.a.</Typography>
-      <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
+      <Typography
+        sx={{ fontSize: "0.66rem", color: mutedColor, lineHeight: 1.3 }}
+      >
         ${money(candidate.yearly)}/yr · {formatYearly(candidate.deltaYearly)} ·{" "}
         {formatDelta(candidate.deltaEir, "%")} EIR
       </Typography>
 
-      <Box
-        component="ul"
-        sx={{ listStyle: "none", m: 0, mt: 0.75, p: 0 }}
-      >
+      <Box component="ul" sx={{ listStyle: "none", m: 0, mt: 0.5, p: 0 }}>
         {candidate.changedFields.map((change, index) => (
           <li key={`${String(change.field)}-${index}`}>
-            <Typography sx={{ fontSize: "0.68rem", color: textColor }}>
+            <Typography
+              sx={{ fontSize: "0.66rem", color: textColor, lineHeight: 1.3 }}
+            >
               {formatChange(change)}
             </Typography>
           </li>
@@ -219,25 +224,17 @@ const CandidateNodeView = ({ data }: NodeProps) => {
 
       <Typography
         sx={{
-          mt: 0.75,
-          fontSize: "0.64rem",
+          mt: 0.5,
+          fontSize: "0.6rem",
+          lineHeight: 1.3,
           color: negative ? dangerColor : mutedColor,
         }}
       >
-        {candidate.cost.label}
-      </Typography>
-      <Typography
-        sx={{
-          fontSize: "0.64rem",
-          color: negative ? dangerColor : accentGreen,
-          fontWeight: 600,
-        }}
-      >
-        Net {formatYearly(candidate.cost.net)}
+        {candidate.cost.label} · Net {formatYearly(candidate.cost.net)}
         {negative ? " — costs more than it earns" : ""}
       </Typography>
 
-      <Box sx={{ mt: 1 }}>
+      <Box sx={{ mt: 0.75 }}>
         <Button
           size="small"
           variant="outlined"
@@ -248,8 +245,8 @@ const CandidateNodeView = ({ data }: NodeProps) => {
           sx={{
             color: primaryColor,
             borderColor: `${primaryColor}66`,
-            fontSize: "0.62rem",
-            py: 0.25,
+            fontSize: "0.6rem",
+            py: 0.15,
             "&:hover": { borderColor: primaryColor },
           }}
         >
@@ -258,7 +255,15 @@ const CandidateNodeView = ({ data }: NodeProps) => {
       </Box>
 
       <Typography
-        sx={{ mt: 0.5, fontSize: "0.58rem", color: mutedColor, opacity: 0.8 }}
+        title={`Sources: ${candidate.sources.join(", ")}`}
+        noWrap
+        sx={{
+          mt: 0.5,
+          fontSize: "0.55rem",
+          color: mutedColor,
+          opacity: 0.8,
+          maxWidth: "100%",
+        }}
       >
         Sources: {candidate.sources.join(", ")}
       </Typography>
@@ -352,7 +357,7 @@ const OptimizeEdge = ({
             borderRadius: 1.5,
             px: 0.75,
             py: 0.5,
-            maxWidth: 230,
+            maxWidth: 220,
             textAlign: "center",
             zIndex: 10,
           }}
@@ -360,17 +365,17 @@ const OptimizeEdge = ({
           {candidate.changedFields.map((change, index) => (
             <Typography
               key={`${String(change.field)}-${index}`}
-              sx={{ fontSize: "0.6rem", color: textColor, lineHeight: 1.35 }}
+              sx={{ fontSize: "0.58rem", color: textColor, lineHeight: 1.25 }}
             >
               {formatChange(change)}
             </Typography>
           ))}
           <Typography
             sx={{
-              fontSize: "0.62rem",
+              fontSize: "0.6rem",
               fontWeight: 700,
               color: accentGreen,
-              lineHeight: 1.35,
+              lineHeight: 1.25,
             }}
           >
             {formatDelta(candidate.deltaEir, "%")} EIR ·{" "}
@@ -378,9 +383,9 @@ const OptimizeEdge = ({
           </Typography>
           <Typography
             sx={{
-              fontSize: "0.56rem",
+              fontSize: "0.55rem",
               color: candidate.cost.net < 0 ? dangerColor : mutedColor,
-              lineHeight: 1.35,
+              lineHeight: 1.25,
             }}
           >
             {candidate.cost.label}
