@@ -2,10 +2,16 @@ import { useCallback, useMemo, useState } from "react";
 import { useOutletContext } from "react-router";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import TuneIcon from "@mui/icons-material/Tune";
 import { Helmet } from "react-helmet-async";
 import "@xyflow/react/dist/style.css";
 import { OptimizeGraphView } from "../Components/OptimizeGraph";
+import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
 import { buildOptimizeGraph, normalizeProfile } from "../logic/optimize";
+import {
+  loadActionPriorities,
+  saveActionPriorities,
+} from "../logic/optimizePriorities";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
 import {
@@ -19,9 +25,13 @@ import {
   textColor,
 } from "../consts/theme";
 import type { Profile } from "../types/profile";
-import type { CandidateNode, OptimizeNode } from "../types/optimize";
+import type {
+  ActionPriorities,
+  CandidateNode,
+  OptimizeNode,
+} from "../types/optimize";
 import type { LayoutContext } from "../Layout";
-import { formatChange } from "../Components/OptimizeGraph";
+import { formatChange, sourceNames } from "../Components/OptimizeGraph";
 
 const TITLE = "Optimize — Find a better savings rate";
 
@@ -175,7 +185,7 @@ const CandidateCard = ({
       <Typography
         sx={{ mt: 0.75, fontSize: "0.62rem", color: mutedColor }}
       >
-        Sources: {candidate.sources.join(", ")}
+        via {sourceNames(candidate.sources).join(" / ")}
       </Typography>
     </Paper>
   );
@@ -198,13 +208,17 @@ export const OptimizePageView = ({
   const [stack, setStack] = useState<Profile[]>(() => [
     normalizeProfile(profile),
   ]);
+  const [priorities, setPriorities] = useState<ActionPriorities>(() =>
+    loadActionPriorities(),
+  );
+  const [priorityDialogOpen, setPriorityDialogOpen] = useState(false);
 
   const focus = stack[stack.length - 1];
   const parent = stack.length > 1 ? stack[stack.length - 2] : null;
 
   const graph = useMemo(
-    () => buildOptimizeGraph(focus, parent),
-    [focus, parent],
+    () => buildOptimizeGraph(focus, parent, priorities),
+    [focus, parent, priorities],
   );
 
   const handleDrillDown = useCallback((next: Profile) => {
@@ -225,6 +239,12 @@ export const OptimizePageView = ({
     },
     [onApplyProfile],
   );
+
+  const handleSavePriorities = useCallback((next: ActionPriorities) => {
+    setPriorities(next);
+    saveActionPriorities(next);
+    setPriorityDialogOpen(false);
+  }, []);
 
   const empty = graph.candidates.length === 0;
 
@@ -256,14 +276,43 @@ export const OptimizePageView = ({
           px: { xs: 0.5, sm: 1 },
         }}
       >
-        <Box sx={{ mb: 2 }}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 0.5 }}>
-            Optimize your rate
-          </Typography>
-          <Typography sx={{ color: mutedColor, fontSize: "0.9rem" }}>
-            One step at a time. Click a node to explore what could improve from
-            there, or apply a profile to the calculator.
-          </Typography>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "flex-start",
+            justifyContent: "space-between",
+            gap: 2,
+            flexWrap: "wrap",
+            mb: 2,
+          }}
+        >
+          <Box sx={{ minWidth: 0 }}>
+            <Typography
+              variant="h4"
+              component="h1"
+              sx={{ fontWeight: 700, mb: 0.5 }}
+            >
+              Optimize your rate
+            </Typography>
+            <Typography sx={{ color: mutedColor, fontSize: "0.9rem" }}>
+              One step at a time. Click a node to explore what could improve
+              from there, or apply a profile to the calculator.
+            </Typography>
+          </Box>
+          <Button
+            variant="outlined"
+            size="small"
+            startIcon={<TuneIcon />}
+            onClick={() => setPriorityDialogOpen(true)}
+            sx={{
+              color: primaryColor,
+              borderColor: `${primaryColor}55`,
+              flexShrink: 0,
+              "&:hover": { borderColor: primaryColor },
+            }}
+          >
+            Priorities
+          </Button>
         </Box>
 
         {stack.length > 1 && (
@@ -335,6 +384,13 @@ export const OptimizePageView = ({
           </>
         )}
       </Box>
+
+      <ActionPriorityDialog
+        open={priorityDialogOpen}
+        priorities={priorities}
+        onClose={() => setPriorityDialogOpen(false)}
+        onSave={handleSavePriorities}
+      />
     </>
   );
 };

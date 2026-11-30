@@ -2,7 +2,13 @@ import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { OptimizePageView } from "./OptimizePage";
+import {
+  formatChange,
+  sourceLabel,
+} from "../Components/OptimizeGraph";
 import { buildOptimizeGraph, clearOptimizeCaches } from "../logic/optimize";
+import { DEFAULT_ACTION_PRIORITIES } from "../logic/optimizePriorities";
+import { OPTIMIZE_PRIORITIES_KEY } from "../consts/keys";
 import { NewProfile, type Profile } from "../types/profile";
 
 const { mockUseMobile } = vi.hoisted(() => ({
@@ -55,6 +61,7 @@ function renderPage(profile: Profile, onApplyProfile = vi.fn()) {
 
 beforeEach(() => {
   clearOptimizeCaches();
+  localStorage.clear();
   mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
   vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
 });
@@ -171,11 +178,42 @@ describe("OptimizePage mobile", () => {
     ).toBeNull();
   });
 
-  it("uses purchase wording for +$1 insurance actions", () => {
+  it("shows requirement source bank names instead of slugs", () => {
+    expect(sourceLabel(["standard-chartered-bonus-saver"])).toBe(
+      "Standard Chartered Bonus$aver",
+    );
+
+    renderPage(MID_PROFILE);
+    expect(
+      screen.queryByText(/standard-chartered-bonus-saver/),
+    ).toBeNull();
+  });
+
+  it("uses purchase wording for +$1 insurance/investment", () => {
+    expect(formatChange({ field: "Insurance", from: 0, to: 1 })).toBe(
+      "Buy insurance",
+    );
+    expect(formatChange({ field: "Investment", from: 0, to: 1 })).toBe(
+      "Buy investment",
+    );
+  });
+
+  it("reorders and persists per-account priorities", () => {
     renderPage(MID_PROFILE);
 
-    expect(screen.getAllByText("Buy insurance")).toHaveLength(1);
-    expect(screen.queryByText("Insurance +$1")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Priorities/ }));
+    expect(screen.getByRole("dialog")).toBeTruthy();
+
+    const upButtons = screen.getAllByRole("button", { name: /Move .* up/ });
+    fireEvent.click(upButtons[1]);
+    fireEvent.click(screen.getByRole("button", { name: "Save priorities" }));
+
+    const raw = localStorage.getItem(OPTIMIZE_PRIORITIES_KEY);
+    expect(raw).toBeTruthy();
+    const saved = JSON.parse(raw!);
+    expect(saved["uob-one-account"][0]).toBe(
+      DEFAULT_ACTION_PRIORITIES["uob-one-account"][1],
+    );
   });
 
   it("marks net-negative actions", () => {

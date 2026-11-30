@@ -68,6 +68,20 @@ export function fieldLabel(field: keyof Profile): string {
   return FIELDS.find((f) => f.key === field)?.label ?? String(field);
 }
 
+/** Display names of the requirement source banks, falling back to slugs. */
+export function sourceNames(sources: string[]): string[] {
+  return sources.map((slug) => banks[slug]?.name ?? slug);
+}
+
+/** Compact source note for graph nodes/edges (full list is available as a tooltip). */
+export function sourceLabel(sources: string[]): string {
+  const names = sourceNames(sources);
+  if (names.length === 0) return "";
+  return names.length <= 2
+    ? names.join(" / ")
+    : `${names[0]} +${names.length - 1}`;
+}
+
 /** Human-readable one-line description of a single field change. */
 export function formatChange(change: ChangedField): string {
   if (isSingleUnitPurchase(change)) {
@@ -286,7 +300,7 @@ const CandidateNodeView = ({ data }: NodeProps) => {
       </Box>
 
       <Typography
-        title={`Sources: ${candidate.sources.join(", ")}`}
+        title={`via ${sourceNames(candidate.sources).join(" / ")}`}
         noWrap
         sx={{
           mt: 0.5,
@@ -296,7 +310,7 @@ const CandidateNodeView = ({ data }: NodeProps) => {
           maxWidth: "100%",
         }}
       >
-        Sources: {candidate.sources.join(", ")}
+        via {sourceNames(candidate.sources).join(" / ")}
       </Typography>
     </Paper>
   );
@@ -363,13 +377,7 @@ const OptimizeEdge = ({
   // visually merge into one line.
   const [path] = getStraightPath({ sourceX, sourceY, targetX, targetY });
   const { candidate, color } = data as unknown as EdgeData;
-  const sourceNames = candidate.sources.map(
-    (slug) => banks[slug]?.name ?? slug,
-  );
-  const sourceText =
-    sourceNames.length === 1
-      ? sourceNames[0]
-      : `${sourceNames[0]} +${Math.max(sourceNames.length - 1, 0)}`;
+  const sourceText = sourceLabel(candidate.sources);
 
   return (
     <>

@@ -22,11 +22,14 @@ import { NewProfile, type Profile } from "../types/profile";
 import type {
   ActionCost,
   ActionCostKind,
+  ActionPriorities,
+  ActionPriorityList,
   CandidateNode,
   ChangedField,
   OptimizeGraph,
   OptimizeNode,
 } from "../types/optimize";
+import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
 
 const EPS = 1e-9;
 const CANDIDATE_CACHE_LIMIT = 64;
@@ -415,15 +418,43 @@ function buildCandidate(
   };
 }
 
-/** Pick the best action for one product: highest product EIR, then smallest action. */
+/**
+ * The candidate's lowest-priority field. Using the worst field means a
+ * compound action that touches Insurance is treated as an Insurance action,
+ * even if it also changes a high-priority field.
+ */
+function priorityRank(
+  candidate: CandidateNode,
+  priority: ActionPriorityList,
+): number {
+  let rank = -1;
+  for (const change of candidate.changedFields) {
+    const index = priority.indexOf(change.field);
+    const fieldRank = index === -1 ? Number.POSITIVE_INFINITY : index;
+    if (fieldRank > rank) rank = fieldRank;
+  }
+  return rank < 0 ? Number.POSITIVE_INFINITY : rank;
+}
+
+/**
+ * Pick the best action for one product:
+ *  - highest-priority changed field wins (per-account priority list);
+ *  - within the same priority, highest product EIR;
+ *  - then fewer changed fields, then smaller total change.
+ */
 function pickBestForProduct(
   slug: string,
   candidates: CandidateNode[],
+  priority: ActionPriorityList,
 ): CandidateNode | null {
   if (candidates.length === 0) return null;
   const interestFn = resolveBank(slug).interestFn;
 
   const sorted = [...candidates].sort((a, b) => {
+    const aRank = priorityRank(a, priority);
+    const bRank = priorityRank(b, priority);
+    if (aRank !== bRank) return aRank < bRank ? -1 : 1;
+
     const aEir = interestFn(a.profile).toYearlyPercent();
     const bEir = interestFn(b.profile).toYearlyPercent();
     if (Math.abs(bEir - aEir) > EPS) return bEir - aEir;
@@ -469,6 +500,7 @@ function compoundCandidate(
   table: SnapshotTable,
   eir0: number,
   yearly0: number,
+  priority: ActionPriorityList,
 ): CandidateNode | null {
   const interestFn = resolveBank(slug).interestFn;
   const options: { field: keyof Profile; value: number | boolean }[] = [];
@@ -506,7 +538,7 @@ function compoundCandidate(
     }
 
     if (qualifying.length > 0) {
-      return pickBestForProduct(slug, qualifying);
+      return pickBestForProduct(slug, qualifying, priority);
     }
   }
 
@@ -521,6 +553,7 @@ function bestCandidateForProduct(
   profile: Profile,
   eir0: number,
   yearly0: number,
+  priority: ActionPriorityList,
 ): CandidateNode | null {
   const interestFn = resolveBank(slug).interestFn;
   const table = getSnapshotTable(slug);
@@ -583,10 +616,10 @@ function bestCandidateForProduct(
     if (candidate) candidates.push(candidate);
   }
 
-  const best = pickBestForProduct(slug, candidates);
+  const best = pickBestForProduct(slug, candidates, priority);
   if (best) return best;
 
-  return compoundCandidate(slug, profile, table, eir0, yearly0);
+  return compoundCandidate(slug, profile, table, eir0, yearly0, priority);
 }
 
 function mergeSources(a: string[], b: string[]): string[] {
@@ -623,21 +656,34 @@ function dedupeAndSort(candidates: CandidateNode[]): CandidateNode[] {
 
 const candidateCache = new Map<string, CandidateNode[]>();
 
-function computeCandidates(profile: Profile): CandidateNode[] {
+function computeCandidates(
+  profile: Profile,
+  priorities: ActionPriorities,
+): CandidateNode[] {
   const base = bestBank(profile);
   const perProduct: CandidateNode[] = [];
 
   for (const slug of BANK_SLUGS) {
+    const priority =
+      priorities[slug] ?? DEFAULT_ACTION_PRIORITIES[slug] ?? [];
     const candidate = bestCandidateForProduct(
       slug,
       profile,
       base.eir,
       base.yearly,
+      priority,
     );
     if (candidate) perProduct.push(candidate);
   }
 
   return dedupeAndSort(perProduct);
+}
+
+/** Stable cache key for a priority configuration. */
+function prioritiesKey(priorities: ActionPriorities): string {
+  return BANK_SLUGS.map(
+    (slug) => `${slug}:${(priorities[slug] ?? []).join(",")}`,
+  ).join(";");
 }
 
 /**
@@ -649,13 +695,14 @@ function computeCandidates(profile: Profile): CandidateNode[] {
 export function buildOptimizeGraph(
   profile: Profile,
   previousProfile: Profile | null = null,
+  priorities: ActionPriorities = DEFAULT_ACTION_PRIORITIES,
 ): OptimizeGraph {
   const currentProfile = normalizeProfile(profile);
-  const key = profileKey(currentProfile);
+  const key = `${profileKey(currentProfile)}||${prioritiesKey(priorities)}`;
 
   let candidates = candidateCache.get(key);
   if (!candidates) {
-    candidates = computeCandidates(currentProfile);
+    candidates = computeCandidates(currentProfile, priorities);
     cacheSet(candidateCache, key, candidates, CANDIDATE_CACHE_LIMIT);
   }
 

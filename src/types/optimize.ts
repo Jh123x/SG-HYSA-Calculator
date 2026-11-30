@@ -66,6 +66,12 @@ export interface CandidateNode extends OptimizeNode {
   sources: string[];
 }
 
+/** Ordered action fields for one bank/account; earlier = higher priority. */
+export type ActionPriorityList = (keyof Profile)[];
+
+/** Per-bank/account action priorities, keyed by bank slug. */
+export type ActionPriorities = Record<string, ActionPriorityList>;
+
 /** Everything the Optimize page needs for one focused profile. */
 export interface OptimizeGraph {
   current: OptimizeNode;

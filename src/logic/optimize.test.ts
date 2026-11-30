@@ -18,7 +18,12 @@ import {
   clearOptimizeCaches,
   profileKey,
 } from "./optimize";
-import type { CandidateNode, OptimizeGraph } from "../types/optimize";
+import type {
+  ActionPriorities,
+  CandidateNode,
+  OptimizeGraph,
+} from "../types/optimize";
+import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
 
 const tables = optimizeTablesJson as unknown as OptimizeTablesFile;
 const NUMERIC_FIELDS = FIELDS.filter((f) => !f.isBoolean && f.key !== "Age");
@@ -334,6 +339,41 @@ describe("candidate generation", () => {
     expect(toggle!.cost.label).toContain("Eligibility-dependent");
     expect(toggle!.eir).toBeGreaterThan(graph.current.eir + 1e-9);
     expect(toggle!.yearly).toBeGreaterThanOrEqual(graph.current.yearly);
+  });
+
+  it("uses each account's priority list to choose its action", () => {
+    clearOptimizeCaches();
+    const defaultGraph = buildOptimizeGraph(MID_PROFILE);
+    const defaultOcbc = findCandidate(defaultGraph, (candidate) =>
+      candidate.sources.includes("ocbc-360-account"),
+    );
+    expect(defaultOcbc).toBeDefined();
+    // The default OCBC list tries MonthlyAccIncrease before Insurance.
+    expect(
+      defaultOcbc!.changedFields.some(
+        (change) => change.field === "MonthlyAccIncrease",
+      ),
+    ).toBe(true);
+
+    clearOptimizeCaches();
+    const base = DEFAULT_ACTION_PRIORITIES["ocbc-360-account"] ?? [];
+    const custom: ActionPriorities = {
+      ...DEFAULT_ACTION_PRIORITIES,
+      "ocbc-360-account": [
+        "Insurance",
+        ...base.filter((field) => field !== "Insurance"),
+      ],
+    };
+    const customGraph = buildOptimizeGraph(MID_PROFILE, null, custom);
+    const customOcbc = findCandidate(customGraph, (candidate) =>
+      candidate.sources.includes("ocbc-360-account"),
+    );
+    expect(customOcbc).toBeDefined();
+    expect(
+      customOcbc!.changedFields.some(
+        (change) => change.field === "Insurance",
+      ),
+    ).toBe(true);
   });
 
   it("keeps net-negative actions visible", () => {
