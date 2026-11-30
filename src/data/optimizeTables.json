@@ -1,0 +1,858 @@
+{
+  "bySlug": {
+    "uob-one-account": {
+      "2024-05-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          125000,
+          150000
+        ],
+        "Salary": [
+          1600
+        ],
+        "Spending": [
+          500
+        ],
+        "GiroTransactions": [
+          3
+        ]
+      },
+      "2025-05-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          125000,
+          150000
+        ],
+        "Salary": [
+          1600
+        ],
+        "Spending": [
+          500
+        ],
+        "GiroTransactions": [
+          3
+        ]
+      },
+      "2025-09-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          125000,
+          150000
+        ],
+        "Salary": [
+          1600
+        ],
+        "Spending": [
+          500
+        ],
+        "GiroTransactions": [
+          3
+        ]
+      },
+      "2025-12-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          125000,
+          150000
+        ],
+        "Salary": [
+          1600
+        ],
+        "Spending": [
+          500
+        ],
+        "GiroTransactions": [
+          3
+        ]
+      }
+    },
+    "ocbc-360-account": {
+      "2025-07-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          100000,
+          250000
+        ],
+        "Salary": [
+          1800
+        ],
+        "Spending": [
+          500
+        ],
+        "Investment": [
+          1
+        ],
+        "Insurance": [
+          1
+        ],
+        "MonthlyAccIncrease": [
+          500
+        ]
+      },
+      "2025-08-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          100000,
+          250000
+        ],
+        "Salary": [
+          1800
+        ],
+        "Spending": [
+          500
+        ],
+        "Investment": [
+          1
+        ],
+        "Insurance": [
+          1
+        ],
+        "MonthlyAccIncrease": [
+          500
+        ]
+      },
+      "2026-05-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          100000,
+          250000
+        ],
+        "Salary": [
+          1800
+        ],
+        "Spending": [
+          500
+        ],
+        "Investment": [
+          1
+        ],
+        "Insurance": [
+          1
+        ],
+        "MonthlyAccIncrease": [
+          500
+        ]
+      },
+      "2026-08-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          100000,
+          250000
+        ],
+        "Salary": [
+          1800
+        ],
+        "Spending": [
+          500
+        ],
+        "Investment": [
+          1
+        ],
+        "Insurance": [
+          1
+        ],
+        "MonthlyAccIncrease": [
+          500
+        ]
+      },
+      "2026-12-01": {
+        "booleans": [],
+        "Savings": [
+          75000,
+          100000,
+          250000
+        ],
+        "Salary": [
+          1800
+        ],
+        "Spending": [
+          500
+        ],
+        "Investment": [
+          1
+        ],
+        "Insurance": [
+          1
+        ],
+        "MonthlyAccIncrease": [
+          500
+        ]
+      }
+    },
+    "mari-savings-account": {
+      "2025-05-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ]
+      },
+      "2025-06-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ]
+      },
+      "2025-09-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ]
+      },
+      "2025-12-27": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ]
+      },
+      "2026-08-17": {
+        "booleans": [
+          "IsShopeeVip"
+        ],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          500
+        ]
+      }
+    },
+    "standard-chartered-bonus-saver": {
+      "2025-01-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          3000
+        ],
+        "Spending": [
+          1000
+        ],
+        "Investment": [
+          30000
+        ],
+        "Insurance": [
+          12000
+        ]
+      },
+      "2025-06-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          3000
+        ],
+        "Spending": [
+          1000
+        ],
+        "Investment": [
+          20000
+        ],
+        "Insurance": [
+          12000
+        ]
+      },
+      "2026-05-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          3000
+        ],
+        "Spending": [
+          1000
+        ],
+        "Investment": [
+          30000
+        ],
+        "Insurance": [
+          24000
+        ]
+      }
+    },
+    "trust-bank-signature": {
+      "2025-05-01": {
+        "booleans": [
+          "IsNTUCMember"
+        ],
+        "Savings": [
+          100000,
+          800000
+        ],
+        "Salary": [
+          1500
+        ],
+        "Spending": [
+          150
+        ]
+      },
+      "2025-06-01": {
+        "booleans": [
+          "IsNTUCMember"
+        ],
+        "Savings": [
+          100000,
+          1200000
+        ],
+        "Salary": [
+          1500
+        ],
+        "Spending": [
+          150
+        ]
+      },
+      "2025-08-01": {
+        "booleans": [
+          "IsNTUCMember"
+        ],
+        "Savings": [
+          100000,
+          1200000
+        ],
+        "Salary": [
+          1500
+        ],
+        "Spending": [
+          150
+        ]
+      },
+      "2025-10-01": {
+        "booleans": [
+          "IsNTUCMember"
+        ],
+        "Savings": [
+          100000,
+          1200000
+        ],
+        "Salary": [
+          1500
+        ],
+        "Spending": [
+          150
+        ]
+      },
+      "2026-06-05": {
+        "booleans": [
+          "IsNTUCMember"
+        ],
+        "Savings": [
+          100000,
+          1200000
+        ],
+        "Salary": [
+          1500
+        ],
+        "Spending": [
+          150
+        ]
+      }
+    },
+    "trust-bank-zen": {
+      "2026-06-05": {
+        "booleans": [],
+        "Savings": [
+          1200000
+        ]
+      }
+    },
+    "trust-bank-flex": {
+      "2025-10-08": {
+        "booleans": [
+          "IsNTUCMember",
+          "ReferredCustomer"
+        ],
+        "Savings": [
+          100000,
+          1200000
+        ],
+        "Salary": [
+          1500
+        ],
+        "Spending": [
+          150
+        ],
+        "Investment": [
+          20000
+        ],
+        "MonthlyAccIncrease": [
+          3000
+        ],
+        "PayNowReceived": [
+          1500
+        ],
+        "FXSpend": [
+          500
+        ]
+      },
+      "2026-03-01": {
+        "booleans": [
+          "IsNTUCMember",
+          "ReferredCustomer"
+        ],
+        "Savings": [
+          100000,
+          1200000
+        ],
+        "Salary": [
+          1500
+        ],
+        "Spending": [
+          150
+        ],
+        "Investment": [
+          20000
+        ],
+        "MonthlyAccIncrease": [
+          3000
+        ],
+        "PayNowReceived": [
+          1500
+        ],
+        "FXSpend": [
+          500
+        ]
+      },
+      "2026-06-05": {
+        "booleans": [
+          "IsNTUCMember",
+          "ReferredCustomer"
+        ],
+        "Savings": [
+          100000,
+          1200000
+        ],
+        "Salary": [
+          1500
+        ],
+        "Spending": [
+          150
+        ],
+        "Investment": [
+          20000
+        ],
+        "MonthlyAccIncrease": [
+          3000
+        ],
+        "PayNowReceived": [
+          1500
+        ],
+        "FXSpend": [
+          500
+        ]
+      }
+    },
+    "dbs-multiplier-account": {
+      "2023-08-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          1,
+          14500,
+          29500
+        ],
+        "Spending": [
+          1,
+          14000,
+          29000
+        ],
+        "Investment": [
+          1,
+          14000,
+          29000
+        ],
+        "Insurance": [
+          1,
+          14000,
+          29000
+        ],
+        "LoanInstallment": [
+          1,
+          14000,
+          29000
+        ]
+      },
+      "2025-10-14": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          1,
+          14500,
+          29500
+        ],
+        "Spending": [
+          1,
+          14000,
+          29000
+        ],
+        "Investment": [
+          1,
+          14000,
+          29000
+        ],
+        "Insurance": [
+          1,
+          14000,
+          29000
+        ],
+        "LoanInstallment": [
+          1,
+          14000,
+          29000
+        ]
+      }
+    },
+    "gxs-savings-account": {
+      "2025-07-01": {
+        "booleans": [],
+        "Savings": [
+          200,
+          60000,
+          95000
+        ]
+      },
+      "2025-08-01": {
+        "booleans": [],
+        "Savings": [
+          200,
+          85000,
+          95000
+        ]
+      },
+      "2026-06-05": {
+        "booleans": [],
+        "Savings": [
+          200,
+          85000,
+          95000
+        ]
+      },
+      "2026-10-01": {
+        "booleans": [],
+        "Savings": [
+          200,
+          85000,
+          95000
+        ]
+      },
+      "2026-11-25": {
+        "booleans": [],
+        "Savings": [
+          200,
+          85000,
+          95000
+        ]
+      }
+    },
+    "chocolate-finance": {
+      "2025-05-01": {
+        "booleans": [],
+        "Savings": [
+          20000,
+          50000
+        ]
+      },
+      "2025-06-01": {
+        "booleans": [],
+        "Savings": [
+          20000,
+          50000
+        ]
+      },
+      "2025-10-01": {
+        "booleans": [],
+        "Savings": [
+          20000,
+          50000
+        ]
+      },
+      "2025-12-01": {
+        "booleans": [],
+        "Savings": [
+          20000,
+          50000
+        ]
+      },
+      "2026-06-05": {
+        "booleans": [],
+        "Savings": [
+          20000,
+          100000
+        ]
+      },
+      "2026-11-01": {
+        "booleans": [],
+        "Savings": [
+          20000,
+          150000
+        ]
+      }
+    },
+    "boc-supersaver": {
+      "2025-07-01": {
+        "booleans": [],
+        "Savings": [
+          200,
+          20000,
+          60000,
+          100000
+        ]
+      },
+      "2025-08-01": {
+        "booleans": [],
+        "Savings": [
+          200,
+          20000,
+          60000,
+          100000
+        ]
+      },
+      "2025-11-01": {
+        "booleans": [],
+        "Savings": [
+          200,
+          20000,
+          60000,
+          100000
+        ]
+      }
+    },
+    "boc-smartsaver": {
+      "2025-08-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          2000
+        ],
+        "Spending": [
+          750,
+          2500
+        ],
+        "Insurance": [
+          12000
+        ],
+        "GiroTransactions": [
+          3
+        ]
+      },
+      "2025-11-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          3000
+        ],
+        "Spending": [
+          750,
+          2500
+        ],
+        "Insurance": [
+          12000
+        ],
+        "GiroTransactions": [
+          3
+        ]
+      }
+    },
+    "maybank-saveup": {
+      "2025-10-01": {
+        "booleans": [],
+        "Savings": [
+          3000,
+          50000,
+          75000
+        ],
+        "Salary": [
+          2000
+        ],
+        "Spending": [
+          500
+        ],
+        "Investment": [
+          25000
+        ],
+        "Insurance": [
+          5000
+        ],
+        "GiroTransactions": [
+          1
+        ],
+        "LoanInstallment": [
+          10000
+        ]
+      },
+      "2026-06-11": {
+        "booleans": [],
+        "Savings": [
+          3000,
+          50000
+        ]
+      },
+      "2026-11-25": {
+        "booleans": [],
+        "Savings": [
+          3000,
+          50000
+        ]
+      }
+    },
+    "maybank-isavvy": {
+      "2026-06-11": {
+        "booleans": [],
+        "Savings": [
+          5000,
+          50000
+        ]
+      },
+      "2026-11-25": {
+        "booleans": [],
+        "Savings": [
+          5000,
+          50000
+        ]
+      }
+    },
+    "maybank-isavvy-plus": {
+      "2026-06-11": {
+        "booleans": [],
+        "Savings": [
+          5000,
+          50000
+        ]
+      },
+      "2026-11-25": {
+        "booleans": [],
+        "Savings": [
+          5000,
+          50000
+        ]
+      }
+    },
+    "citi-wealth-first-account": {
+      "2025-05-01": {
+        "booleans": [],
+        "Savings": [
+          250000
+        ],
+        "Spending": [
+          250
+        ],
+        "Investment": [
+          50000
+        ],
+        "Insurance": [
+          50000
+        ],
+        "OneTimeLoan": [
+          500000
+        ]
+      },
+      "2025-10-01": {
+        "booleans": [],
+        "Savings": [
+          250000
+        ],
+        "Spending": [
+          250
+        ],
+        "Investment": [
+          50000
+        ],
+        "Insurance": [
+          50000
+        ],
+        "MonthlyAccIncrease": [
+          3000
+        ],
+        "OneTimeLoan": [
+          500000
+        ]
+      },
+      "2026-06-05": {
+        "booleans": [],
+        "Savings": [
+          250000,
+          500000
+        ],
+        "Spending": [
+          250
+        ],
+        "Investment": [
+          50000
+        ],
+        "Insurance": [
+          50000
+        ],
+        "MonthlyAccIncrease": [
+          3000
+        ],
+        "OneTimeLoan": [
+          500000
+        ]
+      },
+      "2026-10-01": {
+        "booleans": [],
+        "Savings": [
+          250000
+        ],
+        "Salary": [
+          5000
+        ],
+        "Spending": [
+          750
+        ],
+        "Investment": [
+          50000
+        ],
+        "Insurance": [
+          50000
+        ],
+        "MonthlyAccIncrease": [
+          3000
+        ],
+        "OneTimeLoan": [
+          500000
+        ]
+      }
+    },
+    "citi-interest-booster-account": {
+      "2025-11-01": {
+        "booleans": [],
+        "Savings": [
+          50000
+        ],
+        "Spending": [
+          500
+        ],
+        "Investment": [
+          1000
+        ],
+        "Insurance": [
+          5000
+        ],
+        "MonthlyAccIncrease": [
+          1500
+        ],
+        "OneTimeLoan": [
+          500000
+        ]
+      }
+    }
+  }
+}
