@@ -35,6 +35,7 @@ import { useMobile } from "../hooks/useMobile";
 import { MAX_COMPARISON_BANKS } from "../consts/keys";
 import { useHistoryState, type BankHistoryGroup } from "../hooks/useHistoryState";
 import { prefetchRoute } from "../data/prefetch";
+import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
 
 interface Props {
   profile: Profile;
@@ -66,9 +67,21 @@ export const HistoryTab = ({ profile }: Props) => {
         <meta property="og:image:alt" content="SG HYSA Calculator logo" />
         <link rel="canonical" href="https://hysa.jh123x.com/history" />
       </Helmet>
-      <Typography component="h2" variant="h4" sx={{ color: textColor, fontWeight: 700, mb: 2.5, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>
-        Rate Change History
-      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 1,
+          flexWrap: "wrap",
+          mb: 2.5,
+        }}
+      >
+        <Typography component="h2" variant="h4" sx={{ color: textColor, fontWeight: 700, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>
+          Rate Change History
+        </Typography>
+        <WatchWalkthroughButton flowId="history" compact={isMobile} />
+      </Box>
       {isMobile ? (
         <HistoryTabMobile profile={profile} chartMode={chartMode} setChartMode={setChartMode} />
       ) : (

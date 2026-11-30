@@ -12,6 +12,7 @@ import { BankWebsiteLink } from "../Components/BankWebsiteLink";
 import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoice";
 import { ShareButton } from "../Components/ShareButton";
 import { SharedProfileDialog } from "../Components/SharedProfileDialog";
+import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -450,6 +451,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
               flexWrap: "wrap",
             }}
           >
+            <WatchWalkthroughButton flowId="optimize" compact={isMobile} />
             <ShareButton profile={focus} compact />
             <Button
               data-walkthrough="optimize-priorities"

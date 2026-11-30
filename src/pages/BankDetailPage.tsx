@@ -34,6 +34,7 @@ import type { Profile } from "../types/profile";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
 import { jaroWinkler } from "../logic/fuzzyMatch";
+import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
 
 interface BankDetailPageProps {
   profile: Profile;
@@ -331,7 +332,19 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
 
   const renderHistorySection = () => (
     <Paper component="section" data-walkthrough="bank-detail-details" aria-label="Rate change history and bank details" sx={{ p: 2, backgroundColor: bgColor }}>
-      <Button startIcon={<ArrowBackIcon />} onClick={handleBack} sx={{ color: textColor, textTransform: "none", mb: 1.5, "&:hover": { color: primaryColor } }}>Back</Button>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 1,
+          flexWrap: "wrap",
+          mb: 1.5,
+        }}
+      >
+        <Button startIcon={<ArrowBackIcon />} onClick={handleBack} sx={{ color: textColor, textTransform: "none", "&:hover": { color: primaryColor } }}>Back</Button>
+        <WatchWalkthroughButton flowId="history" compact={isMobile} />
+      </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 1 }}>
         <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>{info.name}</Typography>
         {info.url && (

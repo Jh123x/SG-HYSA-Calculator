@@ -30,6 +30,7 @@ import { deriveRateNodes } from "../logic/history";
 import { InterestGraph } from "../Components/InterestGraph";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
 import { OptimizeCta } from "../Components/OptimizeCta";
+import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
 
 type SortableColumns = "name" | "yearlyInterest" | "effectiveInterest";
 
@@ -92,13 +93,24 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
 
   return (
     <>
-      <Typography
-        component="h2"
-        variant="h5"
-        sx={{ color: textColor, fontWeight: 600, mb: 1, fontSize: { xs: "1rem", sm: "1.1rem" } }}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 1,
+          mb: 1,
+        }}
       >
-        Rate Comparison
-      </Typography>
+        <Typography
+          component="h2"
+          variant="h5"
+          sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" } }}
+        >
+          Rate Comparison
+        </Typography>
+        <WatchWalkthroughButton flowId="eir" />
+      </Box>
       <ThreePanelLayout
         aria-label="Current interest rates comparison"
         top={
@@ -260,13 +272,24 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
 
   return (
     <Box component="section" aria-label="Current interest rates comparison" sx={{ overflow: "hidden", maxWidth: "100%", pt: 1 }}>
-      <Typography
-        component="h2"
-        variant="h5"
-        sx={{ color: textColor, fontWeight: 600, mb: 2, fontSize: { xs: "1rem", sm: "1.1rem" } }}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 1,
+          mb: 2,
+        }}
       >
-        Rate Comparison
-      </Typography>
+        <Typography
+          component="h2"
+          variant="h5"
+          sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" } }}
+        >
+          Rate Comparison
+        </Typography>
+        <WatchWalkthroughButton flowId="eir" compact />
+      </Box>
 
       <OptimizeCta
         bestBankName={best?.name}

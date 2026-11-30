@@ -2,11 +2,39 @@
 
 exports[`HistoryTab desktop > should match snapshot 1`] = `
 <DocumentFragment>
-  <h2
-    class="MuiTypography-root MuiTypography-h4 css-1fprz8e-MuiTypography-root"
+  <div
+    class="MuiBox-root css-q3kiem"
   >
-    Rate Change History
-  </h2>
+    <h2
+      class="MuiTypography-root MuiTypography-h4 css-2nuj9n-MuiTypography-root"
+    >
+      Rate Change History
+    </h2>
+    <a
+      aria-label="Watch the Historical rates walkthrough"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-8inswb-MuiButtonBase-root-MuiButton-root"
+      data-discover="true"
+      href="/walkthrough?flow=history"
+      tabindex="0"
+    >
+      <span
+        class="MuiButton-icon MuiButton-startIcon css-t70kls-MuiButton-startIcon"
+      >
+        <svg
+          aria-hidden="true"
+          class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+          data-testid="PlayCircleOutlineOutlinedIcon"
+          focusable="false"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="m10 16.5 6-4.5-6-4.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"
+          />
+        </svg>
+      </span>
+      Stuck? Watch walkthrough
+    </a>
+  </div>
   <section
     aria-label="Interest rate change history"
     class="MuiBox-root css-ijtv1l"
@@ -70,7 +98,7 @@ exports[`HistoryTab desktop > should match snapshot 1`] = `
                   aria-hidden="true"
                   aria-invalid="false"
                   class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-                  id="_r_1_"
+                  id="_r_2_"
                   tabindex="-1"
                   value=""
                 />
@@ -126,11 +154,39 @@ exports[`HistoryTab desktop > should match snapshot 1`] = `
 
 exports[`HistoryTab mobile > should match snapshot 1`] = `
 <DocumentFragment>
-  <h2
-    class="MuiTypography-root MuiTypography-h4 css-1fprz8e-MuiTypography-root"
+  <div
+    class="MuiBox-root css-q3kiem"
   >
-    Rate Change History
-  </h2>
+    <h2
+      class="MuiTypography-root MuiTypography-h4 css-2nuj9n-MuiTypography-root"
+    >
+      Rate Change History
+    </h2>
+    <a
+      aria-label="Watch the Historical rates walkthrough"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-2cj0jd-MuiButtonBase-root-MuiButton-root"
+      data-discover="true"
+      href="/walkthrough?flow=history"
+      tabindex="0"
+    >
+      <span
+        class="MuiButton-icon MuiButton-startIcon css-t70kls-MuiButton-startIcon"
+      >
+        <svg
+          aria-hidden="true"
+          class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+          data-testid="PlayCircleOutlineOutlinedIcon"
+          focusable="false"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="m10 16.5 6-4.5-6-4.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"
+          />
+        </svg>
+      </span>
+      Watch
+    </a>
+  </div>
   <section
     aria-label="Interest rate change history"
     class="MuiBox-root css-164r41r"
@@ -185,7 +241,7 @@ exports[`HistoryTab mobile > should match snapshot 1`] = `
             aria-hidden="true"
             aria-invalid="false"
             class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-            id="_r_3_"
+            id="_r_5_"
             tabindex="-1"
             value=""
           />
