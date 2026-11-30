@@ -5,11 +5,16 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { BankDetailPage } from "./BankDetailPage";
 import { NewProfile } from "../types/profile";
 
-const { mockUseMobile, chartChildren, chartXAxes } = vi.hoisted(() => ({
-  mockUseMobile: vi.fn(),
-  chartChildren: [] as ReactNode[],
-  chartXAxes: [] as Array<Array<{ max?: Date }>>,
-}));
+const { mockUseMobile, chartChildren, chartXAxes, chartSeries } = vi.hoisted(
+  () => ({
+    mockUseMobile: vi.fn(),
+    chartChildren: [] as ReactNode[],
+    chartXAxes: [] as Array<Array<{ max?: Date; data?: string[] }>>,
+    chartSeries: [] as Array<
+      Array<{ id?: string; label?: string; showMark?: unknown; shape?: string }>
+    >,
+  }),
+);
 
 vi.mock("../hooks/useMobile", () => ({
   useMobile: mockUseMobile,
@@ -18,10 +23,17 @@ vi.mock("../hooks/useMobile", () => ({
 vi.mock("@mui/x-charts/LineChart", () => ({
   LineChart: (props: {
     children?: ReactNode;
-    xAxis?: Array<{ max?: Date }>;
+    xAxis?: Array<{ max?: Date; data?: string[] }>;
+    series?: Array<{
+      id?: string;
+      label?: string;
+      showMark?: unknown;
+      shape?: string;
+    }>;
   }) => {
     chartChildren.push(props.children);
     chartXAxes.push(props.xAxis ?? []);
+    chartSeries.push(props.series ?? []);
     return null;
   },
 }));
@@ -84,19 +96,52 @@ describe("BankDetailPage desktop", () => {
     vi.useRealTimers();
   });
 
-  it("extends the x-axis one day past the latest future date", () => {
+  it("splits current and future rates into separate series", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
     renderAt("/bank/ocbc-360-account");
-    const xAxis = chartXAxes[chartXAxes.length - 1];
-    expect(xAxis[0]?.max).toEqual(new Date(2026, 11, 2));
+    const series = chartSeries[chartSeries.length - 1];
+    expect(series.map((s) => s.id)).toEqual(["current", "future"]);
+    expect(series.map((s) => s.label)).toEqual([
+      "OCBC 360 (Current)",
+      "OCBC 360 (2026/12)",
+    ]);
+    expect(series[0].showMark).toBeTypeOf("function");
+    expect(series[1].showMark).toBeTypeOf("function");
+    expect(series[1].shape).toBe("diamond");
     vi.useRealTimers();
   });
 
-  it("extends the x-axis one day past today without a future rate", () => {
+  it("uses a single current series without a future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
     renderAt("/bank/uob-one-account");
+    const series = chartSeries[chartSeries.length - 1];
+    expect(series).toHaveLength(1);
+    expect(series[0].label).toBe("UOB One");
+    vi.useRealTimers();
+  });
+
+  it("ends the x-axis categories one day after the latest future date", () => {
+    vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+    renderAt("/bank/ocbc-360-account");
     const xAxis = chartXAxes[chartXAxes.length - 1];
-    expect(xAxis[0]?.max).toEqual(new Date(2026, 11, 1));
+    expect(xAxis[0]?.data).toEqual([
+      "01/07/25",
+      "01/08/25",
+      "01/05/26",
+      "01/08/26",
+      "30/11/26",
+      "01/12/26",
+      "02/12/26",
+    ]);
+    vi.useRealTimers();
+  });
+
+  it("ends the x-axis categories one day after today without a future rate", () => {
+    vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+    renderAt("/bank/uob-one-account");
+    const data = chartXAxes[chartXAxes.length - 1][0]?.data ?? [];
+    expect(data[data.length - 1]).toBe("01/12/26");
+    expect(data).toContain("30/11/26");
     vi.useRealTimers();
   });
 
