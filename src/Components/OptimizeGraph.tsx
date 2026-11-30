@@ -257,9 +257,20 @@ const CandidateNodeView = ({ data }: NodeProps) => {
             flexShrink: 0,
           }}
         />
-        <Typography sx={captionSx}>Best at this profile</Typography>
+        <Typography sx={captionSx}>Action from</Typography>
       </Box>
-      <Typography sx={bankTitleSx}>{candidate.bankName}</Typography>
+      <Typography
+        title={sourceNames(candidate.sources).join(" / ")}
+        sx={bankTitleSx}
+      >
+        {sourceLabel(candidate.sources)}
+      </Typography>
+      <Typography sx={{ fontSize: "0.66rem", color: mutedColor, lineHeight: 1.3 }}>
+        Best at this profile:{" "}
+        <Box component="span" sx={{ color: textColor, fontWeight: 700 }}>
+          {candidate.bankName}
+        </Box>
+      </Typography>
       <Typography sx={rateSx}>{candidate.eir.toFixed(2)}% p.a.</Typography>
       <Typography
         sx={{ fontSize: "0.66rem", color: mutedColor, lineHeight: 1.3 }}
@@ -317,19 +328,6 @@ const CandidateNodeView = ({ data }: NodeProps) => {
         </Button>
       </Box>
 
-      <Typography
-        title={`via ${sourceNames(candidate.sources).join(" / ")}`}
-        noWrap
-        sx={{
-          mt: 0.5,
-          fontSize: "0.55rem",
-          color: mutedColor,
-          opacity: 0.8,
-          maxWidth: "100%",
-        }}
-      >
-        via {sourceNames(candidate.sources).join(" / ")}
-      </Typography>
     </Paper>
   );
 };
@@ -395,8 +393,6 @@ const OptimizeEdge = ({
   // visually merge into one line.
   const [path] = getStraightPath({ sourceX, sourceY, targetX, targetY });
   const { candidate, color } = data as unknown as EdgeData;
-  const sourceText = sourceLabel(candidate.sources);
-
   return (
     <>
       <BaseEdge
@@ -444,7 +440,7 @@ const OptimizeEdge = ({
                 flexShrink: 0,
               }}
             />
-            via {sourceText}
+            Best: {candidate.bankName}
           </Typography>
           {candidate.changedFields.map((change, index) => (
             <Typography

@@ -40,7 +40,11 @@ import type {
   OptimizeNode,
 } from "../types/optimize";
 import type { LayoutContext } from "../Layout";
-import { formatChange, sourceNames } from "../Components/OptimizeGraph";
+import {
+  formatChange,
+  sourceLabel,
+  sourceNames,
+} from "../Components/OptimizeGraph";
 
 const TITLE = "Optimize — Find a better savings rate";
 
@@ -127,10 +131,19 @@ const CandidateCard = ({
           fontWeight: 600,
         }}
       >
-        Best at this profile
+        Action from
       </Typography>
-      <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
-        {candidate.bankName}
+      <Typography
+        title={sourceNames(candidate.sources).join(" / ")}
+        sx={{ fontSize: "0.95rem", fontWeight: 700 }}
+      >
+        {sourceLabel(candidate.sources)}
+      </Typography>
+      <Typography sx={{ fontSize: "0.72rem", color: mutedColor }}>
+        Best at this profile:{" "}
+        <Box component="span" sx={{ color: textColor, fontWeight: 700 }}>
+          {candidate.bankName}
+        </Box>
       </Typography>
       <Typography sx={{ fontSize: "0.9rem", color: accentGreen, fontWeight: 700 }}>
         {candidate.eir.toFixed(2)}% p.a. · ${money(candidate.yearly)}/yr
@@ -191,11 +204,7 @@ const CandidateCard = ({
       >
         Use this profile
       </Button>
-      <Typography
-        sx={{ mt: 0.75, fontSize: "0.62rem", color: mutedColor }}
-      >
-        via {sourceNames(candidate.sources).join(" / ")}
-      </Typography>
+
     </Paper>
   );
 };
@@ -305,8 +314,23 @@ export const OptimizePageView = ({
               Optimize your rate
             </Typography>
             <Typography sx={{ color: mutedColor, fontSize: "0.9rem" }}>
-              One step at a time. Click a node to explore what could improve
-              from there, or apply a profile to the calculator.
+              One step at a time. Click a candidate to explore what could
+              improve from there, or apply a profile to the calculator.
+            </Typography>
+            <Typography
+              sx={{
+                color: mutedColor,
+                fontSize: "0.78rem",
+                lineHeight: 1.5,
+                mt: 1,
+                maxWidth: 900,
+              }}
+            >
+              <strong>How it works:</strong> for each account, we probe its
+              current rate function for the next requirement it cares about,
+              keep only changes that raise your effective rate without lowering
+              your yearly interest, and verify each one against the real
+              calculation. One step is shown at a time.
             </Typography>
           </Box>
           <Box
@@ -362,37 +386,62 @@ export const OptimizePageView = ({
           </Button>
         )}
 
-        {isMobile ? (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-            <CurrentCard
-              node={graph.current}
-              caption={graph.previous ? "Current" : "Your current best"}
-            />
+        <CurrentConditions profile={focus} />
 
-            {empty ? (
-              <Paper
-                elevation={0}
-                sx={{
-                  p: 2,
-                  borderRadius: 2,
-                  bgcolor: surfaceColor,
-                  border: `1px solid ${borderColor}`,
-                  color: mutedColor,
-                }}
-              >
-                You're already at the best rate available for your inputs.
-              </Paper>
-            ) : (
-              graph.candidates.map((candidate) => (
-                <CandidateCard
-                  key={candidate.id}
-                  candidate={candidate}
-                  onDrillDown={handleDrillDown}
-                  onUseProfile={handleUseProfile}
-                />
-              ))
-            )}
-          </Box>
+        {isMobile ? (
+          <>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 1.5,
+                overflowX: "auto",
+                scrollSnapType: "x mandatory",
+                pb: 1,
+                mx: -0.5,
+                px: 0.5,
+                "& > *": {
+                  flex: "0 0 86%",
+                  scrollSnapAlign: "start",
+                },
+              }}
+            >
+              <CurrentCard
+                node={graph.current}
+                caption={graph.previous ? "Current" : "Your current best"}
+              />
+
+              {empty ? (
+                <Paper
+                  elevation={0}
+                  sx={{
+                    p: 2,
+                    borderRadius: 2,
+                    bgcolor: surfaceColor,
+                    border: `1px solid ${borderColor}`,
+                    color: mutedColor,
+                  }}
+                >
+                  You're already at the best rate available for your inputs.
+                </Paper>
+              ) : (
+                graph.candidates.map((candidate) => (
+                  <CandidateCard
+                    key={candidate.id}
+                    candidate={candidate}
+                    onDrillDown={handleDrillDown}
+                    onUseProfile={handleUseProfile}
+                  />
+                ))
+              )}
+            </Box>
+            <Typography
+              sx={{ mt: 0.5, fontSize: "0.65rem", color: mutedColor }}
+            >
+              Swipe left or right to step through the current best and each
+              candidate.
+            </Typography>
+          </>
         ) : view === "graph" ? (
           <>
             <OptimizeGraphView
@@ -420,11 +469,14 @@ export const OptimizePageView = ({
           </>
         ) : (
           <>
-            <CurrentCard
-              node={graph.current}
-              caption={graph.previous ? "Current" : "Your current best"}
-            />
-            {empty ? (
+            <Box sx={{ mt: 1.5 }}>
+              <OptimizeCandidatesTable
+                graph={graph}
+                onDrillDown={handleDrillDown}
+                onUseProfile={handleUseProfile}
+              />
+            </Box>
+            {empty && (
               <Paper
                 elevation={0}
                 sx={{
@@ -439,19 +491,10 @@ export const OptimizePageView = ({
               >
                 You're already at the best rate available for your inputs.
               </Paper>
-            ) : (
-              <Box sx={{ mt: 1.5 }}>
-                <OptimizeCandidatesTable
-                  graph={graph}
-                  onDrillDown={handleDrillDown}
-                  onUseProfile={handleUseProfile}
-                />
-              </Box>
             )}
           </>
         )}
 
-        <CurrentConditions profile={focus} />
       </Box>
 
       <ActionPriorityDialog

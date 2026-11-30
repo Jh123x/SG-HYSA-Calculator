@@ -56,9 +56,10 @@ const bodyCellSx = {
 /**
  * Desktop table view of the candidate layer.
  *
- * This is the primary representation: one scannable row per candidate with the
- * resulting best bank, rate, conditions, delta, cost and source. The mobile
- * page renders the same candidate data as cards, so the logic is shared.
+ * The account/source column is deliberately first: a Citi Interest Booster
+ * action appears as "Citi Interest Booster -> best at this profile: OCBC 360",
+ * instead of the row being titled OCBC. The current best is the first row.
+ * Mobile renders the same candidate data as swipeable cards.
  */
 export const OptimizeCandidatesTable = ({
   graph,
@@ -80,7 +81,8 @@ export const OptimizeCandidatesTable = ({
       <Table size="small" aria-label="Optimization candidates">
         <TableHead>
           <TableRow>
-            <TableCell sx={headerCellSx}>Best bank</TableCell>
+            <TableCell sx={headerCellSx}>Account</TableCell>
+            <TableCell sx={headerCellSx}>Best at this profile</TableCell>
             <TableCell align="right" sx={headerCellSx}>
               EIR
             </TableCell>
@@ -95,13 +97,81 @@ export const OptimizeCandidatesTable = ({
               Δ Yearly
             </TableCell>
             <TableCell sx={headerCellSx}>Cost / net</TableCell>
-            <TableCell sx={headerCellSx}>Source</TableCell>
             <TableCell align="right" sx={headerCellSx}>
               Actions
             </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
+          <TableRow
+            data-testid="optimize-current-row"
+            sx={{ bgcolor: `${primaryColor}14` }}
+          >
+            <TableCell sx={bodyCellSx}>
+              <Typography
+                sx={{
+                  color: mutedColor,
+                  fontSize: "0.6rem",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.05em",
+                }}
+              >
+                Your current best
+              </Typography>
+              <Typography sx={{ color: mutedColor, fontSize: "0.68rem" }}>
+                Current profile
+              </Typography>
+            </TableCell>
+            <TableCell sx={bodyCellSx}>
+              <Typography
+                sx={{
+                  color: textColor,
+                  fontSize: "0.8rem",
+                  fontWeight: 700,
+                  lineHeight: 1.25,
+                }}
+              >
+                {graph.current.bankName}
+              </Typography>
+            </TableCell>
+            <TableCell align="right" sx={bodyCellSx}>
+              <Typography
+                sx={{
+                  color: accentGreen,
+                  fontSize: "0.82rem",
+                  fontWeight: 700,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {graph.current.eir.toFixed(2)}%
+              </Typography>
+            </TableCell>
+            <TableCell align="right" sx={bodyCellSx}>
+              <Typography
+                sx={{
+                  color: textColor,
+                  fontSize: "0.75rem",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                ${formatMoney(graph.current.yearly)}/yr
+              </Typography>
+            </TableCell>
+            {[0, 1, 2, 3].map((index) => (
+              <TableCell key={index} sx={bodyCellSx}>
+                <Typography sx={{ color: mutedColor, fontSize: "0.72rem" }}>
+                  —
+                </Typography>
+              </TableCell>
+            ))}
+            <TableCell align="right" sx={bodyCellSx}>
+              <Typography sx={{ color: mutedColor, fontSize: "0.68rem" }}>
+                You are here
+              </Typography>
+            </TableCell>
+          </TableRow>
+
           {graph.candidates.map((candidate, index) => {
             const negative = candidate.cost.net < 0;
             const costIsDuplicate = candidate.changedFields.some(
@@ -118,6 +188,7 @@ export const OptimizeCandidatesTable = ({
               >
                 <TableCell sx={bodyCellSx}>
                   <Typography
+                    title={sourceNames(candidate.sources).join(" / ")}
                     sx={{
                       color: textColor,
                       fontSize: "0.8rem",
@@ -125,10 +196,23 @@ export const OptimizeCandidatesTable = ({
                       lineHeight: 1.25,
                     }}
                   >
-                    {candidate.bankName}
+                    {sourceLabel(candidate.sources)}
                   </Typography>
                   <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
-                    #{index + 1} · best at this profile
+                    #{index + 1} · action from
+                  </Typography>
+                </TableCell>
+
+                <TableCell sx={bodyCellSx}>
+                  <Typography
+                    sx={{
+                      color: textColor,
+                      fontSize: "0.78rem",
+                      fontWeight: 600,
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    {candidate.bankName}
                   </Typography>
                 </TableCell>
 
@@ -219,19 +303,6 @@ export const OptimizeCandidatesTable = ({
                   >
                     Net {formatYearly(candidate.cost.net)}
                     {negative ? " — costs more than it earns" : ""}
-                  </Typography>
-                </TableCell>
-
-                <TableCell sx={{ ...bodyCellSx, maxWidth: 180 }}>
-                  <Typography
-                    title={sourceNames(candidate.sources).join(", ")}
-                    sx={{
-                      color: mutedColor,
-                      fontSize: "0.68rem",
-                      lineHeight: 1.3,
-                    }}
-                  >
-                    {sourceLabel(candidate.sources)}
                   </Typography>
                 </TableCell>
 

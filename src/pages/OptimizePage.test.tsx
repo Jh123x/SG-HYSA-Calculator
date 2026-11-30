@@ -81,7 +81,7 @@ describe("OptimizePage desktop", () => {
       expectedCandidates,
     );
     expect(screen.queryByTestId("optimize-graph")).toBeNull();
-    expect(screen.getByText("Your current best")).toBeTruthy();
+    expect(screen.getByTestId("optimize-current-row")).toBeTruthy();
     expect(screen.getByText("Chocolate Finance")).toBeTruthy();
     expect(screen.getByText("Your current conditions")).toBeTruthy();
     expect(screen.getByText("$100,000")).toBeTruthy();
@@ -98,16 +98,14 @@ describe("OptimizePage desktop", () => {
     expect(
       container.querySelectorAll(".react-flow__node").length,
     ).toBe(expectedCandidates + 1);
-    expect(screen.getAllByText("Best at this profile").length).toBeGreaterThan(
-      0,
-    );
+    expect(screen.getAllByText("Action from").length).toBeGreaterThan(0);
   });
 
   it("drills into a candidate and shows the previous layer", () => {
     renderPage(MID_PROFILE);
 
     fireEvent.click(screen.getByRole("button", { name: "Graph" }));
-    fireEvent.click(screen.getAllByText("Best at this profile")[0]);
+    fireEvent.click(screen.getAllByText("Action from")[0]);
 
     expect(screen.getByText("Previous")).toBeTruthy();
   });
@@ -128,7 +126,8 @@ describe("OptimizePage desktop", () => {
         "You're already at the best rate available for your inputs.",
       ),
     ).toBeTruthy();
-    expect(screen.queryByText("Best at this profile")).toBeNull();
+    expect(screen.queryAllByTestId("optimize-candidate-row")).toHaveLength(0);
+    expect(screen.getByTestId("optimize-current-row")).toBeTruthy();
   });
 });
 
@@ -137,7 +136,7 @@ describe("OptimizePage mobile", () => {
     mockUseMobile.mockReturnValue({ isMobile: true, isCompact: true });
   });
 
-  it("renders a vertical list instead of the graph", () => {
+  it("renders a swipeable card list instead of the graph", () => {
     renderPage(MID_PROFILE);
 
     expect(screen.queryByTestId("optimize-graph")).toBeNull();
