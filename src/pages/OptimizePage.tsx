@@ -253,6 +253,18 @@ const CandidateCard = ({
         Net {formatYearly(candidate.cost.net)}
         {negative ? " — costs more than it earns" : ""}
       </Typography>
+      {candidate.cost.caveat && (
+        <Typography
+          sx={{
+            fontSize: "0.65rem",
+            color: mutedColor,
+            fontStyle: "italic",
+            mt: 0.25,
+          }}
+        >
+          {candidate.cost.caveat}
+        </Typography>
+      )}
 
       <Box sx={{ display: "flex", gap: 0.75, mt: 1, flexWrap: "wrap" }}>
         <Button

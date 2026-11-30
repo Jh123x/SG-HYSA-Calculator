@@ -377,6 +377,9 @@ export function buildCost(
     annualCost,
     net: deltaYearly - annualCost,
     label,
+    caveat: insurancePurchase
+      ? "Insurance costs may vary; the net uses a $1 premium estimate."
+      : undefined,
   };
 }
 

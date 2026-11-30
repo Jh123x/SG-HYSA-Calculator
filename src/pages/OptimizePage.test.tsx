@@ -24,6 +24,14 @@ const MID_PROFILE = NewProfile({
   GiroTransactions: 3,
 });
 
+const INSURANCE_PROFILE = NewProfile({
+  Savings: 50_000,
+  Age: 30,
+  Salary: 0,
+  Spending: 500,
+  GiroTransactions: 3,
+});
+
 const DBS_CHOICE_PROFILE = NewProfile({
   Savings: 100_000,
   Age: 30,
@@ -105,6 +113,14 @@ describe("OptimizePage desktop", () => {
     expect(
       screen.queryByRole("button", { name: "Use this profile" }),
     ).toBeNull();
+  });
+
+  it("caveats insurance purchase net estimates", () => {
+    renderPage(INSURANCE_PROFILE);
+
+    expect(
+      screen.getByText(/Insurance costs may vary/),
+    ).toBeTruthy();
   });
 
   it("shows the financial disclaimer", () => {

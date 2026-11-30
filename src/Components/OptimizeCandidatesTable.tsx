@@ -379,6 +379,18 @@ export const OptimizeCandidatesTable = ({
                     Net {formatYearly(candidate.cost.net)}
                     {negative ? " — costs more than it earns" : ""}
                   </Typography>
+                  {candidate.cost.caveat && (
+                    <Typography
+                      sx={{
+                        color: mutedColor,
+                        fontSize: "0.62rem",
+                        lineHeight: 1.3,
+                        fontStyle: "italic",
+                      }}
+                    >
+                      {candidate.cost.caveat}
+                    </Typography>
+                  )}
                 </TableCell>
 
                 <TableCell align="right" sx={bodyCellSx}>

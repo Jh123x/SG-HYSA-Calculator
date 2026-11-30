@@ -195,9 +195,12 @@ describe("bestBank", () => {
 
 describe("purchase wording", () => {
   it("presents one-unit insurance/investment as buying the product", () => {
-    expect(
-      buildCost([{ field: "Insurance", from: 0, to: 1 }], 100).label,
-    ).toBe("Buy insurance");
+    const insurance = buildCost(
+      [{ field: "Insurance", from: 0, to: 1 }],
+      100,
+    );
+    expect(insurance.label).toBe("Buy insurance");
+    expect(insurance.caveat).toContain("Insurance costs may vary");
     expect(
       buildCost([{ field: "Investment", from: 0, to: 1 }], 100).label,
     ).toBe("Buy investment");

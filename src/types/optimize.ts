@@ -41,6 +41,8 @@ export interface ActionCost {
   net: number;
   /** Ready-to-render summary of the commitment. */
   label: string;
+  /** Optional caveat when the net uses an estimated or variable amount. */
+  caveat?: string;
 }
 
 /** A profile rendered as a graph node, with its best bank. */
