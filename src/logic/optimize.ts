@@ -1,0 +1,652 @@
+/**
+ * Optimize page logic — pure TypeScript, no React / MUI imports.
+ *
+ * The page answers: "given my current finances, what could I change to earn a
+ * better rate, and what would I gain?" Each candidate is derived by probing
+ * the *existing* interest functions (via the generated breakpoint cache) and
+ * then verified with the real qualification rule. Nothing here is a
+ * hand-authored per-bank threshold table.
+ */
+
+import { BANK_SLUGS, banks } from "../data/banks";
+import { FIELDS } from "../consts/fields";
+import { deriveCurrentFromHistory } from "./history";
+import optimizeTablesJson from "../data/optimizeTables.json";
+import {
+  buildOptimizeLattice,
+  computeSnapshotTable,
+  type OptimizeTablesFile,
+  type SnapshotTable,
+} from "./optimizeProbe";
+import { NewProfile, type Profile } from "../types/profile";
+import type {
+  ActionCost,
+  ActionCostKind,
+  CandidateNode,
+  ChangedField,
+  OptimizeGraph,
+  OptimizeNode,
+} from "../types/optimize";
+
+const EPS = 1e-9;
+const CANDIDATE_CACHE_LIMIT = 64;
+const BANK_CACHE_LIMIT = 512;
+
+export interface BankChoice {
+  slug: string;
+  name: string;
+  /** Best EIR at the profile, as a percentage (e.g. 1.96). */
+  eir: number;
+  /** Best yearly interest at the profile (SGD). */
+  yearly: number;
+}
+
+const NUMERIC_FIELDS = FIELDS.filter((f) => !f.isBoolean && f.key !== "Age");
+const FIELD_KEYS = FIELDS.map((f) => f.key);
+
+// ── Snapshot resolution ─────────────────────────────────────────────
+
+interface ResolvedBank {
+  interestFn: ReturnType<typeof deriveCurrentFromHistory>["interestFn"];
+  lastUpdated: string;
+}
+
+const resolvedBanks = new Map<string, ResolvedBank>();
+
+/** Resolve (and cache) the currently-effective rate function for a slug. */
+function resolveBank(slug: string): ResolvedBank {
+  const cached = resolvedBanks.get(slug);
+  if (cached) return cached;
+  const resolved = deriveCurrentFromHistory(banks[slug].history);
+  resolvedBanks.set(slug, resolved);
+  return resolved;
+}
+
+const snapshotTables = new Map<string, SnapshotTable>();
+const optimizeTables = optimizeTablesJson as unknown as OptimizeTablesFile;
+
+/**
+ * Look up the precomputed breakpoint table for a slug's current snapshot.
+ *
+ * If a snapshot is missing (should be unreachable: the coverage test guards
+ * every history entry), probe it on demand and log a warning.
+ */
+export function getSnapshotTable(slug: string): SnapshotTable {
+  const { interestFn, lastUpdated } = resolveBank(slug);
+  const cacheKey = `${slug}@${lastUpdated}`;
+  const cached = snapshotTables.get(cacheKey);
+  if (cached) return cached;
+
+  const shipped = optimizeTables.bySlug?.[slug]?.[lastUpdated];
+  if (shipped) {
+    snapshotTables.set(cacheKey, shipped);
+    return shipped;
+  }
+
+  // eslint-disable-next-line no-console
+  console.warn(
+    `[optimize] Missing precomputed breakpoint table for "${slug}" @ ${lastUpdated}; probing on demand. Run \`npm run generate-optimize-tables\`.`,
+  );
+  const fallback = computeSnapshotTable(
+    interestFn,
+    buildOptimizeLattice([]),
+  );
+  snapshotTables.set(cacheKey, fallback);
+  return fallback;
+}
+
+// ── Profile helpers ─────────────────────────────────────────────────
+
+/** Always return a fresh, complete profile with all 15 fields. */
+export function normalizeProfile(profile: Profile): Profile {
+  return NewProfile(profile);
+}
+
+/**
+ * Canonical field-by-field profile key. Order comes from `FIELDS`, not from
+ * object insertion order, so two equal profiles always share a key.
+ */
+export function profileKey(profile: Profile): string {
+  return FIELD_KEYS.map((key) => {
+    const value = profile[key];
+    return typeof value === "boolean" ? (value ? "1" : "0") : String(value);
+  }).join("|");
+}
+
+function setField(
+  profile: Profile,
+  field: keyof Profile,
+  value: number | boolean,
+): Profile {
+  return { ...profile, [field]: value } as Profile;
+}
+
+function diffProfiles(before: Profile, after: Profile): ChangedField[] {
+  const changed: ChangedField[] = [];
+  for (const field of FIELD_KEYS) {
+    const from = before[field];
+    const to = after[field];
+    if (from !== to) changed.push({ field, from, to });
+  }
+  return changed;
+}
+
+function numericValue(profile: Profile, field: keyof Profile): number {
+  return profile[field] as number;
+}
+
+function totalChange(candidate: CandidateNode): number {
+  return candidate.changedFields.reduce((total, change) => {
+    if (typeof change.to === "boolean") return total + 1;
+    return total + Math.abs((change.to as number) - (change.from as number));
+  }, 0);
+}
+
+// ── Best bank ───────────────────────────────────────────────────────
+
+const bestBankCache = new Map<string, BankChoice>();
+
+/**
+ * `argmax` over `BANK_SLUGS` of EIR, tie-broken by yearly interest and then by
+ * earlier registry position (the iteration order already guarantees the last
+ * tie-break).
+ */
+export function bestBank(profile: Profile): BankChoice {
+  const normalized = normalizeProfile(profile);
+  const key = profileKey(normalized);
+  const cached = bestBankCache.get(key);
+  if (cached) return cached;
+
+  let best: BankChoice | null = null;
+  for (const slug of BANK_SLUGS) {
+    const result = resolveBank(slug).interestFn(normalized);
+    const eir = result.toYearlyPercent();
+    const yearly = result.toYearly();
+
+    if (
+      best === null ||
+      eir > best.eir + EPS ||
+      (Math.abs(eir - best.eir) <= EPS && yearly > best.yearly + EPS)
+    ) {
+      best = { slug, name: banks[slug].name, eir, yearly };
+    }
+  }
+
+  // `BANK_SLUGS` is never empty in this app; the fallback keeps types honest.
+  const choice = best ?? { slug: "", name: "", eir: 0, yearly: 0 };
+  cacheSet(bestBankCache, key, choice, BANK_CACHE_LIMIT);
+  return choice;
+}
+
+function makeNode(profile: Profile): OptimizeNode {
+  const best = bestBank(profile);
+  return {
+    profile,
+    bankSlug: best.slug,
+    bankName: best.name,
+    eir: best.eir,
+    yearly: best.yearly,
+  };
+}
+
+// ── Cost model ──────────────────────────────────────────────────────
+
+function formatMoney(value: number): string {
+  return Math.round(value).toLocaleString("en-SG");
+}
+
+/**
+ * Cost / commitment implied by a set of field changes.
+ *
+ * Only `Spending` and `Insurance` are annual running costs. Investment and
+ * one-time-loan increases are committed capital, savings/account increases are
+ * transfers, and boolean toggles are eligibility-dependent (fees unknown).
+ */
+export function buildCost(
+  changedFields: ChangedField[],
+  deltaYearly: number,
+): ActionCost {
+  let spendDelta = 0;
+  let insuranceDelta = 0;
+  let capital = 0;
+  let transfer = 0;
+  let hasEligibility = false;
+
+  for (const change of changedFields) {
+    if (typeof change.to === "boolean") {
+      hasEligibility = true;
+      continue;
+    }
+    const delta = (change.to as number) - (change.from as number);
+    switch (change.field) {
+      case "Spending":
+        spendDelta += delta;
+        break;
+      case "Insurance":
+        insuranceDelta += delta;
+        break;
+      case "Investment":
+      case "OneTimeLoan":
+        capital += delta;
+        break;
+      case "Savings":
+      case "MonthlyAccIncrease":
+        transfer += delta;
+        break;
+      default:
+        break;
+    }
+  }
+
+  const spendAnnual = spendDelta * 12;
+  const annualCost = spendAnnual + insuranceDelta;
+
+  const kinds: ActionCostKind[] = [];
+  if (spendDelta > 0) kinds.push("spend");
+  if (insuranceDelta > 0) kinds.push("premium");
+  if (capital > 0) kinds.push("capital");
+  if (transfer > 0) kinds.push("transfer");
+
+  let kind: ActionCostKind;
+  if (kinds.length === 0) {
+    kind = hasEligibility ? "eligibility" : "none";
+  } else if (kinds.length === 1) {
+    kind = kinds[0];
+  } else {
+    kind = "mixed";
+  }
+
+  let amount: number | null = null;
+  switch (kind) {
+    case "spend":
+      amount = spendAnnual;
+      break;
+    case "premium":
+      amount = insuranceDelta;
+      break;
+    case "capital":
+      amount = capital;
+      break;
+    case "transfer":
+      amount = transfer;
+      break;
+    case "eligibility":
+    case "none":
+    default:
+      amount = null;
+  }
+
+  const parts: string[] = [];
+  if (spendDelta > 0) parts.push(`Spends $${formatMoney(spendAnnual)}/yr more`);
+  if (insuranceDelta > 0)
+    parts.push(`Pays $${formatMoney(insuranceDelta)}/yr more in premiums`);
+  if (capital > 0) parts.push(`Commits $${formatMoney(capital)} capital`);
+  if (transfer > 0) parts.push(`Moves $${formatMoney(transfer)} in`);
+
+  let label: string;
+  if (parts.length > 0) {
+    label = parts.join(" · ");
+  } else if (hasEligibility) {
+    label = "Eligibility-dependent — fees not modelled";
+  } else {
+    label = "No direct cost modelled";
+  }
+
+  return {
+    kind,
+    amount,
+    annualCost,
+    net: deltaYearly - annualCost,
+    label,
+  };
+}
+
+// ── Candidate generation ────────────────────────────────────────────
+
+interface CandidateDraft {
+  profile: Profile;
+}
+
+/**
+ * Find the smallest integer savings value in `(start, end]` whose product EIR
+ * beats `eir0`. Within a tier the marginal rate is constant, so EIR is
+ * monotone and the predicate is false→true at most once; bisection is safe.
+ */
+function smallestQualifyingSaving(
+  slug: string,
+  profile: Profile,
+  start: number,
+  end: number,
+  eir0: number,
+): number | null {
+  const low0 = start + 1;
+  if (low0 > end) return null;
+
+  const interestFn = resolveBank(slug).interestFn;
+  const eirAt = (savings: number): number =>
+    interestFn(setField(profile, "Savings", savings)).toYearlyPercent();
+
+  if (!(eirAt(end) > eir0 + EPS)) return null;
+
+  let low = low0;
+  let high = end;
+  while (low < high) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (eirAt(mid) > eir0 + EPS) {
+      high = mid;
+    } else {
+      low = mid + 1;
+    }
+  }
+  return low;
+}
+
+/**
+ * Build a verified candidate for a product's action profile.
+ *
+ * The global qualification rule is applied here:
+ *   eir1 > eir0 && yearly1 >= yearly0
+ */
+function buildCandidate(
+  sourceSlug: string,
+  before: Profile,
+  after: Profile,
+  eir0: number,
+  yearly0: number,
+): CandidateNode | null {
+  const best = bestBank(after);
+  if (!(best.eir > eir0 + EPS)) return null;
+  if (!(best.yearly >= yearly0 - EPS)) return null;
+
+  const changedFields = diffProfiles(before, after);
+  if (changedFields.length === 0) return null;
+
+  const deltaYearly = best.yearly - yearly0;
+  return {
+    id: profileKey(after),
+    profile: after,
+    bankSlug: best.slug,
+    bankName: best.name,
+    eir: best.eir,
+    yearly: best.yearly,
+    deltaEir: best.eir - eir0,
+    deltaYearly,
+    changedFields,
+    cost: buildCost(changedFields, deltaYearly),
+    sources: [sourceSlug],
+  };
+}
+
+/** Pick the best action for one product: highest product EIR, then smallest action. */
+function pickBestForProduct(
+  slug: string,
+  candidates: CandidateNode[],
+): CandidateNode | null {
+  if (candidates.length === 0) return null;
+  const interestFn = resolveBank(slug).interestFn;
+
+  const sorted = [...candidates].sort((a, b) => {
+    const aEir = interestFn(a.profile).toYearlyPercent();
+    const bEir = interestFn(b.profile).toYearlyPercent();
+    if (Math.abs(bEir - aEir) > EPS) return bEir - aEir;
+
+    if (a.changedFields.length !== b.changedFields.length) {
+      return a.changedFields.length - b.changedFields.length;
+    }
+
+    const change = totalChange(a) - totalChange(b);
+    if (change !== 0) return change;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
+
+  return sorted[0];
+}
+
+function* combinations<T>(
+  items: T[],
+  size: number,
+  start = 0,
+  prefix: T[] = [],
+): Generator<T[]> {
+  if (prefix.length === size) {
+    yield prefix;
+    return;
+  }
+  const remaining = size - prefix.length;
+  for (let i = start; i <= items.length - remaining; i++) {
+    yield* combinations(items, size, i + 1, [...prefix, items[i]]);
+  }
+}
+
+/**
+ * Compound actions for a product with no qualifying single-field action.
+ *
+ * Iterative deepening over subsets of the fields with a recorded breakpoint
+ * for this product, with no fixed cap. In practice this codebase never needs
+ * k = 2.
+ */
+function compoundCandidate(
+  slug: string,
+  profile: Profile,
+  table: SnapshotTable,
+  eir0: number,
+  yearly0: number,
+): CandidateNode | null {
+  const interestFn = resolveBank(slug).interestFn;
+  const options: { field: keyof Profile; value: number | boolean }[] = [];
+
+  // Candidate fields come from the probed table: a field with a recorded
+  // breakpoint demonstrably affects this product's yearly interest.
+  for (const meta of NUMERIC_FIELDS) {
+    const breakpoints = table[meta.key];
+    if (!Array.isArray(breakpoints)) continue;
+    const current = numericValue(profile, meta.key);
+    const next = (breakpoints as number[]).find((value) => value > current);
+    if (next !== undefined) options.push({ field: meta.key, value: next });
+  }
+
+  for (const key of table.booleans) {
+    const field = key as keyof Profile;
+    if (profile[field] === false) options.push({ field, value: true });
+  }
+
+  for (let size = 2; size <= options.length; size++) {
+    const qualifying: CandidateNode[] = [];
+
+    for (const combo of combinations(options, size)) {
+      let after = profile;
+      for (const option of combo) {
+        after = setField(after, option.field, option.value);
+      }
+
+      // Cheap pre-filter: if this product's own rate does not improve, the
+      // action is not an action "for this product".
+      if (interestFn(after).toYearlyPercent() <= eir0 + EPS) continue;
+
+      const candidate = buildCandidate(slug, profile, after, eir0, yearly0);
+      if (candidate) qualifying.push(candidate);
+    }
+
+    if (qualifying.length > 0) {
+      return pickBestForProduct(slug, qualifying);
+    }
+  }
+
+  return null;
+}
+
+/**
+ * At most one candidate per product (the best qualifying action for it).
+ */
+function bestCandidateForProduct(
+  slug: string,
+  profile: Profile,
+  eir0: number,
+  yearly0: number,
+): CandidateNode | null {
+  const interestFn = resolveBank(slug).interestFn;
+  const table = getSnapshotTable(slug);
+  const drafts: CandidateDraft[] = [];
+
+  // Single-field numeric actions.
+  for (const meta of NUMERIC_FIELDS) {
+    const raw = table[meta.key];
+    if (!Array.isArray(raw) || raw.length === 0) continue;
+
+    const current = numericValue(profile, meta.key);
+    const above = (raw as number[]).filter((value) => value > current);
+    if (above.length === 0) continue;
+
+    if (meta.key === "Savings") {
+      let intervalStart = current;
+      for (const breakpoint of above) {
+        const savings = smallestQualifyingSaving(
+          slug,
+          profile,
+          intervalStart,
+          breakpoint,
+          eir0,
+        );
+        if (savings !== null) {
+          drafts.push({ profile: setField(profile, "Savings", savings) });
+          break;
+        }
+        intervalStart = breakpoint;
+      }
+      continue;
+    }
+
+    for (const value of above) {
+      const after = setField(profile, meta.key, value);
+      if (interestFn(after).toYearlyPercent() > eir0 + EPS) {
+        drafts.push({ profile: after });
+        break;
+      }
+    }
+  }
+
+  // Boolean toggles: cost/eligibility is not modelled.
+  for (const key of table.booleans) {
+    const field = key as keyof Profile;
+    if (profile[field] === false) {
+      drafts.push({ profile: setField(profile, field, true) });
+    }
+  }
+
+  const candidates: CandidateNode[] = [];
+  for (const draft of drafts) {
+    const candidate = buildCandidate(
+      slug,
+      profile,
+      draft.profile,
+      eir0,
+      yearly0,
+    );
+    if (candidate) candidates.push(candidate);
+  }
+
+  const best = pickBestForProduct(slug, candidates);
+  if (best) return best;
+
+  return compoundCandidate(slug, profile, table, eir0, yearly0);
+}
+
+function mergeSources(a: string[], b: string[]): string[] {
+  const merged = new Set([...a, ...b]);
+  return [...merged].sort(
+    (left, right) => BANK_SLUGS.indexOf(left) - BANK_SLUGS.indexOf(right),
+  );
+}
+
+/** Dedupe converging actions by profile key and sort the result deterministically. */
+function dedupeAndSort(candidates: CandidateNode[]): CandidateNode[] {
+  const byProfile = new Map<string, CandidateNode>();
+
+  for (const candidate of candidates) {
+    const existing = byProfile.get(candidate.id);
+    if (existing) {
+      existing.sources = mergeSources(existing.sources, candidate.sources);
+    } else {
+      byProfile.set(candidate.id, {
+        ...candidate,
+        sources: mergeSources(candidate.sources, []),
+      });
+    }
+  }
+
+  return [...byProfile.values()].sort((a, b) => {
+    if (Math.abs(b.eir - a.eir) > EPS) return b.eir - a.eir;
+    if (Math.abs(b.yearly - a.yearly) > EPS) return b.yearly - a.yearly;
+    const change = totalChange(a) - totalChange(b);
+    if (change !== 0) return change;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
+}
+
+const candidateCache = new Map<string, CandidateNode[]>();
+
+function computeCandidates(profile: Profile): CandidateNode[] {
+  const base = bestBank(profile);
+  const perProduct: CandidateNode[] = [];
+
+  for (const slug of BANK_SLUGS) {
+    const candidate = bestCandidateForProduct(
+      slug,
+      profile,
+      base.eir,
+      base.yearly,
+    );
+    if (candidate) perProduct.push(candidate);
+  }
+
+  return dedupeAndSort(perProduct);
+}
+
+/**
+ * Build the graph for a focused profile.
+ *
+ * `previousProfile` is the immediate parent when drilled in; it is rendered
+ * dimmed below the current node and is never used for candidate generation.
+ */
+export function buildOptimizeGraph(
+  profile: Profile,
+  previousProfile: Profile | null = null,
+): OptimizeGraph {
+  const currentProfile = normalizeProfile(profile);
+  const key = profileKey(currentProfile);
+
+  let candidates = candidateCache.get(key);
+  if (!candidates) {
+    candidates = computeCandidates(currentProfile);
+    cacheSet(candidateCache, key, candidates, CANDIDATE_CACHE_LIMIT);
+  }
+
+  return {
+    current: makeNode(currentProfile),
+    previous: previousProfile
+      ? makeNode(normalizeProfile(previousProfile))
+      : null,
+    candidates,
+  };
+}
+
+/** Exposed for tests: drop memoised best-bank / candidate results. */
+export function clearOptimizeCaches(): void {
+  candidateCache.clear();
+  bestBankCache.clear();
+  snapshotTables.clear();
+  resolvedBanks.clear();
+}
+
+function cacheSet<K, V>(
+  cache: Map<K, V>,
+  key: K,
+  value: V,
+  limit: number,
+): void {
+  if (cache.size >= limit) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+  cache.set(key, value);
+}
