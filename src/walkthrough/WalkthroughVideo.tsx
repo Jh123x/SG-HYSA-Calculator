@@ -171,6 +171,24 @@ const StepScene = ({
 
   const cursorPulse = 0.5 + 0.5 * Math.sin((frame / fps) * Math.PI * 2 * 0.8);
 
+  const focusScreen = focus
+    ? {
+        x: focus.x * scale + translateX,
+        y: focus.y * scale + translateY,
+        width: focus.width * scale,
+        height: focus.height * scale,
+      }
+    : null;
+  const spotlightOpacity = interpolate(
+    frame,
+    [0, 8, Math.max(9, frames - 8), frames],
+    [0, 0.95, 0.95, 0.75],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+
   // Use the exact spoken words as the subtitle so the caption can never drift
   // away from the narration. The shorter `caption` stays in the chapter rail.
   const subtitle = step.narration.trim() || step.caption;
@@ -233,6 +251,28 @@ const StepScene = ({
           }}
         />
       </div>
+
+      {/* Spotlight the element the chapter is talking about. */}
+      {focusScreen && (
+        <div
+          style={{
+            position: "absolute",
+            left: focusScreen.x,
+            top: focusScreen.y,
+            width: focusScreen.width,
+            height: focusScreen.height,
+            border: "2px solid rgba(167,139,250,0.95)",
+            borderRadius: 10,
+            boxShadow:
+              "0 0 0 6px rgba(91,91,214,0.16), 0 0 28px rgba(91,91,214,0.4)",
+            backgroundColor: "rgba(91,91,214,0.06)",
+            boxSizing: "border-box",
+            opacity: spotlightOpacity,
+            pointerEvents: "none",
+            zIndex: 18,
+          }}
+        />
+      )}
 
       {cursorScreen && (
         <div

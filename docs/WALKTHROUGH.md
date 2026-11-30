@@ -18,7 +18,7 @@ cannot drift apart.
 | --- | --- | --- | --- |
 | [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 7 | 1:09 |
 | [Track historical rates](#track-historical-rates) | `/history` | 8 | 1:12 |
-| [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 11 | 1:28 |
+| [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 11 | 1:30 |
 
 ## Compare EIR and yearly interest
 
@@ -88,7 +88,7 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 ## Optimize your accounts
 
 **Route:** [`/optimize`](https://hysa.jh123x.com/optimize)  
-**Runtime:** 1:28 · **Captured:** 2026-12-01
+**Runtime:** 1:30 · **Captured:** 2026-12-01
 
 Start from your current best account, read the conditions and net cost of each candidate, explore a change, and set which levers the optimizer should prefer.
 
@@ -109,11 +109,11 @@ Start from your current best account, read the conditions and net cost of each c
 | 4 | `0:23` | See something good? Press Explore to try it out. |
 | 5 | `0:31` | Explore apply the change and recalculate from there. |
 | 6 | `0:40` | New profile become the starting point for the next step. |
-| 7 | `0:49` | Need to compare another path? Press Back one step. |
-| 8 | `0:56` | Back one step bring you back to the comparison. |
-| 9 | `1:01` | Priorities decide which levers the optimizer try first. |
-| 10 | `1:10` | Your preferred order saved on this device. |
-| 11 | `1:19` | Rates and conditions can change — check with the bank first, okay? |
+| 7 | `0:49` | Back one step is just above your current conditions. |
+| 8 | `0:58` | Back one step bring you back to the comparison. |
+| 9 | `1:03` | Priorities decide which levers the optimizer try first. |
+| 10 | `1:12` | Your preferred order saved on this device. |
+| 11 | `1:20` | Rates and conditions can change — check with the bank first, okay? |
 
 **Good to know**
 

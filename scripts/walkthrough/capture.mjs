@@ -230,6 +230,16 @@ async function captureFlow(browser, base, flow, viewport) {
       await locator.waitFor({ state: "visible", timeout: 15_000 });
       await locator.scrollIntoViewIfNeeded();
       await settle(page, 350);
+
+      if (step.expectText) {
+        const text = (await locator.innerText()).replace(/\s+/g, " ").trim();
+        if (!text.includes(step.expectText)) {
+          throw new Error(
+            `${flow.id}/${step.id}: highlight matched "${text}" but expected it to contain "${step.expectText}"`,
+          );
+        }
+      }
+
       focus = clampBox(await locator.boundingBox(), viewport);
     }
 

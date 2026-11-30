@@ -301,10 +301,11 @@ const optimizeFlow: WalkthroughFlow = {
     },
     {
       id: "back-cta",
-      caption: "Need to compare another path? Press Back one step.",
+      caption: "Back one step is just above your current conditions.",
       narration:
-        "Can go back anytime. Press Back one step to return to the comparison.",
+        "The Back one step button sits just above your current conditions. Press it to return to the comparison.",
       highlight: '[data-walkthrough="optimize-back"]',
+      expectText: "Back one step",
     },
     {
       id: "back",

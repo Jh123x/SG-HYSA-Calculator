@@ -98,12 +98,12 @@ steps:
       y: 676.859375
     actionDescription: Show the current screen
   - id: back-cta
-    caption: Need to compare another path? Press Back one step.
-    narration: Can go back anytime. Press Back one step to return to the comparison.
+    caption: Back one step is just above your current conditions.
+    narration: The Back one step button sits just above your current conditions. Press it to return to the comparison.
     image: /walkthrough/optimize/step-07-back-cta.jpg
     audio: /walkthrough/optimize/audio/back-cta.mp3
-    audioDurationMs: 6144
-    durationMs: 6544
+    audioDurationMs: 7824
+    durationMs: 8224
     focus:
       x: 48
       y: 110.75
@@ -177,4 +177,4 @@ steps:
       x: 720
       y: 232.75
     actionDescription: Show the current screen
-totalDurationMs: 88232
+totalDurationMs: 89912
