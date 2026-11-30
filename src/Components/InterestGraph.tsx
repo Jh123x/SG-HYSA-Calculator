@@ -2,6 +2,7 @@ import { ChartsReferenceLine } from "@mui/x-charts";
 import { Paper, Typography } from "@mui/material";
 import { bankInfo } from "../logic/constants";
 import { deriveRateNodes } from "../logic/history";
+import { todayISO } from "../logic/dates";
 import { lineColors, textColor } from "../consts/theme";
 import type {Profile} from "../types/profile";
 import {
@@ -48,11 +49,12 @@ export const InterestGraph = ({
         label: node.label,
         interestFn: node.interestFn,
         color,
-        isFuture: node.isFuture,
+        effectiveDate: node.effectiveDate,
       }));
     });
 
-  const hasFuture = lines.some((line) => line.isFuture);
+  const today = todayISO();
+  const hasFuture = lines.some((line) => line.effectiveDate > today);
   const notes = hasFuture
     ? [
         ...BUILT_IN_NOTES,

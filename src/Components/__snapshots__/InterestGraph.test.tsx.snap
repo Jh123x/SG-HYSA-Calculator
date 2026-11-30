@@ -13,7 +13,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
         class="MuiBox-root css-0"
       >
         <div
-          class="css-1xzd1-MuiChartsWrapper-root"
+          class="css-1a2yfsv-MuiChartsWrapper-root"
         >
           <ul
             class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
@@ -86,7 +86,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="ocbc-360-account::future::2026-12-01"
+              data-series="ocbc-360-account::future::2026-12-01__future"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -763,7 +763,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_1_-ocbc-360-account::future::2026-12-01-line-clip"
+                    id="_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -774,14 +774,14 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01-line-clip)"
+                    clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,434.769,84.167,434.539,83.75,434.308C83.333,434.078,82.917,433.847,82.5,433.617C82.083,433.386,81.667,433.156,81.25,432.925C80.833,432.694,80.417,432.464,80,432.233C79.583,432.003,79.167,431.772,78.75,431.542C78.333,431.311,77.917,431.081,77.5,430.85C77.083,430.619,76.667,430.389,76.25,430.158C75.833,429.928,75.417,429.697,75,429.467C74.583,429.236,74.167,429.006,73.75,428.775C73.333,428.544,72.917,428.314,72.5,428.083C72.083,427.853,71.667,427.622,71.25,427.392C70.833,427.161,70.417,426.931,70,426.7C69.583,426.469,69.167,426.239,68.75,426.008C68.333,425.778,67.917,425.547,67.5,425.317C67.083,425.086,66.667,424.856,66.25,424.625C65.833,424.394,65.417,424.164,65,423.933C64.583,423.703,64.167,423.472,63.75,423.242C63.333,423.011,62.917,422.781,62.5,422.55C62.083,422.319,61.667,422.089,61.25,421.858C60.833,421.628,60.417,421.397,60,421.167"
-                      data-series="ocbc-360-account::future::2026-12-01"
-                      data-series-id="ocbc-360-account::future::2026-12-01"
+                      data-series="ocbc-360-account::future::2026-12-01__future"
+                      data-series-id="ocbc-360-account::future::2026-12-01__future"
                       fill="none"
                       opacity="1"
                       stroke="#34d058"
@@ -1495,7 +1495,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
         class="MuiBox-root css-0"
       >
         <div
-          class="css-1xzd1-MuiChartsWrapper-root"
+          class="css-1a2yfsv-MuiChartsWrapper-root"
         >
           <ul
             class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
@@ -1568,7 +1568,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
             </li>
             <li
               class="MuiChartsLegend-item"
-              data-series="ocbc-360-account::future::2026-12-01"
+              data-series="ocbc-360-account::future::2026-12-01__future"
             >
               <button
                 class="MuiChartsLegend-series"
@@ -2245,7 +2245,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </g>
                   <clippath
-                    id="_r_7_-ocbc-360-account::future::2026-12-01-line-clip"
+                    id="_r_7_-ocbc-360-account::future::2026-12-01__future-line-clip"
                   >
                     <rect
                       class="css-dbuw8t"
@@ -2256,14 +2256,14 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     />
                   </clippath>
                   <g
-                    clip-path="url(#_r_7_-ocbc-360-account::future::2026-12-01-line-clip)"
+                    clip-path="url(#_r_7_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                   >
                     <path
                       class="MuiLineChart-line"
                       cursor="unset"
                       d="M85,435C84.583,423.703,84.167,412.406,83.75,401.108C83.333,389.811,82.917,378.514,82.5,367.217C82.083,355.919,81.667,344.622,81.25,333.325C80.833,322.028,80.417,310.731,80,299.433C79.583,288.136,79.167,276.839,78.75,265.542C78.333,254.244,77.917,242.947,77.5,231.65C77.083,220.353,76.667,210.439,76.25,197.758C75.833,185.078,75.417,171.014,75,155.567C74.583,140.119,74.167,121.906,73.75,105.075C73.333,88.244,72.917,55.044,72.5,54.583C72.083,54.122,71.667,54.122,71.25,53.892C70.833,53.661,70.417,53.431,70,53.2C69.583,52.969,69.167,52.739,68.75,52.508C68.333,52.278,67.917,52.047,67.5,51.817C67.083,51.586,66.667,51.356,66.25,51.125C65.833,50.894,65.417,50.664,65,50.433C64.583,50.203,64.167,49.972,63.75,49.742C63.333,49.511,62.917,49.281,62.5,49.05C62.083,48.819,61.667,48.589,61.25,48.358C60.833,48.128,60.417,47.897,60,47.667"
-                      data-series="ocbc-360-account::future::2026-12-01"
-                      data-series-id="ocbc-360-account::future::2026-12-01"
+                      data-series="ocbc-360-account::future::2026-12-01__future"
+                      data-series-id="ocbc-360-account::future::2026-12-01__future"
                       fill="none"
                       opacity="1"
                       stroke="#34d058"

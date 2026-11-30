@@ -30,7 +30,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 class="MuiBox-root css-zi2l0h"
               >
                 <div
-                  class="css-1xzd1-MuiChartsWrapper-root"
+                  class="css-1a2yfsv-MuiChartsWrapper-root"
                 >
                   <ul
                     class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
@@ -103,7 +103,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                     </li>
                     <li
                       class="MuiChartsLegend-item"
-                      data-series="ocbc-360-account::future::2026-12-01"
+                      data-series="ocbc-360-account::future::2026-12-01__future"
                     >
                       <button
                         class="MuiChartsLegend-series"
@@ -759,7 +759,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </g>
                           <clippath
-                            id="_r_1_-ocbc-360-account::future::2026-12-01-line-clip"
+                            id="_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip"
                           >
                             <rect
                               class="css-dbuw8t"
@@ -770,14 +770,14 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             />
                           </clippath>
                           <g
-                            clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01-line-clip)"
+                            clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                           >
                             <path
                               class="MuiLineChart-line"
                               cursor="unset"
                               d="M85,235C84.583,234.881,84.167,234.761,83.75,234.642C83.333,234.522,82.917,234.403,82.5,234.283C82.083,234.164,81.667,234.044,81.25,233.925C80.833,233.806,80.417,233.686,80,233.567C79.583,233.447,79.167,233.328,78.75,233.208C78.333,233.089,77.917,232.969,77.5,232.85C77.083,232.731,76.667,232.611,76.25,232.492C75.833,232.372,75.417,232.253,75,232.133C74.583,232.014,74.167,231.894,73.75,231.775C73.333,231.656,72.917,231.536,72.5,231.417C72.083,231.297,71.667,231.178,71.25,231.058C70.833,230.939,70.417,230.819,70,230.7C69.583,230.581,69.167,230.461,68.75,230.342C68.333,230.222,67.917,230.103,67.5,229.983C67.083,229.864,66.667,229.744,66.25,229.625C65.833,229.506,65.417,229.386,65,229.267C64.583,229.147,64.167,229.028,63.75,228.908C63.333,228.789,62.917,228.669,62.5,228.55C62.083,228.431,61.667,228.311,61.25,228.192C60.833,228.072,60.417,227.953,60,227.833"
-                              data-series="ocbc-360-account::future::2026-12-01"
-                              data-series-id="ocbc-360-account::future::2026-12-01"
+                              data-series="ocbc-360-account::future::2026-12-01__future"
+                              data-series-id="ocbc-360-account::future::2026-12-01__future"
                               fill="none"
                               opacity="1"
                               stroke="#34d058"
@@ -2861,7 +2861,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
             class="MuiBox-root css-0"
           >
             <div
-              class="css-1xzd1-MuiChartsWrapper-root"
+              class="css-1a2yfsv-MuiChartsWrapper-root"
             >
               <ul
                 class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
@@ -2934,7 +2934,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </li>
                 <li
                   class="MuiChartsLegend-item"
-                  data-series="ocbc-360-account::future::2026-12-01"
+                  data-series="ocbc-360-account::future::2026-12-01__future"
                 >
                   <button
                     class="MuiChartsLegend-series"
@@ -3611,7 +3611,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </g>
                       <clippath
-                        id="_r_25_-ocbc-360-account::future::2026-12-01-line-clip"
+                        id="_r_25_-ocbc-360-account::future::2026-12-01__future-line-clip"
                       >
                         <rect
                           class="css-dbuw8t"
@@ -3622,14 +3622,14 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         />
                       </clippath>
                       <g
-                        clip-path="url(#_r_25_-ocbc-360-account::future::2026-12-01-line-clip)"
+                        clip-path="url(#_r_25_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                       >
                         <path
                           class="MuiLineChart-line"
                           cursor="unset"
                           d="M85,275C84.917,274.858,84.833,274.717,84.75,274.575C84.667,274.433,84.583,274.292,84.5,274.15C84.417,274.008,84.333,273.867,84.25,273.725C84.167,273.583,84.083,273.442,84,273.3C83.917,273.158,83.833,273.017,83.75,272.875C83.667,272.733,83.583,272.592,83.5,272.45C83.417,272.308,83.333,272.167,83.25,272.025C83.167,271.883,83.083,271.742,83,271.6C82.917,271.458,82.833,271.317,82.75,271.175C82.667,271.033,82.583,270.892,82.5,270.75C82.417,270.608,82.333,270.467,82.25,270.325C82.167,270.183,82.083,270.042,82,269.9C81.917,269.758,81.833,269.617,81.75,269.475C81.667,269.333,81.583,269.192,81.5,269.05C81.417,268.908,81.333,268.767,81.25,268.625C81.167,268.483,81.083,268.342,81,268.2C80.917,268.058,80.833,267.917,80.75,267.775C80.667,267.633,80.583,267.492,80.5,267.35C80.417,267.208,80.333,267.067,80.25,266.925C80.167,266.783,80.083,266.642,80,266.5"
-                          data-series="ocbc-360-account::future::2026-12-01"
-                          data-series-id="ocbc-360-account::future::2026-12-01"
+                          data-series="ocbc-360-account::future::2026-12-01__future"
+                          data-series-id="ocbc-360-account::future::2026-12-01__future"
                           fill="none"
                           opacity="1"
                           stroke="#34d058"

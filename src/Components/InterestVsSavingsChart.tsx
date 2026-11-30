@@ -2,6 +2,7 @@ import { LineChart } from "@mui/x-charts/LineChart";
 import { Box, type SxProps, type Theme } from "@mui/material";
 import { lineColors, mutedColor, borderColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
+import { todayISO } from "../logic/dates";
 import type {Profile }from "../types/profile";
 import type { InterestFn } from "../types/interest";
 
@@ -10,8 +11,8 @@ export interface ChartLine {
   label: string;
   interestFn: InterestFn;
   color?: string;
-  /** True for announced rates that are not effective yet; rendered dashed. */
-  isFuture?: boolean;
+  /** ISO effective date of this rate snapshot. */
+  effectiveDate: string;
 }
 
 /** Minimal type for MUI x-charts legend slot props (subset of ChartsLegendProps). */
@@ -76,18 +77,22 @@ export const InterestVsSavingsChart = ({
     data.push(userPoint);
   }
 
-  const series = lines.map((line, idx) => ({
-    id: line.dataKey,
-    dataKey: line.dataKey,
-    label: line.label,
-    showMark: false,
-    // Keep future lines visible even when the chart is dense; they are the
-    // whole point of this view.
-    hidden: idx >= 5 && !line.isFuture,
-    color: line.color ?? lineColors[idx % lineColors.length],
-    valueFormatter: (v: number | null) =>
-      v !== null ? `$${v.toFixed(2)}` : "",
-  }));
+  const today = todayISO();
+  const series = lines.map((line, idx) => {
+    const isFuture = line.effectiveDate > today;
+    return {
+      id: isFuture ? `${line.dataKey}__future` : line.dataKey,
+      dataKey: line.dataKey,
+      label: line.label,
+      showMark: false,
+      // Keep future lines visible even when the chart is dense; they are the
+      // whole point of this view.
+      hidden: idx >= 5 && !isFuture,
+      color: line.color ?? lineColors[idx % lineColors.length],
+      valueFormatter: (v: number | null) =>
+        v !== null ? `$${v.toFixed(2)}` : "",
+    };
+  });
 
   const legendSlotProps: LegendSlotProps = {
     direction: "vertical",
@@ -129,7 +134,7 @@ export const InterestVsSavingsChart = ({
           ".MuiChartsAxis-tick": { fill: mutedColor },
           ".MuiChartsAxis-label": { fill: mutedColor, fontSize: 12, fontWeight: 400 },
           ".MuiChartsLegend-label": { fill: mutedColor },
-          "& .MuiLineChart-line[data-series-id*='::future::']": {
+          "& .MuiLineChart-line[data-series-id$='__future']": {
             strokeDasharray: "6 3",
           },
           "& .MuiChartsSurface-root": { background: "transparent" },
