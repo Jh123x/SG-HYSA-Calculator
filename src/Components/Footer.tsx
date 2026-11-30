@@ -1,12 +1,8 @@
-import { Box, Button, Typography } from "@mui/material";
-import { useNavigate } from "react-router";
-import { mutedColor, borderColor, primaryColor } from "../consts/theme";
-import { prefetchRoute } from "../data/prefetch";
+import { Box, Typography } from "@mui/material";
+import { mutedColor, borderColor } from "../consts/theme";
 import Socials from "./Socials";
 
 export const Footer = () => {
-  const navigate = useNavigate();
-
   return (
     <Box
       component="footer"
@@ -24,22 +20,6 @@ export const Footer = () => {
       <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
         © Jh123x {new Date().getFullYear()}
       </Typography>
-      <Button
-        size="small"
-        onClick={() => navigate("/optimize")}
-        onMouseEnter={() => prefetchRoute("/optimize")}
-        sx={{
-          color: mutedColor,
-          fontSize: "0.7rem",
-          fontWeight: 500,
-          textTransform: "none",
-          minWidth: 0,
-          py: 0,
-          "&:hover": { color: primaryColor },
-        }}
-      >
-        Optimize
-      </Button>
       <Socials />
     </Box>
   );

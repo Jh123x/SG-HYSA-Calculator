@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
-import { useOutletContext } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TuneIcon from "@mui/icons-material/Tune";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import { Helmet } from "react-helmet-async";
 import { OptimizeCandidatesTable } from "../Components/OptimizeCandidatesTable";
 import { CurrentConditions } from "../Components/CurrentConditions";
@@ -17,9 +18,9 @@ import {
   loadActionPriorities,
   saveActionPriorities,
 } from "../logic/optimizePriorities";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
 import {
+  accentAmber,
   accentGreen,
   bgColor,
   borderColor,
@@ -43,7 +44,8 @@ import {
   sourceNames,
 } from "../logic/optimizeFormat";
 
-const TITLE = "Optimize — Find a better savings rate";
+const TITLE =
+  "Optimize Your High-Yield Savings Account Rate | SG HYSA Calculator";
 
 const money = (value: number): string =>
   Math.round(value).toLocaleString("en-SG");
@@ -104,9 +106,18 @@ const CurrentCard = ({
       <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
         {node.bankName}
       </Typography>
-      <Typography sx={{ fontSize: "0.9rem", color: eirColor, fontWeight: 700 }}>
+      <Typography
+        sx={{
+          fontSize: "0.9rem",
+          color: baseline ? accentGreen : mutedColor,
+          fontWeight: 700,
+        }}
+      >
         {node.eir.toFixed(2)}% p.a. ·{" "}
-        <Box component="span" sx={{ color: yearlyColor }}>
+        <Box
+          component="span"
+          sx={{ color: baseline ? textColor : mutedColor }}
+        >
           ${money(node.yearly)}/yr
         </Box>
       </Typography>
@@ -157,11 +168,31 @@ const CandidateCard = ({
         {candidate.bankName}
       </Typography>
       <Typography sx={{ fontSize: "0.9rem", color: accentGreen, fontWeight: 700 }}>
-        {candidate.eir.toFixed(2)}% p.a. · ${money(candidate.yearly)}/yr
+        {candidate.eir.toFixed(2)}% p.a. ·{" "}
+        <Box component="span" sx={{ color: textColor }}>
+          ${money(candidate.yearly)}/yr
+        </Box>
       </Typography>
       <Typography sx={{ fontSize: "0.75rem", color: mutedColor }}>
-        {deltaEir(candidate.deltaEir)} EIR ·{" "}
-        {deltaYearly(candidate.deltaYearly)}
+        <Box
+          component="span"
+          sx={{
+            color: candidate.deltaEir >= 0 ? accentGreen : dangerColor,
+            fontWeight: 600,
+          }}
+        >
+          {deltaEir(candidate.deltaEir)} EIR
+        </Box>
+        {" · "}
+        <Box
+          component="span"
+          sx={{
+            color: candidate.deltaYearly >= 0 ? accentGreen : dangerColor,
+            fontWeight: 600,
+          }}
+        >
+          {deltaYearly(candidate.deltaYearly)}
+        </Box>
       </Typography>
 
       <Box component="ul" sx={{ listStyle: "none", m: 0, mt: 1, p: 0 }}>
@@ -241,7 +272,6 @@ export interface OptimizePageViewProps {
 
 export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
   const { isMobile } = useMobile();
-  useDocumentTitle("Optimize");
 
   const [stack, setStack] = useState<Profile[]>(() => [
     normalizeProfile(profile),
@@ -288,16 +318,17 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
         <title>{TITLE}</title>
         <meta
           name="description"
-          content="See what could improve your Singapore high-yield savings rate: the best bank for your inputs, the changes that unlock a better rate, and what each change costs."
+          content="Optimize your high-yield savings account (HYSA) rate in Singapore. See the best bank for your profile, the changes that unlock a better rate, and the cost of each change."
         />
         <link rel="canonical" href="https://hysa.jh123x.com/optimize" />
         <meta property="og:title" content={TITLE} />
         <meta
           property="og:description"
-          content="Explore one-step improvements to your savings profile and the best bank at each step."
+          content="Optimize your high-yield savings account in Singapore: find the best bank for your profile and the one-step changes that improve your rate."
         />
         <meta property="og:url" content="https://hysa.jh123x.com/optimize" />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="SG HYSA Calculator" />
       </Helmet>
 
       <Box
@@ -326,7 +357,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
               component="h1"
               sx={{ fontWeight: 700, mb: 0.5 }}
             >
-              Optimize your rate
+              Optimize your high-yield savings account rate
             </Typography>
             <Typography sx={{ color: mutedColor, fontSize: "0.9rem" }}>
               One step at a time. Explore a candidate to make it your current
@@ -374,6 +405,43 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
             </Button>
           </Box>
         </Box>
+
+        <Paper
+          elevation={0}
+          sx={{
+            mb: 2,
+            p: 1.25,
+            borderRadius: 2,
+            border: `1px solid ${accentAmber}55`,
+            bgcolor: `${accentAmber}12`,
+            display: "flex",
+            alignItems: "flex-start",
+            gap: 1,
+          }}
+        >
+          <WarningAmberIcon
+            sx={{
+              color: accentAmber,
+              fontSize: 19,
+              mt: "1px",
+              flexShrink: 0,
+            }}
+          />
+          <Typography
+            sx={{
+              color: mutedColor,
+              fontSize: "0.76rem",
+              lineHeight: 1.5,
+            }}
+          >
+            <Box component="span" sx={{ color: textColor, fontWeight: 700 }}>
+              Not financial advice.
+            </Box>{" "}
+            Bank rates and conditions can change at any time. This tool is for
+            comparison only — verify the latest terms with the bank before
+            making a decision.
+          </Typography>
+        </Paper>
 
         {!isMobile && stack.length > 1 && (
           <Button
@@ -464,6 +532,108 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
             )}
           </>
         )}
+
+        <Box
+          component="section"
+          aria-labelledby="optimize-seo-heading"
+          sx={{ mt: 3, maxWidth: 900 }}
+        >
+          <Typography
+            id="optimize-seo-heading"
+            component="h2"
+            variant="h6"
+            sx={{ fontWeight: 700, mb: 1 }}
+          >
+            How to optimize your high-yield savings account in Singapore
+          </Typography>
+          <Typography
+            sx={{
+              color: mutedColor,
+              fontSize: "0.82rem",
+              lineHeight: 1.7,
+              mb: 1,
+            }}
+          >
+            A high-yield savings account (HYSA) in Singapore usually pays a base
+            rate plus bonus interest for salary crediting, eligible spending,
+            savings growth, insurance or investments. Because every bank uses
+            different thresholds, the best account for your profile can change
+            when one of your inputs changes.
+          </Typography>
+          <Typography
+            sx={{
+              color: mutedColor,
+              fontSize: "0.82rem",
+              lineHeight: 1.7,
+              mb: 1,
+            }}
+          >
+            This optimizer checks each bank's current rate function against your
+            profile, then finds the next requirement that could raise your
+            effective interest rate (EIR) without lowering your yearly interest.
+            It also shows what each change costs, so you can compare the net
+            gain. Explore one step at a time to see how the best bank and your
+            total improvement accumulate.
+          </Typography>
+          <Typography
+            sx={{
+              color: mutedColor,
+              fontSize: "0.82rem",
+              lineHeight: 1.7,
+            }}
+          >
+            Use the{" "}
+            <Link to="/" style={{ color: primaryColor }}>
+              high-yield savings account calculator
+            </Link>{" "}
+            to compare current rates, or read the{" "}
+            <Link to="/faq" style={{ color: primaryColor }}>
+              HYSA FAQ
+            </Link>{" "}
+            for common questions about bonus interest and eligibility.
+          </Typography>
+          <Typography
+            component="h3"
+            variant="subtitle1"
+            sx={{ fontWeight: 700, mt: 2, mb: 0.5 }}
+          >
+            How do I optimize my high-yield savings account?
+          </Typography>
+          <Typography
+            sx={{
+              color: mutedColor,
+              fontSize: "0.82rem",
+              lineHeight: 1.7,
+            }}
+          >
+            Start with the bank that already offers the highest EIR for your
+            current profile. Then look at the smallest change that unlocks the
+            next bonus tier — for example, increasing your salary credit,
+            eligible spending, or savings balance — and compare that gain with
+            the cost of the change. A higher headline rate is not always better
+            if it requires spending more than you earn in extra interest.
+          </Typography>
+          <Typography
+            component="h3"
+            variant="subtitle1"
+            sx={{ fontWeight: 700, mt: 2, mb: 0.5 }}
+          >
+            Which bank has the best high-yield savings account rate?
+          </Typography>
+          <Typography
+            sx={{
+              color: mutedColor,
+              fontSize: "0.82rem",
+              lineHeight: 1.7,
+            }}
+          >
+            The best bank depends on your savings balance, salary, spending and
+            existing insurance or investment commitments. Use the calculator to
+            compare all supported banks with your own inputs, then use the
+            optimizer to see what could improve your rate. Bank rates and terms
+            can change, so verify the latest details with the bank.
+          </Typography>
+        </Box>
 
       </Box>
 

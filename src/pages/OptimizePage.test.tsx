@@ -97,6 +97,22 @@ describe("OptimizePage desktop", () => {
     ).toBeNull();
   });
 
+  it("shows the financial disclaimer", () => {
+    renderPage(MID_PROFILE);
+
+    expect(screen.getByText(/Not financial advice/i)).toBeTruthy();
+    expect(screen.getByText(/can change at any time/i)).toBeTruthy();
+  });
+
+  it("puts rate deltas beside EIR and yearly instead of separate columns", () => {
+    renderPage(MID_PROFILE);
+
+    expect(screen.queryByText("Δ EIR")).toBeNull();
+    expect(screen.queryByText("Δ Yearly")).toBeNull();
+    expect(screen.getByText("EIR")).toBeTruthy();
+    expect(screen.getByText("Yearly")).toBeTruthy();
+  });
+
   it("links each bank to its official website", () => {
     renderPage(MID_PROFILE);
 

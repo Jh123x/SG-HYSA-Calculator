@@ -84,6 +84,7 @@ export const OptimizeCandidatesTable = ({
         ? dangerColor
         : accentGreen
       : textColor;
+  const isInitial = baseline == null;
 
   return (
     <TableContainer
@@ -108,12 +109,6 @@ export const OptimizeCandidatesTable = ({
               Yearly
             </TableCell>
             <TableCell sx={headerCellSx}>Conditions</TableCell>
-            <TableCell align="right" sx={headerCellSx}>
-              Δ EIR
-            </TableCell>
-            <TableCell align="right" sx={headerCellSx}>
-              Δ Yearly
-            </TableCell>
             <TableCell sx={headerCellSx}>Cost / net</TableCell>
             <TableCell align="right" sx={headerCellSx}>
               Actions
@@ -159,7 +154,7 @@ export const OptimizeCandidatesTable = ({
             <TableCell align="right" sx={bodyCellSx}>
               <Typography
                 sx={{
-                  color: currentEirColor,
+                  color: isInitial ? mutedColor : accentGreen,
                   fontSize: "0.82rem",
                   fontWeight: 700,
                   whiteSpace: "nowrap",
@@ -167,47 +162,45 @@ export const OptimizeCandidatesTable = ({
               >
                 {graph.current.eir.toFixed(2)}%
               </Typography>
+              {currentEirDelta !== null && (
+                <Typography
+                  sx={{
+                    color: currentEirColor,
+                    fontSize: "0.65rem",
+                    fontWeight: 600,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {formatDelta(currentEirDelta, "%")}
+                </Typography>
+              )}
             </TableCell>
             <TableCell align="right" sx={bodyCellSx}>
               <Typography
                 sx={{
-                  color: currentYearlyColor,
+                  color: isInitial ? mutedColor : textColor,
                   fontSize: "0.75rem",
                   whiteSpace: "nowrap",
                 }}
               >
                 ${formatMoney(graph.current.yearly)}/yr
               </Typography>
+              {currentYearlyDelta !== null && (
+                <Typography
+                  sx={{
+                    color: currentYearlyColor,
+                    fontSize: "0.65rem",
+                    fontWeight: 600,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {formatYearly(currentYearlyDelta)}
+                </Typography>
+              )}
             </TableCell>
             <TableCell sx={bodyCellSx}>
               <Typography sx={{ color: mutedColor, fontSize: "0.72rem" }}>
                 —
-              </Typography>
-            </TableCell>
-            <TableCell align="right" sx={bodyCellSx}>
-              <Typography
-                sx={{
-                  color: currentEirColor,
-                  fontSize: "0.75rem",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {currentEirDelta !== null
-                  ? formatDelta(currentEirDelta, "%")
-                  : "—"}
-              </Typography>
-            </TableCell>
-            <TableCell align="right" sx={bodyCellSx}>
-              <Typography
-                sx={{
-                  color: currentYearlyColor,
-                  fontSize: "0.75rem",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {currentYearlyDelta !== null
-                  ? formatYearly(currentYearlyDelta)
-                  : "—"}
               </Typography>
             </TableCell>
             <TableCell sx={bodyCellSx}>
@@ -282,6 +275,19 @@ export const OptimizeCandidatesTable = ({
                   >
                     {candidate.eir.toFixed(2)}%
                   </Typography>
+                  <Typography
+                    sx={{
+                      color:
+                        candidate.deltaEir >= 0
+                          ? accentGreen
+                          : dangerColor,
+                      fontSize: "0.65rem",
+                      fontWeight: 600,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {formatDelta(candidate.deltaEir, "%")}
+                  </Typography>
                 </TableCell>
 
                 <TableCell align="right" sx={bodyCellSx}>
@@ -293,6 +299,19 @@ export const OptimizeCandidatesTable = ({
                     }}
                   >
                     ${formatMoney(candidate.yearly)}/yr
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color:
+                        candidate.deltaYearly >= 0
+                          ? accentGreen
+                          : dangerColor,
+                      fontSize: "0.65rem",
+                      fontWeight: 600,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {formatYearly(candidate.deltaYearly)}
                   </Typography>
                 </TableCell>
 
@@ -319,36 +338,6 @@ export const OptimizeCandidatesTable = ({
                       </Typography>
                     );
                   })}
-                </TableCell>
-
-                <TableCell align="right" sx={bodyCellSx}>
-                  <Typography
-                    sx={{
-                      color:
-                        candidate.deltaEir >= 0
-                          ? accentGreen
-                          : dangerColor,
-                      fontSize: "0.75rem",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {formatDelta(candidate.deltaEir, "%")}
-                  </Typography>
-                </TableCell>
-
-                <TableCell align="right" sx={bodyCellSx}>
-                  <Typography
-                    sx={{
-                      color:
-                        candidate.deltaYearly >= 0
-                          ? accentGreen
-                          : dangerColor,
-                      fontSize: "0.75rem",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {formatYearly(candidate.deltaYearly)}
-                  </Typography>
                 </TableCell>
 
                 <TableCell sx={{ ...bodyCellSx, maxWidth: 260 }}>

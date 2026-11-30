@@ -1,6 +1,7 @@
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { Box, Button, Typography } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import { primaryColor, mutedColor, borderColor, textColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { prefetchRoute } from "../data/prefetch";
@@ -9,11 +10,13 @@ import { prefetchRoute } from "../data/prefetch";
  * Minimalist Geckoboard-style Header:
  * - 44px compact Box with bottom border
  * - Left: diamond icon + "HYSA Calculator" text (icon only on mobile)
- * - Right: "FAQs" text button (no icon)
+ * - Right: primary "Optimize" CTA + "FAQs" text button
  */
 export const Header = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { isCompact } = useMobile();
+  const showGlobalH1 = pathname !== "/optimize";
 
   return (
     <Box
@@ -52,18 +55,50 @@ export const Header = () => {
             HYSA Calculator
           </Typography>
         )}
-        <Box
-          component="h1"
-          sx={{ height: 0, width: 0, overflow: "hidden", m: 0 }}
-        >
-          High Yield Savings Account Calculator Singapore — Compare the Best Rates
-        </Box>
+        {showGlobalH1 && (
+          <Box
+            component="h1"
+            sx={{ height: 0, width: 0, overflow: "hidden", m: 0 }}
+          >
+            High Yield Savings Account Calculator Singapore — Compare the Best
+            Rates
+          </Box>
+        )}
       </Box>
-      <Box sx={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: 0.5,
+          flexShrink: 0,
+        }}
+      >
+        <Button
+          onClick={() => navigate("/optimize")}
+          onMouseEnter={() => prefetchRoute("/optimize")}
+          size="small"
+          variant="contained"
+          startIcon={<TrendingUpIcon />}
+          sx={{
+            bgcolor: primaryColor,
+            color: "#fff",
+            textTransform: "none",
+            fontWeight: 600,
+            fontSize: { xs: "0.75rem", sm: "0.8rem" },
+            minWidth: 0,
+            px: { xs: 1, sm: 1.5 },
+            "&:hover": { bgcolor: primaryColor, opacity: 0.9 },
+            "& .MuiButton-startIcon": {
+              mr: { xs: 0.5, sm: 0.75 },
+            },
+          }}
+        >
+          Optimize
+        </Button>
         <Button
           onClick={() => navigate("/faq")}
           onMouseEnter={() => prefetchRoute("/faq")}
-          size={isCompact ? "small" : "small"}
+          size="small"
           sx={{
             color: mutedColor,
             textTransform: "none",
