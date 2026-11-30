@@ -24,6 +24,7 @@ import type {
   ActionCostKind,
   ActionPriorities,
   ActionPriorityList,
+  CandidateChoiceOption,
   CandidateNode,
   ChangedField,
   OptimizeGraph,
@@ -34,6 +35,16 @@ import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
 const EPS = 1e-9;
 const CANDIDATE_CACHE_LIMIT = 64;
 const BANK_CACHE_LIMIT = 512;
+const DBS_SLUG = "dbs-multiplier-account";
+
+/** DBS Multiplier counts these fields towards eligible transactions. */
+const DBS_ELIGIBLE_CATEGORIES: { field: keyof Profile; label: string }[] = [
+  { field: "Salary", label: "Salary" },
+  { field: "LoanInstallment", label: "Loan Installment" },
+  { field: "Spending", label: "Spending" },
+  { field: "Insurance", label: "Insurance" },
+  { field: "Investment", label: "Investment" },
+];
 
 export interface BankChoice {
   slug: string;
@@ -788,6 +799,102 @@ function addCostOffset(
   return updated ?? candidate;
 }
 
+/**
+ * DBS Multiplier's eligible-transaction total can be topped up through any of
+ * five fields. Build one grouped candidate for the gap to the next tier, with
+ * a selectable category for each valid way of closing that gap.
+ *
+ * Salary contributes to the total but not to DBS's category count; the other
+ * fields can also add a category when they move from zero. That is why every
+ * option is verified separately instead of treating the categories as
+ * interchangeable.
+ */
+function dbsEligibleCandidate(
+  profile: Profile,
+  eir0: number,
+  yearly0: number,
+  priority: ActionPriorityList,
+): CandidateNode | null {
+  const total =
+    numericValue(profile, "Salary") +
+    numericValue(profile, "LoanInstallment") +
+    numericValue(profile, "Spending") +
+    numericValue(profile, "Insurance") +
+    numericValue(profile, "Investment");
+
+  const target =
+    total < 500
+      ? 500
+      : total < 15_000
+        ? 15_000
+        : total < 30_000
+          ? 30_000
+          : null;
+  if (target === null) return null;
+
+  const amount = target - total;
+  if (amount <= EPS) return null;
+
+  const options: CandidateChoiceOption[] = [];
+  for (const category of DBS_ELIGIBLE_CATEGORIES) {
+    const after = setField(
+      profile,
+      category.field,
+      numericValue(profile, category.field) + amount,
+    );
+    const candidate = buildCandidate(DBS_SLUG, profile, after, eir0, yearly0);
+    if (!candidate || candidate.bankSlug !== DBS_SLUG) continue;
+
+    options.push({
+      field: category.field,
+      label: category.label,
+      profile: after,
+      changedFields: candidate.changedFields,
+      cost: candidate.cost,
+      eir: candidate.eir,
+      yearly: candidate.yearly,
+      deltaEir: candidate.deltaEir,
+      deltaYearly: candidate.deltaYearly,
+    });
+  }
+
+  if (options.length === 0) return null;
+
+  const rank = (field: keyof Profile): number => {
+    const index = priority.indexOf(field);
+    return index === -1 ? Number.POSITIVE_INFINITY : index;
+  };
+
+  options.sort((a, b) => {
+    const aRank = rank(a.field);
+    const bRank = rank(b.field);
+    if (aRank !== bRank) return aRank < bRank ? -1 : 1;
+    if (Math.abs(a.cost.net - b.cost.net) > EPS) {
+      return b.cost.net - a.cost.net;
+    }
+    return b.eir - a.eir;
+  });
+
+  const base = buildCandidate(
+    DBS_SLUG,
+    profile,
+    options[0].profile,
+    eir0,
+    yearly0,
+  );
+  if (!base) return null;
+
+  return {
+    ...base,
+    id: `dbs-eligible-${target}-${profileKey(profile)}`,
+    choice: {
+      label: "Eligible Transaction",
+      amount,
+      options,
+    },
+  };
+}
+
 function computeCandidates(
   profile: Profile,
   priorities: ActionPriorities,
@@ -798,6 +905,18 @@ function computeCandidates(
   for (const slug of BANK_SLUGS) {
     const priority =
       priorities[slug] ?? DEFAULT_ACTION_PRIORITIES[slug] ?? [];
+
+    if (slug === DBS_SLUG) {
+      const group = dbsEligibleCandidate(
+        profile,
+        base.eir,
+        base.yearly,
+        priority,
+      );
+      if (group) perProduct.push(group);
+      continue;
+    }
+
     const candidate = bestCandidateForProduct(
       slug,
       profile,

@@ -278,6 +278,23 @@ describe("candidate generation", () => {
     expect(spend!.bankSlug).toBe("trust-bank-signature");
   });
 
+  it("builds the DBS eligible transaction group at the next tier gap", () => {
+    clearOptimizeCaches();
+    const graph = buildOptimizeGraph(MID_PROFILE);
+    const dbs = graph.candidates.find(
+      (candidate) => candidate.bankSlug === "dbs-multiplier-account",
+    );
+
+    expect(dbs?.choice?.label).toBe("Eligible Transaction");
+    expect(dbs?.choice?.amount).toBe(11_500);
+    expect(dbs?.choice?.options.length).toBeGreaterThan(0);
+    for (const option of dbs!.choice!.options) {
+      expect(option.changedFields).toHaveLength(1);
+      expect(option.changedFields[0]!.field).toBe(option.field);
+      expect(bestBank(option.profile).slug).toBe("dbs-multiplier-account");
+    }
+  });
+
   it("only shows rows where the source account is the best bank", () => {
     for (const profile of [MID_PROFILE, MAXED_PROFILE]) {
       clearOptimizeCaches();

@@ -31,10 +31,12 @@ import {
 import type { Profile } from "../types/profile";
 import type { OptimizeGraph } from "../types/optimize";
 import { BankWebsiteLink } from "./BankWebsiteLink";
+import { EligibleTransactionChoice } from "./EligibleTransactionChoice";
 
 export interface OptimizeCandidatesTableProps {
   graph: OptimizeGraph;
   onDrillDown: (profile: Profile) => void;
+  onChoiceChange: (candidateId: string, field: keyof Profile) => void;
   baseline?: { eir: number; yearly: number } | null;
 }
 
@@ -66,6 +68,7 @@ const bodyCellSx = {
 export const OptimizeCandidatesTable = ({
   graph,
   onDrillDown,
+  onChoiceChange,
   baseline,
 }: OptimizeCandidatesTableProps) => {
   const currentEirDelta = baseline
@@ -316,6 +319,19 @@ export const OptimizeCandidatesTable = ({
                 </TableCell>
 
                 <TableCell sx={bodyCellSx}>
+                  {candidate.choice && (
+                    <EligibleTransactionChoice
+                      choice={candidate.choice}
+                      selectedField={
+                        candidate.changedFields[0]?.field ??
+                        candidate.choice.options[0]!.field
+                      }
+                      onChange={(field) =>
+                        onChoiceChange(candidate.id, field)
+                      }
+                      compact
+                    />
+                  )}
                   {candidate.changedFields.map((change, changeIndex) => {
                     const trend = changeTrend(change);
                     return (

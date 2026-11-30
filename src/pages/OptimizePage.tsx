@@ -9,6 +9,7 @@ import { OptimizeCandidatesTable } from "../Components/OptimizeCandidatesTable";
 import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
 import { BankWebsiteLink } from "../Components/BankWebsiteLink";
+import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoice";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -143,9 +144,11 @@ const CurrentCard = ({
 const CandidateCard = ({
   candidate,
   onDrillDown,
+  onChoiceChange,
 }: {
   candidate: CandidateNode;
   onDrillDown: (profile: Profile) => void;
+  onChoiceChange: (candidateId: string, field: keyof Profile) => void;
 }) => {
   const negative = candidate.cost.net < 0;
   const otherSources = candidate.sources.filter(
@@ -194,6 +197,17 @@ const CandidateCard = ({
           {deltaYearly(candidate.deltaYearly)}
         </Box>
       </Typography>
+
+      {candidate.choice && (
+        <EligibleTransactionChoice
+          choice={candidate.choice}
+          selectedField={
+            candidate.changedFields[0]?.field ??
+            candidate.choice.options[0]!.field
+          }
+          onChange={(field) => onChoiceChange(candidate.id, field)}
+        />
+      )}
 
       <Box component="ul" sx={{ listStyle: "none", m: 0, mt: 1, p: 0 }}>
         {candidate.changedFields.map((change, index) => {
@@ -293,6 +307,42 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
     () => buildOptimizeGraph(focus, parent, priorities),
     [focus, parent, priorities],
   );
+  const [choices, setChoices] = useState<Record<string, keyof Profile>>({});
+
+  const displayCandidates = useMemo(
+    () =>
+      graph.candidates.map((candidate) => {
+        if (!candidate.choice) return candidate;
+        const field =
+          choices[candidate.id] ?? candidate.changedFields[0]?.field;
+        const option =
+          candidate.choice.options.find((entry) => entry.field === field) ??
+          candidate.choice.options[0];
+        if (!option) return candidate;
+        return {
+          ...candidate,
+          profile: option.profile,
+          changedFields: option.changedFields,
+          cost: option.cost,
+          eir: option.eir,
+          yearly: option.yearly,
+          deltaEir: option.deltaEir,
+          deltaYearly: option.deltaYearly,
+        };
+      }),
+    [graph.candidates, choices],
+  );
+  const displayGraph = useMemo(
+    () => ({ ...graph, candidates: displayCandidates }),
+    [graph, displayCandidates],
+  );
+
+  const handleChoicesChange = useCallback(
+    (candidateId: string, field: keyof Profile) => {
+      setChoices((current) => ({ ...current, [candidateId]: field }));
+    },
+    [],
+  );
 
   const handleDrillDown = useCallback((next: Profile) => {
     setStack((current) => [...current, normalizeProfile(next)]);
@@ -310,7 +360,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
     setPriorityDialogOpen(false);
   }, []);
 
-  const empty = graph.candidates.length === 0;
+  const empty = displayGraph.candidates.length === 0;
 
   return (
     <>
@@ -496,11 +546,12 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
                 You're already at the best rate available for your inputs.
               </Paper>
             ) : (
-              graph.candidates.map((candidate) => (
+              displayGraph.candidates.map((candidate) => (
                 <CandidateCard
                   key={candidate.id}
                   candidate={candidate}
                   onDrillDown={handleDrillDown}
+                  onChoiceChange={handleChoicesChange}
                 />
               ))
             )}
@@ -509,8 +560,9 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
           <>
             <Box sx={{ mt: 1.5 }}>
               <OptimizeCandidatesTable
-                graph={graph}
+                graph={displayGraph}
                 onDrillDown={handleDrillDown}
+                onChoiceChange={handleChoicesChange}
                 baseline={baseline}
               />
             </Box>

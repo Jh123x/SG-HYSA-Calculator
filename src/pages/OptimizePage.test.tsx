@@ -1,5 +1,5 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { OptimizePageView } from "./OptimizePage";
 import { formatChange, sourceLabel } from "../logic/optimizeFormat";
@@ -21,6 +21,15 @@ const MID_PROFILE = NewProfile({
   Age: 30,
   Salary: 3_000,
   Spending: 500,
+  GiroTransactions: 3,
+});
+
+const DBS_CHOICE_PROFILE = NewProfile({
+  Savings: 100_000,
+  Age: 30,
+  Salary: 3_000,
+  Spending: 500,
+  LoanInstallment: 14_000,
   GiroTransactions: 3,
 });
 
@@ -299,11 +308,36 @@ describe("OptimizePage mobile", () => {
     );
   });
 
-  it("uses loan wording for DBS +$1 loan installments", () => {
+  it("shows the DBS eligible transaction gap and its category choices", () => {
     renderPage(MID_PROFILE);
 
-    expect(screen.getAllByText("Take a loan").length).toBeGreaterThan(0);
-    expect(screen.queryByText("Loan Install +$1/mo")).toBeNull();
+    expect(screen.getByText("Eligible Transaction +$11,500")).toBeTruthy();
+    const select = screen.getByRole("combobox", {
+      name: "Eligible transaction category",
+    });
+    fireEvent.mouseDown(select);
+    expect(
+      screen.getByRole("option", { name: "Loan Installment" }),
+    ).toBeTruthy();
+  });
+
+  it("recomputes the DBS result when the category changes", () => {
+    renderPage(DBS_CHOICE_PROFILE);
+
+    const select = screen.getByRole("combobox", {
+      name: "Eligible transaction category",
+    });
+    fireEvent.mouseDown(select);
+    fireEvent.click(screen.getByRole("option", { name: "Investment" }));
+
+    const dbsCard = screen
+      .getAllByTestId("optimize-candidate")
+      .find((card) => within(card).queryByText("DBS Multiplier"));
+    expect(dbsCard).toBeTruthy();
+    expect(
+      within(dbsCard!).getByText(/Commits \$12,500 capital/),
+    ).toBeTruthy();
+    expect(dbsCard!.textContent).toContain("4.10%");
   });
 
   it("marks net-negative actions", () => {

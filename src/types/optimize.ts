@@ -54,6 +54,33 @@ export interface OptimizeNode {
   yearly: number;
 }
 
+/** One selectable category for a grouped candidate requirement. */
+export interface CandidateChoiceOption {
+  field: keyof Profile;
+  label: string;
+  profile: Profile;
+  changedFields: ChangedField[];
+  cost: ActionCost;
+  eir: number;
+  yearly: number;
+  deltaEir: number;
+  deltaYearly: number;
+}
+
+/**
+ * A requirement that can be met through several profile fields.
+ *
+ * DBS Multiplier's eligible-transaction amount can be satisfied by salary,
+ * loan instalments, spending, insurance or investment. The candidate is the
+ * selected option; `choice` exposes the alternatives.
+ */
+export interface CandidateChoice {
+  label: string;
+  /** Amount needed to reach the next eligible-transaction tier. */
+  amount: number;
+  options: CandidateChoiceOption[];
+}
+
 /** A one-step-better profile plus the action that reaches it. */
 export interface CandidateNode extends OptimizeNode {
   /** Stable id derived from the canonical profile key. */
@@ -64,6 +91,8 @@ export interface CandidateNode extends OptimizeNode {
   deltaYearly: number;
   /** Registry slugs whose requirements generated this profile. */
   sources: string[];
+  /** Present when the requirement can be met through different fields. */
+  choice?: CandidateChoice;
 }
 
 /** Ordered action fields for one bank/account; earlier = higher priority. */
