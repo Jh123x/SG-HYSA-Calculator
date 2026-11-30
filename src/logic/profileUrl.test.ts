@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { profileToSearch, searchToProfile, profileToUrl } from "./profileUrl";
+import { profileToSearch, searchToProfile } from "./profileUrl";
 import { NewProfile } from "../types/profile";
 
 describe("profileToSearch", () => {

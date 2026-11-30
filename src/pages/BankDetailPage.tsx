@@ -65,10 +65,6 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       : "Bank Detail — SG HYSA Calculator",
   );
 
-  const bankDisplayName = bankName !== ERROR_SLUG && bankInfo[slug ?? ""]
-    ? bankInfo[slug ?? ""]!.name
-    : "Bank Detail";
-
   const seoDescription = bankName !== ERROR_SLUG && bankInfo[slug ?? ""]
     ? `Track ${bankInfo[slug ?? ""]!.name} interest rate history and calculate your effective interest rate (EIR). View rate changes over time for ${bankInfo[slug ?? ""]!.name}.`
     : "View detailed interest rate history for a Singapore high yield savings account.";
