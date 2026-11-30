@@ -70,6 +70,7 @@ function renderPage(profile: Profile) {
 beforeEach(() => {
   clearOptimizeCaches();
   localStorage.clear();
+  window.history.replaceState(null, "", "/");
   mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
   vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
 });
@@ -120,6 +121,18 @@ describe("OptimizePage desktop", () => {
     expect(screen.queryByText("Δ Yearly")).toBeNull();
     expect(screen.getByText("EIR")).toBeTruthy();
     expect(screen.getByText("Yearly")).toBeTruthy();
+  });
+
+  it("syncs the current Explore step to the URL for sharing", () => {
+    renderPage(MID_PROFILE);
+
+    expect(window.location.search).toContain("Savings=100000");
+    const initial = window.location.search;
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore" })[0]);
+
+    expect(window.location.search).not.toBe(initial);
+    expect(screen.getByRole("button", { name: /Share/ })).toBeTruthy();
   });
 
   it("links each bank to its official website", () => {
@@ -177,6 +190,24 @@ describe("OptimizePage desktop", () => {
 describe("OptimizePage mobile", () => {
   beforeEach(() => {
     mockUseMobile.mockReturnValue({ isMobile: true, isCompact: true });
+  });
+
+  it("resets the exploration when the profile source changes", () => {
+    const { rerender } = renderPage(MID_PROFILE);
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore" })[0]);
+    expect(
+      screen.getByRole("button", { name: /Back one step/ }),
+    ).toBeTruthy();
+
+    rerender(
+      <MemoryRouter>
+        <OptimizePageView profile={OFFSET_PROFILE} />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.queryByRole("button", { name: /Back one step/ }),
+    ).toBeNull();
   });
 
   it("renders a vertical card list on mobile", () => {

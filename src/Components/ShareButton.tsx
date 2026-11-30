@@ -9,9 +9,14 @@ import { profileToUrl } from "../logic/profileUrl";
 interface ShareButtonProps {
   profile: Profile;
   onCopied?: () => void;
+  compact?: boolean;
 }
 
-export const ShareButton = ({ profile, onCopied }: ShareButtonProps) => {
+export const ShareButton = ({
+  profile,
+  onCopied,
+  compact = false,
+}: ShareButtonProps) => {
   const [copied, setCopied] = useState(false);
 
   const handleShare = useCallback(async () => {
@@ -30,7 +35,8 @@ export const ShareButton = ({ profile, onCopied }: ShareButtonProps) => {
       sx={{
         backgroundColor: copied ? "#2e7d32" : bgColor,
         color: textColor,
-        padding: "10px 20px",
+        padding: compact ? "6px 12px" : "10px 20px",
+        fontSize: compact ? "0.8rem" : undefined,
         borderRadius: "8px",
         border: `1px solid ${copied ? "#2e7d32" : primaryColor}`,
         "&:hover": {

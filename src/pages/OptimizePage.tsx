@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useOutletContext } from "react-router";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -10,6 +10,8 @@ import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
 import { BankWebsiteLink } from "../Components/BankWebsiteLink";
 import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoice";
+import { ShareButton } from "../Components/ShareButton";
+import { SharedProfileDialog } from "../Components/SharedProfileDialog";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -20,6 +22,7 @@ import {
   saveActionPriorities,
 } from "../logic/optimizePriorities";
 import { useMobile } from "../hooks/useMobile";
+import { useProfileUrlSync } from "../hooks/useProfileUrlSync";
 import {
   accentAmber,
   accentGreen,
@@ -41,21 +44,15 @@ import type { LayoutContext } from "../Layout";
 import {
   changeTrend,
   formatChange,
+  formatDelta,
+  formatMoney,
+  formatYearly,
   sourceLabel,
   sourceNames,
 } from "../logic/optimizeFormat";
 
 const TITLE =
   "Optimize Your High-Yield Savings Account Rate | SG HYSA Calculator";
-
-const money = (value: number): string =>
-  Math.round(value).toLocaleString("en-SG");
-
-const deltaEir = (value: number): string =>
-  `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(2)}%`;
-
-const deltaYearly = (value: number): string =>
-  `${value >= 0 ? "+" : "−"}$${money(Math.abs(value))}/yr`;
 
 // ── Shared cards ────────────────────────────────────────────────────
 
@@ -119,18 +116,18 @@ const CurrentCard = ({
           component="span"
           sx={{ color: baseline ? textColor : mutedColor }}
         >
-          ${money(node.yearly)}/yr
+          ${formatMoney(node.yearly)}/yr
         </Box>
       </Typography>
       {baseline && (
         <Typography sx={{ fontSize: "0.68rem", color: mutedColor, mt: 0.25 }}>
           vs start:{" "}
           <Box component="span" sx={{ color: eirColor, fontWeight: 600 }}>
-            {deltaEir(eirDelta)} EIR
+            {formatDelta(eirDelta, "%")} EIR
           </Box>
           {" · "}
           <Box component="span" sx={{ color: yearlyColor, fontWeight: 600 }}>
-            {deltaYearly(yearlyDelta)}
+            {formatYearly(yearlyDelta)}
           </Box>
         </Typography>
       )}
@@ -173,7 +170,7 @@ const CandidateCard = ({
       <Typography sx={{ fontSize: "0.9rem", color: accentGreen, fontWeight: 700 }}>
         {candidate.eir.toFixed(2)}% p.a. ·{" "}
         <Box component="span" sx={{ color: textColor }}>
-          ${money(candidate.yearly)}/yr
+          ${formatMoney(candidate.yearly)}/yr
         </Box>
       </Typography>
       <Typography sx={{ fontSize: "0.75rem", color: mutedColor }}>
@@ -184,7 +181,7 @@ const CandidateCard = ({
             fontWeight: 600,
           }}
         >
-          {deltaEir(candidate.deltaEir)} EIR
+          {formatDelta(candidate.deltaEir, "%")} EIR
         </Box>
         {" · "}
         <Box
@@ -194,7 +191,7 @@ const CandidateCard = ({
             fontWeight: 600,
           }}
         >
-          {deltaYearly(candidate.deltaYearly)}
+          {formatYearly(candidate.deltaYearly)}
         </Box>
       </Typography>
 
@@ -253,7 +250,7 @@ const CandidateCard = ({
           color: negative ? dangerColor : accentGreen,
         }}
       >
-        Net {deltaYearly(candidate.cost.net)}
+        Net {formatYearly(candidate.cost.net)}
         {negative ? " — costs more than it earns" : ""}
       </Typography>
 
@@ -297,6 +294,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
   const focus = stack[stack.length - 1];
   const parent = stack.length > 1 ? stack[stack.length - 2] : null;
+  useProfileUrlSync(focus);
   const baseline = useMemo(
     () => (stack.length > 1 ? bestBank(stack[0]) : null),
     [stack],
@@ -308,6 +306,11 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
     [focus, parent, priorities],
   );
   const [choices, setChoices] = useState<Record<string, keyof Profile>>({});
+
+  useEffect(() => {
+    setStack([normalizeProfile(profile)]);
+    setChoices({});
+  }, [profile]);
 
   const displayCandidates = useMemo(
     () =>
@@ -440,6 +443,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
               flexWrap: "wrap",
             }}
           >
+            <ShareButton profile={focus} compact />
             <Button
               variant="outlined"
               size="small"
@@ -701,8 +705,25 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
 /** Route component: reads the current profile from the Layout outlet context. */
 export const OptimizePage = () => {
-  const { currProfile } = useOutletContext<LayoutContext>();
-  return <OptimizePageView profile={currProfile} />;
+  const {
+    currProfile,
+    pendingUrlProfile,
+    onAcceptShared,
+    onRejectShared,
+  } = useOutletContext<LayoutContext>();
+
+  return (
+    <>
+      <OptimizePageView profile={currProfile} />
+      <SharedProfileDialog
+        open={pendingUrlProfile !== null}
+        currProfile={currProfile}
+        pendingProfile={pendingUrlProfile ?? currProfile}
+        onAccept={onAcceptShared}
+        onReject={onRejectShared}
+      />
+    </>
+  );
 };
 
 export default OptimizePage;
