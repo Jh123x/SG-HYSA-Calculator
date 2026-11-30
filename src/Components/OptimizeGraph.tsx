@@ -229,6 +229,9 @@ const CandidateNodeView = ({ data }: NodeProps) => {
   const { candidate, color, onDrillDown, onUseProfile } =
     data as unknown as CandidateData;
   const negative = candidate.cost.net < 0;
+  const otherSources = candidate.sources.filter(
+    (slug) => slug !== candidate.bankSlug,
+  );
 
   return (
     <Paper
@@ -259,20 +262,9 @@ const CandidateNodeView = ({ data }: NodeProps) => {
             flexShrink: 0,
           }}
         />
-        <Typography sx={captionSx}>Action from</Typography>
+        <Typography sx={captionSx}>Best at this profile</Typography>
       </Box>
-      <Typography
-        title={sourceNames(candidate.sources).join(" / ")}
-        sx={bankTitleSx}
-      >
-        {sourceLabel(candidate.sources)}
-      </Typography>
-      <Typography sx={{ fontSize: "0.66rem", color: mutedColor, lineHeight: 1.3 }}>
-        Best at this profile:{" "}
-        <Box component="span" sx={{ color: textColor, fontWeight: 700 }}>
-          {candidate.bankName}
-        </Box>
-      </Typography>
+      <Typography sx={bankTitleSx}>{candidate.bankName}</Typography>
       <Typography sx={rateSx}>{candidate.eir.toFixed(2)}% p.a.</Typography>
       <Typography
         sx={{ fontSize: "0.66rem", color: mutedColor, lineHeight: 1.3 }}
@@ -329,6 +321,21 @@ const CandidateNodeView = ({ data }: NodeProps) => {
           Use this profile
         </Button>
       </Box>
+      {otherSources.length > 0 && (
+        <Typography
+          title={sourceNames(otherSources).join(" / ")}
+          noWrap
+          sx={{
+            mt: 0.5,
+            fontSize: "0.55rem",
+            color: mutedColor,
+            opacity: 0.8,
+            maxWidth: "100%",
+          }}
+        >
+          Also via {sourceLabel(otherSources)}
+        </Typography>
+      )}
 
     </Paper>
   );
@@ -419,31 +426,6 @@ const OptimizeEdge = ({
             zIndex: 10,
           }}
         >
-          <Typography
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 0.4,
-              fontSize: "0.55rem",
-              fontWeight: 600,
-              color: mutedColor,
-              lineHeight: 1.2,
-              mb: 0.25,
-            }}
-          >
-            <Box
-              component="span"
-              sx={{
-                width: 5,
-                height: 5,
-                borderRadius: "50%",
-                bgcolor: color,
-                flexShrink: 0,
-              }}
-            />
-            Best: {candidate.bankName}
-          </Typography>
           {candidate.changedFields.map((change, index) => (
             <Typography
               key={`${String(change.field)}-${index}`}

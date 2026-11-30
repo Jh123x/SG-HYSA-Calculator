@@ -278,6 +278,15 @@ describe("candidate generation", () => {
     expect(spend!.bankSlug).toBe("trust-bank-signature");
   });
 
+  it("only shows rows where the source account is the best bank", () => {
+    for (const profile of [MID_PROFILE, MAXED_PROFILE]) {
+      clearOptimizeCaches();
+      for (const candidate of buildOptimizeGraph(profile).candidates) {
+        expect(candidate.sources).toContain(candidate.bankSlug);
+      }
+    }
+  });
+
   it("never loses money and never suggests withdrawing savings", () => {
     const profiles = [
       NewProfile({}),

@@ -106,6 +106,9 @@ const CandidateCard = ({
   onUseProfile: (profile: Profile) => void;
 }) => {
   const negative = candidate.cost.net < 0;
+  const otherSources = candidate.sources.filter(
+    (slug) => slug !== candidate.bankSlug,
+  );
 
   return (
     <Paper
@@ -131,19 +134,10 @@ const CandidateCard = ({
           fontWeight: 600,
         }}
       >
-        Action from
+        Best at this profile
       </Typography>
-      <Typography
-        title={sourceNames(candidate.sources).join(" / ")}
-        sx={{ fontSize: "0.95rem", fontWeight: 700 }}
-      >
-        {sourceLabel(candidate.sources)}
-      </Typography>
-      <Typography sx={{ fontSize: "0.72rem", color: mutedColor }}>
-        Best at this profile:{" "}
-        <Box component="span" sx={{ color: textColor, fontWeight: 700 }}>
-          {candidate.bankName}
-        </Box>
+      <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        {candidate.bankName}
       </Typography>
       <Typography sx={{ fontSize: "0.9rem", color: accentGreen, fontWeight: 700 }}>
         {candidate.eir.toFixed(2)}% p.a. · ${money(candidate.yearly)}/yr

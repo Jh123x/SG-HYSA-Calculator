@@ -687,7 +687,12 @@ function computeCandidates(
     if (candidate) perProduct.push(candidate);
   }
 
-  return dedupeAndSort(perProduct);
+  // Only keep actions where the account whose requirement produced the
+  // action is also the best bank at the resulting profile. Otherwise the row
+  // would advertise a different bank's rate under this account's condition.
+  return dedupeAndSort(perProduct).filter((candidate) =>
+    candidate.sources.includes(candidate.bankSlug),
+  );
 }
 
 /** Stable cache key for a priority configuration. */

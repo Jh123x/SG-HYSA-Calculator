@@ -56,10 +56,10 @@ const bodyCellSx = {
 /**
  * Desktop table view of the candidate layer.
  *
- * The account/source column is deliberately first: a Citi Interest Booster
- * action appears as "Citi Interest Booster -> best at this profile: OCBC 360",
- * instead of the row being titled OCBC. The current best is the first row.
- * Mobile renders the same candidate data as swipeable cards.
+ * Only candidates where the action's source account is also the best bank at
+ * the resulting profile survive the optimizer filter, so the bank column is
+ * unambiguous. When several accounts converge on the same profile, the extra
+ * accounts are shown as "Also via ...".
  */
 export const OptimizeCandidatesTable = ({
   graph,
@@ -81,8 +81,7 @@ export const OptimizeCandidatesTable = ({
       <Table size="small" aria-label="Optimization candidates">
         <TableHead>
           <TableRow>
-            <TableCell sx={headerCellSx}>Account</TableCell>
-            <TableCell sx={headerCellSx}>Best at this profile</TableCell>
+            <TableCell sx={headerCellSx}>Bank</TableCell>
             <TableCell align="right" sx={headerCellSx}>
               EIR
             </TableCell>
@@ -119,11 +118,6 @@ export const OptimizeCandidatesTable = ({
               >
                 Your current best
               </Typography>
-              <Typography sx={{ color: mutedColor, fontSize: "0.68rem" }}>
-                Current profile
-              </Typography>
-            </TableCell>
-            <TableCell sx={bodyCellSx}>
               <Typography
                 sx={{
                   color: textColor,
@@ -133,6 +127,9 @@ export const OptimizeCandidatesTable = ({
                 }}
               >
                 {graph.current.bankName}
+              </Typography>
+              <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
+                Current profile
               </Typography>
             </TableCell>
             <TableCell align="right" sx={bodyCellSx}>
@@ -177,6 +174,9 @@ export const OptimizeCandidatesTable = ({
             const costIsDuplicate = candidate.changedFields.some(
               (change) => formatChange(change) === candidate.cost.label,
             );
+            const otherSources = candidate.sources.filter(
+              (slug) => slug !== candidate.bankSlug,
+            );
 
             return (
               <TableRow
@@ -188,7 +188,6 @@ export const OptimizeCandidatesTable = ({
               >
                 <TableCell sx={bodyCellSx}>
                   <Typography
-                    title={sourceNames(candidate.sources).join(" / ")}
                     sx={{
                       color: textColor,
                       fontSize: "0.8rem",
@@ -196,24 +195,23 @@ export const OptimizeCandidatesTable = ({
                       lineHeight: 1.25,
                     }}
                   >
-                    {sourceLabel(candidate.sources)}
-                  </Typography>
-                  <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
-                    #{index + 1} · action from
-                  </Typography>
-                </TableCell>
-
-                <TableCell sx={bodyCellSx}>
-                  <Typography
-                    sx={{
-                      color: textColor,
-                      fontSize: "0.78rem",
-                      fontWeight: 600,
-                      lineHeight: 1.25,
-                    }}
-                  >
                     {candidate.bankName}
                   </Typography>
+                  <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
+                    #{index + 1} · best at this profile
+                  </Typography>
+                  {otherSources.length > 0 && (
+                    <Typography
+                      title={sourceNames(otherSources).join(" / ")}
+                      sx={{
+                        color: mutedColor,
+                        fontSize: "0.6rem",
+                        lineHeight: 1.3,
+                      }}
+                    >
+                      Also via {sourceLabel(otherSources)}
+                    </Typography>
+                  )}
                 </TableCell>
 
                 <TableCell align="right" sx={bodyCellSx}>
@@ -281,7 +279,7 @@ export const OptimizeCandidatesTable = ({
                   </Typography>
                 </TableCell>
 
-                <TableCell sx={{ ...bodyCellSx, maxWidth: 240 }}>
+                <TableCell sx={{ ...bodyCellSx, maxWidth: 260 }}>
                   {!costIsDuplicate && (
                     <Typography
                       sx={{

@@ -98,14 +98,14 @@ describe("OptimizePage desktop", () => {
     expect(
       container.querySelectorAll(".react-flow__node").length,
     ).toBe(expectedCandidates + 1);
-    expect(screen.getAllByText("Action from").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Best at this profile").length).toBeGreaterThan(0);
   });
 
   it("drills into a candidate and shows the previous layer", () => {
     renderPage(MID_PROFILE);
 
     fireEvent.click(screen.getByRole("button", { name: "Graph" }));
-    fireEvent.click(screen.getAllByText("Action from")[0]);
+    fireEvent.click(screen.getAllByText("Best at this profile")[0]);
 
     expect(screen.getByText("Previous")).toBeTruthy();
   });
@@ -149,7 +149,7 @@ describe("OptimizePage mobile", () => {
   it("does not truncate when many candidates qualify", () => {
     clearOptimizeCaches();
     const expected = buildOptimizeGraph(MID_PROFILE).candidates.length;
-    expect(expected).toBeGreaterThan(5);
+    expect(expected).toBeGreaterThan(3);
 
     renderPage(MID_PROFILE);
 
