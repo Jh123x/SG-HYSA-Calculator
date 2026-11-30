@@ -59,6 +59,7 @@ const CurrentCard = ({
 }) => (
   <Paper
     elevation={0}
+    data-testid="optimize-current-card"
     sx={{
       p: 1.5,
       borderRadius: 2,
@@ -360,7 +361,7 @@ export const OptimizePageView = ({
           </Box>
         </Box>
 
-        {stack.length > 1 && (
+        {!isMobile && stack.length > 1 && (
           <Button
             onClick={handleBack}
             startIcon={<ArrowBackIcon />}
@@ -374,59 +375,51 @@ export const OptimizePageView = ({
         <CurrentConditions profile={focus} />
 
         {isMobile ? (
-          <>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "flex-start",
-                gap: 1.5,
-                overflowX: "auto",
-                scrollSnapType: "x mandatory",
-                pb: 1,
-                mx: -0.5,
-                px: 0.5,
-                "& > *": {
-                  flex: "0 0 86%",
-                  scrollSnapAlign: "start",
-                },
-              }}
-            >
-              <CurrentCard
-                node={graph.current}
-                caption={graph.previous ? "Current" : "Your current best"}
-              />
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+            <CurrentCard
+              node={graph.current}
+              caption={graph.previous ? "Current" : "Your current best"}
+            />
 
-              {empty ? (
-                <Paper
-                  elevation={0}
-                  sx={{
-                    p: 2,
-                    borderRadius: 2,
-                    bgcolor: surfaceColor,
-                    border: `1px solid ${borderColor}`,
-                    color: mutedColor,
-                  }}
-                >
-                  You're already at the best rate available for your inputs.
-                </Paper>
-              ) : (
-                graph.candidates.map((candidate) => (
-                  <CandidateCard
-                    key={candidate.id}
-                    candidate={candidate}
-                    onDrillDown={handleDrillDown}
-                    onUseProfile={handleUseProfile}
-                  />
-                ))
-              )}
-            </Box>
-            <Typography
-              sx={{ mt: 0.5, fontSize: "0.65rem", color: mutedColor }}
-            >
-              Swipe left or right to step through the current best and each
-              candidate.
-            </Typography>
-          </>
+            {stack.length > 1 && (
+              <Button
+                onClick={handleBack}
+                startIcon={<ArrowBackIcon />}
+                size="small"
+                sx={{
+                  alignSelf: "flex-start",
+                  color: primaryColor,
+                  mt: -0.5,
+                }}
+              >
+                Back one step
+              </Button>
+            )}
+
+            {empty ? (
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  bgcolor: surfaceColor,
+                  border: `1px solid ${borderColor}`,
+                  color: mutedColor,
+                }}
+              >
+                You're already at the best rate available for your inputs.
+              </Paper>
+            ) : (
+              graph.candidates.map((candidate) => (
+                <CandidateCard
+                  key={candidate.id}
+                  candidate={candidate}
+                  onDrillDown={handleDrillDown}
+                  onUseProfile={handleUseProfile}
+                />
+              ))
+            )}
+          </Box>
         ) : (
           <>
             <Box sx={{ mt: 1.5 }}>

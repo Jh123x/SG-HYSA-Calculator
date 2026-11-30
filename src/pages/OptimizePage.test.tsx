@@ -126,7 +126,7 @@ describe("OptimizePage mobile", () => {
     mockUseMobile.mockReturnValue({ isMobile: true, isCompact: true });
   });
 
-  it("renders a swipeable card list on mobile", () => {
+  it("renders a vertical card list on mobile", () => {
     renderPage(MID_PROFILE);
 
     expect(screen.getByText("Your current best")).toBeTruthy();
@@ -166,7 +166,7 @@ describe("OptimizePage mobile", () => {
     expect(onApplyProfile.mock.calls[0][0]).toEqual(expected.profile);
   });
 
-  it("drills into a candidate and can pop back", () => {
+  it("drills into a candidate and puts Back below the current profile", () => {
     clearOptimizeCaches();
     const expected = buildOptimizeGraph(MID_PROFILE).candidates[0];
 
@@ -174,9 +174,16 @@ describe("OptimizePage mobile", () => {
     fireEvent.click(screen.getAllByTestId("optimize-candidate")[0]);
 
     expect(screen.getAllByText(expected.bankName).length).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: /Back one step/ })).toBeTruthy();
+    expect(screen.queryByText("Previous")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: /Back one step/ }));
+    const current = screen.getByTestId("optimize-current-card");
+    const back = screen.getByRole("button", { name: /Back one step/ });
+    expect(
+      current.compareDocumentPosition(back) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    fireEvent.click(back);
     expect(screen.getByText("Your current best")).toBeTruthy();
     expect(
       screen.queryByRole("button", { name: /Back one step/ }),
