@@ -1,8 +1,16 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { ComparisonChart } from "./ComparisonChart";
 import { NewProfile } from "../types/profile";
 import { ALL_SLUGS } from "../logic/slugs";
+
+// The comparison chart uses a time axis that is extended to "today". Freezing
+// today's date keeps the rendered SVG identical from run to run, otherwise the
+// snapshot drifts every day and CI fails as soon as the date changes.
+vi.mock("../logic/dates", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../logic/dates")>();
+  return { ...actual, todayISO: () => "2027-02-01" };
+});
 
 describe("Comparison Chart", () => {
   it("should match snapshot", () => {
