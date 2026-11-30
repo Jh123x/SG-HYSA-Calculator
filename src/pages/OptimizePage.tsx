@@ -181,23 +181,41 @@ const CandidateCard = ({
         {negative ? " — costs more than it earns" : ""}
       </Typography>
 
-      <Button
-        size="small"
-        variant="outlined"
-        onClick={(event) => {
-          event.stopPropagation();
-          onUseProfile(candidate.profile);
-        }}
-        sx={{
-          mt: 1,
-          color: primaryColor,
-          borderColor: `${primaryColor}66`,
-          fontSize: "0.7rem",
-          "&:hover": { borderColor: primaryColor },
-        }}
-      >
-        Use this profile
-      </Button>
+      <Box sx={{ display: "flex", gap: 0.75, mt: 1, flexWrap: "wrap" }}>
+        <Button
+          size="small"
+          variant="contained"
+          onClick={(event) => {
+            event.stopPropagation();
+            onDrillDown(candidate.profile);
+          }}
+          sx={{
+            bgcolor: primaryColor,
+            color: "#fff",
+            fontSize: "0.7rem",
+            fontWeight: 600,
+            "&:hover": { bgcolor: primaryColor, opacity: 0.9 },
+          }}
+        >
+          Explore
+        </Button>
+        <Button
+          size="small"
+          variant="outlined"
+          onClick={(event) => {
+            event.stopPropagation();
+            onUseProfile(candidate.profile);
+          }}
+          sx={{
+            color: primaryColor,
+            borderColor: `${primaryColor}66`,
+            fontSize: "0.7rem",
+            "&:hover": { borderColor: primaryColor },
+          }}
+        >
+          Use this profile
+        </Button>
+      </Box>
 
     </Paper>
   );

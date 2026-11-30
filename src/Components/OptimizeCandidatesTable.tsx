@@ -315,6 +315,25 @@ export const OptimizeCandidatesTable = ({
                   >
                     <Button
                       size="small"
+                      variant="contained"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onDrillDown(candidate.profile);
+                      }}
+                      sx={{
+                        bgcolor: primaryColor,
+                        color: "#fff",
+                        fontSize: "0.62rem",
+                        fontWeight: 600,
+                        py: 0.2,
+                        whiteSpace: "nowrap",
+                        "&:hover": { bgcolor: primaryColor, opacity: 0.9 },
+                      }}
+                    >
+                      Explore
+                    </Button>
+                    <Button
+                      size="small"
                       variant="outlined"
                       onClick={(event) => {
                         event.stopPropagation();
@@ -330,20 +349,6 @@ export const OptimizeCandidatesTable = ({
                       }}
                     >
                       Use this profile
-                    </Button>
-                    <Button
-                      size="small"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onDrillDown(candidate.profile);
-                      }}
-                      sx={{
-                        color: mutedColor,
-                        fontSize: "0.62rem",
-                        py: 0,
-                      }}
-                    >
-                      Explore
                     </Button>
                   </Box>
                 </TableCell>

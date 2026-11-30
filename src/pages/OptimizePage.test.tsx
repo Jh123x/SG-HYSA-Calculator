@@ -87,6 +87,23 @@ describe("OptimizePage desktop", () => {
     expect(screen.getByText("$100,000")).toBeTruthy();
   });
 
+  it("makes Explore the primary action and places it first", () => {
+    renderPage(MID_PROFILE);
+
+    const explore = screen.getAllByRole("button", { name: "Explore" });
+    const useProfile = screen.getAllByRole("button", {
+      name: "Use this profile",
+    });
+
+    expect(explore.length).toBeGreaterThan(0);
+    expect(explore[0].className).toContain("MuiButton-contained");
+    expect(useProfile[0].className).toContain("MuiButton-outlined");
+    expect(
+      explore[0].compareDocumentPosition(useProfile[0]) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it("can switch to the graph view", () => {
     clearOptimizeCaches();
     const expectedCandidates = buildOptimizeGraph(MID_PROFILE).candidates.length;

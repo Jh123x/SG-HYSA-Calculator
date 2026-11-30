@@ -302,7 +302,32 @@ const CandidateNodeView = ({ data }: NodeProps) => {
         {negative ? " — costs more than it earns" : ""}
       </Typography>
 
-      <Box sx={{ mt: 0.75 }}>
+      <Box
+        sx={{
+          mt: 0.75,
+          display: "flex",
+          gap: 0.5,
+          flexWrap: "wrap",
+        }}
+      >
+        <Button
+          size="small"
+          variant="contained"
+          onClick={(event) => {
+            event.stopPropagation();
+            onDrillDown(candidate.profile);
+          }}
+          sx={{
+            bgcolor: primaryColor,
+            color: "#fff",
+            fontSize: "0.6rem",
+            fontWeight: 600,
+            py: 0.15,
+            "&:hover": { bgcolor: primaryColor, opacity: 0.9 },
+          }}
+        >
+          Explore
+        </Button>
         <Button
           size="small"
           variant="outlined"
