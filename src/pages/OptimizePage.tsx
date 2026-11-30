@@ -10,8 +10,10 @@ import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
 import { BankWebsiteLink } from "../Components/BankWebsiteLink";
 import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoice";
+import { FaqAccordion } from "../Components/FaqAccordion";
 import { ShareButton } from "../Components/ShareButton";
 import { SharedProfileDialog } from "../Components/SharedProfileDialog";
+import { OPTIMIZE_FAQ } from "../data/faq";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -653,42 +655,9 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
             variant="subtitle1"
             sx={{ fontWeight: 700, mt: 2, mb: 0.5 }}
           >
-            How do I optimize my high-yield savings account?
+            Optimize FAQ
           </Typography>
-          <Typography
-            sx={{
-              color: mutedColor,
-              fontSize: "0.82rem",
-              lineHeight: 1.7,
-            }}
-          >
-            Start with the bank that already offers the highest EIR for your
-            current profile. Then look at the smallest change that unlocks the
-            next bonus tier — for example, increasing your salary credit,
-            eligible spending, or savings balance — and compare that gain with
-            the cost of the change. A higher headline rate is not always better
-            if it requires spending more than you earn in extra interest.
-          </Typography>
-          <Typography
-            component="h3"
-            variant="subtitle1"
-            sx={{ fontWeight: 700, mt: 2, mb: 0.5 }}
-          >
-            Which bank has the best high-yield savings account rate?
-          </Typography>
-          <Typography
-            sx={{
-              color: mutedColor,
-              fontSize: "0.82rem",
-              lineHeight: 1.7,
-            }}
-          >
-            The best bank depends on your savings balance, salary, spending and
-            existing insurance or investment commitments. Use the calculator to
-            compare all supported banks with your own inputs, then use the
-            optimizer to see what could improve your rate. Bank rates and terms
-            can change, so verify the latest details with the bank.
-          </Typography>
+          <FaqAccordion entries={OPTIMIZE_FAQ} />
         </Box>
 
       </Box>
