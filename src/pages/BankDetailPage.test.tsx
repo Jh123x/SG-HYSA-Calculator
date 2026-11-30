@@ -11,7 +11,13 @@ const { mockUseMobile, chartChildren, chartXAxes, chartSeries } = vi.hoisted(
     chartChildren: [] as ReactNode[],
     chartXAxes: [] as Array<Array<{ max?: Date; data?: string[] }>>,
     chartSeries: [] as Array<
-      Array<{ id?: string; label?: string; showMark?: unknown; shape?: string }>
+      Array<{
+        id?: string;
+        label?: string;
+        showMark?: unknown;
+        shape?: string;
+        data?: Array<number | null>;
+      }>
     >,
   }),
 );
@@ -29,6 +35,7 @@ vi.mock("@mui/x-charts/LineChart", () => ({
       label?: string;
       showMark?: unknown;
       shape?: string;
+      data?: Array<number | null>;
     }>;
   }) => {
     chartChildren.push(props.children);
@@ -108,6 +115,16 @@ describe("BankDetailPage desktop", () => {
     expect(series[0].showMark).toBeTypeOf("function");
     expect(series[1].showMark).toBeTypeOf("function");
     expect(series[1].shape).toBe("diamond");
+
+    // Current rate stays solid until the future date; the dotted series
+    // starts only at the future date.
+    const current = series[0].data ?? [];
+    const future = series[1].data ?? [];
+    expect(current[4]).toBe(current[5]);
+    expect(current[6]).toBeNull();
+    expect(future.slice(0, 5)).toEqual([null, null, null, null, null]);
+    expect(future[5]).not.toBeNull();
+    expect(future[6]).toBe(future[5]);
     vi.useRealTimers();
   });
 

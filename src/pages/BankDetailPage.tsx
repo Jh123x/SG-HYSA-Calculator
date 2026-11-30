@@ -198,14 +198,37 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
   paddingDate.setDate(paddingDate.getDate() + 1);
   categories.push(formatCategory(paddingDate));
 
-  const currentValues = chartData.map((point) =>
-    point.date <= today ? (isYearly ? point.yearlyInterest : point.eir) : null,
-  );
+  const futureStartIndex = nextFuture
+    ? chartData.findIndex(
+        (point) =>
+          point.date.getTime() ===
+          parseISODate(nextFuture.effectiveDate).getTime(),
+      )
+    : -1;
+  const currentValueAtFuture =
+    futureStartIndex > 0
+      ? isYearly
+        ? chartData[futureStartIndex - 1].yearlyInterest
+        : chartData[futureStartIndex - 1].eir
+      : null;
+
+  // The current rate stays solid until the future effective date; the dotted
+  // future line starts only at that date, not during the current period.
+  const currentValues = chartData.map((point, index) => {
+    if (index < futureStartIndex) {
+      return isYearly ? point.yearlyInterest : point.eir;
+    }
+    if (index === futureStartIndex) return currentValueAtFuture;
+    return null;
+  });
   currentValues.push(null);
-  const futureValues = chartData.map((point) =>
-    point.date >= today ? (isYearly ? point.yearlyInterest : point.eir) : null,
-  );
-  futureValues.push(null);
+
+  const futureValues = chartData.map((point, index) => {
+    if (index < futureStartIndex) return null;
+    return isYearly ? point.yearlyInterest : point.eir;
+  });
+  futureValues.push(futureValues[futureValues.length - 1] ?? null);
+
   const todayIndex = chartData.findIndex(
     (point) => point.date.getTime() === today.getTime(),
   );
@@ -227,7 +250,9 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
             data: futureValues,
             label: futureLabel,
             color: lineColors[2] ?? lineColors[0],
-            showMark: (params: { index: number }) => params.index > todayIndex,
+            showMark: (params: { index: number }) =>
+              params.index >= futureStartIndex &&
+              params.index < futureValues.length - 1,
             shape: "diamond" as const,
             curve: "stepAfter" as const,
             valueFormatter: seriesValueFormatter,
