@@ -177,14 +177,6 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
   const seriesValueFormatter = (v: number | null) =>
     v !== null ? (isYearly ? `$${v.toFixed(2)}` : `${v.toFixed(2)}%`) : "";
 
-  const nextFuture = info.history.find(
-    (snapshot) => snapshot.effectiveDate > todayIso,
-  );
-  const currentLabel = hasFuture ? `${info.name} (Current)` : info.name;
-  const futureLabel = nextFuture
-    ? `${info.name} (${nextFuture.effectiveDate.slice(0, 7).replace("-", "/")})`
-    : `${info.name} (Future)`;
-
   // Use evenly spaced rate-change categories instead of a continuous time
   // axis: a one-day gap between today and a future rate would otherwise
   // collapse into a single pixel on a multi-year chart.
@@ -198,70 +190,31 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
   paddingDate.setDate(paddingDate.getDate() + 1);
   categories.push(formatCategory(paddingDate));
 
-  const futureStartIndex = nextFuture
-    ? chartData.findIndex(
-        (point) =>
-          point.date.getTime() ===
-          parseISODate(nextFuture.effectiveDate).getTime(),
-      )
-    : -1;
-  const currentValueAtFuture =
-    futureStartIndex > 0
-      ? isYearly
-        ? chartData[futureStartIndex - 1].yearlyInterest
-        : chartData[futureStartIndex - 1].eir
-      : null;
-
-  // The current rate stays solid until the future effective date; the dotted
-  // future line starts only at that date, not during the current period.
-  const currentValues = chartData.map((point, index) => {
-    if (index < futureStartIndex) {
-      return isYearly ? point.yearlyInterest : point.eir;
-    }
-    if (index === futureStartIndex) return currentValueAtFuture;
-    return null;
-  });
-  currentValues.push(null);
-
-  const futureValues = chartData.map((point, index) => {
-    if (index < futureStartIndex) return null;
-    return isYearly ? point.yearlyInterest : point.eir;
-  });
-  futureValues.push(futureValues[futureValues.length - 1] ?? null);
-
-  const todayIndex = chartData.findIndex(
-    (point) => point.date.getTime() === today.getTime(),
+  const categoryValues = chartData.map((point) =>
+    isYearly ? point.yearlyInterest : point.eir,
   );
+  categoryValues.push(categoryValues[categoryValues.length - 1] ?? null);
+  const futureStartIndex = hasFuture
+    ? chartData.findIndex((point) => point.date > today)
+    : -1;
 
-  const chartSeries = [
+  const categorySeries = [
     {
-      id: "current",
-      data: currentValues,
-      label: currentLabel,
+      id: "rate",
+      data: categoryValues,
+      label: info.name,
       color: lineColors[0],
-      showMark: (params: { index: number }) => params.index === todayIndex,
+      showMark: (params: { index: number }) =>
+        params.index >= futureStartIndex &&
+        params.index < categoryValues.length - 1,
+      shape: "diamond" as const,
+      labelMarkType: "line" as const,
       curve: "stepAfter" as const,
       valueFormatter: seriesValueFormatter,
     },
-    ...(hasFuture
-      ? [
-          {
-            id: "future",
-            data: futureValues,
-            label: futureLabel,
-            color: lineColors[2] ?? lineColors[0],
-            showMark: (params: { index: number }) =>
-              params.index >= futureStartIndex &&
-              params.index < futureValues.length - 1,
-            shape: "diamond" as const,
-            curve: "stepAfter" as const,
-            valueFormatter: seriesValueFormatter,
-          },
-        ]
-      : []),
   ];
 
-  const simpleSeries = [
+  const timeSeries = [
     {
       dataKey: isYearly ? "yearlyInterest" : "eir",
       label: info.name,
@@ -271,6 +224,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       valueFormatter: seriesValueFormatter,
     },
   ];
+
   const pointXAxis = [
     {
       scaleType: "point" as const,
@@ -307,6 +261,18 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
         valueFormatter: dateFormatter,
       },
     ];
+    const chartProps = hasFuture
+      ? {
+          xAxis: pointXAxis,
+          series: categorySeries,
+          margin: { right: 80 },
+          skipAnimation: true,
+        }
+      : {
+          dataset: chartData,
+          xAxis: timeXAxis,
+          series: timeSeries,
+        };
     return (
       <Paper
         component="section"
@@ -329,23 +295,15 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
         </Box>
         <Box sx={{ flex: 1, minHeight: 0 }}>
           <LineChart
-            {...(hasFuture ? {} : { dataset: chartData })}
-            xAxis={hasFuture ? pointXAxis : timeXAxis}
-            series={hasFuture ? chartSeries : simpleSeries}
+            {...chartProps}
             yAxis={[{ label: yLabel, scaleType: "linear", min: 0, valueFormatter: yFormatter }]}
-            margin={hasFuture ? { right: 80 } : undefined}
             height={isMobile ? 180 : undefined}
-            skipAnimation={hasFuture}
             grid={{ vertical: true, horizontal: true }}
             sx={{
               ".MuiChartsAxis-label": { fill: textColor },
               ".MuiChartsAxis-tick": { fill: textColor },
               ".MuiChartsLegend-label": { fill: textColor },
               "& .MuiChartsSurface-root": { background: "transparent" },
-              "& .MuiLineChart-line[data-series-id='future']": {
-                strokeDasharray: "10 6",
-                strokeWidth: 3,
-              },
               ...(isMobile ? {} : { height: "100%", width: "100%" }),
             }}
           >

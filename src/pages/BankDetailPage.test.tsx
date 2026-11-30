@@ -103,32 +103,29 @@ describe("BankDetailPage desktop", () => {
     vi.useRealTimers();
   });
 
-  it("splits current and future rates into separate series", () => {
+  it("uses one series with a diamond marker for the future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
     renderAt("/bank/ocbc-360-account");
     const series = chartSeries[chartSeries.length - 1];
-    expect(series.map((s) => s.id)).toEqual(["current", "future"]);
-    expect(series.map((s) => s.label)).toEqual([
-      "OCBC 360 (Current)",
-      "OCBC 360 (2026/12)",
-    ]);
-    expect(series[0].showMark).toBeTypeOf("function");
-    expect(series[1].showMark).toBeTypeOf("function");
-    expect(series[1].shape).toBe("diamond");
 
-    // Current rate stays solid until the future date; the dotted series
-    // starts only at the future date.
-    const current = series[0].data ?? [];
-    const future = series[1].data ?? [];
-    expect(current[4]).toBe(current[5]);
-    expect(current[6]).toBeNull();
-    expect(future.slice(0, 5)).toEqual([null, null, null, null, null]);
-    expect(future[5]).not.toBeNull();
-    expect(future[6]).toBe(future[5]);
+    expect(series).toHaveLength(1);
+    expect(series[0].label).toBe("OCBC 360");
+    expect(series[0].showMark).toBeTypeOf("function");
+    expect(series[0].shape).toBe("diamond");
+
+    const data = series[0].data ?? [];
+    expect(data).toHaveLength(7);
+    expect(data[6]).toBe(data[5]);
+
+    const showMark = series[0].showMark as (params: {
+      index: number;
+    }) => boolean;
+    expect(showMark({ index: 4 })).toBe(false);
+    expect(showMark({ index: 5 })).toBe(true);
     vi.useRealTimers();
   });
 
-  it("uses a single current series without a future rate", () => {
+  it("uses the normal time series without a future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
     renderAt("/bank/uob-one-account");
     const series = chartSeries[chartSeries.length - 1];
