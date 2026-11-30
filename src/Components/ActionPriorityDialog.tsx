@@ -192,9 +192,10 @@ export const ActionPriorityDialog = ({
         <Button
           onClick={resetAccount}
           startIcon={<RestartAltIcon />}
+          title="Reset the priority order for this account"
           sx={{ mr: "auto", color: mutedColor }}
         >
-          Reset this account
+          Reset this priority
         </Button>
         <Button onClick={onClose} sx={{ color: mutedColor }}>
           Cancel
