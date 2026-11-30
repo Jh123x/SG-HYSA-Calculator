@@ -22,6 +22,8 @@ jobs:
         run: npm ci
       - name: Type check
         run: npx tsc --noEmit
+      - name: Check generated walkthrough docs
+        run: npm run docs:check
       - name: Run test cases
         run: npm run test
       - name: Build

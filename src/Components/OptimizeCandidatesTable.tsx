@@ -93,6 +93,7 @@ export const OptimizeCandidatesTable = ({
     <TableContainer
       component={Paper}
       elevation={0}
+      data-walkthrough="optimize-table"
       data-testid="optimize-table"
       sx={{
         bgcolor: surfaceColor,
@@ -120,6 +121,7 @@ export const OptimizeCandidatesTable = ({
         </TableHead>
         <TableBody>
           <TableRow
+            data-walkthrough="optimize-current"
             data-testid="optimize-current-row"
             sx={{ bgcolor: `${primaryColor}14` }}
           >
@@ -228,7 +230,7 @@ export const OptimizeCandidatesTable = ({
             </TableCell>
           </TableRow>
 
-          {graph.candidates.map((candidate) => {
+          {graph.candidates.map((candidate, candidateIndex) => {
             const negative = candidate.cost.net < 0;
             const costIsDuplicate = candidate.changedFields.some(
               (change) => formatChange(change) === candidate.cost.label,
@@ -240,6 +242,7 @@ export const OptimizeCandidatesTable = ({
             return (
               <TableRow
                 key={candidate.id}
+                data-walkthrough={candidateIndex === 0 ? "optimize-candidate-best" : undefined}
                 data-testid="optimize-candidate-row"
               >
                 <TableCell sx={bodyCellSx}>
@@ -403,6 +406,7 @@ export const OptimizeCandidatesTable = ({
                     }}
                   >
                     <Button
+                      data-walkthrough={candidateIndex === 0 ? "optimize-explore-best" : undefined}
                       size="small"
                       variant="contained"
                       onClick={(event) => {

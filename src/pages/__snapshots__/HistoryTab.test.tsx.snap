@@ -30,6 +30,7 @@ exports[`HistoryTab desktop > should match snapshot 1`] = `
               <button
                 aria-pressed="true"
                 class="MuiButtonBase-root MuiToggleButtonGroup-grouped MuiToggleButton-root Mui-selected MuiToggleButton-sizeSmall MuiToggleButton-standard MuiToggleButtonGroup-grouped MuiToggleButtonGroup-firstButton css-57m2vu-MuiButtonBase-root-MuiToggleButton-root"
+                data-walkthrough="history-mode-yearly"
                 tabindex="0"
                 type="button"
                 value="yearly"
@@ -39,6 +40,7 @@ exports[`HistoryTab desktop > should match snapshot 1`] = `
               <button
                 aria-pressed="false"
                 class="MuiButtonBase-root MuiToggleButtonGroup-grouped MuiToggleButton-root MuiToggleButton-sizeSmall MuiToggleButton-standard MuiToggleButtonGroup-grouped MuiToggleButtonGroup-lastButton css-57m2vu-MuiButtonBase-root-MuiToggleButton-root"
+                data-walkthrough="history-mode-eir"
                 tabindex="0"
                 type="button"
                 value="eir"
@@ -51,6 +53,7 @@ exports[`HistoryTab desktop > should match snapshot 1`] = `
             >
               <div
                 class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root css-19ja1hz-MuiInputBase-root-MuiOutlinedInput-root"
+                data-walkthrough="history-bank-select"
               >
                 <div
                   aria-expanded="false"
@@ -142,6 +145,7 @@ exports[`HistoryTab mobile > should match snapshot 1`] = `
         <button
           aria-pressed="true"
           class="MuiButtonBase-root MuiToggleButtonGroup-grouped MuiToggleButton-root Mui-selected MuiToggleButton-sizeSmall MuiToggleButton-standard MuiToggleButtonGroup-grouped MuiToggleButtonGroup-firstButton css-57m2vu-MuiButtonBase-root-MuiToggleButton-root"
+          data-walkthrough="history-mode-yearly"
           tabindex="0"
           type="button"
           value="yearly"
@@ -151,6 +155,7 @@ exports[`HistoryTab mobile > should match snapshot 1`] = `
         <button
           aria-pressed="false"
           class="MuiButtonBase-root MuiToggleButtonGroup-grouped MuiToggleButton-root MuiToggleButton-sizeSmall MuiToggleButton-standard MuiToggleButtonGroup-grouped MuiToggleButtonGroup-lastButton css-57m2vu-MuiButtonBase-root-MuiToggleButton-root"
+          data-walkthrough="history-mode-eir"
           tabindex="0"
           type="button"
           value="eir"
@@ -163,6 +168,7 @@ exports[`HistoryTab mobile > should match snapshot 1`] = `
       >
         <div
           class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root css-19ja1hz-MuiInputBase-root-MuiOutlinedInput-root"
+          data-walkthrough="history-bank-select"
         >
           <div
             aria-expanded="false"

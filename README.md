@@ -27,6 +27,25 @@
 
 **Personalised Profile Inputs** — Savings, Salary, Age, Spending, Investment, Insurance, GIRO transactions, Account Increment, Loan Installment, and NTUC membership. Interest is calculated per-bank based on the criteria you meet. Profile persists via `localStorage`.
 
+<!-- walkthrough:start -->
+### Walkthrough demos
+
+Narrated, captioned product tours for the main flows are available at
+[hysa.jh123x.com/walkthrough](https://hysa.jh123x.com/walkthrough). They are generated from
+the encoded flows in `src/walkthrough/flows.ts` using Playwright, local TTS
+and a Remotion player.
+
+| Flow | Route | Chapters | Runtime |
+| --- | --- | --- | --- |
+| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 7 | 0:47 |
+| [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 8 | 0:46 |
+| [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 8 | 0:47 |
+
+See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full chapter list and the
+capture/regeneration workflow. Run `npm run docs:check` after changing a
+flow — CI fails when the generated docs or media timelines are stale.
+<!-- walkthrough:end -->
+
 ---
 
 ## Developer Guide
@@ -62,6 +81,19 @@ bun run build     # outputs to build/
 bun run serve     # preview production build locally
 ```
 
+### Walkthrough demos
+
+The `/walkthrough` page uses encoded flows, Playwright captures and Remotion.
+After changing `src/walkthrough/flows.ts`:
+
+```bash
+npm run walkthrough:capture   # screenshots + TTS + timelines
+npm run walkthrough:docs      # regenerate docs/WALKTHROUGH.md + README block
+npm run docs:check            # what CI runs
+```
+
+See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full guide.
+
 ### Tech Stack
 
 | Layer           | Technology               |
@@ -73,6 +105,7 @@ bun run serve     # preview production build locally
 | Charts          | MUI X Charts             |
 | Routing         | React Router 7           |
 | Testing         | Vitest + Testing Library |
+| Walkthrough     | Remotion + Playwright    |
 | Package Manager | Bun                      |
 
 ### Project Structure

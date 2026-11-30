@@ -9,7 +9,7 @@
 - **Stack**: React 19, MUI 9, TypeScript, Vite, Vitest
 - **Theme**: Dark mode (`bgColor: #282828`, `textColor: #FFFFFF`, `primaryColor: #9550ff`)
 - **Tests**: 250 test cases across all bank files + components
-- **CI**: GitHub Actions (`node.yml`) — runs `npm test` + `npm run build` on push/PR to `main`
+- **CI**: GitHub Actions (`node.yml`) — runs `tsc`, `docs:check`, `npm test` + `npm run build` on push/PR to `main`
 
 ## Directory Structure
 
@@ -33,7 +33,8 @@ src/
 │   ├── CurrentRatesTab.tsx   # Homepage: sortable bank table + InterestGraph + FaqAccordion
 │   ├── HistoryTab.tsx        # Per-bank rate history accordions + charts
 │   ├── BankDetailPage.tsx    # Single bank detail view
-│   └── FaqPage.tsx           # Full FAQ page with FAQPage JSON-LD structured data
+│   ├── FaqPage.tsx           # Full FAQ page with FAQPage JSON-LD structured data
+│   └── WalkthroughPage.tsx   # Narrated product tours + written guides
 ├── Components/      # Reusable React components + tests
 │   ├── FaqAccordion.tsx          # Compact accordion (5 quick Qs + "See all FAQs" link)
 │   ├── InterestVsSavingsChart.tsx  # Reusable savings-vs-interest LineChart
@@ -45,11 +46,22 @@ src/
 │   ├── Header.tsx, Footer.tsx      # Layout
 │   ├── Alert.tsx, LocalLink.tsx    # Shared utilities
 │   └── types.ts                    # InputArg, Field types
+├── walkthrough/     # Walkthrough demo framework
+│   ├── flows.ts         # Encoded actions, captions, narration + page docs (source of truth)
+│   ├── WalkthroughVideo.tsx      # Remotion composition (data-driven)
+│   ├── WalkthroughPlayerCard.tsx # Remotion <Player>, chapters and transcript UI
+│   ├── timeline.ts      # Frame maths + localised timeline lookup
+│   ├── timelines/       # GENERATED timelines (one JSON per flow)
+│   └── docs.ts          # Markdown generators for docs + README block
 ├── hooks/           # Custom React hooks
 │   └── useDocumentTitle.ts  # Sets document.title + restores on unmount
 └── consts/
     ├── colors.ts       # Theme, lineColors[], primaryColor, bgColor, textColor
     └── keys.ts         # STORE_KEY for localStorage
+
+public/walkthrough/<flow>/   # GENERATED screenshots + TTS audio (committed)
+docs/WALKTHROUGH.md          # GENERATED walkthrough documentation
+scripts/walkthrough/         # Playwright capture + TTS helpers
 ```
 
 ## Core Architecture
@@ -226,6 +238,32 @@ export const FULL_FAQ: FaqEntry[] = FULL;
 
 ### Pattern H: Component Composition on CurrentRatesTab
 
+### Pattern I: Adding a Walkthrough Flow
+
+Walkthrough content is data, not JSX. `src/walkthrough/flows.ts` is the single
+source of truth for:
+
+- the Playwright actions replayed by the capture script,
+- the subtitle and TTS narration,
+- the on-page written guide (learn/tips/steps),
+- `docs/WALKTHROUGH.md` and the README excerpt.
+
+To add a flow:
+
+1. Append a `WalkthroughFlow` to `WALKTHROUGH_FLOWS` with a unique `id`, a
+   `route`, a deterministic `demoProfile`, and `steps`.
+2. Add `data-walkthrough="..."` attributes to any UI the flow clicks or
+   highlights. Prefer these over text/class selectors.
+3. Run `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS)
+   and commit `public/walkthrough/<id>/` + `src/walkthrough/timelines/<id>.json`.
+4. Run `npm run walkthrough:docs` to regenerate `docs/WALKTHROUGH.md` and the
+   README block.
+5. Run `npm run docs:check` and `npx vitest run`.
+
+The page derives its player length, chapter list and transcript entirely from
+the generated timeline, so no player code changes are needed per flow. Audio
+is generated with macOS `say`, Linux `espeak-ng`, or a silent fallback.
+
 ## Testing Patterns
 
 ### Test Framework
@@ -289,7 +327,7 @@ npx vitest --update   # Update snapshots
 
 5. **iSAVvy rates are NOT additive** — unlike most banks, Maybank iSAVvy/iSAVvy Plus use flat-tiered rates (entire balance earns one rate based on tier). Pass the rate as `baseRatePercent` with empty `cutoffs`.
 
-6. **No `strict: true` in tsconfig** — the project currently compiles without strict null checks. Be defensive with optional values.
+6. **TypeScript is strict** — `tsconfig.json` enables `strict: true`. Handle nullable and optional values explicitly.
 
 7. **No ESLint** — code style is enforced by convention only. Follow existing patterns.
 
@@ -301,7 +339,13 @@ npx vitest --update   # Update snapshots
 
 11. **FAQ structured data must be visible** — Google requires FAQPage Q&A to be visible on page load (not hidden in accordions) to earn the rich result. The `/faq` page renders all answers expanded. The accordion on the homepage intentionally only shows 5 Qs and does NOT include FAQPage schema.
 
-12. **Header snapshots break on new tabs** — adding an entry to `TAB_CONFIG` in `Header.tsx` will break the header snapshot test. Run `npx vitest --update` after adding or removing tabs.
+12. **Header snapshots break on nav changes** — adding or removing a button/route link in `Header.tsx` changes the header snapshot. Run `npx vitest --update` afterwards.
+
+13. **Walkthrough docs are enforced** — CI runs `npm run docs:check`, which fails when `docs/WALKTHROUGH.md`, the README block, a timeline or a captured asset no longer matches `src/walkthrough/flows.ts`. Regenerate with `npm run walkthrough:docs` / `npm run walkthrough:capture` rather than editing generated files.
+
+14. **Walkthrough screenshots are viewport-sized** — captures use a 1440×900 dark viewport with a seeded demo profile. Changing the demo profile, a caption or narration requires re-capturing that flow; the timeline stores per-step audio durations, so stale audio changes the video timing.
+
+15. **Remotion is lazy-loaded** — `/walkthrough` is a separate route and the Remotion player chunk loads only on that page. Keep Remotion imports inside `src/walkthrough/` (and the page) so the calculator bundle stays unaffected.
 
 ## Adding New Test Cases for a Bank
 

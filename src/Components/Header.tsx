@@ -3,6 +3,7 @@ import { Box, Button, Typography } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import QuestionMarkOutlinedIcon from "@mui/icons-material/QuestionMarkOutlined";
+import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
 import { primaryColor, mutedColor, borderColor, textColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { prefetchRoute } from "../data/prefetch";
@@ -17,7 +18,7 @@ export const Header = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { isCompact } = useMobile();
-  const showGlobalH1 = pathname !== "/optimize";
+  const showGlobalH1 = pathname !== "/optimize" && pathname !== "/walkthrough";
 
   return (
     <Box
@@ -95,6 +96,27 @@ export const Header = () => {
           }}
         >
           Optimize
+        </Button>
+        <Button
+          onClick={() => navigate("/walkthrough")}
+          onMouseEnter={() => prefetchRoute("/walkthrough")}
+          size="small"
+          aria-label="Walkthrough"
+          startIcon={<PlayCircleOutlineIcon />}
+          sx={{
+            color: mutedColor,
+            textTransform: "none",
+            fontWeight: 500,
+            fontSize: "0.85rem",
+            minWidth: 0,
+            px: { xs: 0.75, sm: 1 },
+            "&:hover": { color: primaryColor },
+            "& .MuiButton-startIcon": {
+              mr: { xs: 0, sm: 0.75 },
+            },
+          }}
+        >
+          {!isCompact && "Walkthrough"}
         </Button>
         <Button
           onClick={() => navigate("/faq")}

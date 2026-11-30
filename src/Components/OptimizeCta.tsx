@@ -71,6 +71,7 @@ export const OptimizeCta = ({ bestBankName, bestEir }: OptimizeCtaProps) => {
         </Typography>
       </Box>
       <Button
+        data-walkthrough="optimize-cta"
         variant="contained"
         size="small"
         startIcon={<TrendingUpIcon />}

@@ -457,6 +457,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
           >
             <ShareButton profile={focus} compact />
             <Button
+              data-walkthrough="optimize-priorities"
               variant="outlined"
               size="small"
               startIcon={<TuneIcon />}
@@ -474,6 +475,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
         <Paper
           elevation={0}
+          data-walkthrough="optimize-disclaimer"
           sx={{
             mb: 2,
             p: 1.25,
@@ -511,6 +513,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
         {!isMobile && stack.length > 1 && (
           <Button
+            data-walkthrough="optimize-back"
             onClick={handleBack}
             startIcon={<ArrowBackIcon />}
             size="small"
@@ -574,7 +577,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
           </Box>
         ) : (
           <>
-            <Box sx={{ mt: 1.5 }}>
+            <Box data-walkthrough="optimize-candidates" sx={{ mt: 1.5 }}>
               <OptimizeCandidatesTable
                 graph={displayGraph}
                 onDrillDown={handleDrillDown}

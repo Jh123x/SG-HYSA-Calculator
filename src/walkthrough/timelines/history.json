@@ -1,0 +1,166 @@
+{
+  "flowId": "history",
+  "title": "Track historical rates",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fps": 30,
+  "capturedAt": "2026-12-01",
+  "video": null,
+  "steps": [
+    {
+      "id": "open",
+      "caption": "Open Rate History to compare accounts over time.",
+      "narration": "Open the rate history tab to compare how accounts have changed over time.",
+      "image": "/walkthrough/history/step-01-open.jpg",
+      "audio": "/walkthrough/history/audio/open.m4a",
+      "audioDurationMs": 4022,
+      "durationMs": 4922,
+      "focus": null,
+      "cursor": null,
+      "actionDescription": "Open the rate history page"
+    },
+    {
+      "id": "mode",
+      "caption": "Switch between EIR (%) and yearly interest ($).",
+      "narration": "Switch the chart between effective interest rate and the yearly interest in dollars.",
+      "image": "/walkthrough/history/step-02-mode.jpg",
+      "audio": "/walkthrough/history/audio/mode.m4a",
+      "audioDurationMs": 4217,
+      "durationMs": 5117,
+      "focus": {
+        "x": 104.125,
+        "y": 263.515625,
+        "width": 61.5,
+        "height": 38.390625
+      },
+      "cursor": {
+        "x": 134.875,
+        "y": 282.7109375
+      },
+      "actionDescription": "Switch the chart to EIR"
+    },
+    {
+      "id": "select",
+      "caption": "Pick up to five accounts to plot together.",
+      "narration": "Choose up to five accounts. Here we add UOB One to the comparison.",
+      "image": "/walkthrough/history/step-03-select.jpg",
+      "audio": "/walkthrough/history/audio/select.m4a",
+      "audioDurationMs": 4329,
+      "durationMs": 5229,
+      "focus": {
+        "x": 40,
+        "y": 319.71875,
+        "width": 673.25,
+        "height": 432
+      },
+      "cursor": {
+        "x": 376.625,
+        "y": 535.71875
+      },
+      "actionDescription": "Open the bank picker → Select UOB One → Close the bank picker"
+    },
+    {
+      "id": "chart",
+      "caption": "The timeline is forward-filled, so every period is covered.",
+      "narration": "The chart keeps each account's last known rate, so you can see the full timeline without gaps.",
+      "image": "/walkthrough/history/step-04-chart.jpg",
+      "audio": "/walkthrough/history/audio/chart.m4a",
+      "audioDurationMs": 5411,
+      "durationMs": 6311,
+      "focus": {
+        "x": 40,
+        "y": 319.71875,
+        "width": 673.25,
+        "height": 432
+      },
+      "cursor": {
+        "x": 376.625,
+        "y": 535.71875
+      },
+      "actionDescription": "Show the current screen"
+    },
+    {
+      "id": "logs",
+      "caption": "Every change is listed with its date and what changed.",
+      "narration": "The table on the right lists every rate snapshot, with the date and a plain-English summary of what changed.",
+      "image": "/walkthrough/history/step-05-logs.jpg",
+      "audio": "/walkthrough/history/audio/logs.m4a",
+      "audioDurationMs": 5771,
+      "durationMs": 6671,
+      "focus": {
+        "x": 726.75,
+        "y": 262.71875,
+        "width": 673.25,
+        "height": 637.28125
+      },
+      "cursor": {
+        "x": 1063.375,
+        "y": 581.359375
+      },
+      "actionDescription": "Show the current screen"
+    },
+    {
+      "id": "details",
+      "caption": "Open a bank for its complete rate-change log.",
+      "narration": "Open a bank to see its complete rate history on one page.",
+      "image": "/walkthrough/history/step-06-details.jpg",
+      "audio": "/walkthrough/history/audio/details.m4a",
+      "audioDurationMs": 3441,
+      "durationMs": 4341,
+      "focus": {
+        "x": 40,
+        "y": 213.09375,
+        "width": 673.25,
+        "height": 394
+      },
+      "cursor": {
+        "x": 376.625,
+        "y": 410.09375
+      },
+      "actionDescription": "Open the UOB One detail page"
+    },
+    {
+      "id": "bank-chart",
+      "caption": "The bank page charts EIR over time with step-after lines.",
+      "narration": "The bank page charts the effective interest rate over time, stepping at each rate change.",
+      "image": "/walkthrough/history/step-07-bank-chart.jpg",
+      "audio": "/walkthrough/history/audio/bank-chart.m4a",
+      "audioDurationMs": 5132,
+      "durationMs": 6032,
+      "focus": {
+        "x": 40,
+        "y": 213.09375,
+        "width": 673.25,
+        "height": 394
+      },
+      "cursor": {
+        "x": 376.625,
+        "y": 410.09375
+      },
+      "actionDescription": "Show the current screen"
+    },
+    {
+      "id": "bank-log",
+      "caption": "and lists every snapshot, newest first.",
+      "narration": "Below the chart, every rate snapshot is listed newest first, with the yearly interest and EIR at your current balance.",
+      "image": "/walkthrough/history/step-08-bank-log.jpg",
+      "audio": "/walkthrough/history/audio/bank-log.m4a",
+      "audioDurationMs": 6947,
+      "durationMs": 7847,
+      "focus": {
+        "x": 743.75,
+        "y": 212.609375,
+        "width": 639.25,
+        "height": 687.390625
+      },
+      "cursor": {
+        "x": 1063.375,
+        "y": 556.3046875
+      },
+      "actionDescription": "Show the current screen"
+    }
+  ],
+  "totalDurationMs": 46470
+}

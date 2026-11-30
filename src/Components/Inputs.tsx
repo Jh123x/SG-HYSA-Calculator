@@ -100,6 +100,7 @@ export const FormInputs = ({
 
       {/* Compact inline row: 3 core inputs + More button */}
       <Box
+        data-walkthrough="profile-inputs"
         sx={{
           display: "flex",
           alignItems: "center",
@@ -359,6 +360,7 @@ const InputNumberField = ({
 
   return (
     <TextField
+      data-walkthrough={`input-${label.toLowerCase().replace(/\s+/g, "-")}`}
       label={label}
       type="number"
       variant="outlined"

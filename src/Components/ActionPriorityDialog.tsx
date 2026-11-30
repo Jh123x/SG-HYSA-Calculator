@@ -87,7 +87,13 @@ export const ActionPriorityDialog = ({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="sm"
+      fullWidth
+      data-walkthrough="optimize-priorities-dialog"
+    >
       <DialogTitle sx={{ pb: 0.5 }}>Action priorities</DialogTitle>
       <DialogContent>
         <Typography sx={{ color: mutedColor, fontSize: "0.82rem", mb: 1.5 }}>
@@ -201,6 +207,7 @@ export const ActionPriorityDialog = ({
           Cancel
         </Button>
         <Button
+          data-walkthrough="optimize-priorities-save"
           variant="contained"
           onClick={() => onSave(draft)}
           sx={{ bgcolor: primaryColor, "&:hover": { bgcolor: primaryColor } }}

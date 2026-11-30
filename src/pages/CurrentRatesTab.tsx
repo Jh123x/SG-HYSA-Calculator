@@ -122,6 +122,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
             <SortIcon sx={{ color: textColor, fontSize: 20 }} />
             <FormControl size="small" sx={{ minWidth: 140 }}>
               <Select
+                data-walkthrough="sort-select"
                 value={orderBy}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -139,7 +140,12 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                 }}
               >
                 {SORT_OPTIONS.map((opt) => (
-                  <MenuItem key={opt.value} value={opt.value} sx={{ color: textColor }}>
+                  <MenuItem
+                    key={opt.value}
+                    value={opt.value}
+                    data-walkthrough={`sort-option-${opt.value}`}
+                    sx={{ color: textColor }}
+                  >
                     {opt.label}
                   </MenuItem>
                 ))}
@@ -161,14 +167,14 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
           </Box>
 
           {/* Card grid */}
-          <Box sx={{
+          <Box data-walkthrough="rate-cards" sx={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
             gap: 2,
             pb: 1,
           }}>
-            {sortedResults.map(([key, interest]) => (
-              <Card key={key} sx={{
+            {sortedResults.map(([key, interest], index) => (
+              <Card key={key} data-walkthrough={index === 0 ? "rate-card-best" : undefined} sx={{
                 backgroundColor: bgColor,
                 border: `1px solid ${textColor}10`,
                 borderRadius: 2,
@@ -200,7 +206,10 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
 
                   {/* EIR large */}
                   <Box sx={{ mt: "auto", textAlign: "center", width: "100%" }}>
-                    <Typography sx={{ color: primaryColor, fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>
+                    <Typography
+                      data-walkthrough={index === 0 ? "rate-eir-best" : undefined}
+                      sx={{ color: primaryColor, fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}
+                    >
                       {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
                     </Typography>
                     <Typography sx={{ color: mutedColor, fontSize: "0.75rem" }}>
@@ -209,7 +218,10 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                   </Box>
 
                   {/* Yearly interest */}
-                  <Typography sx={{ color: textColor, fontSize: "1rem", fontWeight: 600, mt: 0.5, textAlign: "center", width: "100%" }}>
+                  <Typography
+                    data-walkthrough={index === 0 ? "rate-yearly-best" : undefined}
+                    sx={{ color: textColor, fontSize: "1rem", fontWeight: 600, mt: 0.5, textAlign: "center", width: "100%" }}
+                  >
                     ${(interest.interest.toYearly() ?? 0).toFixed(2)}/yr
                   </Typography>
 
@@ -274,6 +286,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
         <SortIcon sx={{ color: textColor, fontSize: 20 }} />
         <FormControl size="small" sx={{ minWidth: 140 }}>
           <Select
+            data-walkthrough="sort-select-mobile"
             value={mobileSort}
             onChange={(e) => {
               const val = e.target.value;
@@ -291,7 +304,12 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
             }}
           >
             {SORT_OPTIONS.map((opt) => (
-              <MenuItem key={opt.value} value={opt.value} sx={{ color: textColor }}>
+              <MenuItem
+                    key={opt.value}
+                    value={opt.value}
+                    data-walkthrough={`sort-option-${opt.value}`}
+                    sx={{ color: textColor }}
+                  >
                 {opt.label}
               </MenuItem>
             ))}

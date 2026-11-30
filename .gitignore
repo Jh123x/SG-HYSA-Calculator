@@ -28,3 +28,11 @@ yarn-error.log*
 !/scripts/generate-optimize-tables.ts
 !/scripts/run-generate-optimize-tables.mjs
 !/scripts/node-shims.d.ts
+!/scripts/check-docs.mjs
+!/scripts/generate-walkthrough-docs.mjs
+!/scripts/walkthrough/
+!/scripts/walkthrough/**
+/.npm-cache
+/.tmp-tts
+
+/.playwright-browsers

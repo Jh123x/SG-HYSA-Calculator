@@ -18,6 +18,7 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
           <section
             aria-label="Interest rate trend chart"
             class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 css-wumrny-MuiPaper-root"
+            data-walkthrough="bank-detail-chart"
             style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
           >
             <div
@@ -74,6 +75,7 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
           <section
             aria-label="Rate change history and bank details"
             class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 css-9lev95-MuiPaper-root"
+            data-walkthrough="bank-detail-details"
             style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
           >
             <button
@@ -198,6 +200,7 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
             </h6>
             <div
               class="MuiTableContainer-root css-70zvr5-MuiTableContainer-root"
+              data-walkthrough="bank-detail-log"
             >
               <table
                 class="MuiTable-root MuiTable-stickyHeader css-pvu7mv-MuiTable-root"
@@ -503,6 +506,7 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
         <section
           aria-label="Interest rate trend chart"
           class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 css-w83950-MuiPaper-root"
+          data-walkthrough="bank-detail-chart"
           style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
         >
           <div
@@ -559,6 +563,7 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
         <section
           aria-label="Rate change history and bank details"
           class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 css-9lev95-MuiPaper-root"
+          data-walkthrough="bank-detail-details"
           style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
         >
           <button
@@ -683,6 +688,7 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
           </h6>
           <div
             class="MuiTableContainer-root css-70zvr5-MuiTableContainer-root"
+            data-walkthrough="bank-detail-log"
           >
             <table
               class="MuiTable-root MuiTable-stickyHeader css-pvu7mv-MuiTable-root"
