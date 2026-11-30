@@ -22,12 +22,13 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import LanguageIcon from "@mui/icons-material/Language";
 import { LineChart } from "@mui/x-charts/LineChart";
+import { ChartsReferenceLine } from "@mui/x-charts";
 import { textColor, bgColor, primaryColor, lineColors,  TOGGLE_SX, FACTOR_CHIP_SX } from "../consts/theme";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
 import { bankInfo } from "../logic/constants";
 import { slugToBankName, ERROR_SLUG } from "../logic/slugs";
 import { resolveHistoryForChart, deriveCurrentFromHistory } from "../logic/history";
-import { formatDate } from "../logic/dates";
+import { formatDate, parseISODate, todayISO } from "../logic/dates";
 import type { Profile } from "../types/profile";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
@@ -149,18 +150,25 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       eir: r.eir,
     }));
 
+  const todayIso = todayISO();
+  const today = parseISODate(todayIso);
+  const hasFuture = info.history.some(
+    (snapshot) => snapshot.effectiveDate > todayIso,
+  );
+
   // Add today's point
   const { interestFn: latestFn } = deriveCurrentFromHistory(info.history);
   const todayVal = latestFn(profile);
   chartData.push({
-    date: new Date(),
+    date: today,
     yearlyInterest: todayVal.toYearly(),
     eir: todayVal.toYearlyPercent(),
   });
+  // Keep the time axis ordered when future rates exist.
+  chartData.sort((a, b) => a.date.getTime() - b.date.getTime());
 
-  const d = new Date();
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const todayStr = `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+  const todayStr = `${months[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
   const isYearly = chartMode === "yearly";
   const dataKey = isYearly ? "yearlyInterest" : "eir";
   const yLabel = isYearly ? "Yearly Interest ($)" : "EIR (%)";
@@ -205,7 +213,19 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
               "& .MuiChartsSurface-root": { background: "transparent" },
               ...(isMobile ? {} : { height: "100%", width: "100%" }),
             }}
-          />
+          >
+            {hasFuture && (
+              <ChartsReferenceLine
+                x={today}
+                label="Today"
+                lineStyle={{
+                  stroke: primaryColor,
+                  strokeWidth: 1,
+                  strokeDasharray: "6 3",
+                }}
+              />
+            )}
+          </LineChart>
         </Box>
         <Typography variant="caption" sx={{ color: textColor, display: "block", textAlign: "left", mt: 1, opacity: 0.6 }}>
           * Interest rate changes over time. EIR is calculated based on your current savings amount (${profile.Savings.toLocaleString()}).

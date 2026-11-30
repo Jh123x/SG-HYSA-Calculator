@@ -1,4 +1,5 @@
 import { vi, describe, it, expect, beforeEach } from "vitest";
+import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import { ComparisonChart } from "./ComparisonChart";
 import { NewProfile } from "../types/profile";
@@ -8,6 +9,7 @@ import { bankInfo } from "../logic/constants";
 interface MockChartProps {
   series: Array<{ dataKey: string; label: string }>;
   dataset: Array<Record<string, unknown>>;
+  children?: ReactNode;
 }
 
 const { chartProps } = vi.hoisted(() => ({
@@ -77,6 +79,36 @@ describe("Comparison Chart", () => {
 
     const props = chartProps[chartProps.length - 1];
     expect(props.series.every((s) => s.dataKey.endsWith("_eir"))).toBe(true);
+  });
+
+  it("marks today when a selected bank has a future rate", () => {
+    vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+    render(
+      <ComparisonChart
+        selectedBanks={["ocbc-360-account"]}
+        profile={profile}
+        chartMode="yearly"
+      />,
+    );
+
+    const props = chartProps[chartProps.length - 1];
+    expect(props.children).toBeTruthy();
+    vi.useRealTimers();
+  });
+
+  it("does not mark today without a future rate", () => {
+    vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+    render(
+      <ComparisonChart
+        selectedBanks={["uob-one-account"]}
+        profile={profile}
+        chartMode="yearly"
+      />,
+    );
+
+    const props = chartProps[chartProps.length - 1];
+    expect(props.children).toBeFalsy();
+    vi.useRealTimers();
   });
 
   it("shows a message when no banks are selected", () => {

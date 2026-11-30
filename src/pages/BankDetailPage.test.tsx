@@ -1,11 +1,13 @@
 import { vi, describe, it, expect, beforeEach } from "vitest";
+import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { BankDetailPage } from "./BankDetailPage";
 import { NewProfile } from "../types/profile";
 
-const { mockUseMobile } = vi.hoisted(() => ({
+const { mockUseMobile, chartChildren } = vi.hoisted(() => ({
   mockUseMobile: vi.fn(),
+  chartChildren: [] as ReactNode[],
 }));
 
 vi.mock("../hooks/useMobile", () => ({
@@ -13,7 +15,10 @@ vi.mock("../hooks/useMobile", () => ({
 }));
 
 vi.mock("@mui/x-charts/LineChart", () => ({
-  LineChart: () => null,
+  LineChart: (props: { children?: ReactNode }) => {
+    chartChildren.push(props.children);
+    return null;
+  },
 }));
 
 const profile = NewProfile({ Savings: 50000 });
@@ -58,6 +63,20 @@ describe("BankDetailPage desktop", () => {
   it("renders the EIR over time chart section", () => {
     renderAt("/bank/gxs-savings-account");
     expect(screen.getByText("Yearly $")).toBeDefined();
+  });
+
+  it("marks today when the bank has a future rate", () => {
+    vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+    renderAt("/bank/ocbc-360-account");
+    expect(chartChildren[chartChildren.length - 1]).toBeTruthy();
+    vi.useRealTimers();
+  });
+
+  it("does not mark today without a future rate", () => {
+    vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
+    renderAt("/bank/uob-one-account");
+    expect(chartChildren[chartChildren.length - 1]).toBeFalsy();
+    vi.useRealTimers();
   });
 
   it("should match snapshot", () => {
