@@ -52,7 +52,10 @@ export const Header = () => {
             HYSA Calculator
           </Typography>
         )}
-        <Box component="h1" sx={{ height: 0, overflow: "hidden", m: 0 }}>
+        <Box
+          component="h1"
+          sx={{ height: 0, width: 0, overflow: "hidden", m: 0 }}
+        >
           High Yield Savings Account Calculator Singapore — Compare the Best Rates
         </Box>
       </Box>
