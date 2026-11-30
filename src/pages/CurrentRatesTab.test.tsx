@@ -64,3 +64,16 @@ describe("CurrentRatesTab mobile", () => {
     expect(screen.getAllByText("OCBC 360 (2026/12)").length).toBeGreaterThan(0);
   });
 });
+
+describe("CurrentRatesTab rate transition", () => {
+  beforeEach(() => {
+    mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
+  });
+
+  it("removes the future node once the change is effective", () => {
+    vi.setSystemTime(new Date("2026-12-01T06:00:00Z"));
+    renderTab();
+    expect(screen.queryByText("OCBC 360 (2026/12)")).toBeNull();
+    expect(screen.getAllByText("OCBC 360").length).toBeGreaterThan(0);
+  });
+});

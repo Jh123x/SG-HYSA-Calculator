@@ -160,6 +160,24 @@ describe("BankDetailPage desktop", () => {
     vi.useRealTimers();
   });
 
+  it("switches back to the time axis once the future rate is effective", () => {
+    vi.setSystemTime(new Date("2026-12-01T06:00:00Z"));
+    renderAt("/bank/ocbc-360-account");
+
+    const xAxis = chartXAxes[chartXAxes.length - 1][0];
+    expect(xAxis?.data).toBeUndefined();
+    expect(xAxis?.max).toEqual(new Date(2026, 11, 2));
+
+    const series = chartSeries[chartSeries.length - 1];
+    expect(series).toHaveLength(1);
+    expect(series[0].label).toBe("OCBC 360");
+    expect(series[0].data).toBeUndefined();
+    expect(series[0].shape).toBeUndefined();
+    expect(chartChildren[chartChildren.length - 1]).toBeFalsy();
+    expect(screen.getByText(/Current EIR:/)).toBeDefined();
+    vi.useRealTimers();
+  });
+
   it("should match snapshot", () => {
     vi.setSystemTime(new Date("2026-06-21T06:00:00Z"));
     const { asFragment } = renderAt("/bank/gxs-savings-account");
