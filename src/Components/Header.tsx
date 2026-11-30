@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from "react-router";
 import { Box, Button, Typography } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import QuestionMarkOutlinedIcon from "@mui/icons-material/QuestionMarkOutlined";
 import { primaryColor, mutedColor, borderColor, textColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { prefetchRoute } from "../data/prefetch";
@@ -99,6 +100,7 @@ export const Header = () => {
           onClick={() => navigate("/faq")}
           onMouseEnter={() => prefetchRoute("/faq")}
           size="small"
+          startIcon={<QuestionMarkOutlinedIcon />}
           sx={{
             color: mutedColor,
             textTransform: "none",
@@ -106,6 +108,9 @@ export const Header = () => {
             fontSize: "0.85rem",
             minWidth: 0,
             "&:hover": { color: primaryColor },
+            "& .MuiButton-startIcon": {
+              mr: { xs: 0.5, sm: 0.75 },
+            },
           }}
         >
           FAQs
