@@ -33,7 +33,6 @@ import type { OptimizeGraph } from "../types/optimize";
 export interface OptimizeCandidatesTableProps {
   graph: OptimizeGraph;
   onDrillDown: (profile: Profile) => void;
-  onUseProfile: (profile: Profile) => void;
 }
 
 const headerCellSx = {
@@ -64,8 +63,25 @@ const bodyCellSx = {
 export const OptimizeCandidatesTable = ({
   graph,
   onDrillDown,
-  onUseProfile,
 }: OptimizeCandidatesTableProps) => {
+  const previous = graph.previous;
+  const currentEirDelta = previous
+    ? graph.current.eir - previous.eir
+    : null;
+  const currentYearlyDelta = previous
+    ? graph.current.yearly - previous.yearly
+    : null;
+  const currentEirColor =
+    currentEirDelta !== null && currentEirDelta < 0
+      ? dangerColor
+      : accentGreen;
+  const currentYearlyColor =
+    currentYearlyDelta !== null
+      ? currentYearlyDelta < 0
+        ? dangerColor
+        : accentGreen
+      : textColor;
+
   return (
     <TableContainer
       component={Paper}
@@ -135,7 +151,7 @@ export const OptimizeCandidatesTable = ({
             <TableCell align="right" sx={bodyCellSx}>
               <Typography
                 sx={{
-                  color: accentGreen,
+                  color: currentEirColor,
                   fontSize: "0.82rem",
                   fontWeight: 700,
                   whiteSpace: "nowrap",
@@ -147,7 +163,7 @@ export const OptimizeCandidatesTable = ({
             <TableCell align="right" sx={bodyCellSx}>
               <Typography
                 sx={{
-                  color: textColor,
+                  color: currentYearlyColor,
                   fontSize: "0.75rem",
                   whiteSpace: "nowrap",
                 }}
@@ -155,13 +171,42 @@ export const OptimizeCandidatesTable = ({
                 ${formatMoney(graph.current.yearly)}/yr
               </Typography>
             </TableCell>
-            {[0, 1, 2, 3].map((index) => (
-              <TableCell key={index} sx={bodyCellSx}>
-                <Typography sx={{ color: mutedColor, fontSize: "0.72rem" }}>
-                  —
-                </Typography>
-              </TableCell>
-            ))}
+            <TableCell sx={bodyCellSx}>
+              <Typography sx={{ color: mutedColor, fontSize: "0.72rem" }}>
+                —
+              </Typography>
+            </TableCell>
+            <TableCell align="right" sx={bodyCellSx}>
+              <Typography
+                sx={{
+                  color: currentEirColor,
+                  fontSize: "0.75rem",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {currentEirDelta !== null
+                  ? formatDelta(currentEirDelta, "%")
+                  : "—"}
+              </Typography>
+            </TableCell>
+            <TableCell align="right" sx={bodyCellSx}>
+              <Typography
+                sx={{
+                  color: currentYearlyColor,
+                  fontSize: "0.75rem",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {currentYearlyDelta !== null
+                  ? formatYearly(currentYearlyDelta)
+                  : "—"}
+              </Typography>
+            </TableCell>
+            <TableCell sx={bodyCellSx}>
+              <Typography sx={{ color: mutedColor, fontSize: "0.72rem" }}>
+                —
+              </Typography>
+            </TableCell>
             <TableCell align="right" sx={bodyCellSx}>
               <Typography sx={{ color: mutedColor, fontSize: "0.68rem" }}>
                 You are here
@@ -181,10 +226,7 @@ export const OptimizeCandidatesTable = ({
             return (
               <TableRow
                 key={candidate.id}
-                hover
                 data-testid="optimize-candidate-row"
-                onClick={() => onDrillDown(candidate.profile)}
-                sx={{ cursor: "pointer" }}
               >
                 <TableCell sx={bodyCellSx}>
                   <Typography
@@ -258,7 +300,10 @@ export const OptimizeCandidatesTable = ({
                 <TableCell align="right" sx={bodyCellSx}>
                   <Typography
                     sx={{
-                      color: accentGreen,
+                      color:
+                        candidate.deltaEir >= 0
+                          ? accentGreen
+                          : dangerColor,
                       fontSize: "0.75rem",
                       whiteSpace: "nowrap",
                     }}
@@ -270,7 +315,10 @@ export const OptimizeCandidatesTable = ({
                 <TableCell align="right" sx={bodyCellSx}>
                   <Typography
                     sx={{
-                      color: accentGreen,
+                      color:
+                        candidate.deltaYearly >= 0
+                          ? accentGreen
+                          : dangerColor,
                       fontSize: "0.75rem",
                       whiteSpace: "nowrap",
                     }}
@@ -331,24 +379,6 @@ export const OptimizeCandidatesTable = ({
                       }}
                     >
                       Explore
-                    </Button>
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onUseProfile(candidate.profile);
-                      }}
-                      sx={{
-                        color: primaryColor,
-                        borderColor: `${primaryColor}66`,
-                        fontSize: "0.62rem",
-                        py: 0.15,
-                        whiteSpace: "nowrap",
-                        "&:hover": { borderColor: primaryColor },
-                      }}
-                    >
-                      Use this profile
                     </Button>
                   </Box>
                 </TableCell>

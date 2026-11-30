@@ -42,18 +42,12 @@ const MAXED_PROFILE = NewProfile({
   IsShopeeVip: true,
 });
 
-function renderPage(profile: Profile, onApplyProfile = vi.fn()) {
-  return {
-    onApplyProfile,
-    ...render(
-      <MemoryRouter>
-        <OptimizePageView
-          profile={profile}
-          onApplyProfile={onApplyProfile}
-        />
-      </MemoryRouter>,
-    ),
-  };
+function renderPage(profile: Profile) {
+  return render(
+    <MemoryRouter>
+      <OptimizePageView profile={profile} />
+    </MemoryRouter>,
+  );
 }
 
 beforeEach(() => {
@@ -83,29 +77,25 @@ describe("OptimizePage desktop", () => {
     expect(screen.getByText("$100,000")).toBeTruthy();
   });
 
-  it("makes Explore the primary action and places it first", () => {
+  it("only offers Explore as a candidate action", () => {
     renderPage(MID_PROFILE);
 
     const explore = screen.getAllByRole("button", { name: "Explore" });
-    const useProfile = screen.getAllByRole("button", {
-      name: "Use this profile",
-    });
-
     expect(explore.length).toBeGreaterThan(0);
     expect(explore[0].className).toContain("MuiButton-contained");
-    expect(useProfile[0].className).toContain("MuiButton-outlined");
     expect(
-      explore[0].compareDocumentPosition(useProfile[0]) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+      screen.queryByRole("button", { name: "Use this profile" }),
+    ).toBeNull();
   });
 
-  it("applies a candidate profile from the desktop table", () => {
-    const { onApplyProfile } = renderPage(MID_PROFILE);
+  it("does not drill when a table row is clicked", () => {
+    renderPage(MID_PROFILE);
 
-    fireEvent.click(screen.getAllByText("Use this profile")[0]);
+    fireEvent.click(screen.getAllByTestId("optimize-candidate-row")[0]);
 
-    expect(onApplyProfile).toHaveBeenCalledTimes(1);
+    expect(
+      screen.queryByRole("button", { name: /Back one step/ }),
+    ).toBeNull();
   });
 
   it("renders the empty state when nothing qualifies", () => {
@@ -156,14 +146,14 @@ describe("OptimizePage mobile", () => {
     expect(screen.queryAllByTestId("optimize-candidate")).toHaveLength(0);
   });
 
-  it("applies a candidate profile when Use this profile is clicked", () => {
-    const { onApplyProfile } = renderPage(MID_PROFILE);
-    const expected = buildOptimizeGraph(MID_PROFILE).candidates[0];
+  it("does not drill when a card body is clicked", () => {
+    renderPage(MID_PROFILE);
 
-    fireEvent.click(screen.getAllByText("Use this profile")[0]);
+    fireEvent.click(screen.getAllByTestId("optimize-candidate")[0]);
 
-    expect(onApplyProfile).toHaveBeenCalledTimes(1);
-    expect(onApplyProfile.mock.calls[0][0]).toEqual(expected.profile);
+    expect(
+      screen.queryByRole("button", { name: /Back one step/ }),
+    ).toBeNull();
   });
 
   it("drills into a candidate and puts Back below the current profile", () => {
@@ -171,7 +161,7 @@ describe("OptimizePage mobile", () => {
     const expected = buildOptimizeGraph(MID_PROFILE).candidates[0];
 
     renderPage(MID_PROFILE);
-    fireEvent.click(screen.getAllByTestId("optimize-candidate")[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore" })[0]);
 
     expect(screen.getAllByText(expected.bankName).length).toBeGreaterThan(0);
     expect(screen.queryByText("Previous")).toBeNull();
@@ -188,6 +178,17 @@ describe("OptimizePage mobile", () => {
     expect(
       screen.queryByRole("button", { name: /Back one step/ }),
     ).toBeNull();
+  });
+
+  it("highlights changed values and deltas after exploring", () => {
+    renderPage(MID_PROFILE);
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore" })[0]);
+
+    expect(
+      document.querySelectorAll('[data-trend="up"]').length,
+    ).toBeGreaterThan(0);
+    expect(screen.getAllByText(/vs previous:/i).length).toBeGreaterThan(0);
   });
 
   it("shows requirement source bank names instead of slugs", () => {

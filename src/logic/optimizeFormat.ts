@@ -90,3 +90,23 @@ export function formatFieldValue(
   if (ANNUAL_FIELDS.has(field)) return `${amount}/yr`;
   return amount;
 }
+
+/** Signed change for a profile field between two steps. Empty for booleans. */
+export function formatFieldDelta(
+  field: keyof Profile,
+  from: number | boolean,
+  to: number | boolean,
+): string {
+  if (typeof from === "boolean" || typeof to === "boolean") return "";
+  const delta = to - from;
+  if (delta === 0) return "";
+  const sign = delta > 0 ? "+" : "−";
+  if (COUNT_FIELDS.has(field) || field === "Age") {
+    return `${sign}${Math.abs(delta)}`;
+  }
+
+  const amount = `${sign}$${formatMoney(Math.abs(delta))}`;
+  if (MONTHLY_FIELDS.has(field)) return `${amount}/mo`;
+  if (ANNUAL_FIELDS.has(field)) return `${amount}/yr`;
+  return amount;
+}

@@ -53,49 +53,79 @@ const deltaYearly = (value: number): string =>
 const CurrentCard = ({
   node,
   caption,
+  previous,
 }: {
   node: OptimizeNode;
   caption: string;
-}) => (
-  <Paper
-    elevation={0}
-    data-testid="optimize-current-card"
-    sx={{
-      p: 1.5,
-      borderRadius: 2,
-      bgcolor: surfaceColor,
-      border: `1px solid ${primaryColor}`,
-      color: textColor,
-    }}
-  >
-    <Typography
+  previous?: OptimizeNode | null;
+}) => {
+  const eirDelta = previous ? node.eir - previous.eir : 0;
+  const yearlyDelta = previous ? node.yearly - previous.yearly : 0;
+  const eirColor = previous
+    ? eirDelta >= 0
+      ? accentGreen
+      : dangerColor
+    : accentGreen;
+  const yearlyColor = previous
+    ? yearlyDelta >= 0
+      ? accentGreen
+      : dangerColor
+    : mutedColor;
+
+  return (
+    <Paper
+      elevation={0}
+      data-testid="optimize-current-card"
       sx={{
-        fontSize: "0.65rem",
-        textTransform: "uppercase",
-        letterSpacing: "0.06em",
-        color: mutedColor,
-        fontWeight: 600,
+        p: 1.5,
+        borderRadius: 2,
+        bgcolor: surfaceColor,
+        border: `1px solid ${primaryColor}`,
+        color: textColor,
       }}
     >
-      {caption}
-    </Typography>
-    <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
-      {node.bankName}
-    </Typography>
-    <Typography sx={{ fontSize: "0.9rem", color: accentGreen, fontWeight: 700 }}>
-      {node.eir.toFixed(2)}% p.a. · ${money(node.yearly)}/yr
-    </Typography>
-  </Paper>
-);
+      <Typography
+        sx={{
+          fontSize: "0.65rem",
+          textTransform: "uppercase",
+          letterSpacing: "0.06em",
+          color: mutedColor,
+          fontWeight: 600,
+        }}
+      >
+        {caption}
+      </Typography>
+      <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
+        {node.bankName}
+      </Typography>
+      <Typography sx={{ fontSize: "0.9rem", color: eirColor, fontWeight: 700 }}>
+        {node.eir.toFixed(2)}% p.a. ·{" "}
+        <Box component="span" sx={{ color: yearlyColor }}>
+          ${money(node.yearly)}/yr
+        </Box>
+      </Typography>
+      {previous && (
+        <Typography sx={{ fontSize: "0.68rem", color: mutedColor, mt: 0.25 }}>
+          vs previous:{" "}
+          <Box component="span" sx={{ color: eirColor, fontWeight: 600 }}>
+            {deltaEir(eirDelta)} EIR
+          </Box>
+          {" · "}
+          <Box component="span" sx={{ color: yearlyColor, fontWeight: 600 }}>
+            {deltaYearly(yearlyDelta)}
+          </Box>
+        </Typography>
+      )}
+    </Paper>
+  );
+};
 
 const CandidateCard = ({
   candidate,
   onDrillDown,
-  onUseProfile,
 }: {
   candidate: CandidateNode;
   onDrillDown: (profile: Profile) => void;
-  onUseProfile: (profile: Profile) => void;
 }) => {
   const negative = candidate.cost.net < 0;
   const otherSources = candidate.sources.filter(
@@ -106,15 +136,12 @@ const CandidateCard = ({
     <Paper
       elevation={0}
       data-testid="optimize-candidate"
-      onClick={() => onDrillDown(candidate.profile)}
       sx={{
         p: 1.5,
         borderRadius: 2,
         bgcolor: surfaceColor,
         border: `1px solid ${borderColor}`,
         color: textColor,
-        cursor: "pointer",
-        "&:active": { borderColor: primaryColor },
       }}
     >
       <Typography
@@ -177,10 +204,7 @@ const CandidateCard = ({
         <Button
           size="small"
           variant="contained"
-          onClick={(event) => {
-            event.stopPropagation();
-            onDrillDown(candidate.profile);
-          }}
+          onClick={() => onDrillDown(candidate.profile)}
           sx={{
             bgcolor: primaryColor,
             color: "#fff",
@@ -191,24 +215,7 @@ const CandidateCard = ({
         >
           Explore
         </Button>
-        <Button
-          size="small"
-          variant="outlined"
-          onClick={(event) => {
-            event.stopPropagation();
-            onUseProfile(candidate.profile);
-          }}
-          sx={{
-            color: primaryColor,
-            borderColor: `${primaryColor}66`,
-            fontSize: "0.7rem",
-            "&:hover": { borderColor: primaryColor },
-          }}
-        >
-          Use this profile
-        </Button>
       </Box>
-
     </Paper>
   );
 };
@@ -217,13 +224,9 @@ const CandidateCard = ({
 
 export interface OptimizePageViewProps {
   profile: Profile;
-  onApplyProfile: (profile: Profile) => void;
 }
 
-export const OptimizePageView = ({
-  profile,
-  onApplyProfile,
-}: OptimizePageViewProps) => {
+export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
   const { isMobile } = useMobile();
   useDocumentTitle("Optimize");
 
@@ -252,15 +255,6 @@ export const OptimizePageView = ({
       current.length > 1 ? current.slice(0, -1) : current,
     );
   }, []);
-
-  const handleUseProfile = useCallback(
-    (next: Profile) => {
-      const normalized = normalizeProfile(next);
-      onApplyProfile(normalized);
-      setStack([normalized]);
-    },
-    [onApplyProfile],
-  );
 
   const handleSavePriorities = useCallback((next: ActionPriorities) => {
     setPriorities(next);
@@ -317,8 +311,8 @@ export const OptimizePageView = ({
               Optimize your rate
             </Typography>
             <Typography sx={{ color: mutedColor, fontSize: "0.9rem" }}>
-              One step at a time. Click a candidate to explore what could
-              improve from there, or apply a profile to the calculator.
+              One step at a time. Explore a candidate to make it your current
+              profile and see what could improve from there.
             </Typography>
             <Typography
               sx={{
@@ -372,13 +366,14 @@ export const OptimizePageView = ({
           </Button>
         )}
 
-        <CurrentConditions profile={focus} />
+        <CurrentConditions profile={focus} previousProfile={parent} />
 
         {isMobile ? (
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
             <CurrentCard
               node={graph.current}
               caption={graph.previous ? "Current" : "Your current best"}
+              previous={graph.previous}
             />
 
             {stack.length > 1 && (
@@ -415,7 +410,6 @@ export const OptimizePageView = ({
                   key={candidate.id}
                   candidate={candidate}
                   onDrillDown={handleDrillDown}
-                  onUseProfile={handleUseProfile}
                 />
               ))
             )}
@@ -426,7 +420,6 @@ export const OptimizePageView = ({
               <OptimizeCandidatesTable
                 graph={graph}
                 onDrillDown={handleDrillDown}
-                onUseProfile={handleUseProfile}
               />
             </Box>
             {empty && (
@@ -462,13 +455,8 @@ export const OptimizePageView = ({
 
 /** Route component: reads the current profile from the Layout outlet context. */
 export const OptimizePage = () => {
-  const { currProfile, setCurrProfile } = useOutletContext<LayoutContext>();
-  return (
-    <OptimizePageView
-      profile={currProfile}
-      onApplyProfile={setCurrProfile}
-    />
-  );
+  const { currProfile } = useOutletContext<LayoutContext>();
+  return <OptimizePageView profile={currProfile} />;
 };
 
 export default OptimizePage;
