@@ -217,6 +217,74 @@ export const ocbc_interest_08_2026 = (profile: Profile): ResultInterest => {
   });
 };
 
+/**
+ * OCBC 360 rates from 1 December 2026.
+ *
+ * OCBC raised the Salary, Save, Spend and Grow bonuses (Insure and Invest
+ * are unchanged), taking the maximum EIR on the first S$100,000 from
+ * 4.45% to 5.25% with all five categories met.
+ *
+ * OCBC's announcement quotes category EIRs (Salary 1.50%, Save 0.85%,
+ * Spend 0.35%, Insure/Invest 1.25%, Grow 2.00%). The 75K/25K split here
+ * follows the pre-May-2026 structure — Salary 1.20%/2.40% restores the
+ * cut made in May, and the other changed categories are flat — which
+ * reproduces those EIRs exactly.
+ *
+ * This also supersedes the limited-time Save promo (1 Aug – 31 Dec 2026):
+ * the new standard Save rate of 0.85% is higher than the promo's 0.65% EIR.
+ */
+export const ocbc_interest_12_2026 = (profile: Profile): ResultInterest => {
+  const {
+    Savings,
+    Salary,
+    MonthlyAccIncrease,
+    Spending,
+    Insurance,
+    Investment,
+  } = profile;
+
+  const interest = [0.05, 0.05]; // [1st 75k, next 25k]
+  if (Salary >= 1800) {
+    interest[0] += 1.2;
+    interest[1] += 2.4;
+  }
+
+  if (MonthlyAccIncrease >= 500) {
+    interest[0] += 0.85;
+    interest[1] += 0.85;
+  }
+
+  if (Spending >= 500) {
+    interest[0] += 0.35;
+    interest[1] += 0.35;
+  }
+
+  // For 12 months.
+  if (Insurance > 0) {
+    interest[0] += 1;
+    interest[1] += 2;
+  }
+
+  // For 12 months.
+  if (Investment > 0) {
+    interest[0] += 1;
+    interest[1] += 2;
+  }
+
+  if (Savings >= 250000) {
+    interest[0] += 2;
+    interest[1] += 2;
+  }
+
+  return calculate_ir(Savings, {
+    cutoffs: [
+      { Cutoff: 75000, InterestRatePercent: interest[0] },
+      { Cutoff: 25000, InterestRatePercent: interest[1] },
+    ],
+    baseRatePercent: 0.05,
+  });
+};
+
 export const ocbcHistory: RateSnapshot[] = [
   {
     effectiveDate: "2025-07-01",
@@ -245,11 +313,11 @@ export const ocbcHistory: RateSnapshot[] = [
       "https://www.ocbc.com/personal-banking/deposits/360-savings-account",
   },
   {
-    effectiveDate: "2027-01-01",
-    interestFn: ocbc_interest_05_2026,
+    effectiveDate: "2026-12-01",
+    interestFn: ocbc_interest_12_2026,
     changeSummary:
-      "Limited-time Save bonus ends.\nSave returns to +0.40% both tiers (max EIR 4.70% → 4.45%).",
+      "Rates raised (1st $75K / next $25K):\nSalary: +1.20% / +2.40%\nSave: +0.85% (both tiers)\nSpend: +0.35% (both tiers)\nInsure: +1.00% / +2.00% (unchanged)\nInvestment: +1.00% / +2.00% (unchanged)\n$250K balance: +2.00% (both tiers)\nMax EIR: 4.45% standard (4.70% with promo) → 5.25%.\nLimited-time Save promo superseded.",
     sourceUrl:
-      "https://www.ocbc.com/personal-banking/deposits/360-savings-account",
+      "https://www.channelnewsasia.com/singapore/ocbc-raise-interest-rates-savings-360-account-dec-1-6592086",
   },
 ];
