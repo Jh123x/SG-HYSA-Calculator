@@ -24,6 +24,7 @@ import type {
   OptimizeGraph,
 } from "../types/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
+import { searchToProfile } from "./profileUrl";
 
 const tables = optimizeTablesJson as unknown as OptimizeTablesFile;
 const NUMERIC_FIELDS = FIELDS.filter((f) => !f.isBoolean && f.key !== "Age");
@@ -278,7 +279,7 @@ describe("candidate generation", () => {
     expect(spend!.bankSlug).toBe("trust-bank-signature");
   });
 
-  it("promotes a tiny Savings step to a block when the rate is unchanged", () => {
+  it("promotes a tiny Savings step to a block when the bank stays best", () => {
     clearOptimizeCaches();
     const graph = buildOptimizeGraph(NewProfile({}));
     const savingsAction = graph.candidates.find(
@@ -290,6 +291,22 @@ describe("candidate generation", () => {
     expect(savingsAction).toBeDefined();
     const change = savingsAction!.changedFields[0]!;
     expect(Number(change.to) - Number(change.from)).toBe(1_000);
+  });
+
+  it("promotes the reported Savings +$1 case to a $1,000 block", () => {
+    clearOptimizeCaches();
+    const profile = searchToProfile(
+      "Savings=86963&Salary=2000&Spending=500&MonthlyAccIncrease=500",
+    );
+    const graph = buildOptimizeGraph(profile);
+    const savingsAction = graph.candidates.find(
+      (candidate) =>
+        candidate.changedFields.length === 1 &&
+        candidate.changedFields[0]!.field === "Savings",
+    );
+
+    expect(savingsAction).toBeDefined();
+    expect(savingsAction!.changedFields[0]!.to).toBe(87_963);
   });
 
   it("builds the DBS eligible transaction group at the next tier gap", () => {

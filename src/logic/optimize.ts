@@ -899,9 +899,10 @@ const SAVINGS_ACTION_BLOCK = 1_000;
 
 /**
  * A tiny Savings bump (usually the $1 minimum used to cross a rate threshold)
- * is not an actionable amount. If increasing the balance by a round block
- * leaves the source bank's rate unchanged, promote it to that block so the row
- * has a meaningful yearly interest impact.
+ * is not an actionable amount. Promote it to a round block when the same bank
+ * stays best and the block does not lower its rate. The block can improve the
+ * EIR slightly because the extra balance earns interest; that is still the
+ * same bank's conditions, not a loss.
  */
 function applySavingsBlock(
   candidate: CandidateNode,
@@ -922,13 +923,13 @@ function applySavingsBlock(
 
   const sourceFn = resolveBank(sourceSlug).interestFn;
   const sourceEir = sourceFn(candidate.profile).toYearlyPercent();
-  if (Math.abs(sourceFn(after).toYearlyPercent() - sourceEir) > EPS) {
+  if (sourceFn(after).toYearlyPercent() < sourceEir - EPS) {
     return candidate;
   }
 
   const bestAfter = bestBank(after);
   if (bestAfter.slug !== candidate.bankSlug) return candidate;
-  if (Math.abs(bestAfter.eir - candidate.eir) > EPS) return candidate;
+  if (bestAfter.eir < candidate.eir - EPS) return candidate;
 
   const updated = buildCandidate(sourceSlug, before, after, eir0, yearly0);
   return updated ?? candidate;
