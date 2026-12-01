@@ -45,7 +45,7 @@ describe("walkthrough flow definitions", () => {
         }
       });
 
-      it("starts with a full-page shot rather than a zoom target", () => {
+      it("starts with a full-page shot without a spotlight target", () => {
         expect(flow.steps[0].highlight).toBeUndefined();
       });
     });

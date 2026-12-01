@@ -23,7 +23,7 @@ export interface WalkthroughStep {
   narration?: string;
   /** Replayed in order before the screenshot is taken. */
   actions?: WalkthroughAction[];
-  /** CSS selector to spotlight / zoom toward after the actions run. */
+  /** CSS selector to spotlight after the actions run. */
   highlight?: string;
   /** Assert the highlighted element contains this text during capture. */
   expectText?: string;

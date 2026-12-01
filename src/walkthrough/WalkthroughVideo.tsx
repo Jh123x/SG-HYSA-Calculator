@@ -59,9 +59,6 @@ export const WalkthroughVideo = ({ timeline }: WalkthroughVideoProps) => {
           >
             <StepScene
               step={chapter.step}
-              flowTitle={timeline.title}
-              index={index}
-              total={chapters.length}
               frames={chapter.frames}
               previousStep={previous}
             />
@@ -95,16 +92,10 @@ export const WalkthroughVideo = ({ timeline }: WalkthroughVideoProps) => {
 
 const StepScene = ({
   step,
-  flowTitle,
-  index,
-  total,
   frames,
   previousStep,
 }: {
   step: WalkthroughTimelineStep;
-  flowTitle: string;
-  index: number;
-  total: number;
   frames: number;
   previousStep: WalkthroughTimelineStep | null;
 }) => {
@@ -125,28 +116,6 @@ const StepScene = ({
   const opacity = Math.min(fadeIn, fadeOut);
 
   const focus = step.focus;
-  const baseScale = focus
-    ? clamp(
-        Math.min(width / focus.width, height / focus.height) * 1.08,
-        1.04,
-        1.6,
-      )
-    : 1.03;
-  const progress = frames <= 1 ? 0 : frame / (frames - 1);
-  const scale = interpolate(progress, [0, 1], [baseScale, baseScale * 1.035]);
-
-  const focusX = focus ? focus.x + focus.width / 2 : width / 2;
-  const focusY = focus ? focus.y + focus.height / 2 : height / 2;
-  const translateX = clamp(
-    width / 2 - focusX * scale,
-    width - width * scale,
-    0,
-  );
-  const translateY = clamp(
-    height / 2 - focusY * scale,
-    height - height * scale,
-    0,
-  );
 
   // Cursor moves from the previous shot's cursor to this shot's target.
   const previousCursor = previousStep?.cursor ?? null;
@@ -158,14 +127,12 @@ const StepScene = ({
   });
   const cursorScreen = target
     ? {
-        x:
-          (previousCursor ? previousCursor.x + (target.x - previousCursor.x) * intro : target.x) *
-            scale +
-          translateX,
-        y:
-          (previousCursor ? previousCursor.y + (target.y - previousCursor.y) * intro : target.y) *
-            scale +
-          translateY,
+        x: previousCursor
+          ? previousCursor.x + (target.x - previousCursor.x) * intro
+          : target.x,
+        y: previousCursor
+          ? previousCursor.y + (target.y - previousCursor.y) * intro
+          : target.y,
       }
     : null;
 
@@ -173,10 +140,10 @@ const StepScene = ({
 
   const focusScreen = focus
     ? {
-        x: focus.x * scale + translateX,
-        y: focus.y * scale + translateY,
-        width: focus.width * scale,
-        height: focus.height * scale,
+        x: focus.x,
+        y: focus.y,
+        width: focus.width,
+        height: focus.height,
       }
     : null;
   const spotlightOpacity = interpolate(
@@ -223,22 +190,15 @@ const StepScene = ({
           backgroundColor: "#07070a",
         }}
       >
-        <div
+        <Img
+          src={step.image}
           style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
             width,
             height,
-            transform: `translate(${translateX}px, ${translateY}px) scale(${scale})`,
-            transformOrigin: "top left",
+            display: "block",
+            objectFit: "contain",
           }}
-        >
-          <Img
-            src={step.image}
-            style={{ width, height, display: "block", objectFit: "cover" }}
-          />
-        </div>
+        />
 
         {/* Subtle vignette keeps the captions readable on bright pages. */}
         <div
@@ -314,62 +274,6 @@ const StepScene = ({
           />
         </div>
       )}
-
-      {/* Flow title chip */}
-      <div
-        style={{
-          position: "absolute",
-          top: 26,
-          left: 30,
-          display: "flex",
-          alignItems: "center",
-          gap: 10,
-          padding: "9px 14px",
-          borderRadius: 999,
-          backgroundColor: "rgba(10,10,12,0.72)",
-          border: "1px solid rgba(255,255,255,0.14)",
-          backdropFilter: "blur(10px)",
-          color: "#e9e9ee",
-          fontFamily:
-            '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          fontSize: 14,
-          fontWeight: 600,
-          zIndex: 20,
-        }}
-      >
-        <span
-          style={{
-            width: 7,
-            height: 7,
-            borderRadius: "50%",
-            backgroundColor: "#5b5bd6",
-            display: "inline-block",
-          }}
-        />
-        {flowTitle}
-      </div>
-
-      {/* Chapter counter */}
-      <div
-        style={{
-          position: "absolute",
-          top: 30,
-          right: 32,
-          padding: "7px 12px",
-          borderRadius: 999,
-          backgroundColor: "rgba(10,10,12,0.66)",
-          border: "1px solid rgba(255,255,255,0.12)",
-          color: "rgba(255,255,255,0.82)",
-          fontFamily:
-            '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          fontSize: 13,
-          fontWeight: 600,
-          fontVariantNumeric: "tabular-nums",
-          zIndex: 20,
-        }}
-      >
-        {index + 1} / {total}
-      </div>
 
       {/* Captions */}
       <div

@@ -133,8 +133,8 @@ Start from your current best account, read the conditions and net cost of each c
    seeds the demo profile into `localStorage`, replays every action in
    headless Chrome and writes one screenshot per step plus a TTS track.
 3. **Compose** in the browser: the `/walkthrough` page reads the generated
-   timeline YAML and plays it through Remotion's `<Player>` with Ken Burns
-   zooms, a synthetic cursor, captions and per-step audio.
+   timeline YAML and plays it through Remotion's `<Player>` with a
+   spotlight, synthetic cursor, captions and per-step audio.
 4. **Regenerate docs** with `npm run walkthrough:docs` and verify everything
    with `npm run docs:check` (also run in CI).
 
