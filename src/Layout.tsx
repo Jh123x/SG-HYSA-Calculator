@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Outlet } from "react-router";
 import { Container, GlobalStyles, Box } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
@@ -45,6 +46,20 @@ export const Layout = ({
   const mainOverflow = isMobile ? "visible" : "auto";
   const mainFlex = isMobile ? undefined : 1;
   const mainMinHeight = isMobile ? undefined : 0;
+
+  // `overflow: hidden` still allows *programmatic* scrolling. Anything that
+  // scrolls the document (scrollIntoView, focus handling, an ad slot padding
+  // <body>) shifts the whole shell up and clips the header away, and the user
+  // cannot scroll it back. Keep the locked document pinned to the top.
+  useEffect(() => {
+    if (isMobile) return;
+    const pinDocument = () => {
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    };
+    window.addEventListener("scroll", pinDocument, { passive: true });
+    pinDocument();
+    return () => window.removeEventListener("scroll", pinDocument);
+  }, [isMobile]);
 
   return (
     <ThemeProvider theme={theme}>

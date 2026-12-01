@@ -35,6 +35,7 @@ import {
   textColor,
 } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
+import { scrollToElement } from "../Components/scrollToElement";
 import type { WalkthroughTimeline } from "../walkthrough/types";
 
 const WalkthroughPlayerCard = lazy(
@@ -74,6 +75,12 @@ const HOW_TO_USE = [
   },
 ];
 
+/** Scroll the player into view without ever scrolling the locked document. */
+const scrollPlayerIntoView = () => {
+  const player = document.getElementById("walkthrough-player");
+  if (player) scrollToElement(player);
+};
+
 export const WalkthroughPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedFlow = searchParams.get("flow");
@@ -95,11 +102,7 @@ export const WalkthroughPage = () => {
       const next = new URLSearchParams(searchParams);
       next.set("flow", id);
       setSearchParams(next, { replace: true });
-      window.setTimeout(() => {
-        document
-          .getElementById("walkthrough-player")
-          ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-      }, 0);
+      window.setTimeout(scrollPlayerIntoView, 0);
     },
     [searchParams, setSearchParams],
   );

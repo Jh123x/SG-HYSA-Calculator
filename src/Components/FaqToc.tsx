@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Box, Chip, Typography } from "@mui/material";
 import { primaryColor, textColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
+import { scrollToElement } from "./scrollToElement";
 import type { FaqEntry } from "../data/faq";
 
 const ACTIVE_DOT = "●";
@@ -113,7 +114,7 @@ export const FaqToc = ({ entries }: FaqTocProps) => {
     const id = questionId(entries[index].question);
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToElement(el);
     }
   }, [entries]);
 

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { WalkthroughPage } from "./WalkthroughPage";
@@ -28,6 +28,14 @@ function renderPage(path = "/walkthrough") {
 describe("WalkthroughPage", () => {
   beforeEach(() => {
     mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
+    // jsdom does not implement scrolling; keep deferred scrolls quiet.
+    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    document.querySelector("main")?.remove();
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    vi.restoreAllMocks();
   });
 
   it("renders the hero, flow picker and written guide", async () => {
@@ -69,6 +77,32 @@ describe("WalkthroughPage", () => {
     expect((await screen.findByTestId("stub-player")).textContent).toContain(
       "player:optimize",
     );
+  });
+
+  it("scrolls the app shell, never the locked document, when a tour is picked", async () => {
+    const scrollTo = vi.fn();
+    const main = document.createElement("main");
+    main.style.overflowY = "auto";
+    Object.defineProperty(main, "clientHeight", { configurable: true, value: 800 });
+    Object.defineProperty(main, "scrollHeight", { configurable: true, value: 2000 });
+    main.scrollTo = scrollTo;
+    document.body.appendChild(main);
+
+    // The regression: scrollIntoView() also scrolls the document, which the
+    // desktop layout locks, so the header can never be scrolled back into view.
+    const scrollIntoView = vi.fn();
+    (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView =
+      scrollIntoView;
+    const documentScroll = vi.mocked(window.scrollTo);
+    documentScroll.mockClear();
+
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: /Historical rates/i }));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(documentScroll).not.toHaveBeenCalled();
+    expect(scrollTo).toHaveBeenCalledTimes(1);
   });
 
   it("renders chapters, steps and the transcript", async () => {
