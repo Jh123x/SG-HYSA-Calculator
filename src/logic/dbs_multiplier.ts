@@ -36,14 +36,31 @@ export const dbs_multiplier_interest = (profile: Profile): ResultInterest => {
   });
 };
 
+/**
+ * DBS recognises yearly insurance premiums and investment contributions at
+ * one twelfth per month, and only for the 12 months after the transaction
+ * (the current 12-month cycle). Both profile fields are yearly amounts, so
+ * they must not be added to the monthly eligible-transaction total as-is.
+ *
+ * Investments also need to clear DBS's minimum recurring top-up: an RSP from
+ * S$100/month (S$1,200/year here). A one-off lump sum from S$1,000 counts too,
+ * but only in the month it is invested, which a monthly model cannot express.
+ */
+export const DBS_MIN_MONTHLY_INVESTMENT = 100;
+
+/** Monthly investment amount DBS recognises, or 0 when below the minimum. */
+const eligible_investment = (profile: Profile): number => {
+  const monthly = profile.Investment / 12;
+  return monthly >= DBS_MIN_MONTHLY_INVESTMENT ? monthly : 0;
+};
+
 const get_eligible_txn = (profile: Profile): number => {
-  const total = [
-    profile.Salary,
-    profile.LoanInstallment,
-    profile.Spending,
-    profile.Insurance,
-    profile.Investment,
-  ].reduce((a, b) => a + b);
+  const total =
+    profile.Salary +
+    profile.LoanInstallment +
+    profile.Spending +
+    profile.Insurance / 12 +
+    eligible_investment(profile);
 
   if (total < 500) return 0;
   if (total >= 500 && total < 15_000) return 1;
@@ -55,7 +72,7 @@ const get_categories = (profile: Profile): number => {
   return [
     profile.Insurance > 0,
     profile.Spending > 0,
-    profile.Investment > 0,
+    eligible_investment(profile) > 0,
     profile.LoanInstallment > 0,
   ]
 

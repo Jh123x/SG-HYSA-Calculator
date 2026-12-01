@@ -382,7 +382,7 @@ describe("OptimizePage mobile", () => {
       .find((card) => within(card).queryByText("DBS Multiplier"));
     expect(dbsCard).toBeTruthy();
     expect(
-      within(dbsCard!).getByText(/Commits \$12,500 capital/),
+      within(dbsCard!).getByText(/Invests \$12,500\/mo more/),
     ).toBeTruthy();
     expect(dbsCard!.textContent).toContain("4.10%");
   });

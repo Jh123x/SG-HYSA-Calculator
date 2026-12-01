@@ -63,7 +63,13 @@ export interface CandidateChoiceOption {
   profile: Profile;
   changedFields: ChangedField[];
   cost: ActionCost;
+  /**
+   * The row account's own rate at `profile` (not necessarily the best bank
+   * there — a category can raise DBS's rate while another bank still pays
+   * more at the resulting profile).
+   */
   eir: number;
+  /** The row account's own yearly interest at `profile` (SGD). */
   yearly: number;
   deltaEir: number;
   deltaYearly: number;
@@ -78,12 +84,21 @@ export interface CandidateChoiceOption {
  */
 export interface CandidateChoice {
   label: string;
-  /** Amount needed to reach the next eligible-transaction tier. */
+  /**
+   * Amount each option adds to its field: the gap to the next
+   * eligible-transaction tier, or the first breakpoint that opens a category.
+   */
   amount: number;
   options: CandidateChoiceOption[];
 }
 
-/** A one-step-better profile plus the action that reaches it. */
+/**
+ * A one-step-better profile plus the action that reaches it.
+ *
+ * `eir` / `yearly` are `bankSlug`'s numbers at `profile`. That is the best
+ * bank for a normal candidate; a grouped account action (DBS Multiplier)
+ * reports the account's own rate, which another bank may beat at that profile.
+ */
 export interface CandidateNode extends OptimizeNode {
   /** Stable id derived from the canonical profile key. */
   id: string;

@@ -25,6 +25,7 @@ import type {
 } from "../types/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
 import { searchToProfile } from "./profileUrl";
+import { dbs_multiplier_interest } from "./dbs_multiplier";
 
 const tables = optimizeTablesJson as unknown as OptimizeTablesFile;
 const NUMERIC_FIELDS = FIELDS.filter((f) => !f.isBoolean && f.key !== "Age");
@@ -214,7 +215,13 @@ describe("purchase wording", () => {
     ).toContain("premiums");
     expect(
       buildCost([{ field: "Investment", from: 0, to: 20_000 }], 100).label,
-    ).toContain("capital");
+    ).toBe("Invests $20,000/yr more");
+    // DBS recognises investments monthly, so its rows quote the monthly amount.
+    expect(
+      buildCost([{ field: "Investment", from: 0, to: 20_000 }], 100, {
+        monthlyInvestment: true,
+      }).label,
+    ).toBe("Invests $1,667/mo more");
   });
 });
 
@@ -340,9 +347,98 @@ describe("candidate generation", () => {
     expect(dbs?.choice?.label).toBe("Eligible Transaction");
     expect(dbs?.choice?.amount).toBe(11_500);
     expect(dbs?.choice?.options.length).toBeGreaterThan(0);
+    const dbsNow = dbs_multiplier_interest(MID_PROFILE).toYearlyPercent();
     for (const option of dbs!.choice!.options) {
       expect(option.changedFields).toHaveLength(1);
       expect(option.changedFields[0]!.field).toBe(option.field);
+      // The option reports DBS's own rate at that profile, and it must be an
+      // improvement on DBS's current rate.
+      expect(option.eir).toBeCloseTo(
+        dbs_multiplier_interest(option.profile).toYearlyPercent(),
+        6,
+      );
+      expect(option.eir).toBeGreaterThan(dbsNow);
+    }
+  });
+
+  it("keeps DBS categories selectable when another bank wins at that profile", () => {
+    clearOptimizeCaches();
+    // Priya's profile: topping up insurance or investment raises DBS Multiplier
+    // to 2.20%, but it also feeds OCBC 360's bonuses (3.15% there). Both ways
+    // to satisfy DBS must stay selectable, priced at DBS's own rate.
+    const profile = searchToProfile(
+      "Savings=100000&Age=30&Salary=5000&Spending=500",
+    );
+    const graph = buildOptimizeGraph(profile);
+    const dbs = graph.candidates.find(
+      (candidate) => candidate.bankSlug === "dbs-multiplier-account",
+    );
+
+    expect(dbs?.choice?.label).toBe("Eligible Transaction");
+    expect(dbs?.choice?.amount).toBe(9_500);
+    const options = dbs!.choice!.options;
+    expect(options).toHaveLength(3);
+    expect(options.map((option) => option.field)).toEqual(
+      expect.arrayContaining(["LoanInstallment", "Insurance", "Investment"]),
+    );
+
+    for (const option of options) {
+      expect(option.eir).toBeCloseTo(2.2, 6);
+      expect(option.yearly).toBeCloseTo(2_200, 6);
+    }
+
+    const insurance = options.find((option) => option.field === "Insurance")!;
+    expect(bestBank(insurance.profile).slug).not.toBe("dbs-multiplier-account");
+
+    // DBS counts 1/12 of a yearly investment/premium per month, so the yearly
+    // amount needed is twelve times the monthly gap.
+    expect(insurance.changedFields).toEqual([
+      { field: "Insurance", from: 0, to: 114_000 },
+    ]);
+    expect(insurance.cost.label).toBe(
+      "Pays $114,000/yr more in premiums",
+    );
+    const investment = options.find((option) => option.field === "Investment")!;
+    expect(investment.changedFields).toEqual([
+      { field: "Investment", from: 0, to: 114_000 },
+    ]);
+    expect(investment.cost.label).toBe("Invests $9,500/mo more");
+  });
+
+  it("offers the DBS category breakpoint once the eligible total is maxed", () => {
+    clearOptimizeCaches();
+    // Reported URL: salary alone already clears the S$30k eligible-transaction
+    // tier, so the only remaining rate step is opening one more category.
+    const profile = searchToProfile(
+      "Savings=100000&Age=30&Salary=30000&Spending=150&LoanInstallment=5000",
+    );
+    const graph = buildOptimizeGraph(profile);
+    const dbs = graph.candidates.filter(
+      (candidate) => candidate.bankSlug === "dbs-multiplier-account",
+    );
+
+    expect(dbs).toHaveLength(1);
+    const category = dbs[0]!;
+    expect(category.choice?.label).toBe("Eligible Category");
+    expect(category.choice?.amount).toBe(1);
+    expect(category.eir).toBeCloseTo(4.1, 6);
+    expect(category.deltaYearly).toBeCloseTo(1_100, 6);
+    expect(category.changedFields).toEqual([
+      { field: "Insurance", from: 0, to: 1 },
+    ]);
+    expect(category.choice?.options.map((option) => option.field)).toEqual([
+      "Insurance",
+      "Investment",
+    ]);
+    // A token investment would not qualify: DBS needs at least S$100/month.
+    const investment = category.choice!.options.find(
+      (option) => option.field === "Investment",
+    )!;
+    expect(investment.changedFields).toEqual([
+      { field: "Investment", from: 0, to: 1_200 },
+    ]);
+    expect(investment.cost.label).toBe("Invests $100/mo more");
+    for (const option of category.choice!.options) {
       expect(bestBank(option.profile).slug).toBe("dbs-multiplier-account");
     }
   });
