@@ -430,6 +430,14 @@ describe("candidate generation", () => {
       "Insurance",
       "Investment",
     ]);
+    // A token investment would not qualify: DBS needs at least S$100/month.
+    const investment = category.choice!.options.find(
+      (option) => option.field === "Investment",
+    )!;
+    expect(investment.changedFields).toEqual([
+      { field: "Investment", from: 0, to: 1_200 },
+    ]);
+    expect(investment.cost.label).toBe("Invests $100/mo more");
     for (const option of category.choice!.options) {
       expect(bestBank(option.profile).slug).toBe("dbs-multiplier-account");
     }

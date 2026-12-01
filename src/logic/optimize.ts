@@ -11,6 +11,7 @@
 import { BANK_SLUGS, banks } from "../data/banks";
 import { FIELDS } from "../consts/fields";
 import { deriveCurrentFromHistory } from "./history";
+import { DBS_MIN_MONTHLY_INVESTMENT } from "./dbs_multiplier";
 import optimizeTablesJson from "../data/optimizeTables.json";
 import {
   buildOptimizeLattice,
@@ -63,8 +64,13 @@ const DBS_CATEGORY_FIELDS = DBS_ELIGIBLE_CATEGORIES.filter(
 const DBS_YEARLY_FIELDS = new Set<keyof Profile>(["Insurance", "Investment"]);
 
 /** Yearly field value needed to add `monthly` to DBS's monthly total. */
-const dbsFieldDelta = (field: keyof Profile, monthly: number): number =>
-  DBS_YEARLY_FIELDS.has(field) ? monthly * 12 : monthly;
+const dbsFieldDelta = (field: keyof Profile, monthly: number): number => {
+  if (!DBS_YEARLY_FIELDS.has(field)) return monthly;
+  const yearly = monthly * 12;
+  if (field !== "Investment") return yearly;
+  // An investment only counts once it clears DBS's S$100/month RSP minimum.
+  return Math.max(yearly, DBS_MIN_MONTHLY_INVESTMENT * 12);
+};
 
 interface BankChoice {
   slug: string;

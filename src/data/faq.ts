@@ -684,6 +684,7 @@ const OPTIMIZE_FAQ: FaqEntry[] = [
     answer:
       "DBS Multiplier counts salary, loan instalments, spending, insurance and investment towards its monthly eligible-transaction total. " +
       "Insurance premiums and investment contributions are yearly amounts here; DBS recognises them monthly (one twelfth of the yearly figure, i.e. the monthly premium or investment), only for the 12 months after the transaction — so the boosted rate lasts for that cycle. " +
+      "Investments also need to clear DBS's minimum — S$100/month recurring (S$1,200 a year here), or a S$1,000+ lump sum that counts only in the month it is invested. " +
       "The Optimize page shows the amount needed to reach the next tier, the yearly premium or investment that implies, and lets you choose which eligible category supplies it.",
     walkthroughs: ["optimize"],
     sources: [

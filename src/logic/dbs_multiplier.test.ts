@@ -32,10 +32,23 @@ describe("DBS Interest rates", () => {
       savings: 100_000,
       salary: 3500,
       spending: 200,
-      investment: 100,
+      // DBS's example invests S$100/month, i.e. S$1,200/year here.
+      investment: 1200,
       age: 21,
 
       expectedResult: 2100,
+    },
+    {
+      caseName: "Investment below the S$100/month minimum does not count",
+      savings: 100_000,
+      salary: 1000,
+      spending: 100,
+      investment: 1000,
+      age: 30,
+
+      // 1,000/yr is 83.33/month, below DBS's RSP minimum, so the investment
+      // opens no category and the spending-only 1.8% applies.
+      expectedResult: 925,
     },
     {
       caseName: "Married couple family (Rachel)",
