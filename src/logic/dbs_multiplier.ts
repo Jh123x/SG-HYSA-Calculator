@@ -36,14 +36,24 @@ export const dbs_multiplier_interest = (profile: Profile): ResultInterest => {
   });
 };
 
+/**
+ * DBS recognises yearly insurance premiums and investment contributions at
+ * one twelfth per month, and only for the 12 months after the transaction
+ * (the current 12-month cycle). Both profile fields are yearly amounts, so
+ * they must not be added to the monthly eligible-transaction total as-is.
+ */
+const ANNUAL_RECOGNITION_FIELDS = ["Insurance", "Investment"] as const;
+
 const get_eligible_txn = (profile: Profile): number => {
-  const total = [
-    profile.Salary,
-    profile.LoanInstallment,
-    profile.Spending,
-    profile.Insurance,
-    profile.Investment,
-  ].reduce((a, b) => a + b);
+  const annual = ANNUAL_RECOGNITION_FIELDS.reduce(
+    (sum, field) => sum + profile[field],
+    0,
+  );
+  const total =
+    profile.Salary +
+    profile.LoanInstallment +
+    profile.Spending +
+    annual / 12;
 
   if (total < 500) return 0;
   if (total >= 500 && total < 15_000) return 1;

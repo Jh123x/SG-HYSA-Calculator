@@ -55,6 +55,17 @@ const DBS_CATEGORY_FIELDS = DBS_ELIGIBLE_CATEGORIES.filter(
   (category) => category.field !== "Salary",
 );
 
+/**
+ * Insurance and investment are yearly profile fields, but DBS counts only
+ * one twelfth of them towards the monthly eligible-transaction total, for the
+ * 12 months after the transaction.
+ */
+const DBS_YEARLY_FIELDS = new Set<keyof Profile>(["Insurance", "Investment"]);
+
+/** Yearly field value needed to add `monthly` to DBS's monthly total. */
+const dbsFieldDelta = (field: keyof Profile, monthly: number): number =>
+  DBS_YEARLY_FIELDS.has(field) ? monthly * 12 : monthly;
+
 interface BankChoice {
   slug: string;
   name: string;
@@ -248,10 +259,12 @@ function formatMoney(value: number): string {
 export function buildCost(
   changedFields: ChangedField[],
   deltaYearly: number,
+  options: { monthlyInvestment?: boolean } = {},
 ): ActionCost {
   let spendDelta = 0;
   let insuranceDelta = 0;
-  let capital = 0;
+  let investmentDelta = 0;
+  let oneTimeLoanDelta = 0;
   let transfer = 0;
   let hasEligibility = false;
 
@@ -269,8 +282,10 @@ export function buildCost(
         insuranceDelta += delta;
         break;
       case "Investment":
+        investmentDelta += delta;
+        break;
       case "OneTimeLoan":
-        capital += delta;
+        oneTimeLoanDelta += delta;
         break;
       case "Savings":
       case "MonthlyAccIncrease":
@@ -282,6 +297,7 @@ export function buildCost(
   }
 
   const spendAnnual = spendDelta * 12;
+  const capital = investmentDelta + oneTimeLoanDelta;
   const annualCost = spendAnnual + insuranceDelta;
 
   const kinds: ActionCostKind[] = [];
@@ -353,13 +369,31 @@ export function buildCost(
           } in premiums`,
     );
   }
-  if (capital !== 0) {
+  if (investmentDelta !== 0) {
+    if (investmentPurchase) {
+      parts.push("Buy investment");
+    } else if (options.monthlyInvestment) {
+      // DBS recognises an investment monthly (1/12 of the yearly field), so a
+      // monthly commitment is the amount the user has to set up.
+      parts.push(
+        `Invests $${formatMoney(Math.abs(investmentDelta) / 12)}/mo ${
+          investmentDelta > 0 ? "more" : "less"
+        }`,
+      );
+    } else {
+      // The profile field holds yearly contributions for the other banks.
+      parts.push(
+        `Invests $${formatMoney(Math.abs(investmentDelta))}/yr ${
+          investmentDelta > 0 ? "more" : "less"
+        }`,
+      );
+    }
+  }
+  if (oneTimeLoanDelta !== 0) {
     parts.push(
-      investmentPurchase
-        ? "Buy investment"
-        : `${capital > 0 ? "Commits" : "Frees"} $${formatMoney(
-            Math.abs(capital),
-          )} capital`,
+      `${oneTimeLoanDelta > 0 ? "Commits" : "Frees"} $${formatMoney(
+        Math.abs(oneTimeLoanDelta),
+      )} capital`,
     );
   }
   if (transfer !== 0) {
@@ -861,7 +895,9 @@ function dbsGroupedCandidate(
       label: choice.label,
       profile: choice.profile,
       changedFields,
-      cost: buildCost(changedFields, yearly - yearly0),
+      cost: buildCost(changedFields, yearly - yearly0, {
+        monthlyInvestment: true,
+      }),
       eir,
       yearly,
       deltaEir: eir - eir0,
@@ -950,7 +986,11 @@ function dbsEligibleCandidate(
     DBS_ELIGIBLE_CATEGORIES.map(({ field, label }) => ({
       field,
       label,
-      profile: setField(profile, field, numericValue(profile, field) + amount),
+      profile: setField(
+        profile,
+        field,
+        numericValue(profile, field) + dbsFieldDelta(field, amount),
+      ),
     })),
     `dbs-eligible-${target}-${profileKey(profile)}`,
   );

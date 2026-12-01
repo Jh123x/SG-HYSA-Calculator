@@ -215,7 +215,13 @@ describe("purchase wording", () => {
     ).toContain("premiums");
     expect(
       buildCost([{ field: "Investment", from: 0, to: 20_000 }], 100).label,
-    ).toContain("capital");
+    ).toBe("Invests $20,000/yr more");
+    // DBS recognises investments monthly, so its rows quote the monthly amount.
+    expect(
+      buildCost([{ field: "Investment", from: 0, to: 20_000 }], 100, {
+        monthlyInvestment: true,
+      }).label,
+    ).toBe("Invests $1,667/mo more");
   });
 });
 
@@ -382,7 +388,21 @@ describe("candidate generation", () => {
     }
 
     const insurance = options.find((option) => option.field === "Insurance")!;
-    expect(bestBank(insurance.profile).slug).toBe("ocbc-360-account");
+    expect(bestBank(insurance.profile).slug).not.toBe("dbs-multiplier-account");
+
+    // DBS counts 1/12 of a yearly investment/premium per month, so the yearly
+    // amount needed is twelve times the monthly gap.
+    expect(insurance.changedFields).toEqual([
+      { field: "Insurance", from: 0, to: 114_000 },
+    ]);
+    expect(insurance.cost.label).toBe(
+      "Pays $114,000/yr more in premiums",
+    );
+    const investment = options.find((option) => option.field === "Investment")!;
+    expect(investment.changedFields).toEqual([
+      { field: "Investment", from: 0, to: 114_000 },
+    ]);
+    expect(investment.cost.label).toBe("Invests $9,500/mo more");
   });
 
   it("offers the DBS category breakpoint once the eligible total is maxed", () => {

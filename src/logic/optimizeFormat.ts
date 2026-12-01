@@ -47,10 +47,12 @@ export function formatChange(change: ChangedField): string {
   if (COUNT_FIELDS.has(change.field)) {
     return `${label} ${sign}${Math.abs(delta)}`;
   }
-  const amount = `${sign}$${formatMoney(Math.abs(delta))}${
-    MONTHLY_FIELDS.has(change.field) ? "/mo" : ""
-  }`;
-  return `${label} ${amount}`;
+  const suffix = MONTHLY_FIELDS.has(change.field)
+    ? "/mo"
+    : ANNUAL_FIELDS.has(change.field)
+      ? "/yr"
+      : "";
+  return `${label} ${sign}$${formatMoney(Math.abs(delta))}${suffix}`;
 }
 
 /** Direction of a single profile-field change. */

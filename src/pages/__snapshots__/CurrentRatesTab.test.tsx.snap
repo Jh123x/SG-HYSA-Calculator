@@ -2760,7 +2760,9 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               >
                 Not eligible if you are younger than 18.
                 <br />
-                Spending includes credit card / paylah retail spend
+                Spending includes credit card / paylah retail spend.
+                <br />
+                Insurance premiums and investment contributions are recognised monthly (1/12 of the yearly amount), and only for the 12 months after the transaction (the current cycle).
               </p>
               <span
                 class="MuiCardActionArea-focusHighlight css-1h5un5t-MuiCardActionArea-focusHighlight"

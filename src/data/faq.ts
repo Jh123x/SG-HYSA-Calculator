@@ -682,9 +682,9 @@ const OPTIMIZE_FAQ: FaqEntry[] = [
   {
     question: "What does Eligible Transaction mean for DBS Multiplier?",
     answer:
-      "DBS Multiplier counts salary, loan instalments, spending, insurance and investment towards its eligible-transaction total. " +
-      "The Optimize page shows the amount needed to reach the next tier and lets you choose which eligible category supplies it. " +
-      "Only categories that keep DBS as the best bank at the resulting profile are listed.",
+      "DBS Multiplier counts salary, loan instalments, spending, insurance and investment towards its monthly eligible-transaction total. " +
+      "Insurance premiums and investment contributions are yearly amounts here; DBS recognises them monthly (one twelfth of the yearly figure, i.e. the monthly premium or investment), only for the 12 months after the transaction — so the boosted rate lasts for that cycle. " +
+      "The Optimize page shows the amount needed to reach the next tier, the yearly premium or investment that implies, and lets you choose which eligible category supplies it.",
     walkthroughs: ["optimize"],
     sources: [
       {

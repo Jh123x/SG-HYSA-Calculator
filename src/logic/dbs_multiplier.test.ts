@@ -76,6 +76,30 @@ describe("DBS Interest rates", () => {
       expectedResult: 750,
     },
     {
+      caseName: "Yearly investment counts at 1/12 per month",
+      savings: 100_000,
+      salary: 1000,
+      spending: 100,
+      investment: 60_000,
+      age: 30,
+
+      // 60,000/yr -> 5,000/month, so 6,100 eligible (tier 1) and 2 =>
+      // categories (spending + investment) pay 2.1% rather than tier 3.
+      expectedResult: 2100,
+    },
+    {
+      caseName: "Yearly insurance counts at 1/12 per month",
+      savings: 100_000,
+      salary: 6000,
+      spending: 100,
+      insurance: 120_000,
+      age: 30,
+
+      // 120,000/yr -> 10,000/month, so 16,100 eligible (tier 2) and 2 =>
+      // categories pay 2.2% rather than the tier 3 rate.
+      expectedResult: 2200,
+    },
+    {
       caseName: "Retiree",
       savings: 100_000,
       salary: 700,

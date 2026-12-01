@@ -92,7 +92,7 @@ export const banks: Record<string, BankData> = {
     name: "DBS Multiplier",
     url: "https://www.dbs.com.sg/personal/deposits/bank-earn/multiplier",
     remarks:
-      "Not eligible if you are younger than 18.\nSpending includes credit card / paylah retail spend",
+      "Not eligible if you are younger than 18.\nSpending includes credit card / paylah retail spend.\nInsurance premiums and investment contributions are recognised monthly (1/12 of the yearly amount), and only for the 12 months after the transaction (the current cycle).",
     history: dbsMultiplierHistory,
   },
   "gxs-savings-account": {
