@@ -25,6 +25,7 @@ import type {
 } from "../types/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
 import { searchToProfile } from "./profileUrl";
+import { dbs_multiplier_interest } from "./dbs_multiplier";
 
 const tables = optimizeTablesJson as unknown as OptimizeTablesFile;
 const NUMERIC_FIELDS = FIELDS.filter((f) => !f.isBoolean && f.key !== "Age");
@@ -340,9 +341,76 @@ describe("candidate generation", () => {
     expect(dbs?.choice?.label).toBe("Eligible Transaction");
     expect(dbs?.choice?.amount).toBe(11_500);
     expect(dbs?.choice?.options.length).toBeGreaterThan(0);
+    const dbsNow = dbs_multiplier_interest(MID_PROFILE).toYearlyPercent();
     for (const option of dbs!.choice!.options) {
       expect(option.changedFields).toHaveLength(1);
       expect(option.changedFields[0]!.field).toBe(option.field);
+      // The option reports DBS's own rate at that profile, and it must be an
+      // improvement on DBS's current rate.
+      expect(option.eir).toBeCloseTo(
+        dbs_multiplier_interest(option.profile).toYearlyPercent(),
+        6,
+      );
+      expect(option.eir).toBeGreaterThan(dbsNow);
+    }
+  });
+
+  it("keeps DBS categories selectable when another bank wins at that profile", () => {
+    clearOptimizeCaches();
+    // Priya's profile: topping up insurance or investment raises DBS Multiplier
+    // to 2.20%, but it also feeds OCBC 360's bonuses (3.15% there). Both ways
+    // to satisfy DBS must stay selectable, priced at DBS's own rate.
+    const profile = searchToProfile(
+      "Savings=100000&Age=30&Salary=5000&Spending=500",
+    );
+    const graph = buildOptimizeGraph(profile);
+    const dbs = graph.candidates.find(
+      (candidate) => candidate.bankSlug === "dbs-multiplier-account",
+    );
+
+    expect(dbs?.choice?.label).toBe("Eligible Transaction");
+    expect(dbs?.choice?.amount).toBe(9_500);
+    const options = dbs!.choice!.options;
+    expect(options).toHaveLength(3);
+    expect(options.map((option) => option.field)).toEqual(
+      expect.arrayContaining(["LoanInstallment", "Insurance", "Investment"]),
+    );
+
+    for (const option of options) {
+      expect(option.eir).toBeCloseTo(2.2, 6);
+      expect(option.yearly).toBeCloseTo(2_200, 6);
+    }
+
+    const insurance = options.find((option) => option.field === "Insurance")!;
+    expect(bestBank(insurance.profile).slug).toBe("ocbc-360-account");
+  });
+
+  it("offers the DBS category breakpoint once the eligible total is maxed", () => {
+    clearOptimizeCaches();
+    // Reported URL: salary alone already clears the S$30k eligible-transaction
+    // tier, so the only remaining rate step is opening one more category.
+    const profile = searchToProfile(
+      "Savings=100000&Age=30&Salary=30000&Spending=150&LoanInstallment=5000",
+    );
+    const graph = buildOptimizeGraph(profile);
+    const dbs = graph.candidates.filter(
+      (candidate) => candidate.bankSlug === "dbs-multiplier-account",
+    );
+
+    expect(dbs).toHaveLength(1);
+    const category = dbs[0]!;
+    expect(category.choice?.label).toBe("Eligible Category");
+    expect(category.choice?.amount).toBe(1);
+    expect(category.eir).toBeCloseTo(4.1, 6);
+    expect(category.deltaYearly).toBeCloseTo(1_100, 6);
+    expect(category.changedFields).toEqual([
+      { field: "Insurance", from: 0, to: 1 },
+    ]);
+    expect(category.choice?.options.map((option) => option.field)).toEqual([
+      "Insurance",
+      "Investment",
+    ]);
+    for (const option of category.choice!.options) {
       expect(bestBank(option.profile).slug).toBe("dbs-multiplier-account");
     }
   });

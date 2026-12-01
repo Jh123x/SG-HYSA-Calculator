@@ -46,6 +46,15 @@ const DBS_ELIGIBLE_CATEGORIES: { field: keyof Profile; label: string }[] = [
   { field: "Investment", label: "Investment" },
 ];
 
+/**
+ * DBS Multiplier's rate also depends on how many of these categories are
+ * active. Salary raises the eligible-transaction total but is not one of them,
+ * so it cannot open a category.
+ */
+const DBS_CATEGORY_FIELDS = DBS_ELIGIBLE_CATEGORIES.filter(
+  (category) => category.field !== "Salary",
+);
+
 interface BankChoice {
   slug: string;
   name: string;
@@ -802,6 +811,99 @@ function addCostOffset(
   return updated ?? candidate;
 }
 
+/** One selectable field value for a grouped DBS action. */
+interface DbsChoice {
+  field: keyof Profile;
+  label: string;
+  profile: Profile;
+}
+
+/**
+ * Build one grouped DBS action: a shared amount plus one option per eligible
+ * field.
+ *
+ * Options are ranked by DBS's *own* rate, not by whichever bank happens to be
+ * best at the option's profile. A category can raise DBS's rate even when a
+ * different bank would pay more at the resulting profile (topping up insurance
+ * also feeds OCBC 360's insurance bonus, for example), and hiding that option
+ * kept the picker down to a single category. Each option still has to beat the
+ * best bank's current EIR without lowering its yearly interest, like any other
+ * candidate.
+ */
+function dbsGroupedCandidate(
+  profile: Profile,
+  eir0: number,
+  yearly0: number,
+  priority: ActionPriorityList,
+  label: string,
+  amount: number,
+  choices: DbsChoice[],
+  id: string,
+): CandidateNode | null {
+  const interestFn = resolveBank(DBS_SLUG).interestFn;
+  const currentEir = interestFn(profile).toYearlyPercent();
+  const options: CandidateChoiceOption[] = [];
+
+  for (const choice of choices) {
+    const result = interestFn(choice.profile);
+    const eir = result.toYearlyPercent();
+    if (!(eir > currentEir + EPS)) continue;
+    if (!(eir > eir0 + EPS)) continue;
+
+    const yearly = result.toYearly();
+    if (!(yearly >= yearly0 - EPS)) continue;
+
+    const changedFields = diffProfiles(profile, choice.profile);
+    if (changedFields.length === 0) continue;
+
+    options.push({
+      field: choice.field,
+      label: choice.label,
+      profile: choice.profile,
+      changedFields,
+      cost: buildCost(changedFields, yearly - yearly0),
+      eir,
+      yearly,
+      deltaEir: eir - eir0,
+      deltaYearly: yearly - yearly0,
+    });
+  }
+
+  if (options.length === 0) return null;
+
+  const rank = (field: keyof Profile): number => {
+    const index = priority.indexOf(field);
+    return index === -1 ? Number.POSITIVE_INFINITY : index;
+  };
+
+  options.sort((a, b) => {
+    const aRank = rank(a.field);
+    const bRank = rank(b.field);
+    if (aRank !== bRank) return aRank < bRank ? -1 : 1;
+    if (Math.abs(a.cost.net - b.cost.net) > EPS) {
+      return b.cost.net - a.cost.net;
+    }
+    return b.eir - a.eir;
+  });
+
+  const base = options[0]!;
+
+  return {
+    id,
+    profile: base.profile,
+    bankSlug: DBS_SLUG,
+    bankName: banks[DBS_SLUG].name,
+    eir: base.eir,
+    yearly: base.yearly,
+    deltaEir: base.deltaEir,
+    deltaYearly: base.deltaYearly,
+    changedFields: base.changedFields,
+    cost: base.cost,
+    sources: [DBS_SLUG],
+    choice: { label, amount, options },
+  };
+}
+
 /**
  * DBS Multiplier's eligible-transaction total can be topped up through any of
  * five fields. Build one grouped candidate for the gap to the next tier, with
@@ -838,64 +940,63 @@ function dbsEligibleCandidate(
   const amount = target - total;
   if (amount <= EPS) return null;
 
-  const options: CandidateChoiceOption[] = [];
-  for (const category of DBS_ELIGIBLE_CATEGORIES) {
-    const after = setField(
-      profile,
-      category.field,
-      numericValue(profile, category.field) + amount,
-    );
-    const candidate = buildCandidate(DBS_SLUG, profile, after, eir0, yearly0);
-    if (!candidate || candidate.bankSlug !== DBS_SLUG) continue;
-
-    options.push({
-      field: category.field,
-      label: category.label,
-      profile: after,
-      changedFields: candidate.changedFields,
-      cost: candidate.cost,
-      eir: candidate.eir,
-      yearly: candidate.yearly,
-      deltaEir: candidate.deltaEir,
-      deltaYearly: candidate.deltaYearly,
-    });
-  }
-
-  if (options.length === 0) return null;
-
-  const rank = (field: keyof Profile): number => {
-    const index = priority.indexOf(field);
-    return index === -1 ? Number.POSITIVE_INFINITY : index;
-  };
-
-  options.sort((a, b) => {
-    const aRank = rank(a.field);
-    const bRank = rank(b.field);
-    if (aRank !== bRank) return aRank < bRank ? -1 : 1;
-    if (Math.abs(a.cost.net - b.cost.net) > EPS) {
-      return b.cost.net - a.cost.net;
-    }
-    return b.eir - a.eir;
-  });
-
-  const base = buildCandidate(
-    DBS_SLUG,
+  return dbsGroupedCandidate(
     profile,
-    options[0].profile,
     eir0,
     yearly0,
+    priority,
+    "Eligible Transaction",
+    amount,
+    DBS_ELIGIBLE_CATEGORIES.map(({ field, label }) => ({
+      field,
+      label,
+      profile: setField(profile, field, numericValue(profile, field) + amount),
+    })),
+    `dbs-eligible-${target}-${profileKey(profile)}`,
   );
-  if (!base) return null;
+}
 
-  return {
-    ...base,
-    id: `dbs-eligible-${target}-${profileKey(profile)}`,
-    choice: {
-      label: "Eligible Transaction",
-      amount,
-      options,
-    },
-  };
+/**
+ * DBS Multiplier pays more for every extra category of eligible transactions,
+ * even when the eligible-transaction total is already at the top tier
+ * (salary alone can max it out). Any positive amount opens a category, so the
+ * action is the first breakpoint the rate function records for that field.
+ */
+function dbsCategoryCandidate(
+  profile: Profile,
+  eir0: number,
+  yearly0: number,
+  priority: ActionPriorityList,
+): CandidateNode | null {
+  const table = getSnapshotTable(DBS_SLUG);
+  const choices: DbsChoice[] = [];
+  const amounts: number[] = [];
+
+  for (const { field, label } of DBS_CATEGORY_FIELDS) {
+    const current = numericValue(profile, field);
+    if (current > 0) continue;
+
+    const breakpoints = table[field];
+    if (!Array.isArray(breakpoints)) continue;
+    const next = (breakpoints as number[]).find((value) => value > current);
+    if (next === undefined) continue;
+
+    choices.push({ field, label, profile: setField(profile, field, next) });
+    amounts.push(next - current);
+  }
+
+  if (choices.length === 0) return null;
+
+  return dbsGroupedCandidate(
+    profile,
+    eir0,
+    yearly0,
+    priority,
+    "Eligible Category",
+    Math.min(...amounts),
+    choices,
+    `dbs-category-${profileKey(profile)}`,
+  );
 }
 
 const SAVINGS_ACTION_BLOCK = 1_000;
@@ -976,13 +1077,13 @@ function computeCandidates(
       priorities[slug] ?? DEFAULT_ACTION_PRIORITIES[slug] ?? [];
 
     if (slug === DBS_SLUG) {
-      const group = dbsEligibleCandidate(
-        profile,
-        base.eir,
-        base.yearly,
-        priority,
-      );
-      if (group) perProduct.push(group);
+      // One DBS action at a time: the gap to the next eligible-transaction
+      // tier, or — when the total is already at the top tier — the cheapest
+      // way to open one more category.
+      const candidate =
+        dbsEligibleCandidate(profile, base.eir, base.yearly, priority) ??
+        dbsCategoryCandidate(profile, base.eir, base.yearly, priority);
+      if (candidate) perProduct.push(candidate);
       continue;
     }
 
