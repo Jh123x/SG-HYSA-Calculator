@@ -11,17 +11,17 @@ const maribankInterest =
       baseRatePercent: 0,
     });
 
-export const mariInterestRate_05_2025 = 2.28;
-export const maribank_interest_05_2025 = maribankInterest(mariInterestRate_05_2025);
+const mariInterestRate_05_2025 = 2.28;
+const maribank_interest_05_2025 = maribankInterest(mariInterestRate_05_2025);
 
-export const mariInterestRate_06_2025 = 1.88;
-export const maribank_interest_06_2025 = maribankInterest(mariInterestRate_06_2025);
+const mariInterestRate_06_2025 = 1.88;
+const maribank_interest_06_2025 = maribankInterest(mariInterestRate_06_2025);
 
 export const mariInterestRate_09_2025 = 1.28;
 export const maribank_interest_09_2025 = maribankInterest(mariInterestRate_09_2025);
 
-export const mariInterestRate_12_2025 = 0.88;
-export const maribank_interest_12_2025 = maribankInterest(mariInterestRate_12_2025);
+const mariInterestRate_12_2025 = 0.88;
+const maribank_interest_12_2025 = maribankInterest(mariInterestRate_12_2025);
 
 /**
  * Mari Savings Account — from 17 Aug 2026 the base rate (0.88% p.a.) is joined

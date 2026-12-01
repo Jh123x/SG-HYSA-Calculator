@@ -15,7 +15,7 @@ import { formatRemarks } from "./bankFormatter";
 
 // ── Types ────────────────────────────────────────────────────────────
 
-export interface BankDef {
+interface BankDef {
   /** Human-readable display name (e.g. "UOB One Account") */
   name: string;
   /** Official product page URL */

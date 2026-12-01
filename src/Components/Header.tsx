@@ -3,9 +3,25 @@ import { Box, Button, Typography } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import QuestionMarkOutlinedIcon from "@mui/icons-material/QuestionMarkOutlined";
-import { primaryColor, mutedColor, borderColor, textColor } from "../consts/theme";
+import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
+import { primaryColor, borderColor, textColor, bgColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { prefetchRoute } from "../data/prefetch";
+
+/** Outline treatment shared by the secondary header actions, matching Share. */
+const headerOutlineButtonSx = {
+  backgroundColor: bgColor,
+  color: textColor,
+  border: `1px solid ${primaryColor}`,
+  borderRadius: "8px",
+  textTransform: "none",
+  fontWeight: 500,
+  fontSize: { xs: "0.75rem", sm: "0.8rem" },
+  minWidth: 0,
+  px: { xs: 0.9, sm: 1.1 },
+  py: 0.4,
+  "&:hover": { backgroundColor: "rgba(255,255,255,0.08)" },
+} as const;
 
 /**
  * Minimalist Geckoboard-style Header:
@@ -17,7 +33,7 @@ export const Header = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { isCompact } = useMobile();
-  const showGlobalH1 = pathname !== "/optimize";
+  const showGlobalH1 = pathname !== "/optimize" && pathname !== "/walkthrough";
 
   return (
     <Box
@@ -97,20 +113,26 @@ export const Header = () => {
           Optimize
         </Button>
         <Button
+          onClick={() => navigate("/walkthrough")}
+          onMouseEnter={() => prefetchRoute("/walkthrough")}
+          size="small"
+          aria-label="Walkthrough"
+          startIcon={<PlayCircleOutlineIcon />}
+          sx={{
+            ...headerOutlineButtonSx,
+            "& .MuiButton-startIcon": { mr: { xs: 0, sm: 0.6 } },
+          }}
+        >
+          {!isCompact && "Walkthrough"}
+        </Button>
+        <Button
           onClick={() => navigate("/faq")}
           onMouseEnter={() => prefetchRoute("/faq")}
           size="small"
           startIcon={<QuestionMarkOutlinedIcon />}
           sx={{
-            color: mutedColor,
-            textTransform: "none",
-            fontWeight: 500,
-            fontSize: "0.85rem",
-            minWidth: 0,
-            "&:hover": { color: primaryColor },
-            "& .MuiButton-startIcon": {
-              mr: { xs: 0.5, sm: 0.75 },
-            },
+            ...headerOutlineButtonSx,
+            "& .MuiButton-startIcon": { mr: { xs: 0.5, sm: 0.6 } },
           }}
         >
           FAQs

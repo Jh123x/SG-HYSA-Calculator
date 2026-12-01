@@ -13,6 +13,7 @@ const HistoryTab = lazy(() => import("./pages/HistoryTab"));
 const BankDetailPage = lazy(() => import("./pages/BankDetailPage"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
 const OptimizePage = lazy(() => import("./pages/OptimizePage"));
+const WalkthroughPage = lazy(() => import("./pages/WalkthroughPage"));
 
 const defaults = NewProfile({});
 
@@ -132,6 +133,15 @@ export const App = () => {
               </Box>
             }>
               <OptimizePage />
+            </Suspense>
+          } />
+          <Route path="/walkthrough" element={
+            <Suspense fallback={
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                <CircularProgress sx={{ color: primaryColor }} />
+              </Box>
+            }>
+              <WalkthroughPage />
             </Suspense>
           } />
         </Route>

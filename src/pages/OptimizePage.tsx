@@ -12,6 +12,7 @@ import { BankWebsiteLink } from "../Components/BankWebsiteLink";
 import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoice";
 import { ShareButton } from "../Components/ShareButton";
 import { SharedProfileDialog } from "../Components/SharedProfileDialog";
+import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -47,8 +48,6 @@ import {
   formatDelta,
   formatMoney,
   formatYearly,
-  sourceLabel,
-  sourceNames,
 } from "../logic/optimizeFormat";
 
 const TITLE =
@@ -148,9 +147,6 @@ const CandidateCard = ({
   onChoiceChange: (candidateId: string, field: keyof Profile) => void;
 }) => {
   const negative = candidate.cost.net < 0;
-  const otherSources = candidate.sources.filter(
-    (slug) => slug !== candidate.bankSlug,
-  );
 
   return (
     <Paper
@@ -455,8 +451,10 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
               flexWrap: "wrap",
             }}
           >
+            <WatchWalkthroughButton flowId="optimize" compact={isMobile} />
             <ShareButton profile={focus} compact />
             <Button
+              data-walkthrough="optimize-priorities"
               variant="outlined"
               size="small"
               startIcon={<TuneIcon />}
@@ -474,6 +472,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
         <Paper
           elevation={0}
+          data-walkthrough="optimize-disclaimer"
           sx={{
             mb: 2,
             p: 1.25,
@@ -511,6 +510,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
         {!isMobile && stack.length > 1 && (
           <Button
+            data-walkthrough="optimize-back"
             onClick={handleBack}
             startIcon={<ArrowBackIcon />}
             size="small"
@@ -535,6 +535,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
 
             {stack.length > 1 && (
               <Button
+                data-walkthrough="optimize-back"
                 onClick={handleBack}
                 startIcon={<ArrowBackIcon />}
                 size="small"
@@ -574,7 +575,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
           </Box>
         ) : (
           <>
-            <Box sx={{ mt: 1.5 }}>
+            <Box data-walkthrough="optimize-candidates" sx={{ mt: 1.5 }}>
               <OptimizeCandidatesTable
                 graph={displayGraph}
                 onDrillDown={handleDrillDown}

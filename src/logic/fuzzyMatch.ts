@@ -120,7 +120,7 @@ export function jaroWinkler(
 /** Minimum Jaro-Winkler score to consider a match valid. */
 const MIN_SIMILARITY = 0.7;
 
-export interface FuzzyResult {
+interface FuzzyResult {
   bank: BankData;
   slug: string;
   /** Jaro-Winkler similarity score (0–1). */

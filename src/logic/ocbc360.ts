@@ -53,7 +53,7 @@ export const ocbc_interest_07_2025 = (profile: Profile): ResultInterest => {
   });
 };
 
-export const ocbc_interest_08_2025 = (profile: Profile): ResultInterest => {
+const ocbc_interest_08_2025 = (profile: Profile): ResultInterest => {
   const {
     Savings,
     Salary,

@@ -1,6 +1,9 @@
-import { Box, Typography } from "@mui/material";
-import { mutedColor, borderColor } from "../consts/theme";
+import { Box, Button, Typography } from "@mui/material";
+import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
+import { mutedColor, borderColor, primaryColor } from "../consts/theme";
 import Socials from "./Socials";
+
+const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
 
 export const Footer = () => {
   return (
@@ -21,6 +24,31 @@ export const Footer = () => {
         © Jh123x {new Date().getFullYear()}
       </Typography>
       <Socials />
+      <Button
+        component="a"
+        href={ISSUES_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Report an issue"
+        size="small"
+        startIcon={<BugReportOutlinedIcon />}
+        sx={{
+          color: mutedColor,
+          textTransform: "none",
+          fontSize: "0.7rem",
+          fontWeight: 500,
+          minWidth: 0,
+          px: 0.75,
+          py: 0.25,
+          "&:hover": { color: primaryColor },
+          "& .MuiButton-startIcon": { mr: { xs: 0, sm: 0.5 } },
+          "& .MuiSvgIcon-root": { fontSize: "1rem" },
+        }}
+      >
+        <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+          Report issue
+        </Box>
+      </Button>
     </Box>
   );
 };

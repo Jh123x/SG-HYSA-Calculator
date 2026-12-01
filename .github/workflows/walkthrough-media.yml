@@ -1,0 +1,42 @@
+name: Walkthrough media
+
+# Capturing the tours needs a real browser and a speech engine, so it is a
+# manual job. Committing the refreshed assets is a maintainer step; the normal
+# Node CI job only verifies that the generated docs and timelines are in sync.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Install Linux TTS
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - name: Capture walkthrough assets
+        run: npm run walkthrough:capture
+      - name: Regenerate docs
+        run: npm run walkthrough:docs
+      - name: Verify generated artefacts
+        run: npm run docs:check
+      - name: Upload capture artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough-media-${{ github.run_id }}
+          path: |
+            public/walkthrough
+            src/walkthrough/timelines
+            docs/WALKTHROUGH.md
+            README.md
+          if-no-files-found: error

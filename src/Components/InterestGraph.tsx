@@ -64,6 +64,7 @@ export const InterestGraph = ({
 
   return (
     <Paper
+      data-walkthrough="interest-graph"
       sx={{
         p: 2,
 

@@ -100,6 +100,7 @@ export const FormInputs = ({
 
       {/* Compact inline row: 3 core inputs + More button */}
       <Box
+        data-walkthrough="profile-inputs"
         sx={{
           display: "flex",
           alignItems: "center",
@@ -123,6 +124,7 @@ export const FormInputs = ({
           },
         )}
         <Button
+          data-walkthrough="profile-more"
           onClick={() => setExpanded(!expanded)}
           variant="text"
           size="small"
@@ -145,6 +147,7 @@ export const FormInputs = ({
       {/* Expanded section: additional numeric + boolean toggles */}
       {expanded && (
         <Box
+          data-walkthrough="profile-more-fields"
           sx={{
             display: "flex",
             flexDirection: "column",
@@ -359,6 +362,7 @@ const InputNumberField = ({
 
   return (
     <TextField
+      data-walkthrough={`input-${label.toLowerCase().replace(/\s+/g, "-")}`}
       label={label}
       type="number"
       variant="outlined"

@@ -19,7 +19,7 @@ export const bank_of_china_super_saver_07_2025 = (
   });
 };
 
-export const bank_of_china_super_saver_08_2025 = (
+const bank_of_china_super_saver_08_2025 = (
   profile: Profile,
 ): ResultInterest => {
   const { Savings } = profile;
@@ -35,7 +35,7 @@ export const bank_of_china_super_saver_08_2025 = (
   });
 };
 
-export const bank_of_china_super_saver_11_2025 = (
+const bank_of_china_super_saver_11_2025 = (
   profile: Profile,
 ): ResultInterest => {
   const { Savings } = profile;

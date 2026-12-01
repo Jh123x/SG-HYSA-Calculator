@@ -3,7 +3,7 @@ import { lineColors } from "../../consts/theme";
 
 type YAxisMetric = "yearlyInterest" | "eir";
 
-export interface ChartSeriesItem {
+interface ChartSeriesItem {
   dataKey: string;
   label: string;
   showMark: boolean;

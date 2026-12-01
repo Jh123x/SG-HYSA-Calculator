@@ -77,7 +77,7 @@ export function deriveCurrentFromHistory(
  * A displayable rate snapshot for a bank: the currently-effective rate
  * and/or one of its announced future rates.
  */
-export interface RateNode {
+interface RateNode {
   /** Unique key, e.g. `ocbc-360-account::current` or `ocbc-360-account::future::2026-12-01`. */
   key: string;
   /** Bank registry slug. */

@@ -26,7 +26,7 @@ const ALL_ACTION_FIELDS = FIELDS.filter(
  * toggles come first; insurance, investment and one-time loans are the last
  * resort by default.
  */
-export const DEFAULT_ACTION_ORDER: ActionPriorityList = [
+const DEFAULT_ACTION_ORDER: ActionPriorityList = [
   "Savings",
   "Salary",
   "Spending",

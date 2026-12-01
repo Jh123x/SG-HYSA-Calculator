@@ -35,6 +35,7 @@ import { useMobile } from "../hooks/useMobile";
 import { MAX_COMPARISON_BANKS } from "../consts/keys";
 import { useHistoryState, type BankHistoryGroup } from "../hooks/useHistoryState";
 import { prefetchRoute } from "../data/prefetch";
+import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
 
 interface Props {
   profile: Profile;
@@ -66,9 +67,21 @@ export const HistoryTab = ({ profile }: Props) => {
         <meta property="og:image:alt" content="SG HYSA Calculator logo" />
         <link rel="canonical" href="https://hysa.jh123x.com/history" />
       </Helmet>
-      <Typography component="h2" variant="h4" sx={{ color: textColor, fontWeight: 700, mb: 2.5, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>
-        Rate Change History
-      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 1,
+          flexWrap: "wrap",
+          mb: 2.5,
+        }}
+      >
+        <Typography component="h2" variant="h4" sx={{ color: textColor, fontWeight: 700, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>
+          Rate Change History
+        </Typography>
+        <WatchWalkthroughButton flowId="history" compact={isMobile} />
+      </Box>
       {isMobile ? (
         <HistoryTabMobile profile={profile} chartMode={chartMode} setChartMode={setChartMode} />
       ) : (
@@ -103,7 +116,7 @@ const HistoryTabDesktop = ({
   const renderGroupedTable = () => {
     const highlightCol = chartMode === "yearly" ? "yearlyInterest" : "eir";
     return (
-      <Paper sx={{ backgroundColor: bgColor }}>
+      <Paper data-walkthrough="history-table" sx={{ backgroundColor: bgColor }}>
         <TableContainer>
           <Table size="small" stickyHeader>
             <TableHead>
@@ -124,7 +137,7 @@ const HistoryTabDesktop = ({
               {bankHistories.flatMap((bank) => {
                 const isCollapsed = collapsedBanks.has(bank.slug);
                 return [
-                  <TableRow key={`hdr-${bank.slug}`} hover onClick={() => toggleCollapse(bank.slug)} sx={{ cursor: "pointer", backgroundColor: `${primaryColor}10`, "&:hover": { backgroundColor: `${primaryColor}1d` } }}>
+                  <TableRow key={`hdr-${bank.slug}`} data-walkthrough={`history-group-${bank.slug}`} hover onClick={() => toggleCollapse(bank.slug)} sx={{ cursor: "pointer", backgroundColor: `${primaryColor}10`, "&:hover": { backgroundColor: `${primaryColor}1d` } }}>
                     <TableCell sx={{ p: 0.5 }}>
                       <IconButton size="small" sx={{ color: textColor }}>
                         {isCollapsed ? <KeyboardArrowRight fontSize="small" /> : <KeyboardArrowDown fontSize="small" />}
@@ -152,6 +165,7 @@ const HistoryTabDesktop = ({
                         <Box sx={{ display: "flex", justifyContent: "center", gap: 0.5 }}>
                           <Tooltip title="View details" placement="left">
                             <IconButton size="small"
+                              data-walkthrough={`history-details-${bank.slug}`}
                               onMouseEnter={() => prefetchRoute(`/bank/${bank.slug}`)}
                               onClick={() => navigate(`/bank/${bank.slug}`)} sx={{ color: primaryColor }}>
                               <OpenInNew fontSize="small" />
@@ -180,13 +194,13 @@ const HistoryTabDesktop = ({
   const renderControls = () => (
     <Box sx={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 2, mb: 2 }}>
       <ToggleButtonGroup value={chartMode} exclusive onChange={(_e, v) => v && setChartMode(v)} size="small">
-        <ToggleButton value="yearly" sx={TOGGLE_SX}>Yearly $</ToggleButton>
-        <ToggleButton value="eir" sx={TOGGLE_SX}>EIR (%)</ToggleButton>
+        <ToggleButton value="yearly" data-walkthrough="history-mode-yearly" sx={TOGGLE_SX}>Yearly $</ToggleButton>
+        <ToggleButton value="eir" data-walkthrough="history-mode-eir" sx={TOGGLE_SX}>EIR (%)</ToggleButton>
       </ToggleButtonGroup>
       <FormControl size="small" sx={{ minWidth: 200, flex: 1 }}>
-        <Select multiple value={selectedBanks} onChange={(e) => { const val = (e as { target: { value: string[] } }).target.value; if (val.length <= MAX_COMPARISON_BANKS) handleBankChange(val); }} input={<OutlinedInput />} renderValue={(selected) => (<Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>{selected.map((slug) => <Chip key={slug} label={displayNames[slug] ?? slug} size="small" />)}</Box>)} displayEmpty sx={{ color: textColor, backgroundColor: bgColor, "& .MuiOutlinedInput-notchedOutline": { borderColor: `${textColor}40` }, "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: primaryColor }, "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: primaryColor }, "& .MuiSvgIcon-root": { color: textColor } }}>
+        <Select data-walkthrough="history-bank-select" multiple value={selectedBanks} onChange={(e) => { const val = (e as { target: { value: string[] } }).target.value; if (val.length <= MAX_COMPARISON_BANKS) handleBankChange(val); }} input={<OutlinedInput />} renderValue={(selected) => (<Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>{selected.map((slug) => <Chip key={slug} label={displayNames[slug] ?? slug} size="small" />)}</Box>)} displayEmpty sx={{ color: textColor, backgroundColor: bgColor, "& .MuiOutlinedInput-notchedOutline": { borderColor: `${textColor}40` }, "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: primaryColor }, "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: primaryColor }, "& .MuiSvgIcon-root": { color: textColor } }}>
           <MenuItem disabled value=""><Typography variant="body2" sx={{ color: textColor, opacity: 0.6 }}>{selectedBanks.length === 0 ? "Select a bank to begin" : `Select banks (${selectedBanks.length}/${MAX_COMPARISON_BANKS})`}</Typography></MenuItem>
-          {sortedOptions.map((slug) => (<MenuItem key={slug} value={slug} disabled={!selectedBanks.includes(slug) && isMaxed} sx={{ color: textColor, "&.Mui-selected": { backgroundColor: `${primaryColor}30` }, "&:hover": { backgroundColor: `${primaryColor}20` }, "&.Mui-disabled": { opacity: 0.35 } }}><Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}><Typography component="span" sx={{ color: textColor }}>{displayNames[slug] ?? slug}</Typography><Typography component="span" sx={{ opacity: 0.65, fontSize: "0.85em" }}>{profile.Savings > 0 ? `${bankEirs[slug]}%` : ""}</Typography></Box></MenuItem>))}
+          {sortedOptions.map((slug) => (<MenuItem key={slug} value={slug} data-walkthrough={`history-bank-option-${slug}`} disabled={!selectedBanks.includes(slug) && isMaxed} sx={{ color: textColor, "&.Mui-selected": { backgroundColor: `${primaryColor}30` }, "&:hover": { backgroundColor: `${primaryColor}20` }, "&.Mui-disabled": { opacity: 0.35 } }}><Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}><Typography component="span" sx={{ color: textColor }}>{displayNames[slug] ?? slug}</Typography><Typography component="span" sx={{ opacity: 0.65, fontSize: "0.85em" }}>{profile.Savings > 0 ? `${bankEirs[slug]}%` : ""}</Typography></Box></MenuItem>))}
         </Select>
       </FormControl>
     </Box>
@@ -221,7 +235,7 @@ const HistoryTabDesktop = ({
           <>
             {renderControls()}
             {selectedBanks.length > 0 && (
-              <Box sx={{ height: "48vh" }}>
+              <Box data-walkthrough="history-chart" sx={{ height: "48vh" }}>
                 <ComparisonChart selectedBanks={selectedBanks} profile={profile} chartMode={chartMode} />
               </Box>
             )}
@@ -260,12 +274,13 @@ const HistoryTabMobile = ({
       {/* Toggle + dropdown stacked */}
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, mb: 2 }}>
         <ToggleButtonGroup value={chartMode} exclusive onChange={(_e, v) => v && setChartMode(v)} size="small">
-          <ToggleButton value="yearly" sx={TOGGLE_SX}>Yearly $</ToggleButton>
-          <ToggleButton value="eir" sx={TOGGLE_SX}>EIR (%)</ToggleButton>
+          <ToggleButton value="yearly" data-walkthrough="history-mode-yearly" sx={TOGGLE_SX}>Yearly $</ToggleButton>
+          <ToggleButton value="eir" data-walkthrough="history-mode-eir" sx={TOGGLE_SX}>EIR (%)</ToggleButton>
         </ToggleButtonGroup>
 
         <FormControl size="small" sx={{ minWidth: 0, width: "100%" }}>
           <Select
+            data-walkthrough="history-bank-select"
             multiple
             value={selectedBanks}
             onChange={(e) => {
@@ -300,6 +315,7 @@ const HistoryTabMobile = ({
               <MenuItem
                 key={slug}
                 value={slug}
+                data-walkthrough={`history-bank-option-${slug}`}
                 disabled={!selectedBanks.includes(slug) && isMaxed}
                 sx={{
                   color: textColor,
@@ -328,7 +344,7 @@ const HistoryTabMobile = ({
 
       {selectedBanks.length > 0 && bankHistories.length > 0 && (
         <>
-          <Box sx={{ height: "60vh", minHeight: 300 }}>
+          <Box data-walkthrough="history-chart" sx={{ height: "60vh", minHeight: 300 }}>
             <ComparisonChart selectedBanks={selectedBanks} profile={profile} chartMode={chartMode} />
           </Box>
           <Box sx={{ mt: 2 }}>

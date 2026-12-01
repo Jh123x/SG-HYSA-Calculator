@@ -3,7 +3,7 @@ import type {Profile} from "../types/profile";
 import { calculate_ir } from "./common";
 import type { RateSnapshot } from "../types/history";
 
-export const gxs_interest_08_2025 = (profile: Profile): ResultInterest => {
+const gxs_interest_08_2025 = (profile: Profile): ResultInterest => {
   const { Savings } = profile;
   if (Savings < 200) return new ResultInterest(0, 0);
 

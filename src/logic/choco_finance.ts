@@ -14,7 +14,7 @@ const chocoFinanceInterest =
       baseRatePercent,
     });
 
-export const choco_finance_05_2025 = chocoFinanceInterest([
+const choco_finance_05_2025 = chocoFinanceInterest([
   { Cutoff: 20000, InterestRatePercent: 3.3 },
   { Cutoff: 30000, InterestRatePercent: 3 },
 ]);
@@ -24,12 +24,12 @@ export const choco_finance_06_2025 = chocoFinanceInterest([
   { Cutoff: 30000, InterestRatePercent: 2.7 },
 ]);
 
-export const choco_finance_10_2025 = chocoFinanceInterest([
+const choco_finance_10_2025 = chocoFinanceInterest([
   { Cutoff: 20000, InterestRatePercent: 2.5 },
   { Cutoff: 30000, InterestRatePercent: 2.2 },
 ]);
 
-export const choco_finance_12_2025 = chocoFinanceInterest([
+const choco_finance_12_2025 = chocoFinanceInterest([
   { Cutoff: 20000, InterestRatePercent: 2 },
   { Cutoff: 30000, InterestRatePercent: 1.8 },
 ]);

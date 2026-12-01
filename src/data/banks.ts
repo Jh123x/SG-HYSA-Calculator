@@ -168,7 +168,7 @@ export const banks: Record<string, BankData> = {
  * This ensures we capture optional criteria that only activate above
  * certain thresholds (e.g. Insurance > $150k, Spending >= $750).
  */
-export function deriveFactors(interestFn: InterestFn): string[] {
+function deriveFactors(interestFn: InterestFn): string[] {
   const accessed = new Set<string>();
 
   const proxy = new Proxy({} as Profile, {

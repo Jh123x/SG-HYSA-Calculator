@@ -4,9 +4,11 @@ exports[`Form Inputs > should match snapshot if profile is empty 1`] = `
 <DocumentFragment>
   <div
     class="MuiBox-root css-1a1awyj"
+    data-walkthrough="profile-inputs"
   >
     <div
       class="MuiFormControl-root MuiTextField-root css-1kxkoch-MuiFormControl-root-MuiTextField-root"
+      data-walkthrough="input-savings"
     >
       <label
         class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1kfabtt-MuiFormLabel-root-MuiInputLabel-root"
@@ -49,6 +51,7 @@ exports[`Form Inputs > should match snapshot if profile is empty 1`] = `
     </div>
     <div
       class="MuiFormControl-root MuiTextField-root css-1kxkoch-MuiFormControl-root-MuiTextField-root"
+      data-walkthrough="input-salary"
     >
       <label
         class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1kfabtt-MuiFormLabel-root-MuiInputLabel-root"
@@ -91,6 +94,7 @@ exports[`Form Inputs > should match snapshot if profile is empty 1`] = `
     </div>
     <div
       class="MuiFormControl-root MuiTextField-root css-1kxkoch-MuiFormControl-root-MuiTextField-root"
+      data-walkthrough="input-spending"
     >
       <label
         class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1kfabtt-MuiFormLabel-root-MuiInputLabel-root"
@@ -133,6 +137,7 @@ exports[`Form Inputs > should match snapshot if profile is empty 1`] = `
     </div>
     <button
       class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-l40zzh-MuiButtonBase-root-MuiButton-root"
+      data-walkthrough="profile-more"
       tabindex="0"
       type="button"
     >
@@ -225,9 +230,11 @@ exports[`Form Inputs > should match snapshot if profile is not empty 1`] = `
 <DocumentFragment>
   <div
     class="MuiBox-root css-1a1awyj"
+    data-walkthrough="profile-inputs"
   >
     <div
       class="MuiFormControl-root MuiTextField-root css-1kxkoch-MuiFormControl-root-MuiTextField-root"
+      data-walkthrough="input-savings"
     >
       <label
         class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined css-hvjq6j-MuiFormLabel-root-MuiInputLabel-root"
@@ -270,6 +277,7 @@ exports[`Form Inputs > should match snapshot if profile is not empty 1`] = `
     </div>
     <div
       class="MuiFormControl-root MuiTextField-root css-1kxkoch-MuiFormControl-root-MuiTextField-root"
+      data-walkthrough="input-salary"
     >
       <label
         class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined css-hvjq6j-MuiFormLabel-root-MuiInputLabel-root"
@@ -312,6 +320,7 @@ exports[`Form Inputs > should match snapshot if profile is not empty 1`] = `
     </div>
     <div
       class="MuiFormControl-root MuiTextField-root css-1kxkoch-MuiFormControl-root-MuiTextField-root"
+      data-walkthrough="input-spending"
     >
       <label
         class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined css-hvjq6j-MuiFormLabel-root-MuiInputLabel-root"
@@ -354,6 +363,7 @@ exports[`Form Inputs > should match snapshot if profile is not empty 1`] = `
     </div>
     <button
       class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-l40zzh-MuiButtonBase-root-MuiButton-root"
+      data-walkthrough="profile-more"
       tabindex="0"
       type="button"
     >

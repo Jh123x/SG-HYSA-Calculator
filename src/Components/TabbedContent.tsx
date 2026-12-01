@@ -8,7 +8,7 @@ import { prefetchRoute } from "../data/prefetch";
 import type {Profile} from "../types/profile";
 
 /** Single source of truth for tab labels — kept concise for mobile screen widths */
-export const TAB_LABELS = {
+const TAB_LABELS = {
   current: "Current Rates",
   history: "History",
 } as const;
@@ -75,7 +75,7 @@ const TabbedContentDesktop = ({ ctx }: { ctx: LayoutContext }) => {
       >
         {TAB_LABELS.current}
       </ToggleButton>
-      <ToggleButton value="history" sx={TAB_TOGGLE_SX}
+      <ToggleButton value="history" data-walkthrough="nav-history" sx={TAB_TOGGLE_SX}
         onMouseEnter={() => prefetchRoute("/history")}
       >
         {TAB_LABELS.history}
@@ -162,7 +162,7 @@ const TabbedContentMobile = ({ ctx }: { ctx: LayoutContext }) => {
           >
             {TAB_LABELS.current}
           </ToggleButton>
-          <ToggleButton value="history" sx={TAB_TOGGLE_SX}
+          <ToggleButton value="history" data-walkthrough="nav-history" sx={TAB_TOGGLE_SX}
             onMouseEnter={() => prefetchRoute("/history")}
           >
             {TAB_LABELS.history}

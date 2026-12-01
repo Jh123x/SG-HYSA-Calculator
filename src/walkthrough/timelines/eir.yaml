@@ -1,0 +1,147 @@
+flowId: eir
+title: Compare EIR and yearly interest
+viewport:
+  width: 1440
+  height: 900
+fps: 30
+capturedAt: 2026-12-01
+steps:
+  - id: open
+    caption: Open the calculator. This one ah, all the numbers follow your profile one.
+    narration: Open the calculator. This one ah, all the numbers follow your own savings profile one, not some average.
+    image: /walkthrough/eir/step-01-open.jpg
+    audio: /walkthrough/eir/audio/open.mp3
+    audioDurationMs: 9000
+    durationMs: 9400
+    focus: null
+    cursor: null
+    actionDescription: Open the current rates page
+  - id: profile
+    caption: Key in Savings, Salary and Spending — everything update straight away one.
+    narration: Just key in your savings, monthly salary and card spending. Everything update straight away one, no need to press anything.
+    image: /walkthrough/eir/step-02-profile.jpg
+    audio: /walkthrough/eir/audio/profile.mp3
+    audioDurationMs: 10008
+    durationMs: 10408
+    focus:
+      x: 40
+      y: 77
+      width: 1360
+      height: 60.59375
+    cursor:
+      x: 1418
+      y: 107.296875
+    actionDescription: Set Savings to $50,000
+  - id: more-cta
+    caption: Need more fields? Click More to show everything.
+    narration: Need age, GIRO, loans or the other fields? Click More to show everything.
+    image: /walkthrough/eir/step-03-more-cta.jpg
+    audio: /walkthrough/eir/audio/more-cta.mp3
+    audioDurationMs: 7776
+    durationMs: 8176
+    focus:
+      x: 856
+      y: 92.09375
+      width: 71.140625
+      height: 30.390625
+    cursor:
+      x: 945.140625
+      y: 107.2890625
+    actionDescription: Show the current screen
+  - id: more
+    caption: All fields visible now — fill in the ones that apply to you.
+    narration: All fields are visible now. Fill in the ones that match your accounts, and the comparison will use them.
+    image: /walkthrough/eir/step-04-more.jpg
+    audio: /walkthrough/eir/audio/more.mp3
+    audioDurationMs: 7800
+    durationMs: 8200
+    focus:
+      x: 40
+      y: 149.59375
+      width: 1360
+      height: 203.375
+    cursor:
+      x: 1418
+      y: 251.28125
+    actionDescription: Expand the additional profile fields
+  - id: sort
+    caption: Sort by EIR — best rate sure go to the top one.
+    narration: Use the sort menu to rank by effective interest rate, or by the yearly interest you actually earn. Best rate sure go to the top one.
+    image: /walkthrough/eir/step-05-sort.jpg
+    audio: /walkthrough/eir/audio/sort.mp3
+    audioDurationMs: 9648
+    durationMs: 10048
+    focus:
+      x: 754.75
+      y: 556.671875
+      width: 140
+      height: 36.546875
+    cursor:
+      x: 912.75
+      y: 574.9453125
+    actionDescription: Open the sort menu → Choose the EIR sort option
+  - id: best
+    caption: Top card = highest EIR for your profile. That one best already.
+    narration: The first card is the account with the highest effective interest rate for your inputs. That one is your best pick already, can already.
+    image: /walkthrough/eir/step-06-best.jpg
+    audio: /walkthrough/eir/audio/best.mp3
+    audioDurationMs: 9216
+    durationMs: 9616
+    focus:
+      x: 726.75
+      y: 610.140625
+      width: 328.625
+      height: 208.40625
+    cursor:
+      x: 1073.375
+      y: 714.34375
+    actionDescription: Show the current screen
+  - id: yearly
+    caption: Yearly interest show the actual dollars you earn in one year.
+    narration: Yearly interest show the actual dollars you earn over one year, based on your current balance. Not just the percentage.
+    image: /walkthrough/eir/step-07-yearly.jpg
+    audio: /walkthrough/eir/audio/yearly.mp3
+    audioDurationMs: 9048
+    durationMs: 9448
+    focus:
+      x: 743.75
+      y: 757.9375
+      width: 294.625
+      height: 24
+    cursor:
+      x: 1056.375
+      y: 769.9375
+    actionDescription: Show the current screen
+  - id: graph
+    caption: See how the interest compare from $0 all the way to $200,000.
+    narration: The chart compare projected interest for every account, from zero all the way up to two hundred thousand dollars. One glance can see already.
+    image: /walkthrough/eir/step-08-graph.jpg
+    audio: /walkthrough/eir/audio/graph.mp3
+    audioDurationMs: 10080
+    durationMs: 10480
+    focus:
+      x: 40
+      y: 555.75
+      width: 673.25
+      height: 344.25
+    cursor:
+      x: 731.25
+      y: 727.875
+    actionDescription: Show the current screen
+  - id: next
+    caption: Want better? Optimize will show you the next step one.
+    narration: Want to do better? Optimize will show you the one-step changes that can unlock a better rate one. Steady lah.
+    image: /walkthrough/eir/step-09-next.jpg
+    audio: /walkthrough/eir/audio/next.mp3
+    audioDurationMs: 9096
+    durationMs: 9496
+    focus:
+      x: 48
+      y: 286.75
+      width: 1344
+      height: 264.5625
+    cursor:
+      x: 1410
+      y: 419.03125
+    actionDescription: Open the Optimize page from the CTA
+totalDurationMs: 85272

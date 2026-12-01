@@ -15,29 +15,24 @@ import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
 import { BANK_SLUGS, banks } from "../data/banks";
-import { FIELDS } from "../consts/fields";
 import {
   DEFAULT_ACTION_PRIORITIES,
   cloneActionPriorities,
 } from "../logic/optimizePriorities";
+import { fieldLabel } from "../logic/optimizeFormat";
 import {
   borderColor,
   mutedColor,
   primaryColor,
   textColor,
 } from "../consts/theme";
-import type { Profile } from "../types/profile";
 import type { ActionPriorities, ActionPriorityList } from "../types/optimize";
 
-export interface ActionPriorityDialogProps {
+interface ActionPriorityDialogProps {
   open: boolean;
   priorities: ActionPriorities;
   onClose: () => void;
   onSave: (priorities: ActionPriorities) => void;
-}
-
-function fieldLabel(field: keyof Profile): string {
-  return FIELDS.find((entry) => entry.key === field)?.label ?? String(field);
 }
 
 /**
@@ -87,7 +82,13 @@ export const ActionPriorityDialog = ({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="sm"
+      fullWidth
+      data-walkthrough="optimize-priorities-dialog"
+    >
       <DialogTitle sx={{ pb: 0.5 }}>Action priorities</DialogTitle>
       <DialogContent>
         <Typography sx={{ color: mutedColor, fontSize: "0.82rem", mb: 1.5 }}>
@@ -201,6 +202,7 @@ export const ActionPriorityDialog = ({
           Cancel
         </Button>
         <Button
+          data-walkthrough="optimize-priorities-save"
           variant="contained"
           onClick={() => onSave(draft)}
           sx={{ bgcolor: primaryColor, "&:hover": { bgcolor: primaryColor } }}

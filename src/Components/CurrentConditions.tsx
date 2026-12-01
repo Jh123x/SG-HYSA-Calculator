@@ -24,6 +24,7 @@ export const CurrentConditions = ({
 }) => (
   <Paper
     elevation={0}
+    data-walkthrough="optimize-conditions"
     sx={{
       mt: 2,
       p: { xs: 1.5, sm: 2 },

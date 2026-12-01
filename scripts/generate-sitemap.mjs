@@ -67,6 +67,12 @@ function generate() {
     "        <changefreq>weekly</changefreq>",
     "        <priority>0.8</priority>",
     "    </url>",
+    "    <url>",
+    `        <loc>${base}/walkthrough</loc>`,
+    `        <lastmod>${today}</lastmod>`,
+    "        <changefreq>weekly</changefreq>",
+    "        <priority>0.7</priority>",
+    "    </url>",
   ];
 
   for (const slug of bankSlugs) {
