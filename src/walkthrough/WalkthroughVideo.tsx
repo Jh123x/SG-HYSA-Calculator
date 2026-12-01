@@ -117,6 +117,33 @@ const StepScene = ({
 
   const focus = step.focus;
 
+  // Keep the full page in frame unless the spotlight would sit behind the
+  // subtitle bar. In that case, lift and slightly zoom the shot so the target
+  // stays visible above the captions.
+  const captionSafeTop = height - 220;
+  const focusBottom = focus ? focus.y + focus.height : 0;
+  const shouldLift = Boolean(
+    focus &&
+      focusBottom > captionSafeTop &&
+      focus.height < height * 0.9,
+  );
+
+  // A small zoom plus an upward pan clears the subtitle bar. The pan is
+  // intentionally not clamped to the image, so the freed bottom space is
+  // available to the captions.
+  const scale = shouldLift ? 1.04 : 1;
+  const focusX = focus ? focus.x + focus.width / 2 : width / 2;
+  const translateX = shouldLift
+    ? clamp(width / 2 - focusX * scale, width - width * scale, 0)
+    : 0;
+  const translateY = shouldLift
+    ? Math.min(0, captionSafeTop - focusBottom * scale)
+    : 0;
+  const topFadeHeight =
+    shouldLift && -translateY > 120
+      ? Math.min(110, Math.round(-translateY))
+      : 0;
+
   // Cursor moves from the previous shot's cursor to this shot's target.
   const previousCursor = previousStep?.cursor ?? null;
   const target = step.cursor ?? focusCenter(step) ?? previousCursor;
@@ -127,12 +154,18 @@ const StepScene = ({
   });
   const cursorScreen = target
     ? {
-        x: previousCursor
-          ? previousCursor.x + (target.x - previousCursor.x) * intro
-          : target.x,
-        y: previousCursor
-          ? previousCursor.y + (target.y - previousCursor.y) * intro
-          : target.y,
+        x:
+          (previousCursor
+            ? previousCursor.x + (target.x - previousCursor.x) * intro
+            : target.x) *
+            scale +
+          translateX,
+        y:
+          (previousCursor
+            ? previousCursor.y + (target.y - previousCursor.y) * intro
+            : target.y) *
+            scale +
+          translateY,
       }
     : null;
 
@@ -140,10 +173,10 @@ const StepScene = ({
 
   const focusScreen = focus
     ? {
-        x: focus.x,
-        y: focus.y,
-        width: focus.width,
-        height: focus.height,
+        x: focus.x * scale + translateX,
+        y: focus.y * scale + translateY,
+        width: focus.width * scale,
+        height: focus.height * scale,
       }
     : null;
   const spotlightOpacity = interpolate(
@@ -190,15 +223,27 @@ const StepScene = ({
           backgroundColor: "#07070a",
         }}
       >
-        <Img
-          src={step.image}
+        <div
           style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
             width,
             height,
-            display: "block",
-            objectFit: "contain",
+            transform: `translate(${translateX}px, ${translateY}px) scale(${scale})`,
+            transformOrigin: "top left",
           }}
-        />
+        >
+          <Img
+            src={step.image}
+            style={{
+              width,
+              height,
+              display: "block",
+              objectFit: "contain",
+            }}
+          />
+        </div>
 
         {/* Subtle vignette keeps the captions readable on bright pages. */}
         <div
@@ -211,6 +256,22 @@ const StepScene = ({
           }}
         />
       </div>
+
+      {topFadeHeight > 0 && (
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: topFadeHeight,
+            background:
+              "linear-gradient(180deg, rgba(7,7,10,0.95) 0%, rgba(7,7,10,0) 100%)",
+            pointerEvents: "none",
+            zIndex: 10,
+          }}
+        />
+      )}
 
       {/* Spotlight the element the chapter is talking about. */}
       {focusScreen && (
