@@ -37,6 +37,9 @@ describe("walkthrough flow definitions", () => {
           if (step.highlight) {
             expect(step.highlight).toContain("data-walkthrough");
           }
+          if (step.cursorSelector) {
+            expect(step.cursorSelector).toContain("data-walkthrough");
+          }
           for (const action of step.actions ?? []) {
             if ("selector" in action) {
               expect(action.selector).toContain("data-walkthrough");

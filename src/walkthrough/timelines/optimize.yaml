@@ -125,8 +125,8 @@ steps:
       width: 1344
       height: 288.671875
     cursor:
-      x: 720
-      y: 690.6484375
+      x: 1345
+      y: 668.8359375
     actionDescription: Go back one optimization step
   - id: priorities
     caption: Priorities decide which levers the optimizer try first.
@@ -145,12 +145,12 @@ steps:
       y: 450
     actionDescription: Open the priorities dialog
   - id: save
-    caption: Your preferred order saved on this device.
-    narration: Your preferred order is saved on this device and used for future suggestions. Next time no need to set again.
+    caption: Your preferred order stored on your local device.
+    narration: Your preferred order is stored on your local device and used for future suggestions. Next time no need to set again.
     image: /walkthrough/optimize/step-10-save.jpg
     audio: /walkthrough/optimize/audio/save.mp3
-    audioDurationMs: 8136
-    durationMs: 8536
+    audioDurationMs: 8424
+    durationMs: 8824
     focus:
       x: 48
       y: 546.3125
@@ -176,4 +176,4 @@ steps:
       x: 720
       y: 232.75
     actionDescription: Show the current screen
-totalDurationMs: 89912
+totalDurationMs: 90200

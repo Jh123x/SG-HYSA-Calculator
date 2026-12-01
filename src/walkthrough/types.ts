@@ -27,6 +27,8 @@ export interface WalkthroughStep {
   highlight?: string;
   /** Assert the highlighted element contains this text during capture. */
   expectText?: string;
+  /** Optional selector for the cursor when the spotlight is larger. */
+  cursorSelector?: string;
   /** Minimum time the frame is held, in milliseconds. */
   holdMs?: number;
 }

@@ -115,8 +115,8 @@ Start from your current best account, read the conditions and net cost of each c
 | 7 | `0:49` | Back one step is just above your current conditions. |
 | 8 | `0:58` | Back one step bring you back to the comparison. |
 | 9 | `1:03` | Priorities decide which levers the optimizer try first. |
-| 10 | `1:12` | Your preferred order saved on this device. |
-| 11 | `1:20` | Rates and conditions can change — check with the bank first, okay? |
+| 10 | `1:12` | Your preferred order stored on your local device. |
+| 11 | `1:21` | Rates and conditions can change — check with the bank first, okay? |
 
 **Good to know**
 

@@ -256,7 +256,9 @@ To add a flow:
 2. Add `data-walkthrough="..."` attributes to any UI the flow clicks or
    highlights. Prefer these over text/class selectors. Add `expectText` to a
    highlighted step when the selector must match a specific control; capture
-   fails if the matched element does not contain that text.
+   fails if the matched element does not contain that text. Use
+   `cursorSelector` when the spotlight should cover a larger area but the
+   cursor should point at a specific control inside it.
 3. Run `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS)
    and commit `public/walkthrough/<id>/` + `src/walkthrough/timelines/<id>.yaml`.
 4. Run `npm run walkthrough:docs` to regenerate `docs/WALKTHROUGH.md` and the

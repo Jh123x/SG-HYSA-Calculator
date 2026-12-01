@@ -249,9 +249,20 @@ async function captureFlow(browser, base, flow, viewport) {
       Math.max(step.holdMs ?? 2_200, audio.durationMs + 400, 1_800),
     );
 
-    const cursor = focus
+    let cursor = focus
       ? { x: focus.x + focus.width / 2, y: focus.y + focus.height / 2 }
       : previousCursor;
+    if (step.cursorSelector) {
+      const cursorLocator = page.locator(step.cursorSelector).first();
+      await cursorLocator.waitFor({ state: "visible", timeout: 15_000 });
+      const cursorBox = clampBox(await cursorLocator.boundingBox(), viewport);
+      if (cursorBox) {
+        cursor = {
+          x: cursorBox.x + cursorBox.width / 2,
+          y: cursorBox.y + cursorBox.height / 2,
+        };
+      }
+    }
     if (cursor) previousCursor = cursor;
 
     steps.push({

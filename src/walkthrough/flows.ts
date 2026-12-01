@@ -320,6 +320,7 @@ const optimizeFlow: WalkthroughFlow = {
         },
       ],
       highlight: '[data-walkthrough="optimize-candidates"]',
+      cursorSelector: '[data-walkthrough="optimize-explore-best"]',
     },
     {
       id: "priorities",
@@ -337,9 +338,9 @@ const optimizeFlow: WalkthroughFlow = {
     },
     {
       id: "save",
-      caption: "Your preferred order saved on this device.",
+      caption: "Your preferred order stored on your local device.",
       narration:
-        "Your preferred order is saved on this device and used for future suggestions. Next time no need to set again.",
+        "Your preferred order is stored on your local device and used for future suggestions. Next time no need to set again.",
       actions: [
         {
           kind: "click",
