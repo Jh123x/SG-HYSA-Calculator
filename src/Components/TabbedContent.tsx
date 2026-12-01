@@ -75,7 +75,7 @@ const TabbedContentDesktop = ({ ctx }: { ctx: LayoutContext }) => {
       >
         {TAB_LABELS.current}
       </ToggleButton>
-      <ToggleButton value="history" sx={TAB_TOGGLE_SX}
+      <ToggleButton value="history" data-walkthrough="nav-history" sx={TAB_TOGGLE_SX}
         onMouseEnter={() => prefetchRoute("/history")}
       >
         {TAB_LABELS.history}
@@ -162,7 +162,7 @@ const TabbedContentMobile = ({ ctx }: { ctx: LayoutContext }) => {
           >
             {TAB_LABELS.current}
           </ToggleButton>
-          <ToggleButton value="history" sx={TAB_TOGGLE_SX}
+          <ToggleButton value="history" data-walkthrough="nav-history" sx={TAB_TOGGLE_SX}
             onMouseEnter={() => prefetchRoute("/history")}
           >
             {TAB_LABELS.history}

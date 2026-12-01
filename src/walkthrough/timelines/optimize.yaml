@@ -29,7 +29,7 @@ steps:
       width: 1344
       height: 288.671875
     cursor:
-      x: 720
+      x: 1410
       y: 707.6484375
     actionDescription: Show the current screen
   - id: cost
@@ -45,7 +45,7 @@ steps:
       width: 1344
       height: 61.140625
     cursor:
-      x: 721
+      x: 1411
       y: 697.6328125
     actionDescription: Show the current screen
   - id: explore-cta
@@ -61,7 +61,7 @@ steps:
       width: 64
       height: 20.546875
     cursor:
-      x: 1345
+      x: 1395
       y: 685.8359375
     actionDescription: Show the current screen
   - id: explore
@@ -77,7 +77,7 @@ steps:
       width: 1344
       height: 76.171875
     cursor:
-      x: 721
+      x: 1411
       y: 750.1953125
     actionDescription: Explore the first candidate
   - id: keep-exploring
@@ -93,7 +93,7 @@ steps:
       width: 1344
       height: 364.5
     cursor:
-      x: 720
+      x: 1410
       y: 676.859375
     actionDescription: Show the current screen
   - id: back-cta
@@ -109,7 +109,7 @@ steps:
       width: 121.453125
       height: 30.75
     cursor:
-      x: 108.7265625
+      x: 187.453125
       y: 126.125
     actionDescription: Show the current screen
   - id: back
@@ -128,10 +128,26 @@ steps:
       x: 1345
       y: 668.8359375
     actionDescription: Go back one optimization step
+  - id: priorities-cta
+    caption: Want to change what Optimize tries first? Press Priorities.
+    narration: Want to control which levers the optimizer tries first? Press Priorities.
+    image: /walkthrough/optimize/step-09-priorities-cta.jpg
+    audio: /walkthrough/optimize/audio/priorities-cta.mp3
+    audioDurationMs: 6384
+    durationMs: 6784
+    focus:
+      x: 1292.515625
+      y: 66.8125
+      width: 99.484375
+      height: 30.75
+    cursor:
+      x: 1410
+      y: 82.1875
+    actionDescription: Show the current screen
   - id: priorities
     caption: Priorities decide which levers the optimizer try first.
     narration: Open Priorities to choose which requirements the optimizer should try first for each account. Set until you happy.
-    image: /walkthrough/optimize/step-09-priorities.jpg
+    image: /walkthrough/optimize/step-10-priorities.jpg
     audio: /walkthrough/optimize/audio/priorities.mp3
     audioDurationMs: 8328
     durationMs: 8728
@@ -147,7 +163,7 @@ steps:
   - id: save
     caption: Your preferred order stored on your local device.
     narration: Your preferred order is stored on your local device and used for future suggestions. Next time no need to set again.
-    image: /walkthrough/optimize/step-10-save.jpg
+    image: /walkthrough/optimize/step-11-save.jpg
     audio: /walkthrough/optimize/audio/save.mp3
     audioDurationMs: 8424
     durationMs: 8824
@@ -157,13 +173,13 @@ steps:
       width: 1344
       height: 288.671875
     cursor:
-      x: 720
+      x: 1410
       y: 690.6484375
     actionDescription: Save the priorities
   - id: disclaimer
     caption: Rates and conditions can change — check with the bank first, okay?
     narration: Rates and conditions can change, so check the latest terms with the bank before acting. Better verify first, can or not?
-    image: /walkthrough/optimize/step-11-disclaimer.jpg
+    image: /walkthrough/optimize/step-12-disclaimer.jpg
     audio: /walkthrough/optimize/audio/disclaimer.mp3
     audioDurationMs: 9240
     durationMs: 9640
@@ -173,7 +189,7 @@ steps:
       width: 1344
       height: 42
     cursor:
-      x: 720
+      x: 1410
       y: 232.75
     actionDescription: Show the current screen
-totalDurationMs: 90200
+totalDurationMs: 96984

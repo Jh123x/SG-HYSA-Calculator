@@ -48,8 +48,14 @@ describe("walkthrough flow definitions", () => {
         }
       });
 
-      it("starts with a full-page shot without a spotlight target", () => {
-        expect(flow.steps[0].highlight).toBeUndefined();
+      it("starts with a sensible orientation", () => {
+        if (flow.id === "history") {
+          expect(flow.steps[0].highlight).toContain("nav-history");
+          expect(flow.steps[0].actions?.[0]?.kind).toBe("hover");
+        } else {
+          expect(flow.steps[0].highlight).toBeUndefined();
+        }
+        if (flow.startRoute) expect(flow.startRoute.startsWith("/")).toBe(true);
       });
     });
   }

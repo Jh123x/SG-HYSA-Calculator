@@ -69,6 +69,28 @@ const eirFlow: WalkthroughFlow = {
       highlight: '[data-walkthrough="profile-inputs"]',
     },
     {
+      id: "more-cta",
+      caption: "Need more fields? Click More to show everything.",
+      narration:
+        "Need age, GIRO, loans or the other fields? Click More to show everything.",
+      highlight: '[data-walkthrough="profile-more"]',
+      expectText: "More",
+    },
+    {
+      id: "more",
+      caption: "All fields visible now — fill in the ones that apply to you.",
+      narration:
+        "All fields are visible now. Fill in the ones that match your accounts, and the comparison will use them.",
+      actions: [
+        {
+          kind: "click",
+          selector: '[data-walkthrough="profile-more"]',
+          description: "Expand the additional profile fields",
+        },
+      ],
+      highlight: '[data-walkthrough="profile-more-fields"]',
+    },
+    {
       id: "sort",
       caption: "Sort by EIR — best rate sure go to the top one.",
       narration:
@@ -129,6 +151,7 @@ const historyFlow: WalkthroughFlow = {
   summary:
     "Compare up to five accounts on one timeline, switch between EIR and yearly interest, then open a bank to read every rate snapshot and its change summary.",
   route: "/history",
+  startRoute: "/",
   demoProfile: WALKTHROUGH_DEMO_PROFILE,
   learn: [
     "How to plot several banks on the same rate-history chart.",
@@ -144,10 +167,32 @@ const historyFlow: WalkthroughFlow = {
   steps: [
     {
       id: "open",
-      caption: "Open Rate History to see how the rates move over time.",
+      caption: "Start on Current Rates — hover over the History tab.",
       narration:
-        "Open the rate history tab to see how the accounts move over time. Got up and down one.",
-      actions: [{ kind: "goto", path: "/history", description: "Open the rate history page" }],
+        "Start on Current Rates. Hover over the History tab to see where to click.",
+      actions: [
+        {
+          kind: "hover",
+          selector: '[data-walkthrough="nav-history"]',
+          description: "Hover the History tab",
+        },
+      ],
+      highlight: '[data-walkthrough="nav-history"]',
+      expectText: "History",
+    },
+    {
+      id: "open-history",
+      caption: "Click History to compare accounts over time.",
+      narration:
+        "Click History to open the rate history for every account.",
+      actions: [
+        {
+          kind: "click",
+          selector: '[data-walkthrough="nav-history"]',
+          description: "Open the History tab",
+        },
+      ],
+      highlight: '[data-walkthrough="history-bank-select"]',
     },
     {
       id: "mode",
@@ -321,6 +366,14 @@ const optimizeFlow: WalkthroughFlow = {
       ],
       highlight: '[data-walkthrough="optimize-candidates"]',
       cursorSelector: '[data-walkthrough="optimize-explore-best"]',
+    },
+    {
+      id: "priorities-cta",
+      caption: "Want to change what Optimize tries first? Press Priorities.",
+      narration:
+        "Want to control which levers the optimizer tries first? Press Priorities.",
+      highlight: '[data-walkthrough="optimize-priorities"]',
+      expectText: "Priorities",
     },
     {
       id: "priorities",

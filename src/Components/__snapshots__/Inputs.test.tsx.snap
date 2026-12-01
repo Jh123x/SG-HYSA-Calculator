@@ -137,6 +137,7 @@ exports[`Form Inputs > should match snapshot if profile is empty 1`] = `
     </div>
     <button
       class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-l40zzh-MuiButtonBase-root-MuiButton-root"
+      data-walkthrough="profile-more"
       tabindex="0"
       type="button"
     >
@@ -362,6 +363,7 @@ exports[`Form Inputs > should match snapshot if profile is not empty 1`] = `
     </div>
     <button
       class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-l40zzh-MuiButtonBase-root-MuiButton-root"
+      data-walkthrough="profile-more"
       tabindex="0"
       type="button"
     >

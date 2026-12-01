@@ -37,9 +37,9 @@ and a Remotion player.
 
 | Flow | Route | Chapters | Runtime |
 | --- | --- | --- | --- |
-| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 7 | 1:09 |
-| [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 8 | 1:12 |
-| [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 11 | 1:30 |
+| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 9 | 1:25 |
+| [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 9 | 1:16 |
+| [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 12 | 1:37 |
 
 See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full chapter list and the
 capture/regeneration workflow. Run `npm run docs:check` after changing a

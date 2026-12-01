@@ -10,6 +10,7 @@ import type { Profile } from "../types/profile";
 type WalkthroughAction =
   | { kind: "goto"; path: string; description: string }
   | { kind: "click"; selector: string; description: string }
+  | { kind: "hover"; selector: string; description: string }
   | { kind: "fill"; selector: string; value: string; description: string }
   | { kind: "press"; key: string; description: string }
   | { kind: "wait"; ms: number; description: string };
@@ -42,8 +43,10 @@ export interface WalkthroughFlow {
   /** One sentence shown under the title. */
   tagline: string;
   summary: string;
-  /** App route the flow starts on. */
+  /** App route the flow is about (used by links and docs). */
   route: string;
+  /** Optional route to begin the recording on, e.g. the tab's parent page. */
+  startRoute?: string;
   /** Deterministic profile seeded into localStorage before capture. */
   demoProfile: Profile;
   /** User-facing "what you'll learn" bullets, rendered on the page and docs. */

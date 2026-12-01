@@ -106,6 +106,13 @@ async function runAction(page, base, action, flowId, stepId) {
         await settle(page, 650);
         break;
       }
+      case "hover": {
+        const locator = page.locator(action.selector).first();
+        await locator.waitFor({ state: "visible", timeout: 15_000 });
+        await locator.hover();
+        await settle(page, 500);
+        break;
+      }
       case "fill": {
         const locator = page.locator(action.selector).first();
         await locator.waitFor({ state: "visible", timeout: 15_000 });
@@ -129,6 +136,27 @@ async function runAction(page, base, action, flowId, stepId) {
   } catch (error) {
     throw new Error(`Failed action — ${label}\\n${error.message}`);
   }
+}
+
+function cursorForFocus(box, viewport) {
+  if (!box) return null;
+  if (
+    box.width >= viewport.width * 0.9 &&
+    box.height >= viewport.height * 0.9
+  ) {
+    return { x: viewport.width / 2, y: viewport.height / 2 };
+  }
+
+  const gap = 18;
+  let x = box.x + box.width + gap;
+  if (x > viewport.width - 10) x = box.x - gap;
+  return {
+    x: Math.max(8, Math.min(viewport.width - 8, x)),
+    y: Math.max(
+      8,
+      Math.min(viewport.height - 8, box.y + box.height / 2),
+    ),
+  };
 }
 
 function clampBox(box, viewport) {
@@ -191,7 +219,7 @@ async function captureFlow(browser, base, flow, viewport) {
 
   const page = await context.newPage();
 
-  await page.goto(new URL(flow.route, base).href, {
+  await page.goto(new URL(flow.startRoute ?? flow.route, base).href, {
     waitUntil: "domcontentloaded",
   });
   await page.waitForSelector("header", { timeout: 20_000 });
@@ -249,9 +277,7 @@ async function captureFlow(browser, base, flow, viewport) {
       Math.max(step.holdMs ?? 2_200, audio.durationMs + 400, 1_800),
     );
 
-    let cursor = focus
-      ? { x: focus.x + focus.width / 2, y: focus.y + focus.height / 2 }
-      : previousCursor;
+    let cursor = focus ? cursorForFocus(focus, viewport) : previousCursor;
     if (step.cursorSelector) {
       const cursorLocator = page.locator(step.cursorSelector).first();
       await cursorLocator.waitFor({ state: "visible", timeout: 15_000 });

@@ -104,28 +104,44 @@ export function ttsEngine() {
   return PROVIDER === "system" ? systemEngine() : `edge-tts (${EDGE_VOICE})`;
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function synthesizeWithEdge(text, outDir, safeId) {
   if (PROVIDER === "system") return null;
 
-  try {
-    const tts = new EdgeTTS();
-    const result = await tts.generate(text, EDGE_VOICE, {
-      timeout: EDGE_TIMEOUT_MS,
-    });
-    const fileName = `${safeId}.mp3`;
-    writeFileSync(join(outDir, fileName), Buffer.from(result.audio));
-    return {
-      fileName,
-      durationMs:
-        Math.round((result.duration ?? 0) * 1000) || estimateMs(text),
-      engine: `edge-tts (${EDGE_VOICE})`,
-    };
-  } catch (error) {
-    console.warn(
-      `  warning: edge-tts failed for "${safeId}" (${error.message.split("\n")[0]}); falling back to local TTS`,
-    );
-    return null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const tts = new EdgeTTS();
+      const result = await tts.generate(text, EDGE_VOICE, {
+        timeout: EDGE_TIMEOUT_MS,
+      });
+      const fileName = `${safeId}.mp3`;
+      writeFileSync(join(outDir, fileName), Buffer.from(result.audio));
+      return {
+        fileName,
+        durationMs:
+          Math.round((result.duration ?? 0) * 1000) || estimateMs(text),
+        engine: `edge-tts (${EDGE_VOICE})`,
+      };
+    } catch (error) {
+      const message = error.message.split("\n")[0];
+      const rateLimited = /429|rate.?limit|too many/i.test(message);
+      if (rateLimited && attempt < 2) {
+        const wait = 2_000 * (attempt + 1);
+        console.warn(
+          `  edge-tts rate-limited "${safeId}"; retrying in ${wait / 1000}s`,
+        );
+        await sleep(wait);
+        continue;
+      }
+      console.warn(
+        `  warning: edge-tts failed for "${safeId}" (${message}); falling back to local TTS`,
+      );
+      return null;
+    }
   }
+
+  return null;
 }
 
 /**

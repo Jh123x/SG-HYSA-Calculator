@@ -124,6 +124,7 @@ export const FormInputs = ({
           },
         )}
         <Button
+          data-walkthrough="profile-more"
           onClick={() => setExpanded(!expanded)}
           variant="text"
           size="small"
@@ -146,6 +147,7 @@ export const FormInputs = ({
       {/* Expanded section: additional numeric + boolean toggles */}
       {expanded && (
         <Box
+          data-walkthrough="profile-more-fields"
           sx={{
             display: "flex",
             flexDirection: "column",
