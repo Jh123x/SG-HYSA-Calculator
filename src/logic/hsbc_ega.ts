@@ -5,34 +5,35 @@ import type { Profile } from "../types/profile";
 
 const baseInterestPercent = 0.01;
 const boostedInterestCap = 100_000;
+const everydayPlusTopUpCap = 360_000;
 
 /**
- * HSBC Everyday Global Account — Everyday+ Rewards (31 Mar 2025 – 30 Jun 2026).
+ * HSBC Everyday Global Account — Everyday+ Rewards (from 1 November 2025).
  *
- * Prevailing rate 0.05% p.a. on the entire balance. Everyday+ also paid
- * 1.00% p.a. bonus interest on the month's top-up amount (incremental SGD
- * average daily balance vs the previous month), capped at S$300 of bonus
- * interest per month. That top-up bonus is **not** included in this estimate
- * because it depends on incremental funds rather than the account balance —
- * the same treatment as Maybank iSAVvy Plus's six-monthly bonus.
+ * Prevailing rate 0.05% p.a. on the entire balance, plus 1.00% p.a. bonus
+ * interest on the month's Top-up Amount (the increase in Deposits ADB due to
+ * Fresh Funds versus the previous calendar month). Bonus interest is capped
+ * at S$300 per calendar month, which at 1% p.a. corresponds to a S$360,000
+ * top-up.
+ *
+ * The Everyday+ eligibility criteria (a S$2,000 deposit, or S$5,000 for
+ * Premier, plus 5 Eligible Transactions a month) are assumed whenever Account
+ * Increment is set — the profile has no card-transaction counter.
  */
-export const hsbc_ega_03_2025 = (profile: Profile): ResultInterest =>
-  calculate_ir(profile.Savings, {
+export const hsbc_ega_11_2025 = (profile: Profile): ResultInterest => {
+  const result = calculate_ir(profile.Savings, {
     cutoffs: [],
     baseRatePercent: 0.05,
   });
 
-/**
- * HSBC Everyday Global Account — base-only rate from 1 July 2026.
- *
- * HSBC withdrew the Everyday+ 1% bonus interest and cut the prevailing rate
- * from 0.05% to 0.01% p.a., leaving only the base rate until Rewards+.
- */
-export const hsbc_ega_07_2026 = (profile: Profile): ResultInterest =>
-  calculate_ir(profile.Savings, {
-    cutoffs: [],
-    baseRatePercent: baseInterestPercent,
-  });
+  const topUp = Math.max(
+    0,
+    Math.min(profile.MonthlyAccIncrease, everydayPlusTopUpCap),
+  );
+  result.addInterest(topUp * 0.01);
+
+  return result;
+};
 
 /**
  * HSBC Everyday Global Account — HSBC Rewards+ (from 1 Nov 2026).
@@ -68,20 +69,12 @@ export const hsbc_ega_11_2026 = (profile: Profile): ResultInterest => {
 
 export const hsbcEgaHistory: RateSnapshot[] = [
   {
-    effectiveDate: "2025-03-31",
-    interestFn: hsbc_ega_03_2025,
+    effectiveDate: "2025-11-01",
+    interestFn: hsbc_ega_11_2025,
     sourceUrl:
       "https://web.archive.org/web/2025/https://www.hsbc.com.sg/content/dam/hsbc/sg/documents/accounts/everyday-global/terms-and-conditions-governing-everydayrewards-programme-new.pdf",
     changeSummary:
-      "Everyday+ Rewards programme.\nBase 0.05% p.a. on entire balance.\n1.00% p.a. top-up bonus (capped at S$300/month) not included in estimate.\nRequires a S$2K deposit (S$5K Premier) and 5 eligible transactions",
-  },
-  {
-    effectiveDate: "2026-07-01",
-    interestFn: hsbc_ega_07_2026,
-    sourceUrl:
-      "https://sethisfy.com/nerfed-hsbc-bonus-interest-july-2026/",
-    changeSummary:
-      "Everyday+ 1.00% top-up bonus withdrawn.\nBase rate cut from 0.05% to 0.01% p.a.",
+      "Everyday+ Rewards (from 1 Nov 2025).\nBase 0.05% p.a. on entire balance.\n+1.00% p.a. on monthly top-up (capped at S$300/month).\nTop-up = increase in Deposits ADB from Fresh Funds vs previous month.\nAssumes a S$2K deposit (S$5K Premier) and 5 Eligible Transactions.",
   },
   {
     effectiveDate: "2026-11-01",

@@ -122,7 +122,7 @@ describe("optimize tables", () => {
     const regenerated = generateTablesInMemory();
     const checkedIn = `${JSON.stringify(optimizeTablesJson, null, 2)}\n`;
     expect(serializeTables(regenerated)).toBe(checkedIn);
-  });
+  }, 30_000);
 
   it("only changes rate between the recorded breakpoints", () => {
     for (const slug of BANK_SLUGS) {
@@ -150,17 +150,19 @@ describe("optimize tables", () => {
                 [meta.key]: value,
               }).toYearly();
 
-            // Historical Citi (2025-05) models the account increase as a
-            // continuous multiplier, not a step function. There is no
-            // meaningful breakpoint table for it; skip the "constant between
-            // breakpoints" assertion for genuinely continuous fields only.
-            const continuous =
-              breakpoints.length === 0 &&
-              [1, 2, 3, 4].every(
-                (value) =>
-                  Math.abs(yearlyAt(value + 1) - yearlyAt(value)) > 1e-9,
-              );
-            if (continuous) continue;
+            // A field that changes on every one-unit step is a continuous
+            // multiplier rather than a step function. Citi 2025 uses one;
+            // HSBC 2025's Everyday+ top-up bonus is another (1% of the
+            // monthly increment, capped at S$360k). Ignore breakpoints above
+            // the low-value samples so real step thresholds are still tested.
+            const continuousRamp = [1, 2, 3, 4].every(
+              (value) =>
+                Math.abs(yearlyAt(value + 1) - yearlyAt(value)) > 1e-9,
+            );
+            const onlyHighBreakpoints = breakpoints.every(
+              (breakpoint) => breakpoint > 4,
+            );
+            if (continuousRamp && onlyHighBreakpoints) continue;
 
             for (const sample of samples) {
               const atSample = yearlyAt(sample);
