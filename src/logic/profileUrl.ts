@@ -60,6 +60,32 @@ export const searchToProfile = (rawSearch: string): Profile => {
   return profile;
 };
 
+/** True when the query string contains at least one known profile field. */
+export const hasProfileSearch = (rawSearch: string): boolean => {
+  const params = new URLSearchParams(
+    rawSearch.startsWith("?") ? rawSearch.slice(1) : rawSearch,
+  );
+  return PROFILE_FIELDS.some((field) => params.has(field));
+};
+
+/**
+ * Replace the profile fields in an existing query string while preserving
+ * unrelated params (walkthrough flow/device, campaign tags, etc.).
+ */
+export const mergeProfileSearch = (
+  profile: Profile,
+  rawSearch: string,
+): string => {
+  const params = new URLSearchParams(
+    rawSearch.startsWith("?") ? rawSearch.slice(1) : rawSearch,
+  );
+  for (const field of PROFILE_FIELDS) params.delete(field);
+  const profileParams = new URLSearchParams(profileToSearch(profile));
+  profileParams.forEach((value, key) => params.set(key, value));
+  const qs = params.toString();
+  return qs ? `?${qs}` : "";
+};
+
 /**
  * Serialize a Profile to a full shareable URL (absolute).
  */

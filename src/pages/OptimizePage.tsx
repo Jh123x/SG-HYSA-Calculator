@@ -80,6 +80,7 @@ const CurrentCard = ({
   return (
     <Paper
       elevation={0}
+      data-walkthrough="optimize-current"
       data-testid="optimize-current-card"
       sx={{
         p: 1.5,
@@ -139,18 +140,22 @@ const CurrentCard = ({
 
 const CandidateCard = ({
   candidate,
+  index,
   onDrillDown,
   onChoiceChange,
 }: {
   candidate: CandidateNode;
+  index: number;
   onDrillDown: (profile: Profile) => void;
   onChoiceChange: (candidateId: string, field: keyof Profile) => void;
 }) => {
   const negative = candidate.cost.net < 0;
+  const isBest = index === 0;
 
   return (
     <Paper
       elevation={0}
+      data-walkthrough={isBest ? "optimize-candidate-best" : undefined}
       data-testid="optimize-candidate"
       sx={{
         p: 1.5,
@@ -266,6 +271,7 @@ const CandidateCard = ({
         <Button
           size="small"
           variant="contained"
+          data-walkthrough={isBest ? "optimize-explore-best" : undefined}
           onClick={() => onDrillDown(candidate.profile)}
           sx={{
             bgcolor: primaryColor,
@@ -526,7 +532,10 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
         />
 
         {isMobile ? (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+          <Box
+            data-walkthrough="optimize-candidates"
+            sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}
+          >
             <CurrentCard
               node={graph.current}
               caption={graph.previous ? "Current" : "Your current best"}
@@ -563,10 +572,11 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
                 You're already at the best rate available for your inputs.
               </Paper>
             ) : (
-              displayGraph.candidates.map((candidate) => (
+              displayGraph.candidates.map((candidate, index) => (
                 <CandidateCard
                   key={candidate.id}
                   candidate={candidate}
+                  index={index}
                   onDrillDown={handleDrillDown}
                   onChoiceChange={handleChoicesChange}
                 />

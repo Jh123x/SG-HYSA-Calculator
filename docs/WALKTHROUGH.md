@@ -14,17 +14,18 @@ cannot drift apart.
 
 ## Flows
 
-| Flow | Route | Chapters | Runtime |
+| Flow | Route | Desktop | Mobile |
 | --- | --- | --- | --- |
-| [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 9 | 1:25 |
-| [Track historical rates](#track-historical-rates) | `/history` | 9 | 1:16 |
-| [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 12 | 1:37 |
+| [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 10 chapters · 1:35 | 10 chapters · 1:35 |
+| [Track historical rates](#track-historical-rates) | `/history` | 9 chapters · 1:16 | 9 chapters · 1:16 |
+| [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 12 chapters · 1:37 | 12 chapters · 1:37 |
 
 ## Compare EIR and yearly interest
 
 **Route:** [`/`](https://hysa.jh123x.com)
 
-**Runtime:** 1:25 · **Captured:** 2026-12-01
+**Desktop:** 10 chapters · 1:35 · captured 2026-12-02
+**Mobile:** 10 chapters · 1:35 · captured 2026-12-02
 
 Start from your profile, rank every supported account by effective interest rate (EIR) or by the dollars you would earn this year, and read the comparison chart.
 
@@ -35,7 +36,7 @@ Start from your profile, rank every supported account by effective interest rate
 - How to sort the comparison and read the best account for your profile.
 - How the chart compares projected interest up to a $200,000 balance.
 
-**Chapters**
+### Chapters — desktop
 
 | # | Time | Chapter |
 | --- | --- | --- |
@@ -47,7 +48,23 @@ Start from your profile, rank every supported account by effective interest rate
 | 6 | `0:46` | Top card = highest EIR for your profile. That one best already. |
 | 7 | `0:56` | Yearly interest show the actual dollars you earn in one year. |
 | 8 | `1:05` | See how the interest compare from $0 all the way to $200,000. |
-| 9 | `1:16` | Want better? Optimize will show you the next step one. |
+| 9 | `1:16` | Hover or swipe the chart to check any balance. |
+| 10 | `1:25` | Want better? Optimize will show you the next step one. |
+
+### Chapters — mobile
+
+| # | Time | Chapter |
+| --- | --- | --- |
+| 1 | `0:00` | Open the calculator. This one ah, all the numbers follow your profile one. |
+| 2 | `0:09` | Key in Savings, Salary and Spending — everything update straight away one. |
+| 3 | `0:20` | Need more fields? Click More to show everything. |
+| 4 | `0:28` | All fields visible now — fill in the ones that apply to you. |
+| 5 | `0:36` | Sort by EIR — best rate sure go to the top one. |
+| 6 | `0:46` | Top card = highest EIR for your profile. That one best already. |
+| 7 | `0:56` | Yearly interest show the actual dollars you earn in one year. |
+| 8 | `1:05` | See how the interest compare from $0 all the way to $200,000. |
+| 9 | `1:16` | Hover or swipe the chart to check any balance. |
+| 10 | `1:25` | Want better? Optimize will show you the next step one. |
 
 **Good to know**
 
@@ -59,7 +76,8 @@ Start from your profile, rank every supported account by effective interest rate
 
 **Route:** [`/history`](https://hysa.jh123x.com/history)
 
-**Runtime:** 1:16 · **Captured:** 2026-12-01
+**Desktop:** 9 chapters · 1:16 · captured 2026-12-02
+**Mobile:** 9 chapters · 1:16 · captured 2026-12-02
 
 Compare up to five accounts on one timeline, switch between EIR and yearly interest, then open a bank to read every rate snapshot and its change summary.
 
@@ -70,7 +88,21 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 - Where to find the date and description of every rate change.
 - How to open a bank detail page for the full change log.
 
-**Chapters**
+### Chapters — desktop
+
+| # | Time | Chapter |
+| --- | --- | --- |
+| 1 | `0:00` | Start on Current Rates — hover over the History tab. |
+| 2 | `0:07` | Click History to compare accounts over time. |
+| 3 | `0:11` | Can switch between EIR and yearly interest, whichever you prefer one. |
+| 4 | `0:21` | Pick up to five accounts to compare together. |
+| 5 | `0:30` | Timeline is forward-filled, so no gaps one. |
+| 6 | `0:39` | Every change got its date and explanation inside the table. |
+| 7 | `0:48` | Click a bank to see its full history. |
+| 8 | `0:55` | Bank page chart EIR over time, step by step. |
+| 9 | `1:04` | Below that, every snapshot listed newest first. |
+
+### Chapters — mobile
 
 | # | Time | Chapter |
 | --- | --- | --- |
@@ -94,7 +126,8 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 
 **Route:** [`/optimize`](https://hysa.jh123x.com/optimize)
 
-**Runtime:** 1:37 · **Captured:** 2026-12-01
+**Desktop:** 12 chapters · 1:37 · captured 2026-12-02
+**Mobile:** 12 chapters · 1:37 · captured 2026-12-02
 
 Start from your current best account, read the conditions and net cost of each candidate, explore a change, and set which levers the optimizer should prefer.
 
@@ -105,7 +138,24 @@ Start from your current best account, read the conditions and net cost of each c
 - How Explore applies one change and recalculates from the new profile.
 - How account priorities change which actions are suggested first.
 
-**Chapters**
+### Chapters — desktop
+
+| # | Time | Chapter |
+| --- | --- | --- |
+| 1 | `0:00` | Optimize starts from your current best account one. |
+| 2 | `0:05` | Each row is one change that can raise your rate one. |
+| 3 | `0:14` | Conditions, cost and net yearly gain — all there, no need to guess. |
+| 4 | `0:23` | See something good? Press Explore to try it out. |
+| 5 | `0:31` | Explore apply the change and recalculate from there. |
+| 6 | `0:40` | New profile become the starting point for the next step. |
+| 7 | `0:49` | Back one step is just above your current conditions. |
+| 8 | `0:58` | Back one step bring you back to the comparison. |
+| 9 | `1:03` | Want to change what Optimize tries first? Press Priorities. |
+| 10 | `1:10` | Priorities decide which levers the optimizer try first. |
+| 11 | `1:19` | Your preferred order stored on your local device. |
+| 12 | `1:27` | Rates and conditions can change — check with the bank first, okay? |
+
+### Chapters — mobile
 
 | # | Time | Chapter |
 | --- | --- | --- |
@@ -135,7 +185,8 @@ Start from your current best account, read the conditions and net cost of each c
    optional narration, optional Playwright actions and a selector to spotlight.
 2. **Capture** with `npm run walkthrough:capture`. The script starts Vite,
    seeds the demo profile into `localStorage`, replays every action in
-   headless Chrome and writes one screenshot per step plus a TTS track.
+   headless Chrome at 1440×900 and 390×844, and writes one screenshot per
+   step plus a TTS track for each viewport.
 3. **Compose** in the browser: the `/walkthrough` page reads the generated
    timeline YAML and plays it through Remotion's `<Player>` with a
    spotlight, synthetic cursor, captions and per-step audio.
@@ -145,7 +196,8 @@ Start from your current best account, read the conditions and net cost of each c
 ### Commands
 
 ```bash
-npm run walkthrough:capture            # screenshots + TTS + timelines
+npm run walkthrough:capture            # desktop + mobile screenshots, TTS, timelines
+npm run walkthrough:capture -- --device=mobile --only=eir  # one mobile flow
 npm run walkthrough:docs               # rewrite docs/WALKTHROUGH.md + README block
 npm run docs:check                     # CI: docs, timelines, media and sitemap
 ```
@@ -158,8 +210,10 @@ npm run docs:check                     # CI: docs, timelines, media and sitemap
   API key). Set `WALKTHROUGH_TTS_VOICE` to pick another Edge voice, or
   `WALKTHROUGH_TTS_PROVIDER=system` to use macOS `say` / Linux `espeak-ng`.
   A silent track is the final fallback.
-- **Assets** live in `public/walkthrough/<flow>/` and are committed so the
-  production site works without a build-time browser.
+- **Assets** live in `public/walkthrough/<flow>[-mobile]/` and are committed
+  so the production site works without a build-time browser.
+- **Mobile capture is the e2e test**: the phone steps replay against the
+  mobile layout, so a missing control fails `npm run walkthrough:capture`
 
 ## Adding a flow
 

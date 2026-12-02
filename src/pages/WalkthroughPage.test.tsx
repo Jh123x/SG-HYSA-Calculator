@@ -12,8 +12,14 @@ vi.mock("../hooks/useMobile", () => ({
 }));
 
 vi.mock("../walkthrough/WalkthroughPlayerCard", () => ({
-  default: ({ timeline }: { timeline: { flowId: string } }) => (
-    <div data-testid="stub-player">player:{timeline.flowId}</div>
+  default: ({
+    timeline,
+  }: {
+    timeline: { flowId: string; device?: string };
+  }) => (
+    <div data-testid="stub-player">
+      player:{timeline.flowId}:{timeline.device}
+    </div>
   ),
 }));
 
@@ -62,6 +68,22 @@ describe("WalkthroughPage", () => {
     expect((await screen.findByTestId("stub-player")).textContent).toContain(
       "player:history",
     );
+  });
+
+  it("switches between the desktop and mobile recordings", async () => {
+    renderPage("/walkthrough?flow=eir&device=desktop");
+    expect(
+      (await screen.findByTestId("stub-player")).textContent,
+    ).toContain("player:eir:desktop");
+
+    fireEvent.click(screen.getByRole("button", { name: "Mobile" }));
+
+    expect(
+      (await screen.findByTestId("stub-player")).textContent,
+    ).toContain("player:eir:mobile");
+    expect(
+      screen.getByText("Recorded on a 390×844 phone with touch enabled."),
+    ).toBeTruthy();
   });
 
   it("switches flows and updates the guide", async () => {

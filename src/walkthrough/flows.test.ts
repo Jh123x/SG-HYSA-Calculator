@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WALKTHROUGH_FLOWS } from "./flows";
+import { WALKTHROUGH_FLOWS, getWalkthroughSteps } from "./flows";
 
 describe("walkthrough flow definitions", () => {
   it("has unique flow ids", () => {
@@ -33,18 +33,27 @@ describe("walkthrough flow definitions", () => {
       });
 
       it("uses stable data-walkthrough selectors for highlights", () => {
-        for (const step of flow.steps) {
-          if (step.highlight) {
-            expect(step.highlight).toContain("data-walkthrough");
-          }
-          if (step.cursorSelector) {
-            expect(step.cursorSelector).toContain("data-walkthrough");
-          }
-          for (const action of step.actions ?? []) {
-            if ("selector" in action) {
-              expect(action.selector).toContain("data-walkthrough");
+        for (const device of ["desktop", "mobile"] as const) {
+          for (const step of getWalkthroughSteps(flow, device)) {
+            if (step.highlight) {
+              expect(step.highlight).toContain("data-walkthrough");
+            }
+            if (step.cursorSelector) {
+              expect(step.cursorSelector).toContain("data-walkthrough");
+            }
+            for (const action of step.actions ?? []) {
+              if ("selector" in action) {
+                expect(action.selector).toContain("data-walkthrough");
+              }
             }
           }
+        }
+      });
+
+      it("falls back to the shared steps when no mobile override exists", () => {
+        expect(getWalkthroughSteps(flow, "desktop")).toBe(flow.steps);
+        if (!flow.mobileSteps) {
+          expect(getWalkthroughSteps(flow, "mobile")).toBe(flow.steps);
         }
       });
 

@@ -48,6 +48,7 @@ src/
 │   └── types.ts                    # InputArg, Field types
 ├── walkthrough/     # Walkthrough demo framework
 │   ├── flows.ts         # Encoded actions, captions, narration + page docs (source of truth)
+│   ├── devices.ts       # Desktop/mobile recording viewports + asset slugs
 │   ├── WalkthroughVideo.tsx      # Remotion composition (data-driven)
 │   ├── WalkthroughPlayerCard.tsx # Remotion <Player>, chapters and transcript UI
 │   ├── timeline.ts      # Frame maths + localised timeline lookup
@@ -168,7 +169,7 @@ return calculate_ir(s, { cutoffs: [], baseRatePercent: rate });
 
 **Dark theme styling**: Use `textColor`, `bgColor`, `primaryColor` from `src/consts/colors.ts`. Import `theme` from colors for shadows/elevation.
 
-**Small screen handling**: Check `useMediaQuery("(max-width:640px)")` and show a fallback message. Charts are desktop-only.
+**Small screen handling**: Use `useMobile()` (`isMobile` ≤900px, `isCompact` ≤600px). Charts are **not** desktop-only: on phones the comparison graph goes edge-to-edge, the legend becomes a horizontally scrollable row, and touch drag shows the axis tooltip. Never reintroduce a fixed horizontal padding around the graph or a vertical legend on compact screens.
 
 **Row hover effects**: Use `alpha(primaryColor, 0.1)` for hover backgrounds, NOT opacity (opacity fades child text).
 
@@ -252,18 +253,27 @@ source of truth for:
 To add a flow:
 
 1. Append a `WalkthroughFlow` to `WALKTHROUGH_FLOWS` with a unique `id`, a
-   `route`, a deterministic `demoProfile`, and `steps`.
+   `route`, a deterministic `demoProfile`, and `steps`. Add `mobileSteps`
+   only when the phone workflow genuinely differs; otherwise the shared steps
+   are replayed at both viewports.
 2. Add `data-walkthrough="..."` attributes to any UI the flow clicks or
    highlights. Prefer these over text/class selectors. Add `expectText` to a
    highlighted step when the selector must match a specific control; capture
    fails if the matched element does not contain that text. Use
    `cursorSelector` when the spotlight should cover a larger area but the
-   cursor should point at a specific control inside it.
-3. Run `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS)
-   and commit `public/walkthrough/<id>/` + `src/walkthrough/timelines/<id>.yaml`.
+   cursor should point at a specific control inside it, or `position` on a
+   `hover` action to aim at a chart point.
+3. Run `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS).
+   It captures both the 1440×900 desktop and 390×844 touch viewports by
+   default; use `--device=desktop` or `--device=mobile` for one. Commit
+   `public/walkthrough/<id>/`, `public/walkthrough/<id>-mobile/`,
+   `src/walkthrough/timelines/<id>.yaml` and `<id>-mobile.yaml`.
 4. Run `npm run walkthrough:docs` to regenerate `docs/WALKTHROUGH.md` and the
    README block.
 5. Run `npm run docs:check` and `npx vitest run`.
+
+Mobile capture doubles as the e2e test for the phone workflow: every action is
+replayed against the mobile layout, so a missing mobile control fails the run.
 
 The page derives its player length, chapter list and transcript entirely from
 the generated timeline, so no player code changes are needed per flow. Audio
@@ -350,7 +360,7 @@ npx vitest --update   # Update snapshots
 
 13. **Walkthrough docs are enforced** — CI runs `npm run docs:check`, which fails when `docs/WALKTHROUGH.md`, the README block, a timeline or a captured asset no longer matches `src/walkthrough/flows.ts`. Regenerate with `npm run walkthrough:docs` / `npm run walkthrough:capture` rather than editing generated files.
 
-14. **Walkthrough screenshots are viewport-sized** — captures use a 1440×900 dark viewport with a seeded demo profile. Changing the demo profile, a caption or narration requires re-capturing that flow; the timeline stores per-step audio durations, so stale audio changes the video timing.
+14. **Walkthrough screenshots are viewport-sized** — every flow is captured at 1440×900 (desktop) and 390×844 with touch (mobile), using a seeded demo profile. Changing the demo profile, a caption, narration or a step requires re-capturing that flow for both devices; the timeline stores per-step audio durations, so stale audio changes the video timing. The player toggle and deep links use `?flow=<id>&device=<desktop|mobile>`.
 
 15. **Remotion is lazy-loaded** — `/walkthrough` is a separate route and the Remotion player chunk loads only on that page. Keep Remotion imports inside `src/walkthrough/` (and the page) so the calculator bundle stays unaffected.
 

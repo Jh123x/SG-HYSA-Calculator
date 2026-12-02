@@ -16,7 +16,7 @@ import { parse as parseYaml } from "yaml";
 export const ROOT = resolve(import.meta.dirname, "../..");
 const TIMELINE_DIR = resolve(ROOT, "src/walkthrough/timelines");
 
-/** Read every generated timeline, keyed by flow id. */
+/** Read every generated timeline, keyed by `<flowId>:<device>`. */
 function loadTimelines() {
   let files = [];
   try {
@@ -33,7 +33,8 @@ function loadTimelines() {
       readFileSync(resolve(TIMELINE_DIR, file), "utf8"),
     );
     if (timeline && typeof timeline.flowId === "string") {
-      timelines[timeline.flowId] = timeline;
+      const device = timeline.device === "mobile" ? "mobile" : "desktop";
+      timelines[`${timeline.flowId}:${device}`] = timeline;
     }
   }
   return timelines;
@@ -55,9 +56,13 @@ export async function withWalkthroughModules(fn) {
     const { WALKTHROUGH_FLOWS } = await server.ssrLoadModule(
       "/src/walkthrough/flows.ts",
     );
+    const { WALKTHROUGH_DEVICES } = await server.ssrLoadModule(
+      "/src/walkthrough/devices.ts",
+    );
     const docs = await server.ssrLoadModule("/src/walkthrough/docs.ts");
     return await fn({
       flows: WALKTHROUGH_FLOWS,
+      devices: WALKTHROUGH_DEVICES,
       docs,
       timelines: loadTimelines(),
     });

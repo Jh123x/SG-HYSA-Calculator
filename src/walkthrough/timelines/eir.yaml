@@ -1,10 +1,11 @@
 flowId: eir
+device: desktop
 title: Compare EIR and yearly interest
 viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-01
+capturedAt: 2026-12-02
 steps:
   - id: open
     caption: Open the calculator. This one ah, all the numbers follow your profile one.
@@ -29,8 +30,8 @@ steps:
       width: 1360
       height: 60.59375
     cursor:
-      x: 1418
-      y: 107.296875
+      x: 170
+      y: 97
     actionDescription: Set Savings to $50,000
   - id: more-cta
     caption: Need more fields? Click More to show everything.
@@ -61,7 +62,7 @@ steps:
       width: 1360
       height: 203.375
     cursor:
-      x: 1418
+      x: 1128
       y: 251.28125
     actionDescription: Expand the additional profile fields
   - id: sort
@@ -120,18 +121,34 @@ steps:
     audioDurationMs: 10080
     durationMs: 10480
     focus:
-      x: 40
+      x: 57
       y: 555.75
-      width: 673.25
+      width: 639.25
       height: 344.25
     cursor:
-      x: 731.25
+      x: 714.25
       y: 727.875
     actionDescription: Show the current screen
+  - id: inspect
+    caption: Hover or swipe the chart to check any balance.
+    narration: Hover or swipe across the chart to check the interest for any balance, not just your own one. Every plotted point can see one.
+    image: /walkthrough/eir/step-09-inspect.jpg
+    audio: /walkthrough/eir/audio/inspect.mp3
+    audioDurationMs: 8832
+    durationMs: 9232
+    focus:
+      x: 57
+      y: 441.75
+      width: 639.25
+      height: 458.25
+    cursor:
+      x: 453.335
+      y: 652.5450000000001
+    actionDescription: Hover the middle of the comparison chart
   - id: next
     caption: Want better? Optimize will show you the next step one.
     narration: Want to do better? Optimize will show you the one-step changes that can unlock a better rate one. Steady lah.
-    image: /walkthrough/eir/step-09-next.jpg
+    image: /walkthrough/eir/step-10-next.jpg
     audio: /walkthrough/eir/audio/next.mp3
     audioDurationMs: 9096
     durationMs: 9496
@@ -141,7 +158,7 @@ steps:
       width: 1344
       height: 264.5625
     cursor:
-      x: 1410
+      x: 1123.2
       y: 419.03125
     actionDescription: Open the Optimize page from the CTA
-totalDurationMs: 85272
+totalDurationMs: 94504

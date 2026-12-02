@@ -380,7 +380,7 @@ const MobileRowGroupedList = ({
   const highlightCol = chartMode === "yearly" ? "yearlyInterest" : "eir";
 
   return (
-    <Paper sx={{ backgroundColor: bgColor, overflow: "hidden" }}>
+    <Paper data-walkthrough="history-table" sx={{ backgroundColor: bgColor, overflow: "hidden" }}>
       <TableContainer sx={{ overflow: "hidden" }}>
         <Table size="small" sx={{ tableLayout: "fixed" }}>
           <TableHead>
@@ -424,7 +424,9 @@ const MobileRowGroupedList = ({
                     </TableCell>
                     <TableCell sx={{ color: textColor, textAlign: "center", p: 0.25, whiteSpace: "nowrap" }}>
                       <Box sx={{ display: "flex", justifyContent: "center", gap: 0 }}>
-                        <Tooltip title="Details"><IconButton size="small"
+                        <Tooltip title="Details"><IconButton
+                          size="small"
+                          data-walkthrough={`history-details-${bank.slug}`}
                           onMouseEnter={() => prefetchRoute(`/bank/${bank.slug}`)}
                           onClick={() => navigate(`/bank/${bank.slug}`)} sx={{ color: primaryColor, p: 0.25 }}><OpenInNew sx={{ fontSize: 14 }} /></IconButton></Tooltip>
                         {row.sourceUrl && (

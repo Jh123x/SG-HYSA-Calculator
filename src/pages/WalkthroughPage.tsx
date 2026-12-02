@@ -10,6 +10,8 @@ import {
   CircularProgress,
   Divider,
   Paper,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from "@mui/material";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
@@ -17,15 +19,23 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
 import MovieOutlinedIcon from "@mui/icons-material/MovieOutlined";
+import SmartphoneIcon from "@mui/icons-material/Smartphone";
+import DesktopWindowsIcon from "@mui/icons-material/DesktopWindows";
 import {
   WALKTHROUGH_FLOWS,
   getWalkthroughFlow,
+  getWalkthroughSteps,
 } from "../walkthrough/flows";
+import {
+  WALKTHROUGH_DEVICES,
+  getWalkthroughDevice,
+} from "../walkthrough/devices";
 import {
   buildChapters,
   formatRuntime,
   formatTimestamp,
   getTimeline,
+  timelineKey,
 } from "../walkthrough/timeline";
 import {
   borderColor,
@@ -33,6 +43,7 @@ import {
   primaryColor,
   surfaceColor,
   textColor,
+  TOGGLE_SX,
 } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { scrollToElement } from "../Components/scrollToElement";
@@ -44,7 +55,12 @@ const WalkthroughPlayerCard = lazy(
 
 const FLOW_TIMELINES: Record<string, WalkthroughTimeline | null> =
   Object.fromEntries(
-    WALKTHROUGH_FLOWS.map((entry) => [entry.id, getTimeline(entry.id)]),
+    WALKTHROUGH_FLOWS.flatMap((entry) =>
+      WALKTHROUGH_DEVICES.map((device) => [
+        timelineKey(entry.id, device.id),
+        getTimeline(entry.id, device.id),
+      ]),
+    ),
   );
 
 const TOTAL_RUNTIME_MS = Object.values(FLOW_TIMELINES).reduce(
@@ -60,6 +76,10 @@ const HOW_TO_USE = [
   {
     title: "Pick a tour",
     body: `Choose ${WALKTHROUGH_FLOWS.map((flow) => flow.shortTitle).join(", ")}. Each tour is around a minute and starts on the matching page.`,
+  },
+  {
+    title: "Switch viewport",
+    body: "Toggle between the desktop and phone recordings. Both replay the same encoded flow against the live app, so the mobile tour doubles as an end-to-end test of the phone layout.",
   },
   {
     title: "Press play",
@@ -84,27 +104,57 @@ const scrollPlayerIntoView = () => {
 export const WalkthroughPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedFlow = searchParams.get("flow");
+  const requestedDevice = searchParams.get("device");
   const flow = getWalkthroughFlow(requestedFlow);
-  const timeline = FLOW_TIMELINES[flow.id] ?? null;
   const playerRef = useRef<PlayerRef | null>(null);
   const { isMobile } = useMobile();
 
-  // Keep the URL in sync so a tour can be linked directly.
+  const fallbackDevice = isMobile ? "mobile" : "desktop";
+  const device =
+    requestedDevice === "mobile" || requestedDevice === "desktop"
+      ? requestedDevice
+      : fallbackDevice;
+  const deviceConfig = getWalkthroughDevice(device);
+  const timeline = FLOW_TIMELINES[timelineKey(flow.id, device)] ?? null;
+  const steps = getWalkthroughSteps(flow, device);
+
+  // Keep the URL in sync so a tour and viewport can be linked directly.
   useEffect(() => {
-    if (requestedFlow === flow.id) return;
+    if (requestedFlow === flow.id && requestedDevice === device) return;
     const next = new URLSearchParams(searchParams);
     next.set("flow", flow.id);
+    next.set("device", device);
     setSearchParams(next, { replace: true });
-  }, [flow.id, requestedFlow, searchParams, setSearchParams]);
+  }, [
+    device,
+    flow.id,
+    requestedDevice,
+    requestedFlow,
+    searchParams,
+    setSearchParams,
+  ]);
 
   const selectFlow = useCallback(
     (id: string) => {
       const next = new URLSearchParams(searchParams);
       next.set("flow", id);
+      next.set("device", device);
       setSearchParams(next, { replace: true });
       window.setTimeout(scrollPlayerIntoView, 0);
     },
-    [searchParams, setSearchParams],
+    [device, searchParams, setSearchParams],
+  );
+
+  const selectDevice = useCallback(
+    (nextDevice: string) => {
+      if (nextDevice !== "desktop" && nextDevice !== "mobile") return;
+      const next = new URLSearchParams(searchParams);
+      next.set("flow", flow.id);
+      next.set("device", nextDevice);
+      setSearchParams(next, { replace: true });
+      window.setTimeout(scrollPlayerIntoView, 0);
+    },
+    [flow.id, searchParams, setSearchParams],
   );
 
   const seekStep = useCallback(
@@ -185,6 +235,7 @@ export const WalkthroughPage = () => {
             <Chip label={`${WALKTHROUGH_FLOWS.length} tours`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             <Chip label="Captions on" size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             <Chip label="Singlish narration" size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
+            <Chip label="Desktop + mobile" size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             {TOTAL_RUNTIME_MS > 0 && (
               <Chip label={`${formatRuntime(TOTAL_RUNTIME_MS)} total`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />
             )}
@@ -201,7 +252,8 @@ export const WalkthroughPage = () => {
           }}
         >
           {WALKTHROUGH_FLOWS.map((entry) => {
-            const entryTimeline = FLOW_TIMELINES[entry.id];
+            const entryTimeline =
+              FLOW_TIMELINES[timelineKey(entry.id, device)];
             const selected = entry.id === flow.id;
             return (
               <Box
@@ -244,6 +296,55 @@ export const WalkthroughPage = () => {
 
         {/* Player + chapters */}
         <Box id="walkthrough-player" sx={{ scrollMarginTop: 16, mb: 3 }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 1.5,
+              flexWrap: "wrap",
+              mb: 1.5,
+            }}
+          >
+            <Box sx={{ minWidth: 0 }}>
+              <Typography
+                sx={{ color: textColor, fontWeight: 700, fontSize: "0.82rem" }}
+              >
+                Recording viewport
+              </Typography>
+              <Typography sx={{ color: mutedColor, fontSize: "0.74rem" }}>
+                {deviceConfig.description}
+              </Typography>
+            </Box>
+            <ToggleButtonGroup
+              value={device}
+              exclusive
+              size="small"
+              onChange={(_event, next) => next && selectDevice(next)}
+              aria-label="Walkthrough recording viewport"
+            >
+              {WALKTHROUGH_DEVICES.map((entry) => (
+                <ToggleButton
+                  key={entry.id}
+                  value={entry.id}
+                  data-walkthrough={`walkthrough-device-${entry.id}`}
+                  sx={{
+                    ...TOGGLE_SX,
+                    px: 1.5,
+                    display: "flex",
+                    gap: 0.75,
+                  }}
+                >
+                  {entry.id === "mobile" ? (
+                    <SmartphoneIcon sx={{ fontSize: 17 }} />
+                  ) : (
+                    <DesktopWindowsIcon sx={{ fontSize: 17 }} />
+                  )}
+                  {entry.label}
+                </ToggleButton>
+              ))}
+            </ToggleButtonGroup>
+          </Box>
           {timeline ? (
             <Suspense
               fallback={
@@ -268,16 +369,19 @@ export const WalkthroughPage = () => {
               }
             >
               <WalkthroughPlayerCard
-                key={flow.id}
+                key={`${flow.id}-${device}`}
                 timeline={timeline}
                 playerRef={playerRef}
               />
             </Suspense>
           ) : (
             <Alert severity="info">
-              This tour has not been captured yet. Run{" "}
-              <code>npm run walkthrough:capture -- --only={flow.id}</code> and
-              then <code>npm run walkthrough:docs</code>.
+              This {device} tour has not been captured yet. Run{" "}
+              <code>
+                npm run walkthrough:capture -- --only={flow.id} --device=
+                {device}
+              </code>{" "}
+              and then <code>npm run walkthrough:docs</code>.
             </Alert>
           )}
         </Box>
@@ -344,7 +448,7 @@ export const WalkthroughPage = () => {
                 Step by step
               </Typography>
               <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0 }}>
-                {flow.steps.map((step, index) => {
+                {steps.map((step, index) => {
                   const chapter = timeline ? buildChapters(timeline)[index] : null;
                   return (
                     <Box
@@ -355,7 +459,10 @@ export const WalkthroughPage = () => {
                         gap: 1.25,
                         alignItems: "flex-start",
                         py: 0.9,
-                        borderBottom: index < flow.steps.length - 1 ? `1px solid ${borderColor}` : "none",
+                        borderBottom:
+                          index < steps.length - 1
+                            ? `1px solid ${borderColor}`
+                            : "none",
                       }}
                     >
                       <Box
@@ -446,7 +553,7 @@ export const WalkthroughPage = () => {
               Read the full transcript
             </Box>
             <Box component="ol" sx={{ mt: 1.5, pl: 2.5, color: mutedColor }}>
-              {flow.steps.map((step) => (
+              {steps.map((step) => (
                 <Box component="li" key={step.id} sx={{ mb: 1, fontSize: "0.8rem", lineHeight: 1.6 }}>
                   <Box component="span" sx={{ color: textColor, fontWeight: 600 }}>
                     {step.caption}
@@ -535,9 +642,9 @@ export const WalkthroughPage = () => {
             <Box component="code" sx={{ color: textColor }}>
               src/walkthrough/flows.ts
             </Box>
-            . Playwright replays the actions and captures a screenshot per step,
-            local TTS narrates each caption, and Remotion composes the result in
-            the browser. CI runs{" "}
+            . Playwright replays the actions and captures a screenshot per step on
+            both a desktop and a phone viewport, local TTS narrates each caption,
+            and Remotion composes the result in the browser. CI runs{" "}
             <Box component="code" sx={{ color: textColor }}>
               npm run docs:check
             </Box>{" "}

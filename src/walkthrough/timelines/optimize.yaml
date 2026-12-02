@@ -1,10 +1,11 @@
 flowId: optimize
+device: desktop
 title: Optimize your accounts
 viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-01
+capturedAt: 2026-12-02
 steps:
   - id: open
     caption: Optimize starts from your current best account one.
@@ -29,7 +30,7 @@ steps:
       width: 1344
       height: 288.671875
     cursor:
-      x: 1410
+      x: 1123.2
       y: 707.6484375
     actionDescription: Show the current screen
   - id: cost
@@ -45,7 +46,7 @@ steps:
       width: 1344
       height: 61.140625
     cursor:
-      x: 1411
+      x: 1124.2
       y: 697.6328125
     actionDescription: Show the current screen
   - id: explore-cta
@@ -77,7 +78,7 @@ steps:
       width: 1344
       height: 76.171875
     cursor:
-      x: 1411
+      x: 1124.2
       y: 750.1953125
     actionDescription: Explore the first candidate
   - id: keep-exploring
@@ -93,7 +94,7 @@ steps:
       width: 1344
       height: 364.5
     cursor:
-      x: 1410
+      x: 1123.2
       y: 676.859375
     actionDescription: Show the current screen
   - id: back-cta
@@ -173,7 +174,7 @@ steps:
       width: 1344
       height: 288.671875
     cursor:
-      x: 1410
+      x: 1123.2
       y: 690.6484375
     actionDescription: Save the priorities
   - id: disclaimer
@@ -189,7 +190,7 @@ steps:
       width: 1344
       height: 42
     cursor:
-      x: 1410
+      x: 1123.2
       y: 232.75
     actionDescription: Show the current screen
 totalDurationMs: 96984
