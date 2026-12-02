@@ -31,6 +31,7 @@ import { maribankHistory } from "../logic/maribank";
 import { deriveCurrentFromHistory } from "../logic/history";
 import { bocSuperSaverHistory, bocSmartSaverHistory } from "../logic/bank_of_china";
 import { chocoFinanceHistory } from "../logic/choco_finance";
+import { hsbcEgaHistory } from "../logic/hsbc_ega";
 import type { BankData } from "../types/bank_data";
 import { FIELDS } from "../consts/fields";
 import type { InterestFn } from "../types/interest";
@@ -157,6 +158,13 @@ export const banks: Record<string, BankData> = {
     remarks:
       "Open to anyone 18+ via Citi Plus (no Citigold requirement).\nBase 1.5% on first $50K (0.01% above).\nBonus missions (capped at first $50K): Spend $500 +0.2%, Invest $1K +0.6%, Insurance $5K +0.6%, Home loan $500K +0.8%, ADB +$1.5K +0.2%, birthday month +0.1%.\nMax 4.0% p.a.",
     history: citiInterestBoosterHistory,
+  },
+  "hsbc-everyday-global": {
+    name: "HSBC Everyday Global",
+    url: "https://www.hsbc.com.sg/accounts/products/everyday-global/",
+    remarks:
+      "HSBC Rewards+ (from 1 Nov 2026, sole-name SGD EGA): +1.50% salary ≥S$5K, +0.25% spend ≥S$1K, +1.50% invest ≥S$50K, +1.50% insurance ≥S$12K/yr, +1.25% new home loan ≥S$500K.\nBase 0.01% applies to the whole balance; boosted rates are capped at the first S$100K.\nMax 6.01% p.a.\nExcludes fresh-funds promotions (e.g. up to 2.10% p.a. for Dec 2026–Mar 2027), which require incremental ADB and registration.\nView [Rewards+ details](https://www.hsbc.com.sg/accounts/rewardsplus/)",
+    history: hsbcEgaHistory,
   },
 };
 

@@ -853,6 +853,35 @@
           500000
         ]
       }
+    },
+    "hsbc-everyday-global": {
+      "2025-11-01": {
+        "booleans": [],
+        "MonthlyAccIncrease": [
+          360000
+        ]
+      },
+      "2026-11-01": {
+        "booleans": [],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          5000
+        ],
+        "Spending": [
+          1000
+        ],
+        "Investment": [
+          50000
+        ],
+        "Insurance": [
+          12000
+        ],
+        "OneTimeLoan": [
+          500000
+        ]
+      }
     }
   }
 }

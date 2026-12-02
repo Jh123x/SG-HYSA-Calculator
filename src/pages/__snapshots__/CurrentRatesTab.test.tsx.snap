@@ -715,6 +715,39 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                           </span>
                         </button>
                       </li>
+                      <li
+                        class="MuiChartsLegend-item"
+                        data-series="hsbc-everyday-global::current"
+                      >
+                        <button
+                          class="MuiChartsLegend-series MuiChartsLegend-hidden"
+                          type="button"
+                        >
+                          <div
+                            aria-hidden="true"
+                            class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                          >
+                            <svg
+                              preserveAspectRatio="none"
+                              viewBox="0 0 16 16"
+                            >
+                              <path
+                                class="MuiChartsLabelMark-fill"
+                                d="M 1 8 L 15 8"
+                                stroke="#fca9a2"
+                                stroke-linecap="round"
+                                stroke-width="2"
+                                vector-effect="non-scaling-stroke"
+                              />
+                            </svg>
+                          </div>
+                          <span
+                            class="MuiChartsLabel-root MuiChartsLegend-label"
+                          >
+                            HSBC Everyday Global
+                          </span>
+                        </button>
+                      </li>
                     </ul>
                     <div
                       class="MuiChartsSurface-root MuiChartsSurface-root css-gicut1-MuiChartsLayerContainer-root"
@@ -1272,6 +1305,33 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                                 fill="none"
                                 opacity="0"
                                 stroke="#e0d4fd"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                              />
+                            </g>
+                            <clippath
+                              id="_r_3_-hsbc-everyday-global::current-line-clip"
+                            >
+                              <rect
+                                class="css-dbuw8t"
+                                height="300"
+                                width="100"
+                                x="0"
+                                y="0"
+                              />
+                            </clippath>
+                            <g
+                              clip-path="url(#_r_3_-hsbc-everyday-global::current-line-clip)"
+                            >
+                              <path
+                                class="MuiLineChart-line"
+                                cursor="unset"
+                                d="M85,235C84.583,235,84.167,235,83.75,235C83.333,235,82.917,235,82.5,235C82.083,235,81.667,235,81.25,235C80.833,235,80.417,235,80,235C79.583,235,79.167,235,78.75,235C78.333,235,77.917,235,77.5,235C77.083,235,76.667,235,76.25,235C75.833,235,75.417,235,75,235C74.583,235,74.167,235,73.75,235C73.333,235,72.917,235,72.5,235C72.083,235,71.667,235,71.25,235C70.833,235,70.417,235,70,235C69.583,235,69.167,235,68.75,235C68.333,235,67.917,235,67.5,235C67.083,235,66.667,235,66.25,235C65.833,235,65.417,235,65,235C64.583,235,64.167,235,63.75,235C63.333,235,62.917,235,62.5,235C62.083,235,61.667,235,61.25,235C60.833,235,60.417,235,60,235"
+                                data-series="hsbc-everyday-global::current"
+                                data-series-id="hsbc-everyday-global::current"
+                                fill="none"
+                                opacity="0"
+                                stroke="#fca9a2"
                                 stroke-linejoin="round"
                                 stroke-width="2"
                               />
@@ -2713,6 +2773,94 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
+                  HSBC Everyday Global
+                </p>
+              </div>
+              <div
+                class="MuiBox-root css-un2syp"
+              >
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  aria-label="Investment, One-Time Loan, Salary, Savings, Spending"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    +5
+                  </span>
+                </div>
+              </div>
+              <div
+                class="MuiBox-root css-1jchzkw"
+              >
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-13on18d-MuiTypography-root"
+                >
+                  0.01%
+                </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-16swkxy-MuiTypography-root"
+                >
+                  EIR
+                </p>
+              </div>
+              <p
+                class="MuiTypography-root MuiTypography-body1 css-1nutsg1-MuiTypography-root"
+              >
+                $5.00/yr
+              </p>
+              <p
+                class="MuiTypography-root MuiTypography-body1 css-96y9xm-MuiTypography-root"
+                data-mui-internal-clone-element="true"
+              >
+                HSBC Rewards+ (from 1 Nov 2026, sole-name SGD EGA): +1.50% salary ≥S$5K, +0.25% spend ≥S$1K, +1.50% invest ≥S$50K, +1.50% insurance ≥S$12K/yr, +1.25% new home loan ≥S$500K.
+                <br />
+                Base 0.01% applies to the whole balance; boosted rates are capped at the first S$100K.
+                <br />
+                Max 6.01% p.a.
+                <br />
+                Excludes fresh-funds promotions (e.g. up to 2.10% p.a. for Dec 2026–Mar 2027), which require incremental ADB and registration.
+                <br />
+                View 
+                <a
+                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-5an4ja-MuiTypography-root-MuiLink-root"
+                  href="https://www.hsbc.com.sg/accounts/rewardsplus/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Rewards+ details
+                </a>
+              </p>
+              <span
+                class="MuiCardActionArea-focusHighlight css-1h5un5t-MuiCardActionArea-focusHighlight"
+              />
+            </button>
+          </div>
+          <div
+            class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-6pf3f0-MuiPaper-root-MuiCard-root"
+            style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
+          >
+            <button
+              class="MuiButtonBase-root MuiCardActionArea-root css-iq8ey2-MuiButtonBase-root-MuiCardActionArea-root"
+              tabindex="0"
+              type="button"
+            >
+              <div
+                class="MuiBox-root css-2ds1qj"
+              >
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
+                >
                   DBS Multiplier
                 </p>
               </div>
@@ -3648,6 +3796,39 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                       </span>
                     </button>
                   </li>
+                  <li
+                    class="MuiChartsLegend-item"
+                    data-series="hsbc-everyday-global::current"
+                  >
+                    <button
+                      class="MuiChartsLegend-series MuiChartsLegend-hidden"
+                      type="button"
+                    >
+                      <div
+                        aria-hidden="true"
+                        class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                      >
+                        <svg
+                          preserveAspectRatio="none"
+                          viewBox="0 0 16 16"
+                        >
+                          <path
+                            class="MuiChartsLabelMark-fill"
+                            d="M 1 8 L 15 8"
+                            stroke="#fca9a2"
+                            stroke-linecap="round"
+                            stroke-width="2"
+                            vector-effect="non-scaling-stroke"
+                          />
+                        </svg>
+                      </div>
+                      <span
+                        class="MuiChartsLabel-root MuiChartsLegend-label"
+                      >
+                        HSBC Everyday Global
+                      </span>
+                    </button>
+                  </li>
                 </ul>
                 <div
                   class="MuiChartsSurface-root MuiChartsSurface-root css-11q8kpf-MuiChartsLayerContainer-root"
@@ -3659,20 +3840,20 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                     tabindex="0"
                   >
                     <div
-                      id="voiceover-_r_3f_-1"
+                      id="voiceover-_r_3l_-1"
                       style="display: none;"
                     />
                     <div
-                      id="voiceover-_r_3f_-2"
+                      id="voiceover-_r_3l_-2"
                       style="display: none;"
                     />
                     <div
-                      aria-labelledby="voiceover-_r_3f_-1"
+                      aria-labelledby="voiceover-_r_3l_-1"
                       role="img"
                       style="width: 100%; height: 100%; outline: none;"
                     />
                     <div
-                      aria-labelledby="voiceover-_r_3f_-2"
+                      aria-labelledby="voiceover-_r_3l_-2"
                       role="img"
                       style="width: 100%; height: 100%; outline: none;"
                     />
@@ -3736,7 +3917,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                       />
                     </g>
                     <g
-                      clip-path="url(#_r_3e_-clip-path)"
+                      clip-path="url(#_r_3k_-clip-path)"
                     >
                       <g
                         class="MuiLineChart-areaPlot css-94vonx-MuiAreaPlot-root"
@@ -3745,7 +3926,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                       >
                         <clippath
-                          id="_r_3f_-uob-one-account::current-line-clip"
+                          id="_r_3l_-uob-one-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3756,7 +3937,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-uob-one-account::current-line-clip)"
+                          clip-path="url(#_r_3l_-uob-one-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3772,7 +3953,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-ocbc-360-account::current-line-clip"
+                          id="_r_3l_-ocbc-360-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3783,7 +3964,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-ocbc-360-account::current-line-clip)"
+                          clip-path="url(#_r_3l_-ocbc-360-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3799,7 +3980,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-ocbc-360-account::future::2026-12-01__future-line-clip"
+                          id="_r_3l_-ocbc-360-account::future::2026-12-01__future-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3810,7 +3991,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                          clip-path="url(#_r_3l_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3826,7 +4007,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-mari-savings-account::current-line-clip"
+                          id="_r_3l_-mari-savings-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3837,7 +4018,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-mari-savings-account::current-line-clip)"
+                          clip-path="url(#_r_3l_-mari-savings-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3853,7 +4034,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-standard-chartered-bonus-saver::current-line-clip"
+                          id="_r_3l_-standard-chartered-bonus-saver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3864,7 +4045,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-standard-chartered-bonus-saver::current-line-clip)"
+                          clip-path="url(#_r_3l_-standard-chartered-bonus-saver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3880,7 +4061,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-trust-bank-signature::current-line-clip"
+                          id="_r_3l_-trust-bank-signature::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3891,7 +4072,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-trust-bank-signature::current-line-clip)"
+                          clip-path="url(#_r_3l_-trust-bank-signature::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3907,7 +4088,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-trust-bank-zen::current-line-clip"
+                          id="_r_3l_-trust-bank-zen::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3918,7 +4099,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-trust-bank-zen::current-line-clip)"
+                          clip-path="url(#_r_3l_-trust-bank-zen::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3934,7 +4115,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-trust-bank-flex::current-line-clip"
+                          id="_r_3l_-trust-bank-flex::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3945,7 +4126,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-trust-bank-flex::current-line-clip)"
+                          clip-path="url(#_r_3l_-trust-bank-flex::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3961,7 +4142,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-dbs-multiplier-account::current-line-clip"
+                          id="_r_3l_-dbs-multiplier-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3972,7 +4153,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-dbs-multiplier-account::current-line-clip)"
+                          clip-path="url(#_r_3l_-dbs-multiplier-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -3988,7 +4169,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-gxs-savings-account::current-line-clip"
+                          id="_r_3l_-gxs-savings-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -3999,7 +4180,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-gxs-savings-account::current-line-clip)"
+                          clip-path="url(#_r_3l_-gxs-savings-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4015,7 +4196,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-chocolate-finance::current-line-clip"
+                          id="_r_3l_-chocolate-finance::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4026,7 +4207,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-chocolate-finance::current-line-clip)"
+                          clip-path="url(#_r_3l_-chocolate-finance::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4042,7 +4223,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-boc-supersaver::current-line-clip"
+                          id="_r_3l_-boc-supersaver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4053,7 +4234,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-boc-supersaver::current-line-clip)"
+                          clip-path="url(#_r_3l_-boc-supersaver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4069,7 +4250,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-boc-smartsaver::current-line-clip"
+                          id="_r_3l_-boc-smartsaver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4080,7 +4261,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-boc-smartsaver::current-line-clip)"
+                          clip-path="url(#_r_3l_-boc-smartsaver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4096,7 +4277,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-maybank-saveup::current-line-clip"
+                          id="_r_3l_-maybank-saveup::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4107,7 +4288,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-maybank-saveup::current-line-clip)"
+                          clip-path="url(#_r_3l_-maybank-saveup::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4123,7 +4304,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-maybank-isavvy::current-line-clip"
+                          id="_r_3l_-maybank-isavvy::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4134,7 +4315,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-maybank-isavvy::current-line-clip)"
+                          clip-path="url(#_r_3l_-maybank-isavvy::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4150,7 +4331,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-maybank-isavvy-plus::current-line-clip"
+                          id="_r_3l_-maybank-isavvy-plus::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4161,7 +4342,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-maybank-isavvy-plus::current-line-clip)"
+                          clip-path="url(#_r_3l_-maybank-isavvy-plus::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4177,7 +4358,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-citi-wealth-first-account::current-line-clip"
+                          id="_r_3l_-citi-wealth-first-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4188,7 +4369,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-citi-wealth-first-account::current-line-clip)"
+                          clip-path="url(#_r_3l_-citi-wealth-first-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4204,7 +4385,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_3f_-citi-interest-booster-account::current-line-clip"
+                          id="_r_3l_-citi-interest-booster-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4215,7 +4396,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_3f_-citi-interest-booster-account::current-line-clip)"
+                          clip-path="url(#_r_3l_-citi-interest-booster-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4226,6 +4407,33 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                             fill="none"
                             opacity="0"
                             stroke="#e0d4fd"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                          />
+                        </g>
+                        <clippath
+                          id="_r_3l_-hsbc-everyday-global::current-line-clip"
+                        >
+                          <rect
+                            class="css-dbuw8t"
+                            height="460"
+                            width="100"
+                            x="0"
+                            y="0"
+                          />
+                        </clippath>
+                        <g
+                          clip-path="url(#_r_3l_-hsbc-everyday-global::current-line-clip)"
+                        >
+                          <path
+                            class="MuiLineChart-line"
+                            cursor="unset"
+                            d="M85,395C84.75,395,84.5,395,84.25,395C84,395,83.75,395,83.5,395C83.25,395,83,395,82.75,395C82.5,395,82.25,395,82,395C81.75,395,81.5,395,81.25,395C81,395,80.75,395,80.5,395C80.25,395,80,395,79.75,395C79.5,395,79.25,395,79,395C78.75,395,78.5,395,78.25,395C78,395,77.75,395,77.5,395C77.25,395,77,395,76.75,395C76.5,395,76.25,395,76,395C75.75,395,75.5,395,75.25,395C75,395,74.75,395,74.5,395C74.25,395,74,395,73.75,395C73.5,395,73.25,395,73,395C72.75,395,72.5,395,72.25,395C72,395,71.75,395,71.5,395C71.25,395,71,395,70.75,395C70.5,395,70.25,395,70,395"
+                            data-series="hsbc-everyday-global::current"
+                            data-series-id="hsbc-everyday-global::current"
+                            fill="none"
+                            opacity="0"
+                            stroke="#fca9a2"
                             stroke-linejoin="round"
                             stroke-width="2"
                           />
@@ -4476,13 +4684,13 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
                       >
                         <g
-                          clip-path="url(#_r_3f_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                          clip-path="url(#_r_3l_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                           data-series="ocbc-360-account::future::2026-12-01__future"
                         />
                       </g>
                     </g>
                     <clippath
-                      id="_r_3e_-clip-path"
+                      id="_r_3k_-clip-path"
                     >
                       <rect
                         height="375"
@@ -4556,7 +4764,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
             aria-hidden="true"
             aria-invalid="false"
             class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-            id="_r_3i_"
+            id="_r_3o_"
             tabindex="-1"
             value="effectiveInterest"
           />
@@ -6398,6 +6606,131 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   class="MuiTypography-root MuiTypography-body2 css-1hylooi-MuiTypography-root"
                 >
                   0.05%
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="MuiBox-root css-bpyjmg"
+          >
+            <span
+              aria-label="View details"
+              class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-538ptv-MuiButtonBase-root-MuiIconButton-root"
+              data-mui-internal-clone-element="true"
+              role="button"
+              tabindex="0"
+            >
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-120dh41-MuiSvgIcon-root"
+                data-testid="OpenInNewIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
+                />
+              </svg>
+            </span>
+            <span
+              aria-label="Visit official website"
+              class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-538ptv-MuiButtonBase-root-MuiIconButton-root"
+              data-mui-internal-clone-element="true"
+              role="button"
+              tabindex="0"
+            >
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-120dh41-MuiSvgIcon-root"
+                data-testid="LanguageIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2m6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56M12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96M4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56m2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8M12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96M14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2m.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2z"
+                />
+              </svg>
+            </span>
+          </div>
+          <span
+            class="MuiCardActionArea-focusHighlight css-1h5un5t-MuiCardActionArea-focusHighlight"
+          />
+        </button>
+      </div>
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-ol5b67-MuiPaper-root-MuiCard-root"
+        style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
+      >
+        <button
+          class="MuiButtonBase-root MuiCardActionArea-root css-135uucv-MuiButtonBase-root-MuiCardActionArea-root"
+          tabindex="0"
+          type="button"
+        >
+          <div
+            class="MuiCardContent-root css-1vru6vm-MuiCardContent-root"
+          >
+            <div
+              class="MuiBox-root css-i4f03q"
+            >
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
+              >
+                HSBC Everyday Global
+              </h6>
+            </div>
+            <div
+              class="MuiBox-root css-un2syp"
+            >
+              <div
+                class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+              >
+                <span
+                  class="MuiChip-label css-19m61dl-MuiChip-label"
+                >
+                  Insurance
+                </span>
+              </div>
+              <div
+                aria-label="Investment, One-Time Loan, Salary, Savings, Spending"
+                class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
+                data-mui-internal-clone-element="true"
+              >
+                <span
+                  class="MuiChip-label css-19m61dl-MuiChip-label"
+                >
+                  +5
+                </span>
+              </div>
+            </div>
+            <div
+              class="MuiBox-root css-10egq61"
+            >
+              <div
+                class="MuiBox-root css-0"
+              >
+                <span
+                  class="MuiTypography-root MuiTypography-caption css-1omjl91-MuiTypography-root"
+                >
+                  Yearly Interest
+                </span>
+                <p
+                  class="MuiTypography-root MuiTypography-body2 css-13tmbni-MuiTypography-root"
+                >
+                  $5.00
+                </p>
+              </div>
+              <div
+                class="MuiBox-root css-0"
+              >
+                <span
+                  class="MuiTypography-root MuiTypography-caption css-1omjl91-MuiTypography-root"
+                >
+                  EIR
+                </span>
+                <p
+                  class="MuiTypography-root MuiTypography-body2 css-1hylooi-MuiTypography-root"
+                >
+                  0.01%
                 </p>
               </div>
             </div>
