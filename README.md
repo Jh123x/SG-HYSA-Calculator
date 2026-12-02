@@ -35,11 +35,11 @@ Singlish-narrated, captioned product tours for the main flows are available at
 the encoded flows in `src/walkthrough/flows.ts` using Playwright, local TTS
 and a Remotion player.
 
-| Flow | Route | Chapters | Runtime |
+| Flow | Route | Desktop | Mobile |
 | --- | --- | --- | --- |
-| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 9 | 1:25 |
-| [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 9 | 1:16 |
-| [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 12 | 1:37 |
+| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 10 chapters · 1:35 | 10 chapters · 1:35 |
+| [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 9 chapters · 1:16 | 9 chapters · 1:16 |
+| [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 12 chapters · 1:37 | 12 chapters · 1:37 |
 
 See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full chapter list and the
 capture/regeneration workflow. Run `npm run docs:check` after changing a

@@ -1,4 +1,6 @@
-import { buildChapters, formatRuntime, formatTimestamp } from "./timeline";
+import { buildChapters, formatRuntime, formatTimestamp, timelineKey } from "./timeline";
+import { WALKTHROUGH_DEVICES } from "./devices";
+import { getWalkthroughSteps } from "./flows";
 import type { WalkthroughFlow, WalkthroughTimeline } from "./types";
 
 export const README_START_MARKER = "<!-- walkthrough:start -->";
@@ -31,6 +33,18 @@ function runtime(timeline: WalkthroughTimeline | null | undefined): string {
   return timeline ? formatRuntime(timeline.totalDurationMs) : "—";
 }
 
+/** Markdown summary of one viewport's recording. */
+function recordingSummary(
+  flow: WalkthroughFlow,
+  timelines: TimelineMap,
+  deviceId: "desktop" | "mobile",
+): string {
+  const timeline = timelines[timelineKey(flow.id, deviceId)];
+  if (!timeline) return "—";
+  const chapters = getWalkthroughSteps(flow, deviceId).length;
+  return `${chapters} chapters · ${runtime(timeline)}`;
+}
+
 /** Markdown table of the flows, shared by the docs and the README excerpt. */
 function flowTable(
   flows: WalkthroughFlow[],
@@ -38,17 +52,17 @@ function flowTable(
   linkToDocs: boolean,
 ): string[] {
   const lines = [
-    "| Flow | Route | Chapters | Runtime |",
+    "| Flow | Route | Desktop | Mobile |",
     "| --- | --- | --- | --- |",
   ];
   for (const flow of flows) {
-    const timeline = timelines[flow.id];
     const name = linkToDocs
       ? `[${escapeCell(flow.title)}](#${anchor(flow.title)})`
       : `[${escapeCell(flow.shortTitle)}](${SITE_URL}/walkthrough?flow=${flow.id})`;
     const route = `\`${flow.route}\``;
-    const chapters = String(flow.steps.length);
-    lines.push(`| ${name} | ${route} | ${chapters} | ${runtime(timeline)} |`);
+    lines.push(
+      `| ${name} | ${route} | ${recordingSummary(flow, timelines, "desktop")} | ${recordingSummary(flow, timelines, "mobile")} |`,
+    );
   }
   return lines;
 }
@@ -86,33 +100,37 @@ export function renderWalkthroughDocs(
   ];
 
   for (const flow of flows) {
-    const timeline = timelines[flow.id];
-    const chapters = timeline ? buildChapters(timeline) : [];
-    const captured = timeline?.capturedAt ?? null;
-
     lines.push(`## ${flow.title}`, "");
     lines.push(
       `**Route:** [\`${flow.route}\`](${SITE_URL}${flow.route === "/" ? "" : flow.route})`,
     );
     lines.push("");
-    lines.push(
-      `**Runtime:** ${runtime(timeline)}${captured ? ` · **Captured:** ${captured}` : ""}`,
-      "",
-    );
+    for (const device of WALKTHROUGH_DEVICES) {
+      const timeline = timelines[timelineKey(flow.id, device.id)];
+      lines.push(
+        `**${device.label}:** ${recordingSummary(flow, timelines, device.id)}${timeline ? ` · captured ${timeline.capturedAt}` : ""}`,
+      );
+    }
+    lines.push("");
     lines.push(flow.summary, "");
     lines.push("**What you'll learn**", "");
     for (const item of flow.learn) lines.push(`- ${item}`);
-    lines.push("", "**Chapters**", "");
-    lines.push("| # | Time | Chapter |", "| --- | --- | --- |");
-    flow.steps.forEach((step, index) => {
-      const time =
-        chapters.length > 0
-          ? `\`${formatTimestamp(chapters[index].startMs)}\``
-          : "—";
-      lines.push(
-        `| ${index + 1} | ${time} | ${escapeCell(step.caption)} |`,
-      );
-    });
+    for (const device of WALKTHROUGH_DEVICES) {
+      const timeline = timelines[timelineKey(flow.id, device.id)];
+      const chapters = timeline ? buildChapters(timeline) : [];
+      const steps = getWalkthroughSteps(flow, device.id);
+      lines.push("", `### Chapters — ${device.label.toLowerCase()}`, "");
+      lines.push("| # | Time | Chapter |", "| --- | --- | --- |");
+      steps.forEach((step, index) => {
+        const time =
+          chapters.length > 0
+            ? `\`${formatTimestamp(chapters[index].startMs)}\``
+            : "—";
+        lines.push(
+          `| ${index + 1} | ${time} | ${escapeCell(step.caption)} |`,
+        );
+      });
+    }
     lines.push("", "**Good to know**", "");
     for (const tip of flow.tips) lines.push(`- ${tip}`);
     lines.push("");
@@ -125,7 +143,8 @@ export function renderWalkthroughDocs(
     "   optional narration, optional Playwright actions and a selector to spotlight.",
     "2. **Capture** with `npm run walkthrough:capture`. The script starts Vite,",
     "   seeds the demo profile into `localStorage`, replays every action in",
-    "   headless Chrome and writes one screenshot per step plus a TTS track.",
+    "   headless Chrome at 1440×900 and 390×844, and writes one screenshot per",
+    "   step plus a TTS track for each viewport.",
     "3. **Compose** in the browser: the `/walkthrough` page reads the generated",
     "   timeline YAML and plays it through Remotion's `<Player>` with a",
     "   spotlight, synthetic cursor, captions and per-step audio.",
@@ -135,7 +154,8 @@ export function renderWalkthroughDocs(
     "### Commands",
     "",
     "```bash",
-    "npm run walkthrough:capture            # screenshots + TTS + timelines",
+    "npm run walkthrough:capture            # desktop + mobile screenshots, TTS, timelines",
+    "npm run walkthrough:capture -- --device=mobile --only=eir  # one mobile flow",
     "npm run walkthrough:docs               # rewrite docs/WALKTHROUGH.md + README block",
     "npm run docs:check                     # CI: docs, timelines, media and sitemap",
     "```",
@@ -148,8 +168,10 @@ export function renderWalkthroughDocs(
     "  API key). Set `WALKTHROUGH_TTS_VOICE` to pick another Edge voice, or",
     "  `WALKTHROUGH_TTS_PROVIDER=system` to use macOS `say` / Linux `espeak-ng`.",
     "  A silent track is the final fallback.",
-    "- **Assets** live in `public/walkthrough/<flow>/` and are committed so the",
-    "  production site works without a build-time browser.",
+    "- **Assets** live in `public/walkthrough/<flow>[-mobile]/` and are committed",
+    "  so the production site works without a build-time browser.",
+    "- **Mobile capture is the e2e test**: the phone steps replay against the",
+    "  mobile layout, so a missing control fails `npm run walkthrough:capture`",
     "",
     "## Adding a flow",
     "",

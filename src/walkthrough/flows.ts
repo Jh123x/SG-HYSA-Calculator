@@ -1,5 +1,9 @@
 import type { Profile } from "../types/profile";
-import type { WalkthroughFlow } from "./types";
+import type {
+  WalkthroughDevice,
+  WalkthroughFlow,
+  WalkthroughStep,
+} from "./types";
 
 /**
  * A realistic profile used for every recorded demo.
@@ -67,6 +71,7 @@ const eirFlow: WalkthroughFlow = {
         },
       ],
       highlight: '[data-walkthrough="profile-inputs"]',
+      cursorSelector: '[data-walkthrough="input-savings"] input',
     },
     {
       id: "more-cta",
@@ -124,7 +129,24 @@ const eirFlow: WalkthroughFlow = {
       caption: "See how the interest compare from $0 all the way to $200,000.",
       narration:
         "The chart compare projected interest for every account, from zero all the way up to two hundred thousand dollars. One glance can see already.",
-      highlight: '[data-walkthrough="interest-graph"]',
+      highlight: '[data-walkthrough="interest-graph-chart"]',
+    },
+    {
+      id: "inspect",
+      caption: "Hover or swipe the chart to check any balance.",
+      narration:
+        "Hover or swipe across the chart to check the interest for any balance, not just your own one. Every plotted point can see one.",
+      actions: [
+        {
+          kind: "hover",
+          selector:
+            '[data-walkthrough="interest-graph-chart"] .MuiChartsSurface-root',
+          position: { x: 0.62, y: 0.46 },
+          description: "Hover the middle of the comparison chart",
+        },
+      ],
+      highlight: '[data-walkthrough="interest-graph-chart"]',
+      cursorPosition: { x: 0.62, y: 0.46 },
     },
     {
       id: "next",
@@ -412,6 +434,17 @@ const optimizeFlow: WalkthroughFlow = {
     },
   ],
 };
+
+/** Steps to replay for a device, falling back to the shared desktop list. */
+export function getWalkthroughSteps(
+  flow: WalkthroughFlow,
+  device: WalkthroughDevice,
+): WalkthroughStep[] {
+  if (device === "mobile" && flow.mobileSteps && flow.mobileSteps.length > 0) {
+    return flow.mobileSteps;
+  }
+  return flow.steps;
+}
 
 /** Single source of truth for the walkthrough page, docs and capture script. */
 export const WALKTHROUGH_FLOWS: WalkthroughFlow[] = [

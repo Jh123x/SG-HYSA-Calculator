@@ -1,6 +1,17 @@
+import { useMemo, useState } from "react";
 import { LineChart } from "@mui/x-charts/LineChart";
-import { Box, type SxProps, type Theme } from "@mui/material";
-import { lineColors, mutedColor, borderColor } from "../consts/theme";
+import {
+  ChartsTooltipContainer,
+  useAxesTooltip,
+} from "@mui/x-charts/ChartsTooltip";
+import { Box, Paper, Typography, type SxProps, type Theme } from "@mui/material";
+import {
+  borderColor,
+  lineColors,
+  mutedColor,
+  surfaceColor,
+  textColor,
+} from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { todayISO } from "../logic/dates";
 import type {Profile }from "../types/profile";
@@ -88,26 +99,72 @@ export const InterestVsSavingsChart = ({
       // when the current and future values are close together.
       showMark: isFuture,
       shape: isFuture ? ("diamond" as const) : undefined,
-      // Keep future lines visible even when the chart is dense; they are the
-      // whole point of this view.
-      hidden: idx >= 5 && !isFuture,
       color: line.color ?? lineColors[idx % lineColors.length],
       valueFormatter: (v: number | null) =>
         v !== null ? `$${v.toFixed(2)}` : "",
     };
   });
 
-  const legendSlotProps: LegendSlotProps = {
-    direction: "vertical",
-    position: { vertical: "middle", horizontal: "end" },
-    ...(enableLegendToggle ? { toggleVisibilityOnClick: true } : {}),
-  };
+  // Keep visibility controlled so the tooltip can follow legend toggles.
+  // Dense charts start with the first five current lines; future lines stay
+  // visible because they are the whole point of this view.
+  const [hiddenSeriesIds, setHiddenSeriesIds] = useState<string[]>(() =>
+    series
+      .filter(
+        (_, idx) =>
+          idx >= 5 && !(lines[idx]?.effectiveDate > today),
+      )
+      .map((entry) => entry.id),
+  );
+
+  // Phones need every horizontal pixel for the plot itself. Put the legend in
+  // a single scrollable row underneath instead of a tall column beside it.
+  const legendSlotProps: LegendSlotProps = isCompact
+    ? {
+        direction: "horizontal",
+        position: { vertical: "bottom", horizontal: "center" },
+        ...(enableLegendToggle ? { toggleVisibilityOnClick: true } : {}),
+      }
+    : {
+        direction: "vertical",
+        position: { vertical: "middle", horizontal: "end" },
+        ...(enableLegendToggle ? { toggleVisibilityOnClick: true } : {}),
+      };
+
+  // The built-in axis tooltip lists every series, including the ones hidden
+  // behind the legend. On a phone that becomes a full-screen wall of numbers,
+  // so show only the series that are actually plotted.
+  const visibleSeriesKey = series
+    .filter((entry) => !hiddenSeriesIds.includes(entry.id))
+    .map((entry) => entry.id)
+    .join("|");
+  const TooltipSlot = useMemo(() => {
+    const visibleIds = new Set(
+      visibleSeriesKey.split("|").filter(Boolean),
+    );
+    return function FilteredTooltipSlot() {
+      return <FilteredAxisTooltip visibleSeriesIds={visibleIds} />;
+    };
+  }, [visibleSeriesKey]);
 
   return (
     <Box sx={containerSx}>
       <LineChart
         dataset={data}
-        margin={{ right: isCompact ? 20 : 40 }}
+        margin={{ right: isCompact ? 30 : 40 }}
+        axisHighlight={{ x: "line", y: "none" }}
+        hiddenItems={hiddenSeriesIds.map((seriesId) => ({
+          type: "line" as const,
+          seriesId,
+        }))}
+        onHiddenItemsChange={(items) =>
+          setHiddenSeriesIds(items.map((item) => item.seriesId))
+        }
+        slots={{ tooltip: TooltipSlot }}
+        slotProps={{
+          legend: legendSlotProps,
+          tooltip: { trigger: "axis" },
+        }}
         xAxis={[
           {
             dataKey: "savings",
@@ -129,9 +186,6 @@ export const InterestVsSavingsChart = ({
         ]}
         height={height}
         grid={{ vertical: true, horizontal: true }}
-        slotProps={{
-          legend: legendSlotProps,
-        }}
         sx={{
           ".MuiChartsAxis-line": { stroke: borderColor },
           ".MuiChartsAxis-tick": { fill: mutedColor },
@@ -143,6 +197,35 @@ export const InterestVsSavingsChart = ({
             strokeLinecap: "round",
           },
           "& .MuiChartsSurface-root": { background: "transparent" },
+          ...(isCompact
+            ? {
+                // One scrollable row of legend items, so the plot keeps the
+                // full width of the phone. The legend itself can still toggle
+                // series visibility.
+                ".MuiChartsLegend-root": {
+                  flexWrap: "nowrap",
+                  justifyContent: "flex-start",
+                  boxSizing: "border-box",
+                  width: "100%",
+                  minWidth: 0,
+                  maxWidth: "100%",
+                  overflowX: "auto",
+                  overflowY: "hidden",
+                  mx: 0,
+                  px: 1.5,
+                  py: 0.5,
+                  scrollbarWidth: "thin",
+                  WebkitOverflowScrolling: "touch",
+                  touchAction: "pan-x",
+                },
+                ".MuiChartsLegend-item": { flexShrink: 0 },
+                ".MuiChartsLegend-series": {
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
+                },
+                ".MuiChartsAxis-tickLabel": { fontSize: 11 },
+              }
+            : {}),
           ...(height === undefined ? { height: "100%", width: "100%" } : {}),
         }}
       >
@@ -152,3 +235,104 @@ export const InterestVsSavingsChart = ({
   );
 };
 
+/**
+ * Compact axis tooltip for the series that are currently visible.
+ *
+ * Reuses MUI X's popover positioning so pointer and touch interactions behave
+ * exactly like the built-in tooltip, but keeps the list to what the user can
+ * actually see on the chart.
+ */
+function FilteredAxisTooltip({
+  visibleSeriesIds,
+}: {
+  visibleSeriesIds: Set<string>;
+}) {
+  const tooltipData = useAxesTooltip();
+  if (!tooltipData) return null;
+
+  return (
+    <ChartsTooltipContainer trigger="axis">
+      {tooltipData.map(({ axisId, axisFormattedValue, seriesItems }) => {
+        const items = seriesItems.filter((item) =>
+          visibleSeriesIds.has(item.seriesId),
+        );
+        if (items.length === 0) return null;
+
+        return (
+          <Paper
+            key={axisId}
+            elevation={0}
+            data-testid="interest-chart-tooltip"
+            sx={{
+              p: 1,
+              minWidth: 170,
+              maxWidth: 260,
+              backgroundColor: `${surfaceColor}f2`,
+              border: `1px solid ${textColor}1f`,
+              boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
+            }}
+          >
+            <Typography
+              sx={{
+                color: mutedColor,
+                fontSize: "0.68rem",
+                fontWeight: 700,
+                mb: 0.5,
+              }}
+            >
+              {axisFormattedValue} savings
+            </Typography>
+            {items.map((item) => (
+              <Box
+                key={item.seriesId}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 1.5,
+                  py: 0.15,
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 0.6,
+                    minWidth: 0,
+                  }}
+                >
+                  <Box
+                    component="span"
+                    sx={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: "2px",
+                      flexShrink: 0,
+                      backgroundColor: item.color,
+                    }}
+                  />
+                  <Typography
+                    noWrap
+                    sx={{ color: textColor, fontSize: "0.68rem" }}
+                  >
+                    {item.formattedLabel}
+                  </Typography>
+                </Box>
+                <Typography
+                  sx={{
+                    color: textColor,
+                    fontSize: "0.7rem",
+                    fontWeight: 600,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {item.formattedValue}
+                </Typography>
+              </Box>
+            ))}
+          </Paper>
+        );
+      })}
+    </ChartsTooltipContainer>
+  );
+}

@@ -1,10 +1,11 @@
 flowId: history
+device: desktop
 title: Track historical rates
 viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-01
+capturedAt: 2026-12-02
 steps:
   - id: open
     caption: Start on Current Rates — hover over the History tab.

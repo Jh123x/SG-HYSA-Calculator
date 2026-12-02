@@ -61,21 +61,28 @@ function publicPathToFile(urlPath) {
   return path.startsWith(`${publicRoot}${sep}`) ? path : null;
 }
 
-function checkTimeline(flow, timeline) {
-  const prefix = `timeline "${flow.id}"`;
+function checkTimeline(flow, steps, device, timeline, key) {
+  const prefix = `timeline "${key}"`;
   if (!timeline) {
-    fail(`${prefix}: missing. Run \`npm run walkthrough:capture -- --only=${flow.id}\`.`);
+    fail(
+      `${prefix}: missing. Run \`npm run walkthrough:capture -- --only=${flow.id} --device=${device.id}\`.`,
+    );
     return;
   }
 
   if (timeline.flowId !== flow.id) fail(`${prefix}: flowId is "${timeline.flowId}"`);
+  if (timeline.device !== device.id) {
+    fail(`${prefix}: device is "${timeline.device}"`);
+  }
   if (timeline.title !== flow.title) fail(`${prefix}: title does not match the flow`);
   if (timeline.fps !== 30) fail(`${prefix}: fps must be 30`);
   if (
-    timeline.viewport?.width !== 1440 ||
-    timeline.viewport?.height !== 900
+    timeline.viewport?.width !== device.viewport.width ||
+    timeline.viewport?.height !== device.viewport.height
   ) {
-    fail(`${prefix}: expected a 1440×900 viewport`);
+    fail(
+      `${prefix}: expected a ${device.viewport.width}×${device.viewport.height} viewport`,
+    );
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(timeline.capturedAt ?? "")) {
     fail(`${prefix}: capturedAt must be a YYYY-MM-DD date`);
@@ -84,14 +91,14 @@ function checkTimeline(flow, timeline) {
     fail(`${prefix}: steps must be an array`);
     return;
   }
-  if (timeline.steps.length !== flow.steps.length) {
+  if (timeline.steps.length !== steps.length) {
     fail(
-      `${prefix}: has ${timeline.steps.length} steps but the flow has ${flow.steps.length}`,
+      `${prefix}: has ${timeline.steps.length} steps but the flow has ${steps.length}`,
     );
   }
 
   let sum = 0;
-  flow.steps.forEach((step, index) => {
+  steps.forEach((step, index) => {
     const recorded = timeline.steps[index];
     if (!recorded) return;
     const stepPrefix = `${prefix} step ${index + 1} (${step.id})`;
@@ -195,7 +202,7 @@ function checkSitemap() {
   }
 }
 
-await withWalkthroughModules(({ flows, docs, timelines }) => {
+await withWalkthroughModules(({ flows, devices, docs, timelines }) => {
   const docsPath = docs.DOCS_PATH;
   const expectedDocs = docs.renderWalkthroughDocs(flows, timelines);
   const actualDocs = readText(docsPath);
@@ -228,42 +235,73 @@ await withWalkthroughModules(({ flows, docs, timelines }) => {
 
   const flowIds = new Set(flows.map((flow) => flow.id));
   for (const flow of flows) {
+    const stepLists = [
+      { label: "desktop", steps: flow.steps },
+      ...(flow.mobileSteps
+        ? [{ label: "mobile", steps: flow.mobileSteps }]
+        : []),
+    ];
     if (!flow.steps || flow.steps.length < 2) {
       fail(`flow "${flow.id}" needs at least two steps`);
       continue;
     }
-    const stepIds = new Set();
-    for (const step of flow.steps) {
-      if (stepIds.has(step.id)) fail(`flow "${flow.id}" has duplicate step id "${step.id}"`);
-      stepIds.add(step.id);
-      if (!step.caption?.trim()) fail(`flow "${flow.id}" has an empty caption`);
-      if (step.caption.length > 120) {
-        fail(`flow "${flow.id}" step "${step.id}" caption is too long for a subtitle`);
-      }
-      for (const action of step.actions ?? []) {
-        if (!action.description?.trim()) {
-          fail(`flow "${flow.id}" step "${step.id}" action is missing a description`);
+    for (const { label, steps } of stepLists) {
+      const stepIds = new Set();
+      for (const step of steps) {
+        if (stepIds.has(step.id)) {
+          fail(
+            `flow "${flow.id}" ${label} has duplicate step id "${step.id}"`,
+          );
         }
-        if (action.kind !== "wait" && action.kind !== "press" && !action.selector && !action.path) {
-          fail(`flow "${flow.id}" step "${step.id}" action has no selector/path`);
+        stepIds.add(step.id);
+        if (!step.caption?.trim()) fail(`flow "${flow.id}" has an empty caption`);
+        if (step.caption.length > 120) {
+          fail(`flow "${flow.id}" step "${step.id}" caption is too long for a subtitle`);
         }
-      }
-      if (step.highlight && !step.highlight.startsWith("[data-walkthrough=")) {
-        fail(
-          `flow "${flow.id}" step "${step.id}" highlight should use a [data-walkthrough="..."] selector`,
-        );
+        for (const action of step.actions ?? []) {
+          if (!action.description?.trim()) {
+            fail(`flow "${flow.id}" step "${step.id}" action is missing a description`);
+          }
+          if (action.kind !== "wait" && action.kind !== "press" && !action.selector && !action.path) {
+            fail(`flow "${flow.id}" step "${step.id}" action has no selector/path`);
+          }
+        }
+        if (step.highlight && !step.highlight.startsWith("[data-walkthrough=")) {
+          fail(
+            `flow "${flow.id}" step "${step.id}" highlight should use a [data-walkthrough="..."] selector`,
+          );
+        }
       }
     }
     if (!STATIC_ROUTES.includes(flow.route)) {
       fail(`flow "${flow.id}" starts on unknown route "${flow.route}"`);
     }
-    checkTimeline(flow, timelines[flow.id]);
+    for (const device of devices) {
+      const steps =
+        device.id === "mobile" && flow.mobileSteps?.length
+          ? flow.mobileSteps
+          : flow.steps;
+      checkTimeline(
+        flow,
+        steps,
+        device,
+        timelines[`${flow.id}:${device.id}`],
+        `${flow.id}:${device.id}`,
+      );
+    }
   }
 
-  for (const [flowId, timeline] of Object.entries(timelines)) {
-    if (!flowIds.has(flowId)) {
+  for (const [key, timeline] of Object.entries(timelines)) {
+    const device = timeline?.device === "mobile" ? "mobile" : "desktop";
+    const matchesFlow = flowIds.has(timeline?.flowId);
+    const matchesDevice = devices.some((entry) => entry.id === device);
+    if (!matchesFlow || !matchesDevice) {
       fail(
-        `Orphan timeline "${flowId}" (from ${timeline?.capturedAt ?? "unknown"}). Delete src/walkthrough/timelines/${flowId}.yaml or add the flow.`,
+        `Orphan timeline "${key}" (from ${timeline?.capturedAt ?? "unknown"}). Delete src/walkthrough/timelines/ or add the flow.`,
+      );
+    } else if (key !== `${timeline.flowId}:${device}`) {
+      fail(
+        `timeline "${key}" is mis-keyed; expected "${timeline.flowId}:${device}"`,
       );
     }
   }

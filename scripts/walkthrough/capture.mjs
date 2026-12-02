@@ -9,14 +9,21 @@
  *   4. synthesizes the narration with local TTS,
  *   5. records the spotlight rectangle and cursor position.
  *
+ * Every flow is captured twice — once at 1440×900 and once at 390×844 with
+ * touch emulation — so the walkthrough page can toggle between desktop and
+ * mobile. Replaying the mobile steps is also our end-to-end test for the phone
+ * layout: a missing control fails the capture.
+ *
  * Usage:
  *   npm run walkthrough:capture
  *   npm run walkthrough:capture -- --only=eir
+ *   npm run walkthrough:capture -- --only=eir --device=mobile
  *
  * The generated files are committed:
- *   public/walkthrough/<flow>/step-XX-<id>.jpg
- *   public/walkthrough/<flow>/audio/<step>.<ext>
- *   src/walkthrough/timelines/<flow>.yaml
+ *   public/walkthrough/<flow>/step-XX-<id>.jpg          (desktop)
+ *   public/walkthrough/<flow>-mobile/step-XX-<id>.jpg   (mobile)
+ *   public/walkthrough/<flow>[-mobile]/audio/<step>.<ext>
+ *   src/walkthrough/timelines/<flow>[-mobile].yaml
  */
 
 import { chromium } from "playwright";
@@ -38,6 +45,17 @@ const onlyArg = args.find((arg) => arg.startsWith("--only="));
 const only = onlyArg
   ? onlyArg
       .slice("--only=".length)
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean)
+  : null;
+const deviceArg = args.find(
+  (arg) =>
+    arg.startsWith("--device=") || arg.startsWith("--devices="),
+);
+const onlyDevices = deviceArg
+  ? deviceArg
+      .slice(deviceArg.indexOf("=") + 1)
       .split(",")
       .map((value) => value.trim())
       .filter(Boolean)
@@ -109,7 +127,24 @@ async function runAction(page, base, action, flowId, stepId) {
       case "hover": {
         const locator = page.locator(action.selector).first();
         await locator.waitFor({ state: "visible", timeout: 15_000 });
+        let position;
+        if (action.position) {
+          const box = await locator.boundingBox();
+          if (box) {
+            position = {
+              x: Math.round(box.width * action.position.x),
+              y: Math.round(box.height * action.position.y),
+            };
+          }
+        }
+        // The chart tooltip positions itself on the first pointermove after
+        // opening. Move to the element centre first so the second move (to the
+        // requested fraction) updates the tooltip anchor instead of leaving it
+        // pinned at the viewport origin.
         await locator.hover();
+        if (position) {
+          await locator.hover({ position });
+        }
         await settle(page, 500);
         break;
       }
@@ -147,6 +182,21 @@ function cursorForFocus(box, viewport) {
     return { x: viewport.width / 2, y: viewport.height / 2 };
   }
 
+  // Full-width highlights (mobile cards, inputs, charts) have no room to the
+  // side, so point inside the element instead of clamping to the edge.
+  if (box.width >= viewport.width * 0.6) {
+    return {
+      x: Math.max(
+        8,
+        Math.min(viewport.width - 8, box.x + box.width * 0.8),
+      ),
+      y: Math.max(
+        8,
+        Math.min(viewport.height - 8, box.y + box.height / 2),
+      ),
+    };
+  }
+
   const gap = 18;
   let x = box.x + box.width + gap;
   if (x > viewport.width - 10) x = box.x - gap;
@@ -171,10 +221,12 @@ function clampBox(box, viewport) {
   };
 }
 
-async function captureFlow(browser, base, flow, viewport) {
-  const flowPublic = resolve(PUBLIC_ROOT, flow.id);
+async function captureFlow(browser, base, flow, device, flowSteps) {
+  const slug =
+    device.id === "desktop" ? flow.id : `${flow.id}-${device.id}`;
+  const flowPublic = resolve(PUBLIC_ROOT, slug);
   const audioDir = resolve(flowPublic, "audio");
-  const timelinePath = resolve(TIMELINE_ROOT, `${flow.id}.yaml`);
+  const timelinePath = resolve(TIMELINE_ROOT, `${slug}.yaml`);
 
   assertInside(PUBLIC_ROOT, flowPublic);
   assertInside(TIMELINE_ROOT, timelinePath);
@@ -184,8 +236,10 @@ async function captureFlow(browser, base, flow, viewport) {
   rmSync(timelinePath, { force: true });
 
   const context = await browser.newContext({
-    viewport,
-    deviceScaleFactor: 1,
+    viewport: device.viewport,
+    deviceScaleFactor: device.deviceScaleFactor,
+    isMobile: device.isMobile,
+    hasTouch: device.hasTouch,
     colorScheme: "dark",
     reducedMotion: "reduce",
     locale: "en-SG",
@@ -228,31 +282,46 @@ async function captureFlow(browser, base, flow, viewport) {
   const steps = [];
   let previousCursor = null;
 
-  for (let index = 0; index < flow.steps.length; index += 1) {
-    const step = flow.steps[index];
+  for (let index = 0; index < flowSteps.length; index += 1) {
+    const step = flowSteps[index];
     const stepNumber = String(index + 1).padStart(2, "0");
 
+    // Hover actions are deferred until the target is scrolled into view so
+    // the resulting tooltip is anchored inside the captured viewport.
+    const hoverActions = (step.actions ?? []).filter(
+      (action) => action.kind === "hover",
+    );
     for (const action of step.actions ?? []) {
+      if (action.kind === "hover") continue;
       await runAction(page, base, action, flow.id, step.id);
     }
 
     let focus = null;
+    let highlightLocator = null;
     if (step.highlight) {
-      const locator = page.locator(step.highlight).first();
-      await locator.waitFor({ state: "visible", timeout: 15_000 });
-      await locator.scrollIntoViewIfNeeded();
+      highlightLocator = page.locator(step.highlight).first();
+      await highlightLocator.waitFor({ state: "visible", timeout: 15_000 });
+      await highlightLocator.scrollIntoViewIfNeeded();
       await settle(page, 350);
 
       if (step.expectText) {
-        const text = (await locator.innerText()).replace(/\s+/g, " ").trim();
+        const text = (await highlightLocator.innerText())
+          .replace(/\s+/g, " ")
+          .trim();
         if (!text.includes(step.expectText)) {
           throw new Error(
             `${flow.id}/${step.id}: highlight matched "${text}" but expected it to contain "${step.expectText}"`,
           );
         }
       }
+    }
 
-      focus = clampBox(await locator.boundingBox(), viewport);
+    for (const action of hoverActions) {
+      await runAction(page, base, action, flow.id, step.id);
+    }
+
+    if (highlightLocator) {
+      focus = clampBox(await highlightLocator.boundingBox(), device.viewport);
     }
 
     const imageName = `step-${stepNumber}-${step.id}.jpg`;
@@ -277,11 +346,14 @@ async function captureFlow(browser, base, flow, viewport) {
       Math.max(step.holdMs ?? 2_200, audio.durationMs + 400, 1_800),
     );
 
-    let cursor = focus ? cursorForFocus(focus, viewport) : previousCursor;
+    let cursor = focus ? cursorForFocus(focus, device.viewport) : previousCursor;
     if (step.cursorSelector) {
       const cursorLocator = page.locator(step.cursorSelector).first();
       await cursorLocator.waitFor({ state: "visible", timeout: 15_000 });
-      const cursorBox = clampBox(await cursorLocator.boundingBox(), viewport);
+      const cursorBox = clampBox(
+        await cursorLocator.boundingBox(),
+        device.viewport,
+      );
       if (cursorBox) {
         cursor = {
           x: cursorBox.x + cursorBox.width / 2,
@@ -289,14 +361,20 @@ async function captureFlow(browser, base, flow, viewport) {
         };
       }
     }
+    if (step.cursorPosition && focus) {
+      cursor = {
+        x: focus.x + focus.width * step.cursorPosition.x,
+        y: focus.y + focus.height * step.cursorPosition.y,
+      };
+    }
     if (cursor) previousCursor = cursor;
 
     steps.push({
       id: step.id,
       caption: step.caption,
       narration,
-      image: `/walkthrough/${flow.id}/${imageName}`,
-      audio: `/walkthrough/${flow.id}/audio/${audio.fileName}`,
+      image: `/walkthrough/${slug}/${imageName}`,
+      audio: `/walkthrough/${slug}/audio/${audio.fileName}`,
       audioDurationMs: audio.durationMs,
       durationMs,
       focus,
@@ -308,7 +386,7 @@ async function captureFlow(browser, base, flow, viewport) {
     });
 
     console.log(
-      `  ${flow.id} ${stepNumber}/${String(flow.steps.length).padStart(2, "0")}  ${step.id}  ${(durationMs / 1000).toFixed(1)}s  ${audio.engine}`,
+      `  ${slug} ${stepNumber}/${String(flowSteps.length).padStart(2, "0")}  ${step.id}  ${(durationMs / 1000).toFixed(1)}s  ${audio.engine}`,
     );
   }
 
@@ -318,8 +396,9 @@ async function captureFlow(browser, base, flow, viewport) {
   const totalDurationMs = steps.reduce((sum, step) => sum + step.durationMs, 0);
   const timeline = {
     flowId: flow.id,
+    device: device.id,
     title: flow.title,
-    viewport,
+    viewport: device.viewport,
     fps: 30,
     capturedAt: localDate(),
     steps,
@@ -329,7 +408,7 @@ async function captureFlow(browser, base, flow, viewport) {
   mkdirSync(TIMELINE_ROOT, { recursive: true });
   writeFileSync(timelinePath, stringifyYaml(timeline, { lineWidth: 0 }), "utf8");
   console.log(
-    `  wrote ${flow.steps.length} steps, ${(totalDurationMs / 1000).toFixed(1)}s → ${timelinePath.replace(`${ROOT}/`, "")}`,
+    `  wrote ${flowSteps.length} steps, ${(totalDurationMs / 1000).toFixed(1)}s → ${timelinePath.replace(`${ROOT}/`, "")}`,
   );
 }
 
@@ -341,29 +420,51 @@ async function main() {
   });
   await server.listen();
 
-  const { WALKTHROUGH_FLOWS } = await server.ssrLoadModule(
-    "/src/walkthrough/flows.ts",
+  const { WALKTHROUGH_FLOWS, getWalkthroughSteps } =
+    await server.ssrLoadModule("/src/walkthrough/flows.ts");
+  const { WALKTHROUGH_DEVICES } = await server.ssrLoadModule(
+    "/src/walkthrough/devices.ts",
   );
   const flows = only
     ? WALKTHROUGH_FLOWS.filter((flow) => only.includes(flow.id))
     : WALKTHROUGH_FLOWS;
+  const devices = onlyDevices
+    ? WALKTHROUGH_DEVICES.filter((device) =>
+        onlyDevices.includes(device.id),
+      )
+    : WALKTHROUGH_DEVICES;
 
   if (flows.length === 0) {
     throw new Error(`No matching flows. Available: ${WALKTHROUGH_FLOWS.map((f) => f.id).join(", ")}`);
+  }
+  if (devices.length === 0) {
+    throw new Error(
+      `No matching devices. Available: ${WALKTHROUGH_DEVICES.map((d) => d.id).join(", ")}`,
+    );
   }
 
   const base =
     server.resolvedUrls?.local?.[0] ??
     `http://localhost:${PORT}/`;
-  const viewport = { width: 1440, height: 900 };
 
   console.log(`Walkthrough capture → ${base}`);
   console.log(`TTS engine: ${ttsEngine()}`);
+  console.log(
+    `Devices: ${devices.map((device) => `${device.label} (${device.viewport.width}×${device.viewport.height})`).join(", ")}`,
+  );
 
   const browser = await launchBrowser();
   try {
     for (const flow of flows) {
-      await captureFlow(browser, base, flow, viewport);
+      for (const device of devices) {
+        await captureFlow(
+          browser,
+          base,
+          flow,
+          device,
+          getWalkthroughSteps(flow, device.id),
+        );
+      }
     }
   } finally {
     await browser.close();

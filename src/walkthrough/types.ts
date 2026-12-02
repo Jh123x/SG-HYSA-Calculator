@@ -1,5 +1,8 @@
 import type { Profile } from "../types/profile";
 
+/** Recording viewport that a flow is captured for. */
+export type WalkthroughDevice = "desktop" | "mobile";
+
 /**
  * A single Playwright action that is replayed before a step is captured.
  *
@@ -10,7 +13,16 @@ import type { Profile } from "../types/profile";
 type WalkthroughAction =
   | { kind: "goto"; path: string; description: string }
   | { kind: "click"; selector: string; description: string }
-  | { kind: "hover"; selector: string; description: string }
+  | {
+      kind: "hover";
+      selector: string;
+      /**
+       * Optional pointer position inside the element as fractions of its
+       * width/height (0–1). Useful for aiming at a chart data point.
+       */
+      position?: { x: number; y: number };
+      description: string;
+    }
   | { kind: "fill"; selector: string; value: string; description: string }
   | { kind: "press"; key: string; description: string }
   | { kind: "wait"; ms: number; description: string };
@@ -30,6 +42,8 @@ export interface WalkthroughStep {
   expectText?: string;
   /** Optional selector for the cursor when the spotlight is larger. */
   cursorSelector?: string;
+  /** Optional cursor position inside the highlight as width/height fractions. */
+  cursorPosition?: { x: number; y: number };
   /** Minimum time the frame is held, in milliseconds. */
   holdMs?: number;
 }
@@ -49,6 +63,12 @@ export interface WalkthroughFlow {
   startRoute?: string;
   /** Deterministic profile seeded into localStorage before capture. */
   demoProfile: Profile;
+  /**
+   * Optional mobile-only step list. When omitted the desktop steps are
+   * replayed against the mobile layout, which also acts as an e2e test that
+   * every mobile control keeps the same data-walkthrough hook.
+   */
+  mobileSteps?: WalkthroughStep[];
   /** User-facing "what you'll learn" bullets, rendered on the page and docs. */
   learn: string[];
   /** Practical notes shown after the chapters. */
@@ -82,6 +102,8 @@ export interface WalkthroughTimelineStep {
 
 export interface WalkthroughTimeline {
   flowId: string;
+  /** Captured viewport; older timelines without this field are desktop. */
+  device?: WalkthroughDevice;
   title: string;
   viewport: { width: number; height: number };
   fps: number;

@@ -5,8 +5,6 @@ import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import ClosedCaptionIcon from "@mui/icons-material/ClosedCaption";
 import RecordVoiceOverIcon from "@mui/icons-material/RecordVoiceOver";
 import {
-  WALKTHROUGH_COMPOSITION_HEIGHT,
-  WALKTHROUGH_COMPOSITION_WIDTH,
   WALKTHROUGH_FPS,
   buildChapters,
   formatTimestamp,
@@ -40,6 +38,9 @@ export const WalkthroughPlayerCard = ({
   const chapters = useMemo(() => buildChapters(timeline), [timeline]);
   const frames = totalFrames(timeline);
   const [activeIndex, setActiveIndex] = useState(0);
+  const { width: compositionWidth, height: compositionHeight } =
+    timeline.viewport;
+  const isPortrait = compositionHeight > compositionWidth;
 
   useEffect(() => {
     const player = playerRef.current;
@@ -115,6 +116,19 @@ export const WalkthroughPlayerCard = ({
               variant="outlined"
               sx={{ color: mutedColor, borderColor, fontSize: "0.66rem", height: 22 }}
             />
+            {timeline.device === "mobile" && (
+              <Chip
+                label="Mobile"
+                size="small"
+                variant="outlined"
+                sx={{
+                  color: primaryColor,
+                  borderColor: `${primaryColor}66`,
+                  fontSize: "0.66rem",
+                  height: 22,
+                }}
+              />
+            )}
             <Chip
               label={formatTimestamp(timeline.totalDurationMs)}
               size="small"
@@ -132,10 +146,15 @@ export const WalkthroughPlayerCard = ({
         <Box
           sx={{
             position: "relative",
-            width: "100%",
-            aspectRatio: `${WALKTHROUGH_COMPOSITION_WIDTH} / ${WALKTHROUGH_COMPOSITION_HEIGHT}`,
+            width: isPortrait ? "auto" : "100%",
+            height: isPortrait
+              ? { xs: "min(68vh, 560px)", sm: "min(72vh, 680px)" }
+              : undefined,
+            maxWidth: "100%",
+            mx: "auto",
+            aspectRatio: `${compositionWidth} / ${compositionHeight}`,
             backgroundColor: "#000",
-            borderRadius: 1.5,
+            borderRadius: isPortrait ? 3 : 1.5,
             overflow: "hidden",
             border: `1px solid ${borderColor}`,
           }}
@@ -145,8 +164,8 @@ export const WalkthroughPlayerCard = ({
             component={WalkthroughVideo}
             inputProps={{ timeline }}
             durationInFrames={frames}
-            compositionWidth={WALKTHROUGH_COMPOSITION_WIDTH}
-            compositionHeight={WALKTHROUGH_COMPOSITION_HEIGHT}
+            compositionWidth={compositionWidth}
+            compositionHeight={compositionHeight}
             fps={WALKTHROUGH_FPS}
             controls
             clickToPlay
@@ -160,8 +179,9 @@ export const WalkthroughPlayerCard = ({
 
         <Box sx={{ px: 0.5, pt: 1 }}>
           <Typography sx={{ color: mutedColor, fontSize: "0.72rem" }}>
-            Recorded on {timeline.capturedAt} with a demo profile. Your own
-            numbers may differ.
+            Recorded on {timeline.capturedAt} at {compositionWidth}×
+            {compositionHeight} with a demo profile. Your own numbers may
+            differ.
           </Typography>
         </Box>
       </Paper>

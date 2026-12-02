@@ -101,6 +101,7 @@ const StepScene = ({
 }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
+  const isNarrow = width < 700;
 
   const fadeIn = interpolate(frame, [0, Math.min(8, frames / 3)], [0.72, 1], {
     extrapolateLeft: "clamp",
@@ -120,7 +121,7 @@ const StepScene = ({
   // Keep the full page in frame unless the spotlight would sit behind the
   // subtitle bar. In that case, lift and slightly zoom the shot so the target
   // stays visible above the captions.
-  const captionSafeTop = height - 220;
+  const captionSafeTop = height - (isNarrow ? 170 : 220);
   const focusBottom = focus ? focus.y + focus.height : 0;
   const shouldLift = Boolean(
     focus &&
@@ -131,7 +132,7 @@ const StepScene = ({
   // A small zoom plus an upward pan clears the subtitle bar. The pan is
   // intentionally not clamped to the image, so the freed bottom space is
   // available to the captions.
-  const scale = shouldLift ? 1.04 : 1;
+  const scale = shouldLift ? (isNarrow ? 1.02 : 1.04) : 1;
   const focusX = focus ? focus.x + focus.width / 2 : width / 2;
   const translateX = shouldLift
     ? clamp(width / 2 - focusX * scale, width - width * scale, 0)
@@ -192,8 +193,13 @@ const StepScene = ({
   // Use the exact spoken words as the subtitle so the caption can never drift
   // away from the narration. The shorter `caption` stays in the chapter rail.
   const subtitle = step.narration.trim() || step.caption;
+  const subtitleBaseSize = isNarrow ? 15 : 27;
   const subtitleFontSize =
-    subtitle.length > 150 ? 21 : subtitle.length > 105 ? 24 : 27;
+    subtitle.length > 150
+      ? subtitleBaseSize - 6
+      : subtitle.length > 105
+        ? subtitleBaseSize - 3
+        : subtitleBaseSize;
 
   // Fade the subtitle with the voice-over rather than leaving it on screen
   // through the short post-roll gap before the next chapter.
@@ -343,7 +349,7 @@ const StepScene = ({
           left: 0,
           right: 0,
           bottom: 0,
-          padding: "110px 110px 84px",
+          padding: isNarrow ? "42px 12px 18px" : "110px 110px 84px",
           background:
             "linear-gradient(180deg, rgba(7,7,10,0) 0%, rgba(7,7,10,0.72) 45%, rgba(7,7,10,0.94) 100%)",
           opacity: subtitleOpacity,
@@ -352,10 +358,10 @@ const StepScene = ({
       >
         <div
           style={{
-            maxWidth: 1040,
+            maxWidth: isNarrow ? undefined : 1040,
             margin: "0 auto",
-            padding: "16px 22px",
-            borderRadius: 14,
+            padding: isNarrow ? "9px 11px" : "16px 22px",
+            borderRadius: isNarrow ? 10 : 14,
             backgroundColor: "rgba(10,10,13,0.72)",
             border: "1px solid rgba(255,255,255,0.10)",
             boxShadow: "0 12px 40px rgba(0,0,0,0.35)",

@@ -271,7 +271,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
   }, [results, mobileSort, mobileOrder]);
 
   return (
-    <Box component="section" aria-label="Current interest rates comparison" sx={{ overflow: "hidden", maxWidth: "100%", pt: 1 }}>
+    <Box component="section" aria-label="Current interest rates comparison" sx={{ maxWidth: "100%", pt: 1 }}>
       <Box
         sx={{
           display: "flex",
@@ -296,12 +296,10 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
         bestEir={best?.interest.toYearlyPercent()}
       />
 
-      {/* Graph + asterisks together */}
-      <Box sx={{ mb: 2.5 }}>
-        <InterestGraph
-          profile={profile}
-          height={340}
-        />
+      {/* Graph + asterisks together. Edge-to-edge on phones so the plot keeps
+          the full viewport width; overlay notes keep their own padding. */}
+      <Box sx={{ mb: 2.5, mx: { xs: -1.5, sm: 0 } }}>
+        <InterestGraph profile={profile} height={460} />
       </Box>
 
       {/* Sort bar: dropdown + asc/desc toggle */}
@@ -309,7 +307,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
         <SortIcon sx={{ color: textColor, fontSize: 20 }} />
         <FormControl size="small" sx={{ minWidth: 140 }}>
           <Select
-            data-walkthrough="sort-select-mobile"
+            data-walkthrough="sort-select"
             value={mobileSort}
             onChange={(e) => {
               const val = e.target.value;
@@ -355,9 +353,10 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
 
       {/* Cards — stacked */}
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1, width: "100%", overflow: "hidden" }}>
-        {mobileSorted.map(([key, interest]) => (
+        {mobileSorted.map(([key, interest], index) => (
           <Card
             key={key}
+            data-walkthrough={index === 0 ? "rate-card-best" : undefined}
             sx={{
               backgroundColor: bgColor,
               border: "1px solid rgba(255,255,255,0.08)",
@@ -390,7 +389,11 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                     <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
                       Yearly Interest
                     </Typography>
-                    <Typography variant="body2" sx={{ color: textColor, fontWeight: 600, fontSize: "1rem" }}>
+                    <Typography
+                      data-walkthrough={index === 0 ? "rate-yearly-best" : undefined}
+                      variant="body2"
+                      sx={{ color: textColor, fontWeight: 600, fontSize: "1rem" }}
+                    >
                       ${(interest.interest.toYearly() ?? 0).toFixed(2)}
                     </Typography>
                   </Box>
@@ -398,7 +401,11 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                     <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
                       EIR
                     </Typography>
-                    <Typography variant="body2" sx={{ color: textColor, fontWeight: 600, fontSize: "1.1rem" }}>
+                    <Typography
+                      data-walkthrough={index === 0 ? "rate-eir-best" : undefined}
+                      variant="body2"
+                      sx={{ color: textColor, fontWeight: 600, fontSize: "1.1rem" }}
+                    >
                       {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
                     </Typography>
                   </Box>

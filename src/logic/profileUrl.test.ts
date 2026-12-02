@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { profileToSearch, searchToProfile } from "./profileUrl";
+import {
+  hasProfileSearch,
+  mergeProfileSearch,
+  profileToSearch,
+  searchToProfile,
+} from "./profileUrl";
 import { NewProfile } from "../types/profile";
 
 describe("profileToSearch", () => {
@@ -141,5 +146,37 @@ describe("profileToSearch → searchToProfile round-trip", () => {
     const original = NewProfile({ Savings: 20000, Salary: 4000 });
     const roundTripped = searchToProfile(profileToSearch(original));
     expect(roundTripped).toEqual(original);
+  });
+});
+
+describe("profile query helpers", () => {
+  it("detects whether a query contains profile fields", () => {
+    expect(hasProfileSearch("")).toBe(false);
+    expect(hasProfileSearch("?flow=eir&device=mobile")).toBe(false);
+    expect(hasProfileSearch("?Savings=50000")).toBe(true);
+    expect(hasProfileSearch("Savings=50000&flow=eir")).toBe(true);
+  });
+
+  it("merges profile fields without dropping route params", () => {
+    expect(
+      mergeProfileSearch(
+        NewProfile({ Savings: 50000 }),
+        "?flow=eir&device=mobile",
+      ),
+    ).toBe("?flow=eir&device=mobile&Savings=50000");
+  });
+
+  it("replaces stale profile fields but keeps other params", () => {
+    expect(
+      mergeProfileSearch(
+        NewProfile({ Savings: 25000 }),
+        "?Savings=50000&Salary=6000&flow=history",
+      ),
+    ).toBe("?flow=history&Savings=25000");
+  });
+
+  it("returns an empty string when there is nothing to serialize", () => {
+    expect(mergeProfileSearch(NewProfile({}), "")).toBe("");
+    expect(mergeProfileSearch(NewProfile({}), "?flow=eir")).toBe("?flow=eir");
   });
 });

@@ -5,7 +5,11 @@ import { Layout } from "./Layout";
 import { TabbedContent } from "./Components/TabbedContent";
 import {type Profile, NewProfile } from "./types/profile";
 import { STORE_KEY } from "./consts/keys";
-import { searchToProfile, profileToSearch } from "./logic/profileUrl";
+import {
+  hasProfileSearch,
+  mergeProfileSearch,
+  searchToProfile,
+} from "./logic/profileUrl";
 import { primaryColor } from "./consts/theme";
 
 const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
@@ -21,7 +25,9 @@ export const App = () => {
   const urlSearch = window.location.search;
   const localStr = localStorage.getItem(STORE_KEY);
   const localProfile: Profile = localStr ? JSON.parse(localStr) : defaults;
-  const urlProfile: Profile | null = urlSearch ? searchToProfile(urlSearch) : null;
+  const urlProfile: Profile | null = hasProfileSearch(urlSearch)
+    ? searchToProfile(urlSearch)
+    : null;
 
   // Conflict: URL profile exists, local has real data, and they differ
   const hasConflict =
@@ -61,10 +67,8 @@ export const App = () => {
   // Sync profile changes to localStorage + URL
   useEffect(() => {
     localStorage.setItem(STORE_KEY, JSON.stringify(currProfile));
-    const search = profileToSearch(currProfile);
-    const newUrl = search
-      ? `${window.location.pathname}${search}`
-      : window.location.pathname;
+    const search = mergeProfileSearch(currProfile, window.location.search);
+    const newUrl = `${window.location.pathname}${search}`;
     window.history.replaceState(null, "", newUrl);
   }, [currProfile]);
 
