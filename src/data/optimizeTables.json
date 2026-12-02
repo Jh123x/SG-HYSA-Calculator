@@ -855,6 +855,12 @@
       }
     },
     "hsbc-everyday-global": {
+      "2025-03-31": {
+        "booleans": []
+      },
+      "2026-07-01": {
+        "booleans": []
+      },
       "2026-11-01": {
         "booleans": [],
         "Savings": [

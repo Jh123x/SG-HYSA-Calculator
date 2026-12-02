@@ -7,6 +7,34 @@ const baseInterestPercent = 0.01;
 const boostedInterestCap = 100_000;
 
 /**
+ * HSBC Everyday Global Account — Everyday+ Rewards (31 Mar 2025 – 30 Jun 2026).
+ *
+ * Prevailing rate 0.05% p.a. on the entire balance. Everyday+ also paid
+ * 1.00% p.a. bonus interest on the month's top-up amount (incremental SGD
+ * average daily balance vs the previous month), capped at S$300 of bonus
+ * interest per month. That top-up bonus is **not** included in this estimate
+ * because it depends on incremental funds rather than the account balance —
+ * the same treatment as Maybank iSAVvy Plus's six-monthly bonus.
+ */
+export const hsbc_ega_03_2025 = (profile: Profile): ResultInterest =>
+  calculate_ir(profile.Savings, {
+    cutoffs: [],
+    baseRatePercent: 0.05,
+  });
+
+/**
+ * HSBC Everyday Global Account — base-only rate from 1 July 2026.
+ *
+ * HSBC withdrew the Everyday+ 1% bonus interest and cut the prevailing rate
+ * from 0.05% to 0.01% p.a., leaving only the base rate until Rewards+.
+ */
+export const hsbc_ega_07_2026 = (profile: Profile): ResultInterest =>
+  calculate_ir(profile.Savings, {
+    cutoffs: [],
+    baseRatePercent: baseInterestPercent,
+  });
+
+/**
  * HSBC Everyday Global Account — HSBC Rewards+ (from 1 Nov 2026).
  *
  * The prevailing 0.01% p.a. applies to the entire SGD balance. Rewards+
@@ -40,10 +68,26 @@ export const hsbc_ega_11_2026 = (profile: Profile): ResultInterest => {
 
 export const hsbcEgaHistory: RateSnapshot[] = [
   {
+    effectiveDate: "2025-03-31",
+    interestFn: hsbc_ega_03_2025,
+    sourceUrl:
+      "https://web.archive.org/web/2025/https://www.hsbc.com.sg/content/dam/hsbc/sg/documents/accounts/everyday-global/terms-and-conditions-governing-everydayrewards-programme-new.pdf",
+    changeSummary:
+      "Everyday+ Rewards programme.\nBase 0.05% p.a. on entire balance.\n1.00% p.a. top-up bonus (capped at S$300/month) not included in estimate.\nRequires a S$2K deposit (S$5K Premier) and 5 eligible transactions",
+  },
+  {
+    effectiveDate: "2026-07-01",
+    interestFn: hsbc_ega_07_2026,
+    sourceUrl:
+      "https://sethisfy.com/nerfed-hsbc-bonus-interest-july-2026/",
+    changeSummary:
+      "Everyday+ 1.00% top-up bonus withdrawn.\nBase rate cut from 0.05% to 0.01% p.a.",
+  },
+  {
     effectiveDate: "2026-11-01",
     interestFn: hsbc_ega_11_2026,
     sourceUrl: "https://www.hsbc.com.sg/accounts/rewardsplus/",
     changeSummary:
-      "HSBC Rewards+ (from 1 Nov 2026).\nBase 0.01% on entire balance.\nSalary ≥S$5K: +1.50%\nSpend ≥S$1K: +0.25%\nInvest ≥S$50K: +1.50%\nInsurance ≥S$12K/yr: +1.50%\nNew home loan ≥S$500K: +1.25%\nBoosted rates capped at first S$100K\nMax 6.01% p.a.",
+      "HSBC Rewards+ launched, replacing Everyday+.\nBase 0.01% on entire balance.\nSalary ≥S$5K: +1.50%\nSpend ≥S$1K: +0.25%\nInvest ≥S$50K: +1.50%\nInsurance ≥S$12K/yr: +1.50%\nNew home loan ≥S$500K: +1.25%\nBoosted rates capped at first S$100K\nMax 6.01% p.a.",
   },
 ];

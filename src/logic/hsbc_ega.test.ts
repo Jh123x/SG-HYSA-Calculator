@@ -1,6 +1,10 @@
 import { ResultInterest } from "../types/interest_result";
 import { NewProfile, type Profile } from "../types/profile";
-import { hsbc_ega_11_2026 } from "./hsbc_ega";
+import {
+  hsbc_ega_03_2025,
+  hsbc_ega_07_2026,
+  hsbc_ega_11_2026,
+} from "./hsbc_ega";
 
 interface TestCase {
   caseName: string;
@@ -8,16 +12,95 @@ interface TestCase {
   expectedResult: number;
 }
 
-const runCases = (cases: Array<TestCase>) => {
+const runCases = (
+  cases: Array<TestCase>,
+  interestFn: (profile: Profile) => ResultInterest = hsbc_ega_11_2026,
+) => {
   for (const testCase of cases) {
     it(testCase.caseName, () => {
-      const result = hsbc_ega_11_2026(testCase.profile);
+      const result = interestFn(testCase.profile);
       expect(result).toEqual(
         new ResultInterest(testCase.expectedResult, testCase.profile.Savings),
       );
     });
   }
 };
+
+describe("HSBC Everyday Global (Mar 2025) — Everyday+ Rewards", () => {
+  runCases([
+    {
+      caseName: "No savings earns nothing",
+      profile: NewProfile({}),
+      expectedResult: 0,
+    },
+    {
+      caseName: "0.05% base applies to the entire balance",
+      profile: NewProfile({ Savings: 100_000 }),
+      expectedResult: 50,
+    },
+    {
+      caseName: "0.05% base has no upper cap",
+      profile: NewProfile({ Savings: 200_000 }),
+      expectedResult: 100,
+    },
+    {
+      caseName: "Everyday+ top-up bonus is not modelled",
+      profile: NewProfile({
+        Savings: 100_000,
+        MonthlyAccIncrease: 10_000,
+      }),
+      expectedResult: 50,
+    },
+    {
+      caseName: "Negative account increment does not change the base rate",
+      profile: NewProfile({
+        Savings: 100_000,
+        MonthlyAccIncrease: -10_000,
+      }),
+      expectedResult: 50,
+    },
+  ], hsbc_ega_03_2025);
+});
+
+describe("HSBC Everyday Global (Jul 2026) — base only", () => {
+  runCases([
+    {
+      caseName: "No savings earns nothing",
+      profile: NewProfile({}),
+      expectedResult: 0,
+    },
+    {
+      caseName: "0.01% base applies to the entire balance",
+      profile: NewProfile({ Savings: 100_000 }),
+      expectedResult: 10,
+    },
+    {
+      caseName: "0.01% has no upper cap",
+      profile: NewProfile({ Savings: 200_000 }),
+      expectedResult: 20,
+    },
+    {
+      caseName: "Top-ups no longer earn the Everyday+ bonus",
+      profile: NewProfile({
+        Savings: 100_000,
+        MonthlyAccIncrease: 10_000,
+      }),
+      expectedResult: 10,
+    },
+    {
+      caseName: "Rewards+ categories do not apply yet",
+      profile: NewProfile({
+        Savings: 100_000,
+        Salary: 5_000,
+        Spending: 1_000,
+        Investment: 50_000,
+        Insurance: 12_000,
+        OneTimeLoan: 500_000,
+      }),
+      expectedResult: 10,
+    },
+  ], hsbc_ega_07_2026);
+});
 
 describe("HSBC Everyday Global (Nov 2026) — base interest", () => {
   runCases([
