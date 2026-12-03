@@ -26,7 +26,7 @@ export const prefetchRoute = (path: string): void => {
     routeLoaders[path]();
     return;
   }
-  // Dynamic /bank/:slug pattern — same module handles all banks
+  // Dynamic /bank/<bank>/<account> pattern — same module handles all routes
   if (path.startsWith("/bank/")) {
     routeLoaders["/bank"]();
     return;

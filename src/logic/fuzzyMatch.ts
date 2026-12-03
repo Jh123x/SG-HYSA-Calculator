@@ -12,7 +12,7 @@
  */
 
 import { bankRegistry } from "@/banks";
-import type { Account } from "@/banks";
+import type { Account, FinancialInstitution } from "@/banks";
 
 // ── Jaro-Winkler similarity ──────────────────────────────────────────
 
@@ -117,36 +117,104 @@ export function jaroWinkler(
 
 // ── Fuzzy bank lookup ────────────────────────────────────────────────
 
-/** Minimum Jaro-Winkler score to consider a match valid. */
+/** Minimum Jaro-Winkler score to consider a fuzzy match valid. */
 const MIN_SIMILARITY = 0.7;
 
-interface FuzzyResult {
-  account: Account;
-  slug: string;
-  /** Jaro-Winkler similarity score (0–1). */
+export interface InstitutionMatch {
+  institution: FinancialInstitution;
   similarity: number;
 }
 
+export interface AccountMatch {
+  account: Account;
+  institution: FinancialInstitution;
+  similarity: number;
+}
+
+/** Best similarity of `query` against any of the supplied strings. */
+function bestStringSimilarity(query: string, candidates: readonly string[]): number {
+  let best = 0;
+  for (const candidate of candidates) {
+    const similarity = jaroWinkler(query, candidate);
+    if (similarity > best) best = similarity;
+  }
+  return best;
+}
+
 /**
- * Find the closest known bank slug to `query` by Jaro-Winkler similarity.
+ * Score an institution against a query.
  *
- * Returns `null` when:
- * - `query` is empty
- * - the best similarity is below {@link MIN_SIMILARITY} (0.7)
+ * Also checks each hyphen-separated token and a `<routeSegment>-` prefix so
+ * legacy account slugs such as `uob-one-account`, `citi-wealth-first-account`
+ * and `trust-bank-signature` still identify their bank before the account is
+ * matched.
  */
-export function findClosestBank(query: string): FuzzyResult | null {
-  if (!query || query.length === 0) return null;
+function institutionSimilarity(
+  query: string,
+  institution: FinancialInstitution,
+): number {
+  const identifiers = [
+    institution.routeSegment,
+    institution.id,
+    institution.name,
+  ];
+  const prefix = `${institution.routeSegment}-`;
+  if (query.startsWith(prefix) || query.startsWith(`${institution.id}-`)) {
+    return 1;
+  }
+  const tokens = query.split("-").filter(Boolean);
+  return Math.max(
+    bestStringSimilarity(query, identifiers),
+    ...tokens.map((token) => bestStringSimilarity(token, identifiers)),
+  );
+}
 
-  let best: FuzzyResult | null = null;
+/** Find the closest tracked institution for a `/bank/<bank>` segment. */
+export function findClosestInstitution(query: string): InstitutionMatch | null {
+  if (!query) return null;
 
-  for (const account of bankRegistry.accounts) {
-    const candidate = account.slug;
-    const sim = jaroWinkler(query, candidate);
-    if (best === null || sim > best.similarity) {
-      best = { account, slug: candidate, similarity: sim };
+  let best: InstitutionMatch | null = null;
+  for (const institution of bankRegistry.institutions) {
+    const similarity = institutionSimilarity(query, institution);
+    if (best === null || similarity > best.similarity) {
+      best = { institution, similarity };
     }
   }
 
-  if (!best) return null;
-  return best.similarity >= MIN_SIMILARITY ? best : null;
+  return best && best.similarity >= MIN_SIMILARITY ? best : null;
+}
+
+/** Find the closest account within one institution. */
+export function findClosestAccount(
+  institution: FinancialInstitution,
+  query: string,
+): AccountMatch | null {
+  if (!query) return null;
+
+  let best: AccountMatch | null = null;
+  for (const account of institution.accounts) {
+    const similarity = bestStringSimilarity(query, [
+      account.routeSegment,
+      account.name,
+      // Include the legacy slug so old-format fuzzy queries still resolve.
+      account.slug,
+    ]);
+    if (best === null || similarity > best.similarity) {
+      best = { account, institution, similarity };
+    }
+  }
+
+  return best && best.similarity >= MIN_SIMILARITY ? best : null;
+}
+
+/**
+ * Resolve a legacy one-segment URL by finding the bank first and then the
+ * account inside that bank.
+ */
+export function findClosestLegacyAccount(
+  query: string,
+): AccountMatch | null {
+  const bankMatch = findClosestInstitution(query);
+  if (!bankMatch) return null;
+  return findClosestAccount(bankMatch.institution, query);
 }

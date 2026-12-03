@@ -119,7 +119,7 @@ FinancialInstitution (id, name, website, logo, accounts)
 ├── Bank               (requires MasRegistration)
 └── NonBankProvider    (no MAS licence, e.g. Chocolate Finance)
 
-Account (slug, name, url, description, history)
+Account (slug, routeSegment, name, url, description, history)
 RateSnapshot (effectiveDate, interestFn, changeSummary, sourceUrl)
 ```
 
@@ -129,14 +129,31 @@ bankRegistry.accounts                 // display order
 bankRegistry.getAccount(slug)         // Account | undefined
 bankRegistry.requireAccount(slug)     // Account (throws on unknown slug)
 bankRegistry.getInstitutionForAccount(slug) // Bank | NonBankProvider | undefined
-bankRegistry.accountSlugs             // public /bank/:slug ids
+bankRegistry.getInstitutionByRouteSegment(bank) // /bank/<bank>
+bankRegistry.getAccountByPath(bank, account)     // /bank/<bank>/<account>
+bankRegistry.getInstitutionPath(institution)     // canonical bank path
+bankRegistry.getAccountPath(slug)                // canonical account path
+bankRegistry.accountSlugs                        // internal/legacy account ids
 ```
 `src/banks/index.ts` constructs the registry in display order. Each `Bank` owns its
-`accounts`; account slugs remain the public identifiers.
+`accounts`. Public URLs are `/bank/<bankSegment>/<accountSegment>`; the account
+`slug` remains the internal/legacy id used for storage and redirects.
 
 The app auto-derives "current" rates from `account.history` via
 `deriveCurrentFromHistory()` (in `src/banks/core/current_rate.ts`) — no manual
 current-rate exports needed.
+
+### Bank and Account Routes
+
+- `/bank/<bankSegment>` renders the bank overview (logo, MAS status, website,
+  description and tracked accounts).
+- `/bank/<bankSegment>/<accountSegment>` renders the account detail.
+- `/bank/<legacyAccountSlug>` redirects to the canonical account path. Unknown
+  legacy segments are fuzzy-matched bank-first, then account-first inside that
+  bank.
+
+Always build URLs from `bankRegistry.getInstitutionPath()` /
+`bankRegistry.getAccountPath()`. Never build `/bank/${account.slug}`.
 
 ### RateSnapshot Structure
 
@@ -161,7 +178,7 @@ current interest function; do not hand-maintain them.
 1. Create `src/banks/<bank>/info/index.ts` — class extending `BankInfo` (id, name,
    website, imported logo, MAS registration). Drop the logo in the same `info/` dir.
 2. Create `src/banks/<bank>/account/<product>/` with:
-   - `info.ts` — class extending `AccountInfo` (slug, name, url, description)
+   - `info.ts` — class extending `AccountInfo` (slug, routeSegment, name, url, description)
    - `interest.ts` — dated interest functions
    - `history.ts` — class whose `snapshots` array holds `new RateSnapshot({...})`
    - `index.ts` — class extending `Account` that wires `info` + `history`
@@ -426,6 +443,10 @@ npx vitest --update   # Update snapshots
 16. **SEO tags are owned by `useSeo`** — do not add `<title>`, description, canonical or JSON-LD tags directly in a page. Call `useSeo({ title, description, path, structuredData })` once per page (before any conditional return); `index.html` only holds the static homepage defaults that it adopts. Titles/descriptions live in `src/seo/site.ts`.
 
 17. **SEO files are generated** — run `npm run generate-seo` after changing the bank registry. It regenerates `public/sitemap.xml` and `public/llms.txt` (the Markdown index for answer engines). `public/robots.txt` explicitly allows AI crawlers and must keep the sitemap URL.
+
+18. **Legacy bank URLs redirect** — `/bank/uob-one-account` redirects to
+    `/bank/uob/one-account`. Do not add new `/bank/<account-slug>` links; use
+    `bankRegistry.getAccountPath()` and the bank overview at `/bank/uob`.
 
 ## Adding New Test Cases for an Account
 

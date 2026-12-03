@@ -4,6 +4,7 @@ export class CitiInterestBoosterInfo extends AccountInfo {
   constructor() {
     super({
       slug: "citi-interest-booster-account",
+      routeSegment: "interest-booster-account",
       name: "Citi Interest Booster",
       url: "https://www1.citibank.com.sg/wealth-management/citi-plus/citi-interest-booster-account",
       description:

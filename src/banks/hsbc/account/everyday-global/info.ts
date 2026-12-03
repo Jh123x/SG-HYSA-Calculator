@@ -4,6 +4,7 @@ export class HsbcEgaInfo extends AccountInfo {
   constructor() {
     super({
       slug: "hsbc-everyday-global",
+      routeSegment: "everyday-global",
       name: "HSBC Everyday Global",
       url: "https://www.hsbc.com.sg/accounts/products/everyday-global/",
       description:

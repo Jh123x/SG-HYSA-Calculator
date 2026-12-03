@@ -5,7 +5,9 @@ import { primaryColor } from "@/consts/theme";
 
 interface BankLogoProps {
   /** Public account slug, e.g. "uob-one-account". */
-  bankSlug: string;
+  bankSlug?: string;
+  /** Explicit logo URL when there is no account to resolve from. */
+  logo?: string;
   /** Square size in pixels. */
   size?: number;
 }
@@ -16,8 +18,12 @@ interface BankLogoProps {
  *
  * Renders a neutral icon fallback if an institution has no logo.
  */
-export const BankLogo = ({ bankSlug, size = 24 }: BankLogoProps) => {
-  const logo = bankRegistry.getInstitutionForAccount(bankSlug)?.logo;
+export const BankLogo = ({ bankSlug, logo: explicitLogo, size = 24 }: BankLogoProps) => {
+  const logo =
+    explicitLogo ??
+    (bankSlug
+      ? bankRegistry.getInstitutionForAccount(bankSlug)?.logo
+      : undefined);
 
   return (
     <Box

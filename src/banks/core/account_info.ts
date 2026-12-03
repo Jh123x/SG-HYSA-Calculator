@@ -1,6 +1,11 @@
 export interface AccountInfoInit {
-  /** Public URL-safe slug (e.g. "ocbc-360-account"). Unique across the registry. */
+  /** Internal URL-safe slug (e.g. "ocbc-360-account"). Unique across the registry. */
   slug: string;
+  /**
+   * Account segment used in `/bank/<bank>/<routeSegment>` (e.g. "360-account").
+   * Unique within its owning institution.
+   */
+  routeSegment: string;
   /** Human-readable display name (e.g. "OCBC 360"). */
   name: string;
   /** Official product page or rate-notice URL. */
@@ -19,12 +24,20 @@ export interface AccountInfoInit {
 /** Static metadata for one savings product. */
 export class AccountInfo {
   readonly slug: string;
+  readonly routeSegment: string;
   readonly name: string;
   readonly url: string;
   readonly description: string;
 
-  constructor({ slug, name, url, description }: AccountInfoInit) {
+  constructor({
+    slug,
+    routeSegment,
+    name,
+    url,
+    description,
+  }: AccountInfoInit) {
     this.slug = slug;
+    this.routeSegment = routeSegment;
     this.name = name;
     this.url = url;
     this.description = description;

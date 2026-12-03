@@ -17,11 +17,17 @@ import { ROOT, withBankRegistry } from "./bank-registry.mjs";
 
 const SITE = "https://hysa.jh123x.com";
 
-function generate(accounts) {
+function generate(registry) {
   const today = new Date().toISOString().slice(0, 10);
 
-  const accountLines = accounts.map(
-    ({ slug, name }) => `- [${name}](${SITE}/bank/${slug})`,
+  const bankLines = registry.institutions.map(
+    (institution) => `- [${institution.name}](${SITE}${registry.getInstitutionPath(institution)})`,
+  );
+  const accountLines = registry.institutions.flatMap((institution) =>
+    institution.accounts.map((account) => {
+      const path = registry.getAccountPath(account.slug);
+      return `- [${account.name}](${SITE}${path})`;
+    }),
   );
 
   const content = `# SG HYSA Calculator
@@ -51,7 +57,11 @@ comparison tool, not financial advice.
 - [Tier guide](${SITE}/tiers): what each MAS bank licence tier means, plus every tracked account grouped by tier.
 - [Walkthrough](${SITE}/walkthrough): narrated product tours and written guides.
 
-## Accounts compared (${accounts.length})
+## Banks tracked (${registry.institutions.length})
+
+${bankLines.join("\n")}
+
+## Accounts compared (${registry.accounts.length})
 
 ${accountLines.join("\n")}
 
@@ -69,7 +79,7 @@ Cite as: SG HYSA Calculator — ${SITE}/
 
   const outPath = resolve(ROOT, "public", "llms.txt");
   writeFileSync(outPath, content, "utf8");
-  console.log(`llms.txt written (${accounts.length} accounts)`);
+  console.log(`llms.txt written (${registry.institutions.length} banks, ${registry.accounts.length} accounts)`);
 }
 
-await withBankRegistry((registry) => generate(registry.accounts));
+await withBankRegistry(generate);

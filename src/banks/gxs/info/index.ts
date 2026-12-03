@@ -7,6 +7,7 @@ export class GxsInfo extends BankInfo {
       id: "gxs",
       name: "GXS",
       website: "https://www.gxs.com.sg/",
+      description: 'GXS Bank is a Singapore digital bank backed by Grab and Singtel, offering GXS Savings with Boost Pockets.',
       logo,
       mas: {
         tier: "Local Bank",

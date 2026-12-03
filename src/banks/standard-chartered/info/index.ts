@@ -7,6 +7,7 @@ export class StandardCharteredInfo extends BankInfo {
       id: "standard-chartered",
       name: "Standard Chartered",
       website: "https://www.sc.com/sg/",
+      description: 'Standard Chartered is an international bank in Singapore offering the Bonus$aver account, which rewards salary crediting, card spend, insurance and investments.',
       logo,
       mas: {
         tier: "Qualifying Full Bank",

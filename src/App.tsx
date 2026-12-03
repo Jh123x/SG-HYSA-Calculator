@@ -15,6 +15,7 @@ import { primaryColor } from "./consts/theme";
 const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
 const HistoryTab = lazy(() => import("./pages/HistoryTab"));
 const BankDetailPage = lazy(() => import("./pages/BankDetailPage"));
+const BankRoutePage = lazy(() => import("./pages/BankRoutePage"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
 const TiersPage = lazy(() => import("./pages/TiersPage"));
 const OptimizePage = lazy(() => import("./pages/OptimizePage"));
@@ -108,7 +109,7 @@ export const App = () => {
               </Suspense>
             } />
             <Route
-              path="/bank/:slug"
+              path="/bank/:bankId/:accountSegment"
               element={
                 <Suspense fallback={
                   <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
@@ -116,6 +117,18 @@ export const App = () => {
                   </Box>
                 }>
                   <BankDetailPage profile={currProfile} />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/bank/:bankId"
+              element={
+                <Suspense fallback={
+                  <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                    <CircularProgress sx={{ color: primaryColor }} />
+                  </Box>
+                }>
+                  <BankRoutePage />
                 </Suspense>
               }
             />

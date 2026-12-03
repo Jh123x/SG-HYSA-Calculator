@@ -1764,7 +1764,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/chocolate-finance"
+              href="/bank/chocolate/savings"
               tabindex="0"
             >
               <div
@@ -1876,7 +1876,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/gxs-savings-account"
+              href="/bank/gxs/savings-account"
               tabindex="0"
             >
               <div
@@ -1983,7 +1983,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/mari-savings-account"
+              href="/bank/maribank/savings-account"
               tabindex="0"
             >
               <div
@@ -2098,7 +2098,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/boc-supersaver"
+              href="/bank/boc/supersaver"
               tabindex="0"
             >
               <div
@@ -2195,7 +2195,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/trust-bank-zen"
+              href="/bank/trust/zen"
               tabindex="0"
             >
               <div
@@ -2289,7 +2289,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/maybank-isavvy"
+              href="/bank/maybank/isavvy"
               tabindex="0"
             >
               <div
@@ -2384,7 +2384,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/maybank-isavvy-plus"
+              href="/bank/maybank/isavvy-plus"
               tabindex="0"
             >
               <div
@@ -2481,7 +2481,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/maybank-saveup"
+              href="/bank/maybank/saveup"
               tabindex="0"
             >
               <div
@@ -2576,7 +2576,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/boc-smartsaver"
+              href="/bank/boc/smartsaver"
               tabindex="0"
             >
               <div
@@ -2681,7 +2681,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/uob-one-account"
+              href="/bank/uob/one-account"
               tabindex="0"
             >
               <div
@@ -2786,7 +2786,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/ocbc-360-account"
+              href="/bank/ocbc/360-account"
               tabindex="0"
             >
               <div
@@ -2891,7 +2891,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/ocbc-360-account"
+              href="/bank/ocbc/360-account"
               tabindex="0"
             >
               <div
@@ -3005,7 +3005,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/standard-chartered-bonus-saver"
+              href="/bank/standard-chartered/bonus-saver"
               tabindex="0"
             >
               <div
@@ -3111,7 +3111,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/trust-bank-signature"
+              href="/bank/trust/signature"
               tabindex="0"
             >
               <div
@@ -3216,7 +3216,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/trust-bank-flex"
+              href="/bank/trust/flex"
               tabindex="0"
             >
               <div
@@ -3326,7 +3326,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/hsbc-everyday-global"
+              href="/bank/hsbc/everyday-global"
               tabindex="0"
             >
               <div
@@ -3446,7 +3446,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/dbs-multiplier-account"
+              href="/bank/dbs/multiplier-account"
               tabindex="0"
             >
               <div
@@ -3551,7 +3551,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/citi-wealth-first-account"
+              href="/bank/citibank/wealth-first-account"
               tabindex="0"
             >
               <div
@@ -3654,7 +3654,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/citi-interest-booster-account"
+              href="/bank/citibank/interest-booster-account"
               tabindex="0"
             >
               <div
@@ -3759,7 +3759,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
             <a
               class="MuiButtonBase-root MuiCardActionArea-root css-e85vzb-MuiButtonBase-root-MuiCardActionArea-root"
               data-discover="true"
-              href="/bank/cimb-fastsaver"
+              href="/bank/cimb/fastsaver"
               tabindex="0"
             >
               <div
@@ -5718,7 +5718,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/chocolate-finance"
+            href="/bank/chocolate/savings"
             tabindex="0"
           >
             <div
@@ -5849,7 +5849,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/gxs-savings-account"
+            href="/bank/gxs/savings-account"
             tabindex="0"
           >
             <div
@@ -5978,7 +5978,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/mari-savings-account"
+            href="/bank/maribank/savings-account"
             tabindex="0"
           >
             <div
@@ -6118,7 +6118,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/boc-supersaver"
+            href="/bank/boc/supersaver"
             tabindex="0"
           >
             <div
@@ -6247,7 +6247,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/trust-bank-zen"
+            href="/bank/trust/zen"
             tabindex="0"
           >
             <div
@@ -6376,7 +6376,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/maybank-isavvy"
+            href="/bank/maybank/isavvy"
             tabindex="0"
           >
             <div
@@ -6505,7 +6505,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/maybank-isavvy-plus"
+            href="/bank/maybank/isavvy-plus"
             tabindex="0"
           >
             <div
@@ -6634,7 +6634,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/maybank-saveup"
+            href="/bank/maybank/saveup"
             tabindex="0"
           >
             <div
@@ -6763,7 +6763,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/boc-smartsaver"
+            href="/bank/boc/smartsaver"
             tabindex="0"
           >
             <div
@@ -6903,7 +6903,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/uob-one-account"
+            href="/bank/uob/one-account"
             tabindex="0"
           >
             <div
@@ -7043,7 +7043,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/ocbc-360-account"
+            href="/bank/ocbc/360-account"
             tabindex="0"
           >
             <div
@@ -7183,7 +7183,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/ocbc-360-account"
+            href="/bank/ocbc/360-account"
             tabindex="0"
           >
             <div
@@ -7332,7 +7332,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/standard-chartered-bonus-saver"
+            href="/bank/standard-chartered/bonus-saver"
             tabindex="0"
           >
             <div
@@ -7472,7 +7472,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/trust-bank-signature"
+            href="/bank/trust/signature"
             tabindex="0"
           >
             <div
@@ -7612,7 +7612,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/trust-bank-flex"
+            href="/bank/trust/flex"
             tabindex="0"
           >
             <div
@@ -7752,7 +7752,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/hsbc-everyday-global"
+            href="/bank/hsbc/everyday-global"
             tabindex="0"
           >
             <div
@@ -7892,7 +7892,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/dbs-multiplier-account"
+            href="/bank/dbs/multiplier-account"
             tabindex="0"
           >
             <div
@@ -8005,7 +8005,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/citi-wealth-first-account"
+            href="/bank/citibank/wealth-first-account"
             tabindex="0"
           >
             <div
@@ -8118,7 +8118,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/citi-interest-booster-account"
+            href="/bank/citibank/interest-booster-account"
             tabindex="0"
           >
             <div
@@ -8231,7 +8231,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
           <a
             class="MuiButtonBase-root MuiCardActionArea-root css-1fljcji-MuiButtonBase-root-MuiCardActionArea-root"
             data-discover="true"
-            href="/bank/cimb-fastsaver"
+            href="/bank/cimb/fastsaver"
             tabindex="0"
           >
             <div

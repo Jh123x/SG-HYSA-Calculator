@@ -249,7 +249,7 @@ const historyFlow: WalkthroughFlow = {
         },
         {
           kind: "click",
-          selector: '[data-walkthrough="history-bank-option-uob-one-account"]',
+          selector: '[data-walkthrough="history-bank-option-uob/one-account"]',
           description: "Select UOB One",
         },
         { kind: "press", key: "Escape", description: "Close the bank picker" },
@@ -278,7 +278,7 @@ const historyFlow: WalkthroughFlow = {
       actions: [
         {
           kind: "click",
-          selector: '[data-walkthrough="history-details-uob-one-account"]',
+          selector: '[data-walkthrough="history-details-uob/one-account"]',
           description: "Open the UOB One detail page",
         },
       ],

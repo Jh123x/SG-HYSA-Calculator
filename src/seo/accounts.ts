@@ -16,7 +16,7 @@ import {
 export function schemaAccounts(): SchemaAccount[] {
   return bankRegistry.accounts.map((account) => ({
     name: account.name,
-    path: `/bank/${account.slug}`,
+    path: bankRegistry.getAccountPath(account.slug) ?? "/",
     factors: account.factors,
   }));
 }

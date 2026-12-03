@@ -4,6 +4,7 @@ export class CimbFastSaverInfo extends AccountInfo {
   constructor() {
     super({
       slug: "cimb-fastsaver",
+      routeSegment: "fastsaver",
       name: "CIMB FastSaver",
       url: "https://www.cimb.com.sg/en/personal/banking-with-us/accounts/savings-accounts/cimb-fastsaver-account.html",
       description:

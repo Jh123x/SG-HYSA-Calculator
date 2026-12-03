@@ -81,28 +81,40 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
             <div
               class="MuiBox-root css-9jov5n"
             >
-              <button
-                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1oa8xfh-MuiButtonBase-root-MuiButton-root"
-                tabindex="0"
-                type="button"
+              <div
+                class="MuiBox-root css-1qocved"
               >
-                <span
-                  class="MuiButton-icon MuiButton-startIcon css-1lxyhll-MuiButton-startIcon"
+                <button
+                  class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1oa8xfh-MuiButtonBase-root-MuiButton-root"
+                  tabindex="0"
+                  type="button"
                 >
-                  <svg
-                    aria-hidden="true"
-                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
-                    data-testid="ArrowBackIcon"
-                    focusable="false"
-                    viewBox="0 0 24 24"
+                  <span
+                    class="MuiButton-icon MuiButton-startIcon css-1lxyhll-MuiButton-startIcon"
                   >
-                    <path
-                      d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"
-                    />
-                  </svg>
-                </span>
-                Back
-              </button>
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                      data-testid="ArrowBackIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"
+                      />
+                    </svg>
+                  </span>
+                  Back
+                </button>
+                <a
+                  class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-12o5svo-MuiButtonBase-root-MuiButton-root"
+                  data-discover="true"
+                  href="/bank/gxs"
+                  tabindex="0"
+                >
+                  All GXS accounts
+                </a>
+              </div>
               <a
                 aria-label="Watch the Historical rates walkthrough"
                 class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-8inswb-MuiButtonBase-root-MuiButton-root"
@@ -623,28 +635,40 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
           <div
             class="MuiBox-root css-9jov5n"
           >
-            <button
-              class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1oa8xfh-MuiButtonBase-root-MuiButton-root"
-              tabindex="0"
-              type="button"
+            <div
+              class="MuiBox-root css-1qocved"
             >
-              <span
-                class="MuiButton-icon MuiButton-startIcon css-1lxyhll-MuiButton-startIcon"
+              <button
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1oa8xfh-MuiButtonBase-root-MuiButton-root"
+                tabindex="0"
+                type="button"
               >
-                <svg
-                  aria-hidden="true"
-                  class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
-                  data-testid="ArrowBackIcon"
-                  focusable="false"
-                  viewBox="0 0 24 24"
+                <span
+                  class="MuiButton-icon MuiButton-startIcon css-1lxyhll-MuiButton-startIcon"
                 >
-                  <path
-                    d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"
-                  />
-                </svg>
-              </span>
-              Back
-            </button>
+                  <svg
+                    aria-hidden="true"
+                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                    data-testid="ArrowBackIcon"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"
+                    />
+                  </svg>
+                </span>
+                Back
+              </button>
+              <a
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-12o5svo-MuiButtonBase-root-MuiButton-root"
+                data-discover="true"
+                href="/bank/gxs"
+                tabindex="0"
+              >
+                All GXS accounts
+              </a>
+            </div>
             <a
               aria-label="Watch the Historical rates walkthrough"
               class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-2cj0jd-MuiButtonBase-root-MuiButton-root"

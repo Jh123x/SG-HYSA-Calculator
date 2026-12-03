@@ -7,6 +7,7 @@ export class CimbInfo extends BankInfo {
       id: "cimb",
       name: "CIMB",
       website: "https://www.cimb.com.sg/",
+      description: 'CIMB is a Singapore bank offering the FastSaver account.',
       logo,
       mas: {
         tier: "Full Bank",

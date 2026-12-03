@@ -57,7 +57,7 @@ const EXPECTED_ACCOUNT_ORDER = [
 ];
 
 describe("Bank registry", () => {
-  it("keeps the public account slugs in display order", () => {
+  it("keeps the internal account slugs in display order", () => {
     expect(bankRegistry.accountSlugs).toEqual(EXPECTED_ACCOUNT_ORDER);
   });
 
@@ -106,6 +106,43 @@ describe("Bank registry", () => {
           expect(snapshot).toBeInstanceOf(RateSnapshot);
         }
       }
+    }
+  });
+
+  it("builds canonical bank and account routes", () => {
+    const expected: Record<string, string> = {
+      "uob-one-account": "/bank/uob/one-account",
+      "ocbc-360-account": "/bank/ocbc/360-account",
+      "mari-savings-account": "/bank/maribank/savings-account",
+      "trust-bank-signature": "/bank/trust/signature",
+      "citi-wealth-first-account": "/bank/citibank/wealth-first-account",
+      "chocolate-finance": "/bank/chocolate/savings",
+    };
+
+    for (const [slug, path] of Object.entries(expected)) {
+      expect(bankRegistry.getAccountPath(slug), slug).toBe(path);
+    }
+
+    expect(bankRegistry.getInstitutionPath(bankRegistry.getInstitution("uob")!)).toBe(
+      "/bank/uob",
+    );
+  });
+
+  it("resolves bank and account route segments", () => {
+    expect(bankRegistry.getInstitutionByRouteSegment("uob")?.id).toBe("uob");
+    expect(bankRegistry.getInstitutionByRouteSegment("chocolate")?.id).toBe(
+      "chocolate-finance",
+    );
+    expect(
+      bankRegistry.getAccountByPath("uob", "one-account")?.slug,
+    ).toBe("uob-one-account");
+    expect(bankRegistry.getAccountByPath("uob", "missing")).toBeUndefined();
+  });
+
+  it("gives every institution a description and route segment", () => {
+    for (const institution of bankRegistry.institutions) {
+      expect(institution.description.length, institution.id).toBeGreaterThan(20);
+      expect(institution.routeSegment.length, institution.id).toBeGreaterThan(0);
     }
   });
 

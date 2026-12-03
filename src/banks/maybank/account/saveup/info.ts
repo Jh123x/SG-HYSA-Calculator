@@ -4,6 +4,7 @@ export class MaybankSaveUpInfo extends AccountInfo {
   constructor() {
     super({
       slug: "maybank-saveup",
+      routeSegment: "saveup",
       name: "Maybank SaveUp",
       url: "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
       description:

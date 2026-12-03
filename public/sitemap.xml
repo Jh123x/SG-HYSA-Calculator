@@ -40,115 +40,193 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/uob-one-account</loc>
+        <loc>https://hysa.jh123x.com/bank/uob</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/uob/one-account</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/ocbc-360-account</loc>
+        <loc>https://hysa.jh123x.com/bank/ocbc</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/ocbc/360-account</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/mari-savings-account</loc>
+        <loc>https://hysa.jh123x.com/bank/maribank</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/maribank/savings-account</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/standard-chartered-bonus-saver</loc>
+        <loc>https://hysa.jh123x.com/bank/standard-chartered</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/standard-chartered/bonus-saver</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/trust-bank-signature</loc>
+        <loc>https://hysa.jh123x.com/bank/trust</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/trust/signature</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/trust-bank-zen</loc>
+        <loc>https://hysa.jh123x.com/bank/trust/zen</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/trust-bank-flex</loc>
+        <loc>https://hysa.jh123x.com/bank/trust/flex</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/dbs-multiplier-account</loc>
+        <loc>https://hysa.jh123x.com/bank/dbs</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/dbs/multiplier-account</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/gxs-savings-account</loc>
+        <loc>https://hysa.jh123x.com/bank/gxs</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/gxs/savings-account</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/chocolate-finance</loc>
+        <loc>https://hysa.jh123x.com/bank/chocolate</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/chocolate/savings</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/boc-supersaver</loc>
+        <loc>https://hysa.jh123x.com/bank/boc</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/boc/supersaver</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/boc-smartsaver</loc>
+        <loc>https://hysa.jh123x.com/bank/boc/smartsaver</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/maybank-saveup</loc>
+        <loc>https://hysa.jh123x.com/bank/maybank</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/maybank/saveup</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/maybank-isavvy</loc>
+        <loc>https://hysa.jh123x.com/bank/maybank/isavvy</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/maybank-isavvy-plus</loc>
+        <loc>https://hysa.jh123x.com/bank/maybank/isavvy-plus</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/citi-wealth-first-account</loc>
+        <loc>https://hysa.jh123x.com/bank/citibank</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/citibank/wealth-first-account</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/citi-interest-booster-account</loc>
+        <loc>https://hysa.jh123x.com/bank/citibank/interest-booster-account</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/hsbc-everyday-global</loc>
+        <loc>https://hysa.jh123x.com/bank/hsbc</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/hsbc/everyday-global</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hysa.jh123x.com/bank/cimb-fastsaver</loc>
+        <loc>https://hysa.jh123x.com/bank/cimb</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://hysa.jh123x.com/bank/cimb/fastsaver</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>

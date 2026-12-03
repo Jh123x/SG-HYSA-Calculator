@@ -7,6 +7,7 @@ export class BocInfo extends BankInfo {
       id: "boc",
       name: "Bank of China",
       website: "https://www.bankofchina.com/sg/",
+      description: "Bank of China's Singapore branch offers the SuperSaver and SmartSaver accounts.",
       logo,
       mas: {
         tier: "Qualifying Full Bank",

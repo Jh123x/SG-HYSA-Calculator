@@ -26,9 +26,9 @@ steps:
     durationMs: 8320
     focus:
       x: 16
-      y: 38.953125
+      y: 35.953125
       width: 358
-      height: 766.796875
+      height: 771.609375
     cursor:
       x: 195
       y: 422
@@ -42,12 +42,12 @@ steps:
     durationMs: 9256
     focus:
       x: 16
-      y: 164.5625
+      y: 162.765625
       width: 358
-      height: 211.96875
+      height: 213.171875
     cursor:
       x: 302.40000000000003
-      y: 270.546875
+      y: 269.3515625
     actionDescription: Show the current screen
   - id: explore-cta
     caption: See something good? Press Explore to try it out.
@@ -58,12 +58,12 @@ steps:
     durationMs: 8200
     focus:
       x: 29
-      y: 335.9375
+      y: 335.34375
       width: 64
       height: 27.59375
     cursor:
       x: 111
-      y: 349.734375
+      y: 349.140625
     actionDescription: Show the current screen
   - id: explore
     caption: Explore apply the change and recalculate from there.
@@ -74,12 +74,12 @@ steps:
     durationMs: 8656
     focus:
       x: 16
-      y: 38.296875
+      y: 35.296875
       width: 358
-      height: 131.921875
+      height: 133.125
     cursor:
       x: 302.40000000000003
-      y: 104.2578125
+      y: 101.859375
     actionDescription: Explore the first candidate
   - id: keep-exploring
     caption: New profile become the starting point for the next step.
@@ -106,12 +106,12 @@ steps:
     durationMs: 8224
     focus:
       x: 16
-      y: 140.21875
+      y: 141.421875
       width: 121.453125
       height: 30.75
     cursor:
       x: 155.453125
-      y: 155.59375
+      y: 156.796875
     actionDescription: Show the current screen
   - id: back
     caption: Back one step bring you back to the comparison.
@@ -122,12 +122,12 @@ steps:
     durationMs: 5320
     focus:
       x: 16
-      y: 11.953125
+      y: 6.953125
       width: 358
-      height: 766.796875
+      height: 771.609375
     cursor:
       x: 61
-      y: 322.734375
+      y: 320.140625
     actionDescription: Go back one optimization step
   - id: priorities-cta
     caption: Want to change what Optimize tries first? Press Priorities.
@@ -170,9 +170,9 @@ steps:
     durationMs: 8824
     focus:
       x: 16
-      y: 38.953125
+      y: 35.953125
       width: 358
-      height: 766.796875
+      height: 771.609375
     cursor:
       x: 195
       y: 422

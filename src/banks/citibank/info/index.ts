@@ -7,6 +7,7 @@ export class CitibankInfo extends BankInfo {
       id: "citibank",
       name: "Citibank",
       website: "https://www.citibank.com.sg/",
+      description: 'Citibank is a Singapore bank offering Citi Wealth First and Citi Interest Booster accounts.',
       logo,
       mas: {
         tier: "Qualifying Full Bank",

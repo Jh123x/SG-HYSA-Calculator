@@ -52,7 +52,7 @@ function renderAt(path: string, currentProfile = profile) {
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route
-          path="/bank/:slug"
+          path="/bank/:bankId/:accountSegment"
           element={<BankDetailPage profile={currentProfile} />}
         />
       </Routes>
@@ -65,32 +65,39 @@ describe("BankDetailPage desktop", () => {
     mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
   });
 
-  it("renders bank detail for a valid slug", () => {
-    renderAt("/bank/gxs-savings-account");
+  it("renders bank detail for a valid account route", () => {
+    renderAt("/bank/gxs/savings-account");
     expect(screen.getAllByText("GXS Savings").length).toBeGreaterThan(0);
     expect(screen.getByText("Rate Change History")).toBeDefined();
     expect(screen.getByText("Back")).toBeDefined();
   });
 
   it("shows the MAS licence tier", () => {
-    renderAt("/bank/gxs-savings-account");
+    renderAt("/bank/gxs/savings-account");
     expect(screen.getByLabelText("MAS licence tier: Local Bank")).toBeTruthy();
   });
 
+  it("links back to the bank overview", () => {
+    renderAt("/bank/gxs/savings-account");
+    expect(
+      screen.getByRole("link", { name: /All GXS accounts/ }).getAttribute("href"),
+    ).toBe("/bank/gxs");
+  });
+
   it("redirects to homepage for invalid slug", () => {
-    renderAt("/bank/nonexistent-bank");
+    renderAt("/bank/nonexistent/one-account");
     expect(screen.queryByText("Bank Not Found")).toBeNull();
     expect(screen.queryByText("Rate Change History")).toBeNull();
   });
 
   it("shows summary chip with current EIR", () => {
-    renderAt("/bank/gxs-savings-account");
+    renderAt("/bank/gxs/savings-account");
     const eirChip = screen.queryByText(/Current EIR:/);
     expect(eirChip).toBeDefined();
   });
 
   it("prompts for age on an age-dependent bank when age is blank", () => {
-    renderAt("/bank/dbs-multiplier-account");
+    renderAt("/bank/dbs/multiplier-account");
     expect(screen.getByText("Set your age to view this EIR")).toBeTruthy();
     expect(
       screen.getByText(/Set your age above to view DBS Multiplier's age-dependent rates/),
@@ -100,34 +107,34 @@ describe("BankDetailPage desktop", () => {
 
   it("shows the current EIR once age is entered", () => {
     renderAt(
-      "/bank/dbs-multiplier-account",
+      "/bank/dbs/multiplier-account",
       NewProfile({ ...profile, Age: 30 }),
     );
     expect(screen.getByText(/Current EIR:/)).toBeTruthy();
   });
 
   it("renders the EIR over time chart section", () => {
-    renderAt("/bank/gxs-savings-account");
+    renderAt("/bank/gxs/savings-account");
     expect(screen.getByText("Yearly $")).toBeDefined();
   });
 
   it("marks today when the bank has a future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
-    renderAt("/bank/ocbc-360-account");
+    renderAt("/bank/ocbc/360-account");
     expect(chartChildren[chartChildren.length - 1]).toBeTruthy();
     vi.useRealTimers();
   });
 
   it("does not mark today without a future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
-    renderAt("/bank/uob-one-account");
+    renderAt("/bank/uob/one-account");
     expect(chartChildren[chartChildren.length - 1]).toBeFalsy();
     vi.useRealTimers();
   });
 
   it("uses one series with a diamond marker for the future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
-    renderAt("/bank/ocbc-360-account");
+    renderAt("/bank/ocbc/360-account");
     const series = chartSeries[chartSeries.length - 1];
 
     expect(series).toHaveLength(1);
@@ -149,7 +156,7 @@ describe("BankDetailPage desktop", () => {
 
   it("uses the normal time series without a future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
-    renderAt("/bank/uob-one-account");
+    renderAt("/bank/uob/one-account");
     const series = chartSeries[chartSeries.length - 1];
     expect(series).toHaveLength(1);
     expect(series[0].label).toBe("UOB One");
@@ -158,7 +165,7 @@ describe("BankDetailPage desktop", () => {
 
   it("ends the x-axis categories one day after the latest future date", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
-    renderAt("/bank/ocbc-360-account");
+    renderAt("/bank/ocbc/360-account");
     const xAxis = chartXAxes[chartXAxes.length - 1];
     expect(xAxis[0]?.data).toEqual([
       "01/07/25",
@@ -175,7 +182,7 @@ describe("BankDetailPage desktop", () => {
 
   it("keeps the normal time axis without a future rate", () => {
     vi.setSystemTime(new Date("2026-11-30T06:00:00Z"));
-    renderAt("/bank/uob-one-account");
+    renderAt("/bank/uob/one-account");
     const xAxis = chartXAxes[chartXAxes.length - 1][0];
     expect(xAxis?.data).toBeUndefined();
     expect(xAxis?.max).toEqual(new Date(2026, 11, 1));
@@ -184,7 +191,7 @@ describe("BankDetailPage desktop", () => {
 
   it("switches back to the time axis once the future rate is effective", () => {
     vi.setSystemTime(new Date("2026-12-01T06:00:00Z"));
-    renderAt("/bank/ocbc-360-account");
+    renderAt("/bank/ocbc/360-account");
 
     const xAxis = chartXAxes[chartXAxes.length - 1][0];
     expect(xAxis?.data).toBeUndefined();
@@ -202,7 +209,7 @@ describe("BankDetailPage desktop", () => {
 
   it("should match snapshot", () => {
     vi.setSystemTime(new Date("2026-06-21T06:00:00Z"));
-    const { asFragment } = renderAt("/bank/gxs-savings-account");
+    const { asFragment } = renderAt("/bank/gxs/savings-account");
     expect(asFragment()).toMatchSnapshot();
     vi.useRealTimers();
   });
@@ -215,7 +222,7 @@ describe("BankDetailPage mobile", () => {
 
   it("should match snapshot", () => {
     vi.setSystemTime(new Date("2026-06-21T06:00:00Z"));
-    const { asFragment } = renderAt("/bank/gxs-savings-account");
+    const { asFragment } = renderAt("/bank/gxs/savings-account");
     expect(asFragment()).toMatchSnapshot();
     vi.useRealTimers();
   });
@@ -227,7 +234,7 @@ describe("BankDetailPage non-bank providers", () => {
   });
 
   it("flags a product that is not a MAS-regulated bank", () => {
-    renderAt("/bank/chocolate-finance");
+    renderAt("/bank/chocolate/savings");
     expect(screen.getByLabelText("Not a bank")).toBeTruthy();
     expect(screen.queryByLabelText(/^MAS licence tier:/)).toBeNull();
   });

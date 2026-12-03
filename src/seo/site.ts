@@ -74,14 +74,24 @@ export function absoluteUrl(path: string): string {
     return `${SITE_URL}${normalized === "/" ? "/" : normalized.replace(/\/+$/, "")}`;
 }
 
-/** Title used for a bank detail page. */
+/** Title used for an account detail page. */
 export function bankTitle(name: string): string {
     return `${name} Interest Rate & EIR — HYSA Calculator`;
 }
 
-/** Description used for a bank detail page. */
+/** Description used for an account detail page. */
 export function bankDescription(name: string): string {
     return `${name} interest rate history and EIR. See every dated rate change, the current effective rate for your balance, and the conditions that affect it.`;
+}
+
+/** Title used for a bank overview page. */
+export function bankInfoTitle(name: string): string {
+    return `${name} Savings Accounts — HYSA Calculator`;
+}
+
+/** Description used for a bank overview page. */
+export function bankInfoDescription(name: string): string {
+    return `${name} savings accounts tracked by the calculator: current interest rates, eligibility criteria and rate history for every account we compare.`;
 }
 
 /** Newest effective date for one account's history, capped at today. */
@@ -296,19 +306,19 @@ export function buildFaqStructuredData(
     ]);
 }
 
-/** FinancialProduct + WebPage + breadcrumb for a bank detail page. */
-export function buildBankStructuredData({
+/** FinancialProduct + WebPage + breadcrumb for an account detail page. */
+export function buildAccountStructuredData({
     name,
-    slug,
+    path,
     description,
     dateModified,
 }: {
     name: string;
-    slug: string;
+    path: string;
     description: string;
     dateModified?: string;
 }): object {
-    const url = absoluteUrl(`/bank/${slug}`);
+    const url = absoluteUrl(path);
     const title = bankTitle(name);
     return graph([
         {
@@ -332,7 +342,7 @@ export function buildBankStructuredData({
         },
         breadcrumbNode([
             { name: "Home", path: "/" },
-            { name, path: `/bank/${slug}` },
+            { name, path },
         ]),
     ]);
 }

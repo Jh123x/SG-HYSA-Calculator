@@ -4,6 +4,7 @@ export class GxsSavingsInfo extends AccountInfo {
   constructor() {
     super({
       slug: "gxs-savings-account",
+      routeSegment: "savings-account",
       name: "GXS Savings",
       url: "https://www.gxs.com.sg/savings-account",
       description:

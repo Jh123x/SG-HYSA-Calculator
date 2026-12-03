@@ -4,6 +4,7 @@ export class TrustSignatureInfo extends AccountInfo {
   constructor() {
     super({
       slug: "trust-bank-signature",
+      routeSegment: "signature",
       name: "Trust Bank (Signature)",
       url: "https://trustbank.sg/savings-account/",
       description:

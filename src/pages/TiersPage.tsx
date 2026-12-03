@@ -35,6 +35,7 @@ import {
   nonBankAccounts,
   type TierBank,
 } from "@/data/masTiers";
+import { bankRegistry } from "@/banks";
 import { useSeo } from "@/seo/useSeo";
 import {
   TIERS_DESCRIPTION,
@@ -179,7 +180,7 @@ const BankLinks = ({ banks }: { banks: TierBank[] }) => {
       {banks.map((bank) => (
         <BankItem
           key={bank.institution}
-          href={bank.masUrl}
+          to={bank.path}
           icon={bank.icon}
           label={bank.label}
           title={`${bank.institution} — ${bank.accounts
@@ -203,7 +204,7 @@ const NonBankLinks = () => (
     {nonBankAccounts.map((account) => (
       <BankItem
         key={account.slug}
-        to={`/bank/${account.slug}`}
+        to={bankRegistry.getAccountPath(account.slug) ?? "/"}
         icon={account.icon}
         label={account.name}
         title={account.name}

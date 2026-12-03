@@ -92,10 +92,10 @@ steps:
       x: 726.75
       y: 610.140625
       width: 328.625
-      height: 212.40625
+      height: 215.609375
     cursor:
       x: 1073.375
-      y: 716.34375
+      y: 717.9453125
     actionDescription: Show the current screen
   - id: yearly
     caption: Yearly interest show the actual dollars you earn in one year.
@@ -106,12 +106,12 @@ steps:
     durationMs: 9448
     focus:
       x: 743.75
-      y: 757.9375
+      y: 761.140625
       width: 294.625
       height: 24
     cursor:
       x: 1056.375
-      y: 769.9375
+      y: 773.140625
     actionDescription: Show the current screen
   - id: graph
     caption: See how the interest compare from $0 all the way to $200,000.

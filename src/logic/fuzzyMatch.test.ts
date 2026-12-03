@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { jaro, jaroWinkler, findClosestBank } from "./fuzzyMatch";
+import {
+  jaro,
+  jaroWinkler,
+  findClosestAccount,
+  findClosestInstitution,
+  findClosestLegacyAccount,
+} from "./fuzzyMatch";
+import { bankRegistry } from "@/banks";
 
 // ── jaro ─────────────────────────────────────────────────────────────
 
@@ -73,59 +80,90 @@ describe("jaroWinkler", () => {
   });
 });
 
-// ── findClosestBank ──────────────────────────────────────────────────
+// ── findClosestInstitution ──────────────────────────────────────────
 
-describe("findClosestBank", () => {
+describe("findClosestInstitution", () => {
   it("empty query → null", () => {
-    expect(findClosestBank("")).toBeNull();
+    expect(findClosestInstitution("")).toBeNull();
   });
 
-  it("exact match returns that bank", () => {
-    const result = findClosestBank("uob-one-account");
-    expect(result).not.toBeNull();
-    expect(result!.slug).toBe("uob-one-account");
-    expect(result!.account.name).toBe("UOB One");
+  it("bank route segments and aliases", () => {
+    expect(findClosestInstitution("uob")?.institution.routeSegment).toBe("uob");
+    expect(findClosestInstitution("dbs")?.institution.routeSegment).toBe("dbs");
+    expect(findClosestInstitution("ocbc")?.institution.routeSegment).toBe("ocbc");
+    expect(findClosestInstitution("gxs")?.institution.routeSegment).toBe("gxs");
+    expect(findClosestInstitution("citi")?.institution.routeSegment).toBe(
+      "citibank",
+    );
+    expect(findClosestInstitution("mari")?.institution.routeSegment).toBe(
+      "maribank",
+    );
+    expect(findClosestInstitution("choco")?.institution.routeSegment).toBe(
+      "chocolate",
+    );
   });
 
-  it("acronym UOB → uob-one-account", () => {
-    const result = findClosestBank("uob");
-    expect(result).not.toBeNull();
-    expect(result!.slug).toBe("uob-one-account");
-  });
-
-  it("acronym DBS → dbs-multiplier-account", () => {
-    const result = findClosestBank("dbs");
-    expect(result).not.toBeNull();
-    expect(result!.slug).toBe("dbs-multiplier-account");
-  });
-
-  it("acronym OCBC → ocbc-360-account", () => {
-    const result = findClosestBank("ocbc");
-    expect(result).not.toBeNull();
-    expect(result!.slug).toBe("ocbc-360-account");
+  it("matches a legacy account slug to its bank", () => {
+    expect(
+      findClosestInstitution("uob-one-account")?.institution.routeSegment,
+    ).toBe("uob");
+    expect(
+      findClosestInstitution("trust-bank-signature")?.institution.routeSegment,
+    ).toBe("trust");
   });
 
   it("gibberish → null (below threshold)", () => {
-    const result = findClosestBank("xyznothing");
-    expect(result).toBeNull();
+    expect(findClosestInstitution("xyznothing")).toBeNull();
+  });
+});
+
+// ── findClosestAccount ────────────────────────────────────────────────
+
+describe("findClosestAccount", () => {
+  const uob = bankRegistry.getInstitution("uob")!;
+
+  it("matches the new account route segment", () => {
+    expect(findClosestAccount(uob, "one-account")?.account.routeSegment).toBe(
+      "one-account",
+    );
+    expect(findClosestAccount(uob, "one")?.account.routeSegment).toBe(
+      "one-account",
+    );
   });
 
-  it("partial slug: gxs → gxs-savings-account", () => {
-    const result = findClosestBank("gxs");
-    expect(result).not.toBeNull();
-    expect(result!.slug).toBe("gxs-savings-account");
+  it("matches a typo in the account segment", () => {
+    expect(findClosestAccount(uob, "one-acount")?.account.routeSegment).toBe(
+      "one-account",
+    );
   });
 
-  it("typo near start: ubb → below threshold (2/3 chars match)", () => {
-    // "ubb" has only 2 of 3 chars matching "uob-one-account" (u, b).
-    // Jaro ≈ 0.6, below the 0.7 threshold → no match returned.
-    const result = findClosestBank("ubb");
-    expect(result).toBeNull();
+  it("gibberish → null", () => {
+    expect(findClosestAccount(uob, "xyznothing")).toBeNull();
+  });
+});
+
+// ── findClosestLegacyAccount ──────────────────────────────────────────
+
+describe("findClosestLegacyAccount", () => {
+  it("finds the bank first, then the account", () => {
+    expect(findClosestLegacyAccount("uob-one-account")?.account.slug).toBe(
+      "uob-one-account",
+    );
+    expect(
+      findClosestLegacyAccount("trust-bank-signature")?.account.slug,
+    ).toBe("trust-bank-signature");
+    expect(
+      findClosestLegacyAccount("chocolate-finance")?.account.slug,
+    ).toBe("chocolate-finance");
   });
 
-  it("type chocolate → chocolate-finance", () => {
-    const result = findClosestBank("choco");
-    expect(result).not.toBeNull();
-    expect(result!.slug).toBe("chocolate-finance");
+  it("fuzzy-matches a typo in an old-format slug", () => {
+    expect(findClosestLegacyAccount("uob-on-account")?.account.slug).toBe(
+      "uob-one-account",
+    );
+  });
+
+  it("gibberish → null", () => {
+    expect(findClosestLegacyAccount("xyznothing")).toBeNull();
   });
 });

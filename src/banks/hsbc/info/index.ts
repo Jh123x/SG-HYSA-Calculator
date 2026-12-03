@@ -7,6 +7,7 @@ export class HsbcInfo extends BankInfo {
       id: "hsbc",
       name: "HSBC",
       website: "https://www.hsbc.com.sg/",
+      description: 'HSBC is a Singapore bank offering the Everyday Global Account with Rewards+ bonus interest.',
       logo,
       mas: {
         tier: "Qualifying Full Bank",

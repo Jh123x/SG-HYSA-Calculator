@@ -7,6 +7,7 @@ export class MaybankInfo extends BankInfo {
       id: "maybank",
       name: "Maybank",
       website: "https://www.maybank.com.sg/",
+      description: 'Maybank is a Singapore bank offering the SaveUp, iSAVvy and iSAVvy Plus savings accounts.',
       logo,
       mas: {
         tier: "Qualifying Full Bank",
