@@ -13,7 +13,7 @@ import {
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import { Link as RouterLink } from "react-router";
 import { NonBankChip, TierChip } from "@/Components/BankTierBadge";
-import { MAS_TIER_COLORS } from "@/consts/masTiers";
+import { masTierColor } from "@/banks/core/mas_tier_color";
 import {
   borderColor,
   dangerColor,
@@ -318,7 +318,7 @@ export const TiersPage = () => {
                         ...tierCellSx,
                         backgroundColor: isNotABank
                           ? dangerColor
-                          : MAS_TIER_COLORS[tier],
+                          : masTierColor(tier),
                         color: isNotABank ? "#fff" : "#0a0a0c",
                       }}
                     >
@@ -565,7 +565,7 @@ export const TiersPage = () => {
                   <TableCell
                     sx={{
                       ...tierCellSx,
-                      backgroundColor: MAS_TIER_COLORS["SGS Primary Dealer"],
+                      backgroundColor: masTierColor("SGS Primary Dealer"),
                     }}
                   >
                     SGS Primary Dealer
