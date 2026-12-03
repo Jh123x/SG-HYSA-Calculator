@@ -135,6 +135,9 @@ src/
 └── types/            # TypeScript interfaces
 ```
 
+Cross-directory imports use the `@/` alias for `src/` (same-directory imports
+stay relative). Example: `import { bankRegistry } from "@/banks";`.
+
 Each `src/banks/<bank>/account/<product>/` directory is self-contained:
 `index.ts` declares the account class, `info.ts` holds its public metadata,
 `interest.ts` holds the dated rate functions, and `history.ts` wires them into
