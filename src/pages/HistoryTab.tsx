@@ -26,6 +26,7 @@ import {
   Language,
 } from "@mui/icons-material";
 import { ComparisonChart } from "@/Components/ComparisonChart";
+import { BankLogo } from "@/Components/BankLogo";
 import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
 import type {Profile} from "@/types/profile";
 import { textColor, bgColor, primaryColor, TOGGLE_SX } from "@/consts/theme";
@@ -150,10 +151,13 @@ const HistoryTabDesktop = ({
                       </IconButton>
                     </TableCell>
                     <TableCell colSpan={5} sx={{ py: 1.5 }}>
-                      <Typography component="span" sx={{ fontWeight: 600, color: textColor }}>{bank.name}</Typography>
-                      <Typography component="span" variant="body2" sx={{ color: textColor, opacity: 0.6, ml: 1 }}>
-                        ({bank.rows.length} change{bank.rows.length !== 1 ? "s" : ""})
-                      </Typography>
+                      <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1, verticalAlign: "middle" }}>
+                        <BankLogo bankSlug={bank.slug} size={22} />
+                        <Typography component="span" sx={{ fontWeight: 600, color: textColor }}>{bank.name}</Typography>
+                        <Typography component="span" variant="body2" sx={{ color: textColor, opacity: 0.6, ml: 0 }}>
+                          ({bank.rows.length} change{bank.rows.length !== 1 ? "s" : ""})
+                        </Typography>
+                      </Box>
                     </TableCell>
                   </TableRow>,
                   ...(!isCollapsed ? bank.rows.map((row, idx) => (
@@ -412,10 +416,13 @@ const MobileRowGroupedList = ({
                     </IconButton>
                   </TableCell>
                   <TableCell colSpan={4} sx={{ color: textColor, py: 1, pl: 0 }}>
-                    <Typography component="span" sx={{ fontWeight: 600, color: textColor, fontSize: "0.85rem" }}>{bank.name}</Typography>
-                    <Typography component="span" variant="body2" sx={{ color: textColor, opacity: 0.5, ml: 0.5, fontSize: "0.7rem" }}>
-                      ({bank.rows.length})
-                    </Typography>
+                    <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.75, verticalAlign: "middle" }}>
+                      <BankLogo bankSlug={bank.slug} size={20} />
+                      <Typography component="span" sx={{ fontWeight: 600, color: textColor, fontSize: "0.85rem" }}>{bank.name}</Typography>
+                      <Typography component="span" variant="body2" sx={{ color: textColor, opacity: 0.5, ml: 0, fontSize: "0.7rem" }}>
+                        ({bank.rows.length})
+                      </Typography>
+                    </Box>
                   </TableCell>
                 </TableRow>,
                 ...(!isCollapsed ? bank.rows.map((row, idx) => (

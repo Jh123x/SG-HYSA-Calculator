@@ -9,6 +9,7 @@ import { CurrentConditions } from "@/Components/CurrentConditions";
 import { ActionPriorityDialog } from "@/Components/ActionPriorityDialog";
 import { BankWebsiteLink } from "@/Components/BankWebsiteLink";
 import { BankTierBadge } from "@/Components/BankTierBadge";
+import { BankLogo } from "@/Components/BankLogo";
 import { EligibleTransactionChoice } from "@/Components/EligibleTransactionChoice";
 import { ShareButton } from "@/Components/ShareButton";
 import { SharedProfileDialog } from "@/Components/SharedProfileDialog";
@@ -114,6 +115,7 @@ const CurrentCard = ({
           flexWrap: "wrap",
         }}
       >
+        <BankLogo bankSlug={node.bankSlug} size={24} />
         <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
           {node.bankName}
         </Typography>
@@ -188,6 +190,7 @@ const CandidateCard = ({
           flexWrap: "wrap",
         }}
       >
+        <BankLogo bankSlug={candidate.bankSlug} size={24} />
         <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
           {candidate.bankName}
         </Typography>

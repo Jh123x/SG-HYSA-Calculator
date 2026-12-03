@@ -27,6 +27,7 @@ import { bankRegistry } from "@/banks";
 import { formatRemarks } from "@/logic/bankFormatter";
 import { deriveRateNodes } from "@/logic/history";
 import { BankTierBadge } from "@/Components/BankTierBadge";
+import { BankLogo } from "@/Components/BankLogo";
 import { InterestGraph } from "@/Components/InterestGraph";
 import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
 import { OptimizeCta } from "@/Components/OptimizeCta";
@@ -203,6 +204,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                 >
                   {/* Bank name + current/future label */}
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.5 }}>
+                    <BankLogo bankSlug={interest.slug} size={26} />
                     <Typography sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
                       {interest.label}
                     </Typography>
@@ -397,6 +399,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
               >
                 <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 } }}>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.25 }}>
+                    <BankLogo bankSlug={interest.slug} size={22} />
                     <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
                       {interest.label}
                     </Typography>

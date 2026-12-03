@@ -32,6 +32,7 @@ import type { Profile } from "@/types/profile";
 import type { OptimizeGraph } from "@/types/optimize";
 import { BankWebsiteLink } from "./BankWebsiteLink";
 import { BankTierBadge } from "./BankTierBadge";
+import { BankLogo } from "./BankLogo";
 import { EligibleTransactionChoice } from "./EligibleTransactionChoice";
 import { bankRegistry } from "@/banks";
 
@@ -147,6 +148,7 @@ export const OptimizeCandidatesTable = ({
                   flexWrap: "wrap",
                 }}
               >
+                <BankLogo bankSlug={graph.current.bankSlug} size={20} />
                 <Typography
                   sx={{
                     color: textColor,
@@ -268,6 +270,7 @@ export const OptimizeCandidatesTable = ({
                       flexWrap: "wrap",
                     }}
                   >
+                    <BankLogo bankSlug={candidate.bankSlug} size={20} />
                     <Typography
                       sx={{
                         color: textColor,

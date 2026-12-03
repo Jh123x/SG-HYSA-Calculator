@@ -1770,6 +1770,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/chocolate-finance/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -1873,6 +1882,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/gxs/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -1971,6 +1989,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/maribank/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2077,6 +2104,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/boc/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2165,6 +2201,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/trust/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2250,6 +2295,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/maybank/info/logo.svg"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2336,6 +2390,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/maybank/info/logo.svg"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2424,6 +2487,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/maybank/info/logo.svg"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2510,6 +2582,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/boc/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2606,6 +2687,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/uob/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2702,6 +2792,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/ocbc/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2798,6 +2897,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/ocbc/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -2903,6 +3011,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/standard-chartered/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -3000,6 +3117,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/trust/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -3096,6 +3222,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/trust/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -3197,6 +3332,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/hsbc/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -3308,6 +3452,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/dbs/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -3404,6 +3557,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/citibank/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -3498,6 +3660,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/citibank/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -3594,6 +3765,15 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-2ds1qj"
               >
+                <span
+                  class="MuiBox-root css-kjzdq"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/cimb/info/logo.png"
+                  />
+                </span>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-hc0fwe-MuiTypography-root"
                 >
@@ -5547,6 +5727,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/chocolate-finance/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -5669,6 +5858,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/gxs/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -5789,6 +5987,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/maribank/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -5920,6 +6127,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/boc/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -6040,6 +6256,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/trust/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -6160,6 +6385,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/maybank/info/logo.svg"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -6280,6 +6514,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/maybank/info/logo.svg"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -6400,6 +6643,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/maybank/info/logo.svg"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -6520,6 +6772,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/boc/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -6651,6 +6912,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/uob/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -6782,6 +7052,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/ocbc/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -6913,6 +7192,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/ocbc/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -7053,6 +7341,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/standard-chartered/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -7184,6 +7481,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/trust/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -7315,6 +7621,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/trust/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -7446,6 +7761,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/hsbc/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -7577,6 +7901,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/dbs/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -7681,6 +8014,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/citibank/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -7785,6 +8127,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/citibank/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >
@@ -7889,6 +8240,15 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-i4f03q"
               >
+                <span
+                  class="MuiBox-root css-1km0wf9"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/cimb/info/logo.png"
+                  />
+                </span>
                 <h6
                   class="MuiTypography-root MuiTypography-subtitle1 css-1fmcrj3-MuiTypography-root"
                 >

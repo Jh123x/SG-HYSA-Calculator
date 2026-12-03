@@ -35,6 +35,7 @@ import { useMobile } from "@/hooks/useMobile";
 import { jaroWinkler } from "@/logic/fuzzyMatch";
 import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
 import { BankTierBadge } from "@/Components/BankTierBadge";
+import { BankLogo } from "@/Components/BankLogo";
 import { useSeo } from "@/seo/useSeo";
 import {
   BANK_NOT_FOUND_TITLE,
@@ -375,6 +376,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 1 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", minWidth: 0 }}>
+          <BankLogo bankSlug={info.slug} size={34} />
           <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>{info.name}</Typography>
           <BankTierBadge mas={mas} />
         </Box>

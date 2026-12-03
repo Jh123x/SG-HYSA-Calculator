@@ -20,6 +20,7 @@ import {
   cloneActionPriorities,
 } from "@/logic/optimizePriorities";
 import { fieldLabel } from "@/logic/optimizeFormat";
+import { BankLogo } from "./BankLogo";
 
 const BANK_SLUGS = bankRegistry.accountSlugs;
 import {
@@ -108,7 +109,10 @@ export const ActionPriorityDialog = ({
         >
           {BANK_SLUGS.map((slug) => (
             <MenuItem key={slug} value={slug}>
-              {bankRegistry.getAccount(slug)?.name ?? slug}
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                <BankLogo bankSlug={slug} size={20} />
+                {bankRegistry.getAccount(slug)?.name ?? slug}
+              </Box>
             </MenuItem>
           ))}
         </TextField>
