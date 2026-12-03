@@ -22,6 +22,7 @@ import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import type { ResultProp } from "@/types/props";
 import { primaryColor, mutedColor, bgColor, textColor, surfaceColor, TOGGLE_SX, FACTOR_CHIP_SX } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
+import { useInView } from "@/hooks/useInView";
 import type {Profile} from "@/types/profile";
 import { bankRegistry } from "@/banks";
 import { formatRemarks } from "@/logic/bankFormatter";
@@ -89,6 +90,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
 
   const results = useResults(profile);
   const best = useMemo(() => pickBestCurrentResult(results), [results]);
+  const [cardsRef, cardsInView] = useInView<HTMLDivElement>();
 
   const sortedResults = useMemo(() => {
     return sortEntries(results, orderBy, order);
@@ -180,13 +182,13 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
           </Box>
 
           {/* Card grid */}
-          <Box data-walkthrough="rate-cards" sx={{
+          <Box ref={cardsRef} data-walkthrough="rate-cards" sx={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
             gap: 2,
             pb: 1,
           }}>
-            {sortedResults.map(([key, interest]) => (
+            {cardsInView && sortedResults.map(([key, interest]) => (
               <Card key={key} data-walkthrough={interest === best ? "rate-card-best" : undefined} sx={{
                 backgroundColor: bgColor,
                 border: `1px solid ${textColor}10`,
@@ -301,6 +303,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
 
   const results = useResults(profile);
   const best = useMemo(() => pickBestCurrentResult(results), [results]);
+  const [cardsRef, cardsInView] = useInView<HTMLDivElement>();
 
   const mobileSorted = useMemo(() => {
     return sortEntries(results, mobileSort, mobileOrder);
@@ -388,9 +391,19 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
         </ToggleButtonGroup>
       </Box>
 
-      {/* Cards — stacked */}
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 1, width: "100%", overflow: "hidden" }}>
-        {mobileSorted.map(([key, interest]) => (
+      {/* Cards — stacked, loaded when they approach the viewport */}
+      <Box
+        ref={cardsRef}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 1,
+          width: "100%",
+          overflow: "hidden",
+          minHeight: cardsInView ? undefined : 320,
+        }}
+      >
+        {cardsInView && mobileSorted.map(([key, interest]) => (
           <Card
             key={key}
             data-walkthrough={interest === best ? "rate-card-best" : undefined}
@@ -518,20 +531,28 @@ const DeferredInterestGraph = ({
   height: number | "fill";
 }) => {
   const [ready, setReady] = useState(false);
+  const [containerRef, inView] = useInView<HTMLDivElement>({ threshold: 0.5 });
 
   useEffect(() => {
+    if (!inView) return;
+    // Let the interaction/scroll paint finish before the chart chunk and its
+    // main-thread work begin.
     const id = window.setTimeout(() => setReady(true), 0);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [inView]);
 
   const fallbackHeight = height === "fill" ? "100%" : height;
 
-  return ready ? (
-    <Suspense fallback={<ChartFallback height={fallbackHeight} />}>
-      <InterestGraph profile={profile} height={height} />
-    </Suspense>
-  ) : (
-    <ChartFallback height={fallbackHeight} />
+  return (
+    <Box ref={containerRef} sx={{ height: fallbackHeight, width: "100%" }}>
+      {ready ? (
+        <Suspense fallback={<ChartFallback height="100%" />}>
+          <InterestGraph profile={profile} height={height} />
+        </Suspense>
+      ) : (
+        <ChartFallback height="100%" />
+      )}
+    </Box>
   );
 };
 
