@@ -1,4 +1,5 @@
 import { RateSnapshot } from "./history";
+import type { MasRegistration } from "./mas";
 
 
 export interface BankData {
@@ -12,4 +13,9 @@ export interface BankData {
   history: RateSnapshot[];
   /** Profile factors that affect this bank's interest rate (auto-derived) */
   factors?: string[];
+  /**
+   * MAS Financial Institutions Directory registration. Undefined for
+   * products offered by providers that are not MAS-regulated banks.
+   */
+  mas?: MasRegistration;
 }

@@ -131,11 +131,26 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
             <div
               class="MuiBox-root css-1o6yox5"
             >
-              <h1
-                class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
+              <div
+                class="MuiBox-root css-1dlhvih"
               >
-                GXS Savings
-              </h1>
+                <h1
+                  class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
+                >
+                  GXS Savings
+                </h1>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
+              </div>
               <a
                 aria-label="Visit official website"
                 class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-obrf0i-MuiButtonBase-root-MuiIconButton-root"
@@ -642,11 +657,26 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
           <div
             class="MuiBox-root css-1o6yox5"
           >
-            <h1
-              class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
+            <div
+              class="MuiBox-root css-1dlhvih"
             >
-              GXS Savings
-            </h1>
+              <h1
+                class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
+              >
+                GXS Savings
+              </h1>
+              <span
+                aria-label="MAS licence tier: Local Bank"
+                class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                data-mui-internal-clone-element="true"
+              >
+                <span
+                  class="MuiChip-label css-19m61dl-MuiChip-label"
+                >
+                  Local Bank
+                </span>
+              </span>
+            </div>
             <a
               aria-label="Visit official website"
               class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-obrf0i-MuiButtonBase-root-MuiIconButton-root"

@@ -10,6 +10,7 @@
 
 import type { ReactElement } from "react";
 import type { RateSnapshot } from "../types/history";
+import type { MasRegistration } from "../types/mas";
 import { banks } from "../data/banks";
 import { formatRemarks } from "./bankFormatter";
 
@@ -26,6 +27,8 @@ interface BankDef {
   history: RateSnapshot[];
   /** Profile factors that affect this bank's interest rate */
   factors?: string[];
+  /** MAS Financial Institutions Directory registration (if a bank). */
+  mas?: MasRegistration;
 }
 
 // ── Registry (slug-keyed, with JSX remarks) ─────────────────────────
@@ -39,5 +42,6 @@ for (const [slug, data] of Object.entries(banks)) {
     remarks: formatRemarks(data.remarks),
     history: data.history,
     factors: data.factors,
+    mas: data.mas,
   };
 }

@@ -1775,6 +1775,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Chocolate Finance
                 </p>
+                <span
+                  aria-label="Not a bank"
+                  class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorDefault css-17uy6db-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-eccknh-MuiChip-label"
+                  >
+                    Not a bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -1860,6 +1871,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   GXS Savings
                 </p>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -1940,6 +1962,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Mari Savings
                 </p>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2028,6 +2061,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   BOC SuperSaver
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2098,6 +2142,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Trust Bank (Zen)
                 </p>
+                <span
+                  aria-label="MAS licence tier: Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2165,6 +2220,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Maybank iSAVvy
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2233,6 +2299,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Maybank iSAVvy Plus
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2303,6 +2380,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Maybank SaveUp
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2371,6 +2459,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   BOC SmartSaver
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2449,6 +2548,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   UOB One
                 </p>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2527,6 +2637,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   OCBC 360 (Current)
                 </p>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2605,6 +2726,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   OCBC 360 (2026/12)
                 </p>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1d8woh9-MuiChip-root"
                 >
@@ -2692,6 +2824,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Standard Chartered Bonus$aver
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2771,6 +2914,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Trust Bank (Signature)
                 </p>
+                <span
+                  aria-label="MAS licence tier: Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2849,6 +3003,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Trust Bank (Flex)
                 </p>
+                <span
+                  aria-label="MAS licence tier: Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -2932,6 +3097,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   HSBC Everyday Global
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -3025,6 +3201,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   DBS Multiplier
                 </p>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -3108,6 +3295,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Citi Wealth First
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -3189,6 +3387,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   Citi Interest Booster
                 </p>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -3272,6 +3481,17 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 >
                   CIMB FastSaver
                 </p>
+                <span
+                  aria-label="MAS licence tier: Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -4153,20 +4373,20 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                     tabindex="0"
                   >
                     <div
-                      id="voiceover-_r_43_-1"
+                      id="voiceover-_r_7t_-1"
                       style="display: none;"
                     />
                     <div
-                      id="voiceover-_r_43_-2"
+                      id="voiceover-_r_7t_-2"
                       style="display: none;"
                     />
                     <div
-                      aria-labelledby="voiceover-_r_43_-1"
+                      aria-labelledby="voiceover-_r_7t_-1"
                       role="img"
                       style="width: 100%; height: 100%; outline: none;"
                     />
                     <div
-                      aria-labelledby="voiceover-_r_43_-2"
+                      aria-labelledby="voiceover-_r_7t_-2"
                       role="img"
                       style="width: 100%; height: 100%; outline: none;"
                     />
@@ -4230,7 +4450,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                       />
                     </g>
                     <g
-                      clip-path="url(#_r_42_-clip-path)"
+                      clip-path="url(#_r_7s_-clip-path)"
                     >
                       <g
                         class="MuiLineChart-areaPlot css-94vonx-MuiAreaPlot-root"
@@ -4239,7 +4459,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                       >
                         <clippath
-                          id="_r_43_-uob-one-account::current-line-clip"
+                          id="_r_7t_-uob-one-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4250,7 +4470,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-uob-one-account::current-line-clip)"
+                          clip-path="url(#_r_7t_-uob-one-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4266,7 +4486,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-ocbc-360-account::current-line-clip"
+                          id="_r_7t_-ocbc-360-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4277,7 +4497,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-ocbc-360-account::current-line-clip)"
+                          clip-path="url(#_r_7t_-ocbc-360-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4293,7 +4513,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-ocbc-360-account::future::2026-12-01__future-line-clip"
+                          id="_r_7t_-ocbc-360-account::future::2026-12-01__future-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4304,7 +4524,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                          clip-path="url(#_r_7t_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4320,7 +4540,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-mari-savings-account::current-line-clip"
+                          id="_r_7t_-mari-savings-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4331,7 +4551,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-mari-savings-account::current-line-clip)"
+                          clip-path="url(#_r_7t_-mari-savings-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4347,7 +4567,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-standard-chartered-bonus-saver::current-line-clip"
+                          id="_r_7t_-standard-chartered-bonus-saver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4358,7 +4578,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-standard-chartered-bonus-saver::current-line-clip)"
+                          clip-path="url(#_r_7t_-standard-chartered-bonus-saver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4374,7 +4594,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-trust-bank-signature::current-line-clip"
+                          id="_r_7t_-trust-bank-signature::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4385,7 +4605,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-trust-bank-signature::current-line-clip)"
+                          clip-path="url(#_r_7t_-trust-bank-signature::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4401,7 +4621,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-trust-bank-zen::current-line-clip"
+                          id="_r_7t_-trust-bank-zen::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4412,7 +4632,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-trust-bank-zen::current-line-clip)"
+                          clip-path="url(#_r_7t_-trust-bank-zen::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4428,7 +4648,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-trust-bank-flex::current-line-clip"
+                          id="_r_7t_-trust-bank-flex::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4439,7 +4659,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-trust-bank-flex::current-line-clip)"
+                          clip-path="url(#_r_7t_-trust-bank-flex::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4455,7 +4675,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-dbs-multiplier-account::current-line-clip"
+                          id="_r_7t_-dbs-multiplier-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4466,7 +4686,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-dbs-multiplier-account::current-line-clip)"
+                          clip-path="url(#_r_7t_-dbs-multiplier-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4482,7 +4702,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-gxs-savings-account::current-line-clip"
+                          id="_r_7t_-gxs-savings-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4493,7 +4713,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-gxs-savings-account::current-line-clip)"
+                          clip-path="url(#_r_7t_-gxs-savings-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4509,7 +4729,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-chocolate-finance::current-line-clip"
+                          id="_r_7t_-chocolate-finance::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4520,7 +4740,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-chocolate-finance::current-line-clip)"
+                          clip-path="url(#_r_7t_-chocolate-finance::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4536,7 +4756,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-boc-supersaver::current-line-clip"
+                          id="_r_7t_-boc-supersaver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4547,7 +4767,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-boc-supersaver::current-line-clip)"
+                          clip-path="url(#_r_7t_-boc-supersaver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4563,7 +4783,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-boc-smartsaver::current-line-clip"
+                          id="_r_7t_-boc-smartsaver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4574,7 +4794,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-boc-smartsaver::current-line-clip)"
+                          clip-path="url(#_r_7t_-boc-smartsaver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4590,7 +4810,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-maybank-saveup::current-line-clip"
+                          id="_r_7t_-maybank-saveup::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4601,7 +4821,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-maybank-saveup::current-line-clip)"
+                          clip-path="url(#_r_7t_-maybank-saveup::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4617,7 +4837,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-maybank-isavvy::current-line-clip"
+                          id="_r_7t_-maybank-isavvy::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4628,7 +4848,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-maybank-isavvy::current-line-clip)"
+                          clip-path="url(#_r_7t_-maybank-isavvy::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4644,7 +4864,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-maybank-isavvy-plus::current-line-clip"
+                          id="_r_7t_-maybank-isavvy-plus::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4655,7 +4875,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-maybank-isavvy-plus::current-line-clip)"
+                          clip-path="url(#_r_7t_-maybank-isavvy-plus::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4671,7 +4891,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-citi-wealth-first-account::current-line-clip"
+                          id="_r_7t_-citi-wealth-first-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4682,7 +4902,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-citi-wealth-first-account::current-line-clip)"
+                          clip-path="url(#_r_7t_-citi-wealth-first-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4698,7 +4918,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-citi-interest-booster-account::current-line-clip"
+                          id="_r_7t_-citi-interest-booster-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4709,7 +4929,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-citi-interest-booster-account::current-line-clip)"
+                          clip-path="url(#_r_7t_-citi-interest-booster-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4725,7 +4945,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-hsbc-everyday-global::current-line-clip"
+                          id="_r_7t_-hsbc-everyday-global::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4736,7 +4956,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-hsbc-everyday-global::current-line-clip)"
+                          clip-path="url(#_r_7t_-hsbc-everyday-global::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4752,7 +4972,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_43_-cimb-fastsaver::current-line-clip"
+                          id="_r_7t_-cimb-fastsaver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4763,7 +4983,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_43_-cimb-fastsaver::current-line-clip)"
+                          clip-path="url(#_r_7t_-cimb-fastsaver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5024,13 +5244,13 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
                       >
                         <g
-                          clip-path="url(#_r_43_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                          clip-path="url(#_r_7t_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                           data-series="ocbc-360-account::future::2026-12-01__future"
                         />
                       </g>
                     </g>
                     <clippath
-                      id="_r_42_-clip-path"
+                      id="_r_7s_-clip-path"
                     >
                       <rect
                         height="375"
@@ -5104,7 +5324,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
             aria-hidden="true"
             aria-invalid="false"
             class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-            id="_r_46_"
+            id="_r_80_"
             tabindex="-1"
             value="effectiveInterest"
           />
@@ -5212,6 +5432,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Chocolate Finance
                 </h6>
+                <span
+                  aria-label="Not a bank"
+                  class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorDefault css-17uy6db-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-eccknh-MuiChip-label"
+                  >
+                    Not a bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -5316,6 +5547,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   GXS Savings
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -5418,6 +5660,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Mari Savings
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -5531,6 +5784,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   BOC SuperSaver
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -5633,6 +5897,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Trust Bank (Zen)
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -5735,6 +6010,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Maybank iSAVvy
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -5837,6 +6123,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Maybank iSAVvy Plus
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -5939,6 +6236,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Maybank SaveUp
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -6041,6 +6349,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   BOC SmartSaver
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -6154,6 +6473,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   UOB One
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -6267,6 +6597,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   OCBC 360 (Current)
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -6380,6 +6721,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   OCBC 360 (2026/12)
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1d8woh9-MuiChip-root"
                 >
@@ -6502,6 +6854,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Standard Chartered Bonus$aver
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -6615,6 +6978,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Trust Bank (Signature)
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -6728,6 +7102,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Trust Bank (Flex)
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -6841,6 +7226,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   HSBC Everyday Global
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -6954,6 +7350,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   DBS Multiplier
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -7067,6 +7474,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Citi Wealth First
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -7180,6 +7598,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   Citi Interest Booster
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Qualifying Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Qualifying Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"
@@ -7293,6 +7722,17 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 >
                   CIMB FastSaver
                 </h6>
+                <span
+                  aria-label="MAS licence tier: Full Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  data-mui-internal-clone-element="true"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Full Bank
+                  </span>
+                </span>
               </div>
               <div
                 class="MuiBox-root css-un2syp"

@@ -33,6 +33,7 @@ import type { Profile } from "../types/profile";
 import { useMobile } from "../hooks/useMobile";
 import { jaroWinkler } from "../logic/fuzzyMatch";
 import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
+import { BankTierBadge } from "../Components/BankTierBadge";
 import { useSeo } from "../seo/useSeo";
 import {
   BANK_NOT_FOUND_TITLE,
@@ -349,7 +350,10 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
         <WatchWalkthroughButton flowId="history" compact={isMobile} />
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 1 }}>
-        <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>{info.name}</Typography>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", minWidth: 0 }}>
+          <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>{info.name}</Typography>
+          <BankTierBadge mas={info.mas} />
+        </Box>
         {info.url && (
           <Tooltip title="Visit official website">
             <IconButton href={info.url} target="_blank" rel="noopener noreferrer" sx={{ color: primaryColor }}><LanguageIcon /></IconButton>
