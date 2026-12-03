@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vite";
+import { defineConfig, configDefaults } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { parse as parseYaml } from "yaml";
 
@@ -51,7 +51,11 @@ const moveEntryScriptToBody = () => ({
 });
 
 export default defineConfig({
-  plugins: [walkthroughYamlPlugin(), react(), moveEntryScriptToBody()],
+  plugins: [
+    walkthroughYamlPlugin(),
+    react(),
+    moveEntryScriptToBody(),
+  ],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -63,6 +67,9 @@ export default defineConfig({
   test: {
     globals: true, // Optional: if you want global APIs like describe, test, etc.
     environment: "jsdom",
+    // Harness worktrees live under .dsh/; they carry their own src/ trees and
+    // must not be discovered as duplicate tests.
+    exclude: [...configDefaults.exclude, "**/.dsh/**"],
     setupFiles: [
       './vitest.setup.ts'
     ]

@@ -91,28 +91,36 @@ export const InterestVsSavingsChart = ({
 }: Props) => {
   const { isCompact } = useMobile();
 
-  // Build data points from $0 to $200,000 in $10,000 steps
-  const data: Record<string, number>[] = Array.from({ length: 21 }, (_, i) => {
-    const savings = i * 10_000;
-    const tmpProfile = { ...profile, Savings: savings };
-    const point: Record<string, number> = { savings };
-    lines.forEach((line) => {
-      point[line.dataKey] = line.interestFn(tmpProfile).toYearly();
-    });
-    return point;
-  });
+  // Recomputing 21 × every series on each chart render (tooltip, legend
+  // toggle, resize) is pure work; only profile or line changes can alter it.
+  const data = useMemo(() => {
+    // Build data points from $0 to $200,000 in $10,000 steps
+    const points: Record<string, number>[] = Array.from(
+      { length: 21 },
+      (_, i) => {
+        const savings = i * 10_000;
+        const tmpProfile = { ...profile, Savings: savings };
+        const point: Record<string, number> = { savings };
+        lines.forEach((line) => {
+          point[line.dataKey] = line.interestFn(tmpProfile).toYearly();
+        });
+        return point;
+      },
+    );
 
-  // Insert user's actual savings as a data point
-  const userPoint: Record<string, number> = { savings: profile.Savings };
-  lines.forEach((line) => {
-    userPoint[line.dataKey] = line.interestFn(profile).toYearly();
-  });
-  const insertIndex = data.findIndex((p) => p.savings > profile.Savings);
-  if (insertIndex >= 0) {
-    data.splice(insertIndex, 0, userPoint);
-  } else {
-    data.push(userPoint);
-  }
+    // Insert the user's actual savings as a data point
+    const userPoint: Record<string, number> = { savings: profile.Savings };
+    lines.forEach((line) => {
+      userPoint[line.dataKey] = line.interestFn(profile).toYearly();
+    });
+    const insertIndex = points.findIndex((p) => p.savings > profile.Savings);
+    if (insertIndex >= 0) {
+      points.splice(insertIndex, 0, userPoint);
+    } else {
+      points.push(userPoint);
+    }
+    return points;
+  }, [lines, profile]);
 
   const today = todayISO();
   const series = lines.map((line, idx) => {

@@ -813,20 +813,20 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                         tabindex="0"
                       >
                         <div
-                          id="voiceover-_r_5_-1"
+                          id="voiceover-_r_1f_-1"
                           style="display: none;"
                         />
                         <div
-                          id="voiceover-_r_5_-2"
+                          id="voiceover-_r_1f_-2"
                           style="display: none;"
                         />
                         <div
-                          aria-labelledby="voiceover-_r_5_-1"
+                          aria-labelledby="voiceover-_r_1f_-1"
                           role="img"
                           style="width: 100%; height: 100%; outline: none;"
                         />
                         <div
-                          aria-labelledby="voiceover-_r_5_-2"
+                          aria-labelledby="voiceover-_r_1f_-2"
                           role="img"
                           style="width: 100%; height: 100%; outline: none;"
                         />
@@ -869,7 +869,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                           />
                         </g>
                         <g
-                          clip-path="url(#_r_4_-clip-path)"
+                          clip-path="url(#_r_1e_-clip-path)"
                         >
                           <g
                             class="MuiLineChart-areaPlot css-94vonx-MuiAreaPlot-root"
@@ -878,7 +878,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                           >
                             <clippath
-                              id="_r_5_-uob-one-account::current-line-clip"
+                              id="_r_1f_-uob-one-account::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -889,7 +889,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-uob-one-account::current-line-clip)"
+                              clip-path="url(#_r_1f_-uob-one-account::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -905,7 +905,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-ocbc-360-account::current-line-clip"
+                              id="_r_1f_-ocbc-360-account::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -916,7 +916,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-ocbc-360-account::current-line-clip)"
+                              clip-path="url(#_r_1f_-ocbc-360-account::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -932,7 +932,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-ocbc-360-account::future::2026-12-01__future-line-clip"
+                              id="_r_1f_-ocbc-360-account::future::2026-12-01__future-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -943,7 +943,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                              clip-path="url(#_r_1f_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -959,7 +959,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-mari-savings-account::current-line-clip"
+                              id="_r_1f_-mari-savings-account::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -970,7 +970,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-mari-savings-account::current-line-clip)"
+                              clip-path="url(#_r_1f_-mari-savings-account::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -986,7 +986,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-standard-chartered-bonus-saver::current-line-clip"
+                              id="_r_1f_-standard-chartered-bonus-saver::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -997,7 +997,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-standard-chartered-bonus-saver::current-line-clip)"
+                              clip-path="url(#_r_1f_-standard-chartered-bonus-saver::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1013,7 +1013,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-trust-bank-signature::current-line-clip"
+                              id="_r_1f_-trust-bank-signature::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1024,7 +1024,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-trust-bank-signature::current-line-clip)"
+                              clip-path="url(#_r_1f_-trust-bank-signature::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1040,7 +1040,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-trust-bank-zen::current-line-clip"
+                              id="_r_1f_-trust-bank-zen::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1051,7 +1051,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-trust-bank-zen::current-line-clip)"
+                              clip-path="url(#_r_1f_-trust-bank-zen::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1067,7 +1067,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-trust-bank-flex::current-line-clip"
+                              id="_r_1f_-trust-bank-flex::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1078,7 +1078,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-trust-bank-flex::current-line-clip)"
+                              clip-path="url(#_r_1f_-trust-bank-flex::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1094,7 +1094,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-dbs-multiplier-account::current-line-clip"
+                              id="_r_1f_-dbs-multiplier-account::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1105,7 +1105,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-dbs-multiplier-account::current-line-clip)"
+                              clip-path="url(#_r_1f_-dbs-multiplier-account::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1121,7 +1121,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-gxs-savings-account::current-line-clip"
+                              id="_r_1f_-gxs-savings-account::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1132,7 +1132,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-gxs-savings-account::current-line-clip)"
+                              clip-path="url(#_r_1f_-gxs-savings-account::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1148,7 +1148,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-chocolate-finance::current-line-clip"
+                              id="_r_1f_-chocolate-finance::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1159,7 +1159,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-chocolate-finance::current-line-clip)"
+                              clip-path="url(#_r_1f_-chocolate-finance::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1175,7 +1175,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-boc-supersaver::current-line-clip"
+                              id="_r_1f_-boc-supersaver::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1186,7 +1186,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-boc-supersaver::current-line-clip)"
+                              clip-path="url(#_r_1f_-boc-supersaver::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1202,7 +1202,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-boc-smartsaver::current-line-clip"
+                              id="_r_1f_-boc-smartsaver::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1213,7 +1213,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-boc-smartsaver::current-line-clip)"
+                              clip-path="url(#_r_1f_-boc-smartsaver::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1229,7 +1229,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-maybank-saveup::current-line-clip"
+                              id="_r_1f_-maybank-saveup::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1240,7 +1240,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-maybank-saveup::current-line-clip)"
+                              clip-path="url(#_r_1f_-maybank-saveup::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1256,7 +1256,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-maybank-isavvy::current-line-clip"
+                              id="_r_1f_-maybank-isavvy::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1267,7 +1267,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-maybank-isavvy::current-line-clip)"
+                              clip-path="url(#_r_1f_-maybank-isavvy::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1283,7 +1283,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-maybank-isavvy-plus::current-line-clip"
+                              id="_r_1f_-maybank-isavvy-plus::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1294,7 +1294,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-maybank-isavvy-plus::current-line-clip)"
+                              clip-path="url(#_r_1f_-maybank-isavvy-plus::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1310,7 +1310,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-citi-wealth-first-account::current-line-clip"
+                              id="_r_1f_-citi-wealth-first-account::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1321,7 +1321,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-citi-wealth-first-account::current-line-clip)"
+                              clip-path="url(#_r_1f_-citi-wealth-first-account::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1337,7 +1337,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-citi-interest-booster-account::current-line-clip"
+                              id="_r_1f_-citi-interest-booster-account::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1348,7 +1348,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-citi-interest-booster-account::current-line-clip)"
+                              clip-path="url(#_r_1f_-citi-interest-booster-account::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1364,7 +1364,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-hsbc-everyday-global::current-line-clip"
+                              id="_r_1f_-hsbc-everyday-global::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1375,7 +1375,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-hsbc-everyday-global::current-line-clip)"
+                              clip-path="url(#_r_1f_-hsbc-everyday-global::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1391,7 +1391,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </g>
                             <clippath
-                              id="_r_5_-cimb-fastsaver::current-line-clip"
+                              id="_r_1f_-cimb-fastsaver::current-line-clip"
                             >
                               <rect
                                 class="css-dbuw8t"
@@ -1402,7 +1402,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                               />
                             </clippath>
                             <g
-                              clip-path="url(#_r_5_-cimb-fastsaver::current-line-clip)"
+                              clip-path="url(#_r_1f_-cimb-fastsaver::current-line-clip)"
                             >
                               <path
                                 class="MuiLineChart-line"
@@ -1588,13 +1588,13 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                             class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
                           >
                             <g
-                              clip-path="url(#_r_5_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                              clip-path="url(#_r_1f_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                               data-series="ocbc-360-account::future::2026-12-01__future"
                             />
                           </g>
                         </g>
                         <clippath
-                          id="_r_4_-clip-path"
+                          id="_r_1e_-clip-path"
                         >
                           <rect
                             height="215"
@@ -1673,7 +1673,7 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 aria-hidden="true"
                 aria-invalid="false"
                 class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-                id="_r_8_"
+                id="_r_3_"
                 tabindex="-1"
                 value="effectiveInterest"
               />
@@ -1809,10 +1809,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -1925,10 +1926,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2036,10 +2038,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2048,14 +2051,23 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Savings, Shopee VIP"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +2
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Shopee VIP"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Shopee VIP
                   </span>
                 </div>
               </div>
@@ -2155,10 +2167,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2256,10 +2269,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2354,10 +2368,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2453,10 +2468,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2554,10 +2570,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2653,10 +2670,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="GIRO Txn"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2665,14 +2683,43 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Insurance, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +4
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -2762,10 +2809,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="GIRO Txn"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2774,14 +2822,33 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +3
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -2871,10 +2938,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -2883,14 +2951,53 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Insurance, Investment, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +5
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -2989,10 +3096,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </div>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3001,14 +3109,53 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Insurance, Investment, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +5
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -3098,10 +3245,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3110,14 +3258,43 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Investment, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +4
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -3208,10 +3385,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="NTUC Member"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3220,14 +3398,33 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +3
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -3317,10 +3514,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3329,14 +3527,83 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="FX Spend, Investment, NTUC Member, PayNow Received, Referred Customer, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="FX Spend"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +8
+                    FX Spend
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="NTUC Member"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    NTUC Member
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="PayNow Received"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    PayNow Received
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Referred Customer"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Referred Customer
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -3431,10 +3698,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3443,14 +3711,53 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Investment, One-Time Loan, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +5
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="One-Time Loan"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    One-Time Loan
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -3555,10 +3862,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Age"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3567,14 +3875,63 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Insurance, Investment, Loan Install, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +6
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Loan Install"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Loan Install
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -3664,10 +4021,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3676,14 +4034,73 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Age, Insurance, Investment, One-Time Loan, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Age"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +7
+                    Age
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="One-Time Loan"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    One-Time Loan
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -3771,10 +4188,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3783,14 +4201,63 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Age, Insurance, Investment, One-Time Loan, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Age"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +6
+                    Age
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="One-Time Loan"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    One-Time Loan
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -3880,10 +4347,11 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Age"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -3892,14 +4360,33 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +3
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -4754,20 +5241,20 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                     tabindex="0"
                   >
                     <div
-                      id="voiceover-_r_fl_-1"
+                      id="voiceover-_r_d8_-1"
                       style="display: none;"
                     />
                     <div
-                      id="voiceover-_r_fl_-2"
+                      id="voiceover-_r_d8_-2"
                       style="display: none;"
                     />
                     <div
-                      aria-labelledby="voiceover-_r_fl_-1"
+                      aria-labelledby="voiceover-_r_d8_-1"
                       role="img"
                       style="width: 100%; height: 100%; outline: none;"
                     />
                     <div
-                      aria-labelledby="voiceover-_r_fl_-2"
+                      aria-labelledby="voiceover-_r_d8_-2"
                       role="img"
                       style="width: 100%; height: 100%; outline: none;"
                     />
@@ -4831,7 +5318,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                       />
                     </g>
                     <g
-                      clip-path="url(#_r_fk_-clip-path)"
+                      clip-path="url(#_r_d7_-clip-path)"
                     >
                       <g
                         class="MuiLineChart-areaPlot css-94vonx-MuiAreaPlot-root"
@@ -4840,7 +5327,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                       >
                         <clippath
-                          id="_r_fl_-uob-one-account::current-line-clip"
+                          id="_r_d8_-uob-one-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4851,7 +5338,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-uob-one-account::current-line-clip)"
+                          clip-path="url(#_r_d8_-uob-one-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4867,7 +5354,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-ocbc-360-account::current-line-clip"
+                          id="_r_d8_-ocbc-360-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4878,7 +5365,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-ocbc-360-account::current-line-clip)"
+                          clip-path="url(#_r_d8_-ocbc-360-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4894,7 +5381,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-ocbc-360-account::future::2026-12-01__future-line-clip"
+                          id="_r_d8_-ocbc-360-account::future::2026-12-01__future-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4905,7 +5392,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                          clip-path="url(#_r_d8_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4921,7 +5408,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-mari-savings-account::current-line-clip"
+                          id="_r_d8_-mari-savings-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4932,7 +5419,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-mari-savings-account::current-line-clip)"
+                          clip-path="url(#_r_d8_-mari-savings-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4948,7 +5435,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-standard-chartered-bonus-saver::current-line-clip"
+                          id="_r_d8_-standard-chartered-bonus-saver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4959,7 +5446,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-standard-chartered-bonus-saver::current-line-clip)"
+                          clip-path="url(#_r_d8_-standard-chartered-bonus-saver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -4975,7 +5462,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-trust-bank-signature::current-line-clip"
+                          id="_r_d8_-trust-bank-signature::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -4986,7 +5473,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-trust-bank-signature::current-line-clip)"
+                          clip-path="url(#_r_d8_-trust-bank-signature::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5002,7 +5489,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-trust-bank-zen::current-line-clip"
+                          id="_r_d8_-trust-bank-zen::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5013,7 +5500,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-trust-bank-zen::current-line-clip)"
+                          clip-path="url(#_r_d8_-trust-bank-zen::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5029,7 +5516,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-trust-bank-flex::current-line-clip"
+                          id="_r_d8_-trust-bank-flex::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5040,7 +5527,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-trust-bank-flex::current-line-clip)"
+                          clip-path="url(#_r_d8_-trust-bank-flex::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5056,7 +5543,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-dbs-multiplier-account::current-line-clip"
+                          id="_r_d8_-dbs-multiplier-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5067,7 +5554,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-dbs-multiplier-account::current-line-clip)"
+                          clip-path="url(#_r_d8_-dbs-multiplier-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5083,7 +5570,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-gxs-savings-account::current-line-clip"
+                          id="_r_d8_-gxs-savings-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5094,7 +5581,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-gxs-savings-account::current-line-clip)"
+                          clip-path="url(#_r_d8_-gxs-savings-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5110,7 +5597,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-chocolate-finance::current-line-clip"
+                          id="_r_d8_-chocolate-finance::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5121,7 +5608,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-chocolate-finance::current-line-clip)"
+                          clip-path="url(#_r_d8_-chocolate-finance::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5137,7 +5624,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-boc-supersaver::current-line-clip"
+                          id="_r_d8_-boc-supersaver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5148,7 +5635,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-boc-supersaver::current-line-clip)"
+                          clip-path="url(#_r_d8_-boc-supersaver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5164,7 +5651,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-boc-smartsaver::current-line-clip"
+                          id="_r_d8_-boc-smartsaver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5175,7 +5662,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-boc-smartsaver::current-line-clip)"
+                          clip-path="url(#_r_d8_-boc-smartsaver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5191,7 +5678,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-maybank-saveup::current-line-clip"
+                          id="_r_d8_-maybank-saveup::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5202,7 +5689,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-maybank-saveup::current-line-clip)"
+                          clip-path="url(#_r_d8_-maybank-saveup::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5218,7 +5705,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-maybank-isavvy::current-line-clip"
+                          id="_r_d8_-maybank-isavvy::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5229,7 +5716,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-maybank-isavvy::current-line-clip)"
+                          clip-path="url(#_r_d8_-maybank-isavvy::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5245,7 +5732,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-maybank-isavvy-plus::current-line-clip"
+                          id="_r_d8_-maybank-isavvy-plus::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5256,7 +5743,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-maybank-isavvy-plus::current-line-clip)"
+                          clip-path="url(#_r_d8_-maybank-isavvy-plus::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5272,7 +5759,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-citi-wealth-first-account::current-line-clip"
+                          id="_r_d8_-citi-wealth-first-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5283,7 +5770,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-citi-wealth-first-account::current-line-clip)"
+                          clip-path="url(#_r_d8_-citi-wealth-first-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5299,7 +5786,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-citi-interest-booster-account::current-line-clip"
+                          id="_r_d8_-citi-interest-booster-account::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5310,7 +5797,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-citi-interest-booster-account::current-line-clip)"
+                          clip-path="url(#_r_d8_-citi-interest-booster-account::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5326,7 +5813,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-hsbc-everyday-global::current-line-clip"
+                          id="_r_d8_-hsbc-everyday-global::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5337,7 +5824,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-hsbc-everyday-global::current-line-clip)"
+                          clip-path="url(#_r_d8_-hsbc-everyday-global::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5353,7 +5840,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </g>
                         <clippath
-                          id="_r_fl_-cimb-fastsaver::current-line-clip"
+                          id="_r_d8_-cimb-fastsaver::current-line-clip"
                         >
                           <rect
                             class="css-dbuw8t"
@@ -5364,7 +5851,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                           />
                         </clippath>
                         <g
-                          clip-path="url(#_r_fl_-cimb-fastsaver::current-line-clip)"
+                          clip-path="url(#_r_d8_-cimb-fastsaver::current-line-clip)"
                         >
                           <path
                             class="MuiLineChart-line"
@@ -5625,13 +6112,13 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                         class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
                       >
                         <g
-                          clip-path="url(#_r_fl_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                          clip-path="url(#_r_d8_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                           data-series="ocbc-360-account::future::2026-12-01__future"
                         />
                       </g>
                     </g>
                     <clippath
-                      id="_r_fk_-clip-path"
+                      id="_r_d7_-clip-path"
                     >
                       <rect
                         height="375"
@@ -5706,7 +6193,7 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
             aria-hidden="true"
             aria-invalid="false"
             class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-            id="_r_fo_"
+            id="_r_b8_"
             tabindex="-1"
             value="effectiveInterest"
           />
@@ -5847,10 +6334,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -5982,10 +6470,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -6115,10 +6604,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -6127,14 +6617,23 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Savings, Shopee VIP"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +2
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Shopee VIP"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Shopee VIP
                   </span>
                 </div>
               </div>
@@ -6259,10 +6758,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -6392,10 +6892,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -6525,10 +7026,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -6658,10 +7160,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -6791,10 +7294,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -6924,10 +7428,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="GIRO Txn"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -6936,14 +7441,43 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Insurance, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +4
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -7068,10 +7602,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="GIRO Txn"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -7080,14 +7615,33 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +3
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -7212,10 +7766,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -7224,14 +7779,53 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Insurance, Investment, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +5
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -7365,10 +7959,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </div>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -7377,14 +7972,53 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Insurance, Investment, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +5
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -7509,10 +8143,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -7521,14 +8156,43 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Investment, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +4
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -7653,10 +8317,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="NTUC Member"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -7665,14 +8330,33 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +3
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -7797,10 +8481,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -7809,14 +8494,83 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="FX Spend, Investment, NTUC Member, PayNow Received, Referred Customer, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="FX Spend"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +8
+                    FX Spend
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="NTUC Member"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    NTUC Member
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="PayNow Received"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    PayNow Received
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Referred Customer"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Referred Customer
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -7941,10 +8695,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -7953,14 +8708,53 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Investment, One-Time Loan, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +5
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="One-Time Loan"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    One-Time Loan
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -8085,10 +8879,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Age"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -8097,14 +8892,63 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Insurance, Investment, Loan Install, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +6
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Loan Install"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Loan Install
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -8202,10 +9046,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -8214,14 +9059,73 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Age, Insurance, Investment, One-Time Loan, Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Age"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +7
+                    Age
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="One-Time Loan"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    One-Time Loan
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -8319,10 +9223,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Acc Increase"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -8331,14 +9236,63 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Age, Insurance, Investment, One-Time Loan, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Age"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +6
+                    Age
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Insurance"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Insurance
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Investment"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Investment
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="One-Time Loan"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    One-Time Loan
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>
@@ -8436,10 +9390,11 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                 </span>
               </div>
               <div
-                class="MuiBox-root css-un2syp"
+                class="MuiBox-root css-d4iul4"
               >
                 <div
                   class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Age"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
@@ -8448,14 +9403,33 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   </span>
                 </div>
                 <div
-                  aria-label="Salary, Savings, Spending"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1xmh3j5-MuiChip-root"
-                  data-mui-internal-clone-element="true"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Salary"
                 >
                   <span
                     class="MuiChip-label css-19m61dl-MuiChip-label"
                   >
-                    +3
+                    Salary
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Savings"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Savings
+                  </span>
+                </div>
+                <div
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sthkpy-MuiChip-root"
+                  data-factor-chip="Spending"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Spending
                   </span>
                 </div>
               </div>

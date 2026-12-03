@@ -1,7 +1,8 @@
+import { useMemo } from "react";
 import { ChartsReferenceLine } from "@mui/x-charts";
 import { Paper, Typography } from "@mui/material";
 import { bankRegistry } from "@/banks";
-import { deriveRateNodes } from "@/logic/history";
+import { deriveRateNodes } from "@/logic/rateNodes";
 import { todayISO } from "@/logic/dates";
 import { lineColors, mutedColor, textColor } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
@@ -42,20 +43,32 @@ export const InterestGraph = ({
   height = 500,
 }: InterestGraphProps) => {
   const { isCompact } = useMobile();
-  const lines: ChartLine[] = bankRegistry.accounts
-    .filter((account) => account.history.length > 0)
-    .flatMap((account, idx) => {
-      const color = lineColors[idx % lineColors.length];
-      return deriveRateNodes(account.slug, account.name, account.history).map((node) => ({
-        dataKey: node.key,
-        label: node.label,
-        interestFn: node.interestFn,
-        color,
-        effectiveDate: node.effectiveDate,
-      }));
-    });
-
   const today = todayISO();
+
+  // The registry is a module-level singleton, so the line list only changes
+  // when the calendar day (and therefore the current/future split) changes.
+  const lines: ChartLine[] = useMemo(
+    () =>
+      bankRegistry.accounts
+        .filter((account) => account.history.length > 0)
+        .flatMap((account, idx) => {
+          const color = lineColors[idx % lineColors.length];
+          return deriveRateNodes(
+            account.slug,
+            account.name,
+            account.history,
+            today,
+          ).map((node) => ({
+            dataKey: node.key,
+            label: node.label,
+            interestFn: node.interestFn,
+            color,
+            effectiveDate: node.effectiveDate,
+          }));
+        }),
+    [today],
+  );
+
   const hasFuture = lines.some((line) => line.effectiveDate > today);
   const notes = hasFuture
     ? [

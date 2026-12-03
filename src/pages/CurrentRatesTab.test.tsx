@@ -1,5 +1,5 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { CurrentRatesTab } from "./CurrentRatesTab";
 import { NewProfile, type Profile } from "@/types/profile";
@@ -36,8 +36,15 @@ describe("CurrentRatesTab desktop", () => {
     mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
   });
 
-  it("should match snapshot", () => {
+  it("should match snapshot", async () => {
     const { asFragment } = renderTab();
+    // The chart is lazy so the page can paint first; wait for it so the
+    // snapshot still covers the rendered chart rather than the fallback.
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-walkthrough="interest-graph"]'),
+      ).not.toBeNull(),
+    );
     expect(asFragment()).toMatchSnapshot();
   });
 
@@ -109,8 +116,15 @@ describe("CurrentRatesTab mobile", () => {
     mockUseMobile.mockReturnValue({ isMobile: true, isCompact: true });
   });
 
-  it("should match snapshot", () => {
+  it("should match snapshot", async () => {
     const { asFragment } = renderTab();
+    // The chart is lazy so the page can paint first; wait for it so the
+    // snapshot still covers the rendered chart rather than the fallback.
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-walkthrough="interest-graph"]'),
+      ).not.toBeNull(),
+    );
     expect(asFragment()).toMatchSnapshot();
   });
 

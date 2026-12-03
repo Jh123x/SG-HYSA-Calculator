@@ -30,11 +30,46 @@ const inject = () => {
 };
 
 /**
+ * Wait until the browser has reported an LCP candidate (or a safety timeout).
+ *
+ * `load` frequently fires while the app is still rendering the route, so the
+ * previous "load + idle" gate let the ~220 kB AdSense bundle compete with the
+ * LCP paint for both bandwidth and the main thread. Observing LCP guarantees
+ * the largest above-the-fold element has painted before ad code is requested.
+ */
+const afterLcp = (callback: () => void) => {
+    let called = false;
+    const finish = () => {
+        if (called) return;
+        called = true;
+        callback();
+    };
+
+    if (typeof PerformanceObserver === "function") {
+        try {
+            const observer = new PerformanceObserver((list) => {
+                if (list.getEntries().length === 0) return;
+                observer.disconnect();
+                finish();
+            });
+            // A buffered entry is delivered immediately when LCP already
+            // happened, so this also works for late callers.
+            observer.observe({ type: "largest-contentful-paint", buffered: true });
+        } catch {
+            // Unsupported entry type: fall through to the timeout.
+        }
+    }
+
+    // Background tabs may never report an LCP; ads must still load.
+    window.setTimeout(finish, 3000);
+};
+
+/**
  * Load the Google AdSense / Auto Ads script.
  *
  * Only `AdsBootstrap` calls this, and only after the ad-free flag has settled.
- * The script is requested after the load event and an idle callback so it
- * does not compete with the calculator's first paint.
+ * The script is requested after the load event, the first LCP paint and an
+ * idle callback so it never competes with the calculator's first paint.
  */
 export function loadAdsense(): void {
     if (loadRequested) return;
@@ -44,20 +79,22 @@ export function loadAdsense(): void {
     loadRequested = true;
 
     const start = () => {
-        const requestIdle = (
-            window as Window & {
-                requestIdleCallback?: (
-                    callback: () => void,
-                    options?: { timeout: number },
-                ) => number;
-            }
-        ).requestIdleCallback;
+        afterLcp(() => {
+            const requestIdle = (
+                window as Window & {
+                    requestIdleCallback?: (
+                        callback: () => void,
+                        options?: { timeout: number },
+                    ) => number;
+                }
+            ).requestIdleCallback;
 
-        if (typeof requestIdle === "function") {
-            requestIdle(inject, { timeout: 3000 });
-        } else {
-            window.setTimeout(inject, 1500);
-        }
+            if (typeof requestIdle === "function") {
+                requestIdle(inject, { timeout: 3000 });
+            } else {
+                window.setTimeout(inject, 1500);
+            }
+        });
     };
 
     if (document.readyState === "complete") {
