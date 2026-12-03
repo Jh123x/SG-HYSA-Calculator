@@ -5,21 +5,44 @@
         <link rel="icon" href="logo.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#9550ff" />
+
+        <!--
+            Static defaults for the homepage. The app's per-route SEO hook
+            (src/seo/useSeo.ts) adopts and rewrites these tags in place, so
+            there is always exactly one title, description and canonical.
+        -->
+        <title>Best High Yield Savings Account Singapore — HYSA Calculator</title>
         <meta
-            name="keywords"
-            content="Singapore High Yield Savings Account Calculator, optimize high yield savings account, high yield savings account singapore, best HYSA rate Singapore, maximise savings interest, savings account optimiser, high interest savings account, high yield savings account rates, highest interest rate savings account, high return savings account, high yield interest savings account, savings account with high interest rate, HYSA Singapore, savings account comparison, UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS, best savings account Singapore, interest rate calculator, EIR calculator, Maybank iSAVvy, Chocolate Finance, Standard Chartered Bonus$aver"
+            name="description"
+            content="Compare Singapore's best high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank and more — and see your EIR and yearly interest instantly."
         />
         <meta name="author" content="Jh123x" />
-        <meta name="robots" content="index, follow" />
+        <meta
+            name="robots"
+            content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        />
+        <link rel="canonical" href="https://hysa.jh123x.com/" />
 
         <!-- Preconnect & DNS-Prefetch -->
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
 
-        <!-- Open Graph (page-independent) -->
+        <!-- Open Graph (page-independent defaults) -->
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="SG High Yield Savings Account Calculator" />
+        <meta
+            property="og:site_name"
+            content="SG High Yield Savings Account Calculator"
+        />
         <meta property="og:locale" content="en_SG" />
+        <meta
+            property="og:title"
+            content="Best High Yield Savings Account Singapore — HYSA Calculator"
+        />
+        <meta
+            property="og:description"
+            content="Compare Singapore's best high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank and more — and see your EIR and yearly interest instantly."
+        />
+        <meta property="og:url" content="https://hysa.jh123x.com/" />
         <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
         <meta property="og:image:width" content="512" />
         <meta property="og:image:height" content="512" />
@@ -27,27 +50,73 @@
 
         <!-- Twitter Card (page-independent) -->
         <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="Best High Yield Savings Account Singapore — HYSA Calculator"
+        />
+        <meta
+            name="twitter:description"
+            content="Compare Singapore's best high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank and more — and see your EIR and yearly interest instantly."
+        />
         <meta name="twitter:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
         <meta name="twitter:image:alt" content="High Yield Savings Account Calculator Singapore logo" />
 
         <link rel="apple-touch-icon" href="/logo.svg" />
 
-        <!-- JSON-LD Structured Data -->
-        <script type="application/ld+json">
+        <!--
+            JSON-LD fallback for crawlers that do not execute JavaScript.
+            src/seo/site.ts replaces this with the full @graph (including the
+            ItemList of accounts) once the app boots.
+        -->
+        <script type="application/ld+json" data-seo="structured-data">
             {
                 "@context": "https://schema.org",
-                "@type": "WebApplication",
-                "name": "SG High Yield Savings Account Calculator",
-                "url": "https://hysa.jh123x.com/",
-                "description": "Compare Singapore high yield savings account rates instantly. Our high yield savings account calculator helps you find the highest interest rate savings account — compare UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS, and more high interest savings accounts side by side at no cost.",
-                "applicationCategory": "FinanceApplication",
-                "operatingSystem": "All",
-                "author": {
-                    "@type": "Person",
-                    "name": "Jh123x",
-                    "url": "https://jh123x.com/"
-                },
-                "browserRequirements": "Requires JavaScript"
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://hysa.jh123x.com/#website",
+                        "url": "https://hysa.jh123x.com/",
+                        "name": "SG High Yield Savings Account Calculator",
+                        "alternateName": "SG HYSA Calculator",
+                        "description": "Compare Singapore high-yield savings account rates and calculate your effective interest rate (EIR) and yearly interest across every major bank.",
+                        "inLanguage": "en-SG",
+                        "publisher": { "@id": "https://hysa.jh123x.com/#author" }
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://hysa.jh123x.com/#author",
+                        "name": "Jh123x",
+                        "url": "https://jh123x.com/"
+                    },
+                    {
+                        "@type": "WebApplication",
+                        "@id": "https://hysa.jh123x.com/#webapp",
+                        "name": "SG High Yield Savings Account Calculator",
+                        "url": "https://hysa.jh123x.com/",
+                        "description": "Compare Singapore high-yield savings account rates and calculate your effective interest rate (EIR) and yearly interest across every major bank.",
+                        "applicationCategory": "FinanceApplication",
+                        "operatingSystem": "All",
+                        "browserRequirements": "Requires JavaScript",
+                        "isAccessibleForFree": true,
+                        "offers": {
+                            "@type": "Offer",
+                            "price": "0",
+                            "priceCurrency": "SGD"
+                        },
+                        "author": { "@id": "https://hysa.jh123x.com/#author" },
+                        "publisher": { "@id": "https://hysa.jh123x.com/#author" }
+                    },
+                    {
+                        "@type": "WebPage",
+                        "@id": "https://hysa.jh123x.com/#webpage",
+                        "url": "https://hysa.jh123x.com/",
+                        "name": "Best High Yield Savings Account Singapore — HYSA Calculator",
+                        "description": "Compare Singapore's best high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank and more — and see your EIR and yearly interest instantly.",
+                        "isPartOf": { "@id": "https://hysa.jh123x.com/#website" },
+                        "about": { "@id": "https://hysa.jh123x.com/#webapp" },
+                        "inLanguage": "en-SG"
+                    }
+                ]
             }
         </script>
 
@@ -65,27 +134,53 @@
                 <h1>High Yield Savings Account Calculator Singapore</h1>
             </header>
             <p>
-                Compare Singapore's best high yield savings accounts and high interest savings accounts side by side. Our high yield savings account calculator helps you find the highest interest rate savings account, estimate and maximise your interest earnings across the top banks in Singapore.
+                This free calculator compares Singapore high-yield savings
+                accounts using your balance, age, salary and spending, and shows
+                both the effective interest rate (EIR) and the yearly interest
+                you would earn. It needs JavaScript to run — the summary below
+                is the same information in plain HTML.
             </p>
             <p>
-                Banks covered include: UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS,
-                Maybank iSAVvy, Chocolate Finance, Standard Chartered Bonus$aver, and Bank of China SmartSaver.
+                <strong>What it answers:</strong> which Singapore savings account
+                pays the highest EIR for your profile, how much interest that is
+                per year, how rates have changed over time, and which one-step
+                change (salary credit, card spend, GIRO, higher balance) would
+                improve your rate.
             </p>
-            <p>Compare Singapore's best high yield savings accounts to find the one that earns you the most.</p>
+            <nav aria-label="Site">
+                <ul>
+                    <li><a href="/">Calculator — current rates</a></li>
+                    <li><a href="/history">Rate history</a></li>
+                    <li><a href="/optimize">Optimize my rate</a></li>
+                    <li><a href="/faq">Frequently asked questions</a></li>
+                    <li><a href="/walkthrough">Walkthroughs</a></li>
+                </ul>
+            </nav>
+            <h2>Savings accounts compared</h2>
             <ul>
-                <li>UOB One</li>
-                <li>OCBC 360</li>
-                <li>DBS Multiplier</li>
-                <li>Maribank</li>
-                <li>Trust Bank</li>
-                <li>GXS</li>
-                <li>Maybank iSAVvy</li>
-                <li>Chocolate Finance</li>
-                <li>Standard Chartered Bonus$aver</li>
-                <li>Bank of China SmartSaver</li>
+                <li><a href="/bank/uob-one-account">UOB One</a></li>
+                <li><a href="/bank/ocbc-360-account">OCBC 360</a></li>
+                <li><a href="/bank/dbs-multiplier-account">DBS Multiplier</a></li>
+                <li><a href="/bank/mari-savings-account">Maribank</a></li>
+                <li><a href="/bank/trust-bank-signature">Trust Bank Signature</a></li>
+                <li><a href="/bank/trust-bank-zen">Trust Bank Zen</a></li>
+                <li><a href="/bank/trust-bank-flex">Trust Bank Flex</a></li>
+                <li><a href="/bank/gxs-savings-account">GXS Savings Account</a></li>
+                <li><a href="/bank/maybank-saveup">Maybank SaveUp</a></li>
+                <li><a href="/bank/maybank-isavvy">Maybank iSAVvy</a></li>
+                <li><a href="/bank/maybank-isavvy-plus">Maybank iSAVvy Plus</a></li>
+                <li><a href="/bank/chocolate-finance">Chocolate Finance</a></li>
+                <li><a href="/bank/standard-chartered-bonus-saver">Standard Chartered Bonus$aver</a></li>
+                <li><a href="/bank/citi-wealth-first-account">Citi Wealth First Account</a></li>
+                <li><a href="/bank/citi-interest-booster-account">Citi Interest Booster Account</a></li>
+                <li><a href="/bank/boc-supersaver">BOC SuperSaver</a></li>
+                <li><a href="/bank/boc-smartsaver">BOC SmartSaver</a></li>
+                <li><a href="/bank/hsbc-everyday-global">HSBC Everyday Global Account</a></li>
             </ul>
             <p>
-                Visit <a href="https://hysa.jh123x.com/">High Yield Savings Account Calculator Singapore</a> to start comparing the best high yield savings account rates and calculating your interest today.
+                Rates are compiled from official bank pages and are not financial
+                advice. Always verify the latest rates with the bank before
+                opening or switching an account.
             </p>
         </noscript>
         <div id="root"></div>

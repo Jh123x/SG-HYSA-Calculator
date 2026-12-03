@@ -1,28 +1,67 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import { Box, Button, Link as MuiLink, Typography } from "@mui/material";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
 import { mutedColor, borderColor, primaryColor } from "../consts/theme";
 import Socials from "./Socials";
 
 const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
 
+/**
+ * Site-wide footer links. These are real anchors (not JS handlers) so search
+ * and answer engines can discover every top-level page from any route.
+ */
+const FOOTER_LINKS = [
+  { to: "/history", label: "Rate history" },
+  { to: "/faq", label: "FAQ" },
+  { to: "/optimize", label: "Optimize" },
+  { to: "/walkthrough", label: "Walkthrough" },
+] as const;
+
 export const Footer = () => {
   return (
     <Box
       component="footer"
       sx={{
-        height: 40,
+        minHeight: 40,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        gap: 1.5,
+        gap: { xs: 1, sm: 1.5 },
         px: { xs: 2, sm: 3 },
+        py: 0.5,
         borderTop: `1px solid ${borderColor}`,
         flexShrink: 0,
+        flexWrap: "wrap",
       }}
     >
       <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
         © Jh123x {new Date().getFullYear()}
       </Typography>
+      <Box
+        component="nav"
+        aria-label="Site links"
+        sx={{
+          display: { xs: "none", sm: "flex" },
+          alignItems: "center",
+          gap: 1.25,
+        }}
+      >
+        {FOOTER_LINKS.map((link) => (
+          <MuiLink
+            key={link.to}
+            component={RouterLink}
+            to={link.to}
+            sx={{
+              color: mutedColor,
+              fontSize: "0.7rem",
+              textDecoration: "none",
+              "&:hover": { color: primaryColor },
+            }}
+          >
+            {link.label}
+          </MuiLink>
+        ))}
+      </Box>
       <Socials />
       <Button
         component="a"

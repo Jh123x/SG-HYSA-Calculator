@@ -5,8 +5,11 @@ exports[`Header > should match snapshot 1`] = `
   <header
     class="MuiBox-root css-16n9lli"
   >
-    <div
-      class="MuiBox-root css-13mxke4"
+    <a
+      aria-label="SG HYSA Calculator home"
+      class="MuiBox-root css-1hbok7c"
+      data-discover="true"
+      href="/"
     >
       <svg
         aria-hidden="true"
@@ -24,19 +27,15 @@ exports[`Header > should match snapshot 1`] = `
       >
         HYSA Calculator
       </p>
-      <h1
-        class="MuiBox-root css-zizc8t"
-      >
-        High Yield Savings Account Calculator Singapore — Compare the Best Rates
-      </h1>
-    </div>
+    </a>
     <div
       class="MuiBox-root css-ts5sa3"
     >
-      <button
+      <a
         class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeSmall MuiButton-colorPrimary css-1vuhx6f-MuiButtonBase-root-MuiButton-root"
+        data-discover="true"
+        href="/optimize"
         tabindex="0"
-        type="button"
       >
         <span
           class="MuiButton-icon MuiButton-startIcon css-t70kls-MuiButton-startIcon"
@@ -54,12 +53,13 @@ exports[`Header > should match snapshot 1`] = `
           </svg>
         </span>
         Optimize
-      </button>
-      <button
+      </a>
+      <a
         aria-label="Walkthrough"
         class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-skynjx-MuiButtonBase-root-MuiButton-root"
+        data-discover="true"
+        href="/walkthrough"
         tabindex="0"
-        type="button"
       >
         <span
           class="MuiButton-icon MuiButton-startIcon css-t70kls-MuiButton-startIcon"
@@ -77,11 +77,12 @@ exports[`Header > should match snapshot 1`] = `
           </svg>
         </span>
         Walkthrough
-      </button>
-      <button
+      </a>
+      <a
         class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-86sp4u-MuiButtonBase-root-MuiButton-root"
+        data-discover="true"
+        href="/faq"
         tabindex="0"
-        type="button"
       >
         <span
           class="MuiButton-icon MuiButton-startIcon css-t70kls-MuiButton-startIcon"
@@ -99,7 +100,7 @@ exports[`Header > should match snapshot 1`] = `
           </svg>
         </span>
         FAQs
-      </button>
+      </a>
     </div>
   </header>
 </DocumentFragment>

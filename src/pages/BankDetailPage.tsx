@@ -1,6 +1,5 @@
 import { useParams, useNavigate, useLocation, Link } from "react-router";
-import { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -31,10 +30,17 @@ import { resolveHistoryForChart, deriveCurrentFromHistory } from "../logic/histo
 import { formatDate, parseISODate, todayISO } from "../logic/dates";
 import { dateFormatter } from "../consts/formatter";
 import type { Profile } from "../types/profile";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
 import { jaroWinkler } from "../logic/fuzzyMatch";
 import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
+import { useSeo } from "../seo/useSeo";
+import {
+  BANK_NOT_FOUND_TITLE,
+  bankDescription,
+  bankTitle,
+  buildBankStructuredData,
+  latestHistoryDate,
+} from "../seo/site";
 
 interface BankDetailPageProps {
   profile: Profile;
@@ -60,15 +66,25 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
   const [suggestion, setSuggestion] = useState<{ bankName: string; slug: string } | null>(null);
   const [countdown, setCountdown] = useState(AUTO_REDIRECT_SECONDS);
 
-  useDocumentTitle(
-    bankName !== ERROR_SLUG && bankInfo[slug ?? ""]
-      ? `${bankInfo[slug ?? ""]!.name} Interest Rate History & EIR Trends`
-      : "Bank Detail — SG HYSA Calculator",
-  );
-
-  const seoDescription = bankName !== ERROR_SLUG && bankInfo[slug ?? ""]
-    ? `Track ${bankInfo[slug ?? ""]!.name} interest rate history and calculate your effective interest rate (EIR). View rate changes over time for ${bankInfo[slug ?? ""]!.name}.`
+  const knownBank = bankName !== ERROR_SLUG ? bankInfo[slug ?? ""] : undefined;
+  const seoDescription = knownBank
+    ? bankDescription(knownBank.name)
     : "View detailed interest rate history for a Singapore high yield savings account.";
+  useSeo({
+    title: knownBank ? bankTitle(knownBank.name) : BANK_NOT_FOUND_TITLE,
+    description: seoDescription,
+    path: knownBank && slug ? `/bank/${slug}` : location.pathname,
+    noindex: !knownBank,
+    structuredData:
+      knownBank && slug
+        ? buildBankStructuredData({
+            name: knownBank.name,
+            slug,
+            description: seoDescription,
+            dateModified: latestHistoryDate(knownBank.history),
+          })
+        : undefined,
+  });
 
   const handleBack = () => {
     if (location.key === "default") navigate("/", { replace: true });
@@ -103,22 +119,9 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
     const isHome = suggestion.slug === "/";
     return (
       <>
-        <Helmet>
-          <title>{bankName !== ERROR_SLUG && bankInfo[slug ?? ""] ? `${bankInfo[slug ?? ""]!.name} Interest Rate History & EIR Trends — SG HYSA Calculator` : "High Yield Savings Account — SG HYSA Calculator"}</title>
-          <meta name="description" content={seoDescription} />
-          <meta property="og:title" content={bankName !== ERROR_SLUG && bankInfo[slug ?? ""] ? `${bankInfo[slug ?? ""]!.name} Interest Rate History & EIR Trends — SG HYSA Calculator` : "High Yield Savings Account — SG HYSA Calculator"} />
-          <meta property="og:description" content={seoDescription} />
-          <meta property="og:url" content={`https://hysa.jh123x.com/bank/${slug ?? ""}`} />
-          <meta property="og:type" content="website" />
-          <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
-          <meta property="og:image:width" content="512" />
-          <meta property="og:image:height" content="512" />
-          <meta property="og:image:alt" content="SG HYSA Calculator logo" />
-          <link rel="canonical" href={`https://hysa.jh123x.com/bank/${slug ?? ""}`} />
-        </Helmet>
         <Box component="article" aria-label={isHome ? "Redirecting to home" : "Bank suggestion"} sx={{ mt: 3, textAlign: "center" }}>
           <Paper sx={{ p: 4, backgroundColor: bgColor }}>
-            <Typography variant="h5" sx={{ color: textColor, mb: 2, fontWeight: 600 }}>Bank not found</Typography>
+            <Typography variant="h5" component="h1" sx={{ color: textColor, mb: 2, fontWeight: 600 }}>Bank not found</Typography>
             {isHome ? (
               <Typography variant="body1" sx={{ color: textColor, mb: 3 }}>The bank you&apos;re looking for could not be found. You will be redirected to the homepage.</Typography>
             ) : (
@@ -419,51 +422,13 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
     </Paper>
   );
 
-  const scriptRef = useRef<HTMLScriptElement>(null);
-
-  // Set JSON-LD text content safely (avoids dangerouslySetInnerHTML)
-  useEffect(() => {
-    if (scriptRef.current) {
-      scriptRef.current.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FinancialProduct",
-        name: info.name,
-        description: `${info.name} savings account interest rate details. Compare the latest EIR, rate history, and calculate your potential yearly interest.`,
-        url: `https://hysa.jh123x.com/bank/${slug}`,
-        provider: { "@type": "Organization", name: info.name },
-        category: "Savings Account",
-        offers: {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "FinancialProduct",
-            name: `${info.name} Savings Account`,
-          },
-        },
-      });
-    }
-  }, [info.name, slug]);
-
   return (
     <>
-      <Helmet>
-        <title>{bankName !== ERROR_SLUG && bankInfo[slug ?? ""] ? `${bankInfo[slug ?? ""]!.name} Interest Rate History & EIR Trends — SG HYSA Calculator` : "High Yield Savings Account — SG HYSA Calculator"}</title>
-        <meta name="description" content={seoDescription} />
-        <meta property="og:title" content={bankName !== ERROR_SLUG && bankInfo[slug ?? ""] ? `${bankInfo[slug ?? ""]!.name} Interest Rate History & EIR Trends — SG HYSA Calculator` : "High Yield Savings Account — SG HYSA Calculator"} />
-        <meta property="og:description" content={seoDescription} />
-        <meta property="og:url" content={`https://hysa.jh123x.com/bank/${slug ?? ""}`} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
-        <meta property="og:image:alt" content="SG HYSA Calculator logo" />
-        <link rel="canonical" href={`https://hysa.jh123x.com/bank/${slug ?? ""}`} />
-      </Helmet>
       <Box component="article" aria-label={`${info.name} interest rate details`} sx={{ display: "flex", flexDirection: "column", height: isMobile ? undefined : "100%" }}>
         <ThreePanelLayout
           bottomLeft={renderChart()}
           bottomRight={renderHistorySection()}
         />
-        <script ref={scriptRef} type="application/ld+json" />
       </Box>
     </>
   );

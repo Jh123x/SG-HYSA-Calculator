@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router";
+import { Link as RouterLink } from "react-router";
 import { Box, Button, Typography } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
@@ -30,10 +30,7 @@ const headerOutlineButtonSx = {
  * - Right: primary "Optimize" CTA + "FAQs" text button
  */
 export const Header = () => {
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
   const { isCompact } = useMobile();
-  const showGlobalH1 = pathname !== "/optimize" && pathname !== "/walkthrough";
 
   return (
     <Box
@@ -50,9 +47,17 @@ export const Header = () => {
       }}
     >
       <Box
-        sx={{ display: "flex", alignItems: "center", gap: 1.5, cursor: "pointer" }}
+        component={RouterLink}
+        to="/"
+        aria-label="SG HYSA Calculator home"
         onMouseEnter={() => prefetchRoute("/")}
-        onClick={() => navigate("/")}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: 1.5,
+          textDecoration: "none",
+          color: "inherit",
+        }}
       >
         <SavingsOutlinedIcon
           sx={{
@@ -72,15 +77,6 @@ export const Header = () => {
             HYSA Calculator
           </Typography>
         )}
-        {showGlobalH1 && (
-          <Box
-            component="h1"
-            sx={{ height: 0, width: 0, overflow: "hidden", m: 0 }}
-          >
-            High Yield Savings Account Calculator Singapore — Compare the Best
-            Rates
-          </Box>
-        )}
       </Box>
       <Box
         sx={{
@@ -91,7 +87,8 @@ export const Header = () => {
         }}
       >
         <Button
-          onClick={() => navigate("/optimize")}
+          component={RouterLink}
+          to="/optimize"
           onMouseEnter={() => prefetchRoute("/optimize")}
           size="small"
           variant="contained"
@@ -113,7 +110,8 @@ export const Header = () => {
           Optimize
         </Button>
         <Button
-          onClick={() => navigate("/walkthrough")}
+          component={RouterLink}
+          to="/walkthrough"
           onMouseEnter={() => prefetchRoute("/walkthrough")}
           size="small"
           aria-label="Walkthrough"
@@ -126,7 +124,8 @@ export const Header = () => {
           {!isCompact && "Walkthrough"}
         </Button>
         <Button
-          onClick={() => navigate("/faq")}
+          component={RouterLink}
+          to="/faq"
           onMouseEnter={() => prefetchRoute("/faq")}
           size="small"
           startIcon={<QuestionMarkOutlinedIcon />}

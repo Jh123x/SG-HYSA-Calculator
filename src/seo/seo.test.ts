@@ -1,0 +1,240 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import {
+    absoluteUrl,
+    buildAccountItemList,
+    buildFaqStructuredData,
+    buildPageStructuredData,
+    bankTitle,
+    FAQ_DESCRIPTION,
+    FAQ_TITLE,
+    HISTORY_DESCRIPTION,
+    HISTORY_TITLE,
+    HOME_DESCRIPTION,
+    HOME_TITLE,
+    OPTIMIZE_DESCRIPTION,
+    OPTIMIZE_TITLE,
+    SITE_URL,
+    WALKTHROUGH_DESCRIPTION,
+    WALKTHROUGH_TITLE,
+} from "./site";
+import { applySeo } from "./useSeo";
+import {
+    buildHomeStructuredData,
+    latestRateDate,
+    schemaAccounts,
+} from "./accounts";
+import { banks } from "../data/banks";
+import { FULL_FAQ } from "../data/faq";
+import { todayISO } from "../logic/dates";
+
+beforeEach(() => {
+    document.head.innerHTML = [
+        "<title>Default title</title>",
+        '<meta name="description" content="default description" />',
+        '<meta name="robots" content="index, follow" />',
+    ].join("");
+});
+
+describe("absoluteUrl", () => {
+    it("normalises in-site paths to the canonical origin", () => {
+        expect(absoluteUrl("/")).toBe(`${SITE_URL}/`);
+        expect(absoluteUrl("history")).toBe(`${SITE_URL}/history`);
+        expect(absoluteUrl("/history/")).toBe(`${SITE_URL}/history`);
+    });
+
+    it("leaves absolute URLs untouched", () => {
+        expect(absoluteUrl("https://example.com/x")).toBe("https://example.com/x");
+    });
+});
+
+describe("SEO copy", () => {
+    const pages = [
+        { title: HOME_TITLE, description: HOME_DESCRIPTION },
+        { title: HISTORY_TITLE, description: HISTORY_DESCRIPTION },
+        { title: FAQ_TITLE, description: FAQ_DESCRIPTION },
+        { title: OPTIMIZE_TITLE, description: OPTIMIZE_DESCRIPTION },
+        { title: WALKTHROUGH_TITLE, description: WALKTHROUGH_DESCRIPTION },
+    ];
+
+    it("keeps titles short enough for search results", () => {
+        for (const page of pages) {
+            expect(page.title.length).toBeLessThanOrEqual(65);
+        }
+    });
+
+    it("keeps descriptions in the useful 110-165 character range", () => {
+        for (const page of pages) {
+            expect(page.description.length).toBeGreaterThanOrEqual(110);
+            expect(page.description.length).toBeLessThanOrEqual(165);
+        }
+    });
+
+    it("names the bank in its detail title", () => {
+        expect(bankTitle("OCBC 360")).toContain("OCBC 360");
+        expect(bankTitle("OCBC 360").length).toBeLessThanOrEqual(65);
+    });
+});
+
+describe("structured data", () => {
+    it("lists every registered account exactly once", () => {
+        const list = buildAccountItemList(schemaAccounts()) as {
+            "@type": string;
+            numberOfItems: number;
+            itemListElement: { name: string; url: string; position: number }[];
+        };
+        const accountCount = Object.keys(banks).length;
+
+        expect(list["@type"]).toBe("ItemList");
+        expect(list.numberOfItems).toBe(accountCount);
+        expect(list.itemListElement).toHaveLength(accountCount);
+        expect(list.itemListElement[0].position).toBe(1);
+        for (const item of list.itemListElement) {
+            expect(item.url.startsWith(`${SITE_URL}/bank/`)).toBe(true);
+            expect(item.name.length).toBeGreaterThan(0);
+        }
+    });
+
+    it("describes the homepage as a website, app and page", () => {
+        const home = buildHomeStructuredData() as {
+            "@graph": { "@type": string }[];
+        };
+        const types = home["@graph"].map((node) => node["@type"]);
+        expect(types).toEqual(
+            expect.arrayContaining([
+                "WebSite",
+                "Person",
+                "WebApplication",
+                "WebPage",
+                "ItemList",
+            ]),
+        );
+    });
+
+    it("uses a real, non-future date for freshness", () => {
+        const date = latestRateDate();
+        expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(date <= todayISO()).toBe(true);
+    });
+
+    it("emits a visible FAQPage for the FAQ entries", () => {
+        const faq = buildFaqStructuredData(FULL_FAQ) as {
+            "@graph": { "@type": string; mainEntity?: unknown[] }[];
+        };
+        const faqNode = faq["@graph"].find((node) => node["@type"] === "FAQPage");
+        expect(faqNode).toBeDefined();
+        expect(faqNode!.mainEntity).toHaveLength(FULL_FAQ.length);
+    });
+
+    it("builds breadcrumbs back to the homepage", () => {
+        const page = buildPageStructuredData({
+            title: HISTORY_TITLE,
+            description: HISTORY_DESCRIPTION,
+            path: "/history",
+        }) as { "@graph": { "@type": string; itemListElement?: { item: string }[] }[] };
+        const breadcrumb = page["@graph"].find(
+            (node) => node["@type"] === "BreadcrumbList",
+        );
+        expect(breadcrumb?.itemListElement?.map((item) => item.item)).toEqual([
+            `${SITE_URL}/`,
+            `${SITE_URL}/history`,
+        ]);
+    });
+});
+
+describe("applySeo", () => {
+    it("writes a single set of metadata tags", () => {
+        applySeo({
+            title: HOME_TITLE,
+            description: HOME_DESCRIPTION,
+            path: "/",
+        });
+
+        expect(document.title).toBe(HOME_TITLE);
+        expect(
+            document.head.querySelectorAll('meta[name="description"]'),
+        ).toHaveLength(1);
+        expect(
+            document.head
+                .querySelector('meta[name="description"]')
+                ?.getAttribute("content"),
+        ).toBe(HOME_DESCRIPTION);
+        expect(
+            document.head.querySelectorAll('link[rel="canonical"]'),
+        ).toHaveLength(1);
+        expect(
+            document.head
+                .querySelector('link[rel="canonical"]')
+                ?.getAttribute("href"),
+        ).toBe(`${SITE_URL}/`);
+        expect(
+            document.head
+                .querySelector('meta[property="og:url"]')
+                ?.getAttribute("content"),
+        ).toBe(`${SITE_URL}/`);
+        expect(
+            document.head
+                .querySelector('meta[name="twitter:title"]')
+                ?.getAttribute("content"),
+        ).toBe(HOME_TITLE);
+    });
+
+    it("adopts existing tags when navigating between routes", () => {
+        applySeo({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
+        applySeo({
+            title: HISTORY_TITLE,
+            description: HISTORY_DESCRIPTION,
+            path: "/history",
+        });
+
+        expect(document.title).toBe(HISTORY_TITLE);
+        expect(
+            document.head.querySelectorAll('link[rel="canonical"]'),
+        ).toHaveLength(1);
+        expect(
+            document.head
+                .querySelector('link[rel="canonical"]')
+                ?.getAttribute("href"),
+        ).toBe(`${SITE_URL}/history`);
+        expect(
+            document.head.querySelectorAll('meta[name="description"]'),
+        ).toHaveLength(1);
+    });
+
+    it("replaces the JSON-LD payload instead of stacking scripts", () => {
+        applySeo({
+            title: HOME_TITLE,
+            description: HOME_DESCRIPTION,
+            path: "/",
+            structuredData: buildHomeStructuredData(),
+        });
+        applySeo({
+            title: HISTORY_TITLE,
+            description: HISTORY_DESCRIPTION,
+            path: "/history",
+            structuredData: buildPageStructuredData({
+                title: HISTORY_TITLE,
+                description: HISTORY_DESCRIPTION,
+                path: "/history",
+            }),
+        });
+
+        const scripts = document.head.querySelectorAll(
+            'script[type="application/ld+json"]',
+        );
+        expect(scripts).toHaveLength(1);
+        expect(scripts[0].textContent).toContain("BreadcrumbList");
+        expect(scripts[0].textContent).not.toContain("WebApplication");
+    });
+
+    it("marks unknown bank pages noindex", () => {
+        applySeo({
+            title: "Bank Not Found — SG HYSA Calculator",
+            description: HOME_DESCRIPTION,
+            path: "/bank/nope",
+            noindex: true,
+        });
+        expect(
+            document.head.querySelector('meta[name="robots"]')?.getAttribute("content"),
+        ).toBe("noindex, follow");
+    });
+});

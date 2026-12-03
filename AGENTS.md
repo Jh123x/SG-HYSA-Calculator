@@ -54,8 +54,11 @@ src/
 │   ├── timeline.ts      # Frame maths + localised timeline lookup
 │   ├── timelines/       # GENERATED timelines (one YAML per flow)
 │   └── docs.ts          # Markdown generators for docs + README block
-├── hooks/           # Custom React hooks
-│   └── useDocumentTitle.ts  # Sets document.title + restores on unmount
+├── hooks/           # Custom React hooks (useMobile, useHistoryState, …)
+├── seo/             # Per-route metadata + JSON-LD
+│   ├── site.ts          # Titles, descriptions, schema builders, absolute URLs
+│   ├── accounts.ts      # Bank-derived ItemList + latest rate date
+│   └── useSeo.ts        # Adopts/injects head tags; one canonical per route
 └── consts/
     ├── colors.ts       # Theme, lineColors[], primaryColor, bgColor, textColor
     └── keys.ts         # STORE_KEY for localStorage
@@ -236,7 +239,7 @@ export const FULL_FAQ: FaqEntry[] = FULL;
    ```
 4. If the page should be indexed, add a `<url>` entry to `public/sitemap.xml`
 
-**FaqPage specifics**: Uses `FAQPage` JSON-LD structured data (injected via `dangerouslySetInnerHTML`). Questions and answers are visible by default (not collapsed) to qualify for Google's FAQ rich results. The page includes back-links to the calculator at both top and bottom.
+**FaqPage specifics**: Uses `FAQPage` JSON-LD structured data built by `buildFaqStructuredData()` and applied through `useSeo()` (one `<script type="application/ld+json">` in `<head>`, replaced per route). Questions and answers are visible by default (not collapsed) to qualify for Google's FAQ rich results. The page includes back-links to the calculator at both top and bottom.
 
 ### Pattern H: Component Composition on CurrentRatesTab
 
@@ -354,7 +357,7 @@ npx vitest --update   # Update snapshots
 
 10. **Profile persistence** — user inputs are stored in `localStorage` under `STORE_KEY` (`"current_profile"`).
 
-11. **FAQ structured data must be visible** — Google requires FAQPage Q&A to be visible on page load (not hidden in accordions) to earn the rich result. The `/faq` page renders all answers expanded. The accordion on the homepage intentionally only shows 5 Qs and does NOT include FAQPage schema.
+11. **FAQ structured data must be visible** — Google requires FAQPage Q&A to be visible on page load (not hidden in accordions) to earn the rich result. The `/faq` page renders all answers expanded. Only add `FAQPage` schema where the Q&A is on the page; the calculator does not include it.
 
 12. **Header snapshots break on nav changes** — adding or removing a button/route link in `Header.tsx` changes the header snapshot. Run `npx vitest --update` afterwards.
 
@@ -363,6 +366,10 @@ npx vitest --update   # Update snapshots
 14. **Walkthrough screenshots are viewport-sized** — every flow is captured at 1440×900 (desktop) and 390×844 with touch (mobile), using a seeded demo profile. Changing the demo profile, a caption, narration or a step requires re-capturing that flow for both devices; the timeline stores per-step audio durations, so stale audio changes the video timing. The player toggle and deep links use `?flow=<id>&device=<desktop|mobile>`.
 
 15. **Remotion is lazy-loaded** — `/walkthrough` is a separate route and the Remotion player chunk loads only on that page. Keep Remotion imports inside `src/walkthrough/` (and the page) so the calculator bundle stays unaffected.
+
+16. **SEO tags are owned by `useSeo`** — do not add `<title>`, description, canonical or JSON-LD tags directly in a page. Call `useSeo({ title, description, path, structuredData })` once per page (before any conditional return); `index.html` only holds the static homepage defaults that it adopts. Titles/descriptions live in `src/seo/site.ts`.
+
+17. **SEO files are generated** — run `npm run generate-seo` after changing the bank registry. It regenerates `public/sitemap.xml` and `public/llms.txt` (the Markdown index for answer engines). `public/robots.txt` explicitly allows AI crawlers and must keep the sitemap URL.
 
 ## Adding New Test Cases for a Bank
 

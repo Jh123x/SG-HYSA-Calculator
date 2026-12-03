@@ -5,8 +5,8 @@
  * the rest of the FAQs rather than in a separate section on the Optimize page.
  *
  * Sources: Verified against official bank pages, SDIC, IRAS, and SingPass
- * documentation as of June 2026. Individual source URLs are embedded in
- * each entry. Last verified: 2026-06-16.
+ * documentation as of December 2026. Individual source URLs are embedded in
+ * each entry. Last verified: 2026-12-03.
  */
 
 export interface FaqSource {
@@ -17,6 +17,12 @@ export interface FaqSource {
   /** What this source confirms or explains */
   confirms: string;
 }
+
+/**
+ * Date the FAQ answers were last checked against their sources.
+ * Surfaced as `dateModified` in the FAQPage structured data.
+ */
+export const FAQ_LAST_VERIFIED = "2026-12-03";
 
 export interface FaqEntry {
   question: string;

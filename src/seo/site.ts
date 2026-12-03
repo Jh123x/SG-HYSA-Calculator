@@ -1,0 +1,333 @@
+/**
+ * Site-wide SEO / AEO constants and structured-data builders.
+ *
+ * Everything here is derived from the same bank registry (`src/data/banks.ts`)
+ * the UI renders, so the JSON-LD account list can never drift from the page.
+ *
+ * AEO (answer engine optimisation) relies on this module for:
+ *   - a stable canonical URL per route,
+ *   - machine-readable facts (WebSite / WebApplication / ItemList / FAQPage),
+ *   - an explicit "last updated" date derived from the rate history.
+ */
+
+import { todayISO } from "../logic/dates";
+import type { FaqEntry } from "../data/faq";
+import type { RateSnapshot } from "../types/history";
+
+export const SITE_URL = "https://hysa.jh123x.com";
+export const SITE_NAME = "SG HYSA Calculator";
+export const SITE_LONG_NAME = "SG High Yield Savings Account Calculator";
+export const AUTHOR_NAME = "Jh123x";
+export const AUTHOR_URL = "https://jh123x.com/";
+export const OG_IMAGE_URL = `${SITE_URL}/hysa_logo.webp`;
+export const OG_IMAGE_WIDTH = 512;
+export const OG_IMAGE_HEIGHT = 512;
+export const OG_IMAGE_ALT = "SG HYSA Calculator logo";
+
+export const SITE_DESCRIPTION =
+    "Compare Singapore high-yield savings account rates and calculate your effective interest rate (EIR) and yearly interest across every major bank.";
+
+export const HOME_TITLE =
+    "Best High Yield Savings Account Singapore — HYSA Calculator";
+export const HOME_DESCRIPTION =
+    "Compare Singapore's best high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank and more — and see your EIR and yearly interest instantly.";
+
+export const HISTORY_TITLE =
+    "Singapore Savings Account Rate History — HYSA Rates";
+export const HISTORY_DESCRIPTION =
+    "See dated rate changes for Singapore high-yield savings accounts. Track EIR history for UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank and GXS.";
+
+export const FAQ_TITLE = "Singapore Savings Account FAQ — HYSA Calculator";
+export const FAQ_DESCRIPTION =
+    "How Singapore high-yield savings accounts work: EIR vs advertised rate, bonus interest criteria, balance caps, minimum balances, fees and rate updates.";
+
+export const OPTIMIZE_TITLE =
+    "Optimize Your HYSA Rate — Singapore Savings Calculator";
+export const OPTIMIZE_DESCRIPTION =
+    "Find the best savings account for your profile and the one-step changes that unlock a higher rate, including the yearly interest each change adds.";
+
+export const WALKTHROUGH_TITLE =
+    "HYSA Calculator Walkthrough — Compare Singapore Rates";
+export const WALKTHROUGH_DESCRIPTION =
+    "Watch narrated walkthroughs of the Singapore HYSA calculator: compare EIR, track rate history and find one-step improvements to your savings rate.";
+
+export const BANK_NOT_FOUND_TITLE = "Bank Not Found — SG HYSA Calculator";
+
+export interface Breadcrumb {
+    name: string;
+    path: string;
+}
+
+const WEB_APP_ID = `${SITE_URL}/#webapp`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const AUTHOR_ID = `${SITE_URL}/#author`;
+
+/** Absolute, canonical URL for an in-site path. */
+export function absoluteUrl(path: string): string {
+    if (/^https?:\/\//i.test(path)) return path;
+    const normalized = path.startsWith("/") ? path : `/${path}`;
+    return `${SITE_URL}${normalized === "/" ? "/" : normalized.replace(/\/+$/, "")}`;
+}
+
+/** Title used for a bank detail page. */
+export function bankTitle(name: string): string {
+    return `${name} Interest Rate & EIR — HYSA Calculator`;
+}
+
+/** Description used for a bank detail page. */
+export function bankDescription(name: string): string {
+    return `${name} interest rate history and EIR. See every dated rate change, the current effective rate for your balance, and the conditions that affect it.`;
+}
+
+/** Newest effective date for one account's history, capped at today. */
+export function latestHistoryDate(
+    history: RateSnapshot[],
+    today: string = todayISO(),
+): string | undefined {
+    let latest: string | undefined;
+    for (const snapshot of history) {
+        if (snapshot.effectiveDate <= today && (!latest || snapshot.effectiveDate > latest)) {
+            latest = snapshot.effectiveDate;
+        }
+    }
+    return latest;
+}
+
+/** Wrap schema nodes in a single `@graph` document. */
+export function graph(nodes: object[]): object {
+    return { "@context": "https://schema.org", "@graph": nodes };
+}
+
+const personNode = () => ({
+    "@type": "Person",
+    "@id": AUTHOR_ID,
+    name: AUTHOR_NAME,
+    url: AUTHOR_URL,
+});
+
+const websiteNode = () => ({
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: `${SITE_URL}/`,
+    name: SITE_LONG_NAME,
+    alternateName: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    inLanguage: "en-SG",
+    publisher: { "@id": AUTHOR_ID },
+});
+
+const webApplicationNode = () => ({
+    "@type": "WebApplication",
+    "@id": WEB_APP_ID,
+    name: SITE_LONG_NAME,
+    url: `${SITE_URL}/`,
+    description: HOME_DESCRIPTION,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "All",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "SGD",
+    },
+    author: { "@id": AUTHOR_ID },
+    publisher: { "@id": AUTHOR_ID },
+    featureList: [
+        "Compare effective interest rate (EIR) and yearly interest across Singapore savings accounts",
+        "Rank accounts by EIR or yearly interest for your own balance and profile",
+        "Track dated rate changes for every supported account",
+        "Find one-step changes that unlock a higher savings rate",
+    ],
+});
+
+const breadcrumbNode = (crumbs: Breadcrumb[]): object => ({
+    "@type": "BreadcrumbList",
+    "@id": `${absoluteUrl(crumbs[crumbs.length - 1]?.path ?? "/")}#breadcrumb`,
+    itemListElement: crumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: absoluteUrl(crumb.path),
+    })),
+});
+
+/** One account as it should appear in the `ItemList` schema. */
+export interface SchemaAccount {
+    name: string;
+    path: string;
+    factors?: string[];
+}
+
+/** `ListItem` entries for the accounts the calculator compares. */
+export function buildAccountItemList(
+    accounts: SchemaAccount[],
+    today: string = todayISO(),
+): object {
+    const items = accounts.map((account, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: account.name,
+        url: absoluteUrl(account.path),
+        ...(account.factors?.length
+            ? { description: `Interest rate depends on: ${account.factors.join(", ")}.` }
+            : {}),
+    }));
+
+    return {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/#accounts`,
+        name: "Singapore high-yield savings accounts compared",
+        description:
+            "Every savings account the calculator compares, with a link to its rate history.",
+        numberOfItems: items.length,
+        dateModified: today,
+        itemListElement: items,
+    };
+}
+
+/**
+ * Homepage structured data: site identity, the calculator itself, the page,
+ * and an `ItemList` of every account (the most quotable AEO fact on the page).
+ */
+export function buildHomeStructuredData(
+    accounts: SchemaAccount[],
+    today: string = todayISO(),
+): object {
+    return graph([
+        websiteNode(),
+        personNode(),
+        webApplicationNode(),
+        {
+            "@type": "WebPage",
+            "@id": `${SITE_URL}/#webpage`,
+            url: `${SITE_URL}/`,
+            name: HOME_TITLE,
+            description: HOME_DESCRIPTION,
+            isPartOf: { "@id": WEBSITE_ID },
+            about: { "@id": WEB_APP_ID },
+            inLanguage: "en-SG",
+            dateModified: today,
+        },
+        buildAccountItemList(accounts, today),
+    ]);
+}
+
+/**
+ * Structured data for a simple content page (history, optimize, walkthrough).
+ * Always includes a breadcrumb trail starting at the homepage.
+ */
+export function buildPageStructuredData({
+    title,
+    description,
+    path,
+    dateModified,
+    pageType = "WebPage",
+}: {
+    title: string;
+    description: string;
+    path: string;
+    dateModified?: string;
+    pageType?: string;
+}): object {
+    const url = absoluteUrl(path);
+    return graph([
+        {
+            "@type": pageType,
+            "@id": `${url}#webpage`,
+            url,
+            name: title,
+            description,
+            isPartOf: { "@id": WEBSITE_ID },
+            inLanguage: "en-SG",
+            ...(dateModified ? { dateModified } : {}),
+        },
+        breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: title, path },
+        ]),
+    ]);
+}
+
+/** FAQPage schema — only used where every answer is visible on the page. */
+export function buildFaqStructuredData(
+    entries: FaqEntry[],
+    dateModified: string = todayISO(),
+): object {
+    const url = absoluteUrl("/faq");
+    return graph([
+        {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            url,
+            name: FAQ_TITLE,
+            description: FAQ_DESCRIPTION,
+            inLanguage: "en-SG",
+            dateModified,
+            mainEntity: entries.map((entry) => ({
+                "@type": "Question",
+                name: entry.question,
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: entry.answer,
+                },
+            })),
+        },
+        {
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: FAQ_TITLE,
+            description: FAQ_DESCRIPTION,
+            isPartOf: { "@id": WEBSITE_ID },
+            inLanguage: "en-SG",
+            dateModified,
+            mainEntity: { "@id": `${url}#faq` },
+        },
+        breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "FAQ", path: "/faq" },
+        ]),
+    ]);
+}
+
+/** FinancialProduct + WebPage + breadcrumb for a bank detail page. */
+export function buildBankStructuredData({
+    name,
+    slug,
+    description,
+    dateModified,
+}: {
+    name: string;
+    slug: string;
+    description: string;
+    dateModified?: string;
+}): object {
+    const url = absoluteUrl(`/bank/${slug}`);
+    const title = bankTitle(name);
+    return graph([
+        {
+            "@type": "FinancialProduct",
+            "@id": `${url}#product`,
+            name: `${name} Savings Account`,
+            description,
+            url,
+            category: "Savings Account",
+        },
+        {
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: title,
+            description,
+            isPartOf: { "@id": WEBSITE_ID },
+            inLanguage: "en-SG",
+            ...(dateModified ? { dateModified } : {}),
+            mainEntity: { "@id": `${url}#product` },
+        },
+        breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name, path: `/bank/${slug}` },
+        ]),
+    ]);
+}
