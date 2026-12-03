@@ -568,14 +568,13 @@ exports[`App > should render correctly 1`] = `
             />
           </svg>
         </a>
-        <a
-          aria-label="High-yield savings blog post"
+        <button
+          aria-haspopup="menu"
+          aria-label="Blog posts"
           class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-1k0rmsq-MuiButtonBase-root-MuiIconButton-root"
           data-mui-internal-clone-element="true"
-          href="https://jh123x.com/blog/2024/high-yield-saving-accounts/"
-          rel="noopener noreferrer"
           tabindex="0"
-          target="_blank"
+          type="button"
         >
           <svg
             aria-hidden="true"
@@ -588,7 +587,7 @@ exports[`App > should render correctly 1`] = `
               d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-5 14H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z"
             />
           </svg>
-        </a>
+        </button>
         <a
           aria-label="GitHub repository"
           class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-1k0rmsq-MuiButtonBase-root-MuiIconButton-root"
