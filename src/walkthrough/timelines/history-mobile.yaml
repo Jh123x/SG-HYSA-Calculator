@@ -96,12 +96,12 @@ steps:
     durationMs: 9592
     focus:
       x: 12
-      y: 602.78125
+      y: 601.78125
       width: 366
-      height: 192.453125
+      height: 193.5625
     cursor:
       x: 304.8
-      y: 699.0078125
+      y: 698.5625
     actionDescription: Show the current screen
   - id: details
     caption: Click a bank to see its full history.
