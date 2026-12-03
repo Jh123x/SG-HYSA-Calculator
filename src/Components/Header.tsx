@@ -4,6 +4,7 @@ import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import QuestionMarkOutlinedIcon from "@mui/icons-material/QuestionMarkOutlined";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { primaryColor, borderColor, textColor, bgColor } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { prefetchRoute } from "../data/prefetch";
@@ -122,6 +123,20 @@ export const Header = () => {
           }}
         >
           {!isCompact && "Walkthrough"}
+        </Button>
+        <Button
+          component={RouterLink}
+          to="/tiers"
+          onMouseEnter={() => prefetchRoute("/tiers")}
+          size="small"
+          aria-label="Tier guide"
+          startIcon={<VerifiedOutlinedIcon />}
+          sx={{
+            ...headerOutlineButtonSx,
+            "& .MuiButton-startIcon": { mr: { xs: 0, sm: 0.6 } },
+          }}
+        >
+          {!isCompact && "Tiers"}
         </Button>
         <Button
           component={RouterLink}

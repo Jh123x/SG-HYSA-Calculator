@@ -2,9 +2,10 @@ import { describe, it, expect } from "vitest";
 import { banks } from "./banks";
 import { MAS_BANKING_TIERS } from "../types/mas";
 import {
+  LICENCE_TIERS,
   TIER_DESCRIPTIONS,
-  accountsByPrimaryTier,
-  accountsWithAdditionalTier,
+  banksByPrimaryTier,
+  banksWithAdditionalTier,
   nonBankAccounts,
 } from "./masTiers";
 
@@ -15,36 +16,63 @@ describe("MAS tier guide data", () => {
     }
   });
 
-  it("places every tracked account in exactly one primary tier or the non-bank group", () => {
-    const primaryCount = MAS_BANKING_TIERS.reduce(
-      (total, tier) => total + accountsByPrimaryTier[tier].length,
+  it("groups every tracked account into a bank under one primary tier or the non-bank group", () => {
+    const primaryAccounts = LICENCE_TIERS.reduce(
+      (total, tier) =>
+        total +
+        banksByPrimaryTier[tier].reduce(
+          (count, bank) => count + bank.accounts.length,
+          0,
+        ),
       0,
     );
-    expect(primaryCount + nonBankAccounts.length).toBe(
+    expect(primaryAccounts + nonBankAccounts.length).toBe(
       Object.keys(banks).length,
     );
   });
 
-  it("places CIMB in the Full Bank tier", () => {
-    expect(
-      accountsByPrimaryTier["Full Bank"].map((account) => account.slug),
-    ).toContain("cimb-fastsaver");
+  it("does not duplicate a bank across primary tiers", () => {
+    const institutions = LICENCE_TIERS.flatMap((tier) =>
+      banksByPrimaryTier[tier].map((bank) => bank.institution),
+    );
+    expect(new Set(institutions).size).toBe(institutions.length);
   });
 
-  it("lists the SGS Primary Dealer institutions as an additional status", () => {
-    const slugs = accountsWithAdditionalTier["SGS Primary Dealer"].map(
-      (account) => account.slug,
+  it("groups multiple accounts from the same bank under one bank row", () => {
+    const boc = banksByPrimaryTier["Qualifying Full Bank"].find(
+      (bank) => bank.institution === "Bank of China Limited",
     );
-    expect(slugs).toEqual(
+    expect(boc?.accounts.map((account) => account.slug)).toEqual(
+      expect.arrayContaining(["boc-supersaver", "boc-smartsaver"]),
+    );
+
+    const trust = banksByPrimaryTier["Full Bank"].find(
+      (bank) => bank.institution === "Trust Bank Singapore Limited",
+    );
+    expect(trust?.accounts).toHaveLength(3);
+  });
+
+  it("places CIMB in the Full Bank tier at bank level", () => {
+    expect(banksByPrimaryTier["Full Bank"].map((bank) => bank.label)).toContain(
+      "CIMB",
+    );
+  });
+
+  it("lists each SGS Primary Dealer bank once as an additional status", () => {
+    const sgsBanks = banksWithAdditionalTier["SGS Primary Dealer"];
+    expect(sgsBanks.map((bank) => bank.label)).toEqual(
       expect.arrayContaining([
-        "dbs-multiplier-account",
-        "ocbc-360-account",
-        "uob-one-account",
-        "standard-chartered-bonus-saver",
-        "boc-supersaver",
-        "boc-smartsaver",
+        "DBS",
+        "OCBC",
+        "UOB",
+        "Standard Chartered",
+        "Bank of China",
       ]),
     );
+    expect(
+      sgsBanks.filter((bank) => bank.label === "Bank of China"),
+    ).toHaveLength(1);
+    expect(sgsBanks.some((bank) => bank.label === "CIMB")).toBe(false);
   });
 
   it("places Chocolate Finance in the non-bank group", () => {
