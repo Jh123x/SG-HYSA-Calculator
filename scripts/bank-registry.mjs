@@ -1,0 +1,35 @@
+#!/usr/bin/env node
+/**
+ * Shared loader for scripts that need the bank registry.
+ *
+ * The registry is TypeScript, so we load it through Vite's SSR module runner
+ * (the same approach as the walkthrough and optimize-table scripts). This
+ * keeps `src/banks` as the single source of truth for SEO scripts instead of
+ * re-parsing a TS file with a regex.
+ */
+
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createServer } from "vite";
+
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+/**
+ * Start Vite, load the registry, then hand it to `fn`. The server is always
+ * closed, even when `fn` throws.
+ */
+export async function withBankRegistry(fn) {
+  const server = await createServer({
+    root: ROOT,
+    logLevel: "error",
+    appType: "custom",
+    server: { middlewareMode: true, hmr: false },
+  });
+
+  try {
+    const { bankRegistry } = await server.ssrLoadModule("/src/banks/index.ts");
+    return await fn(bankRegistry);
+  } finally {
+    await server.close();
+  }
+}
