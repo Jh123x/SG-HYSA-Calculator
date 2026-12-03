@@ -4,6 +4,7 @@ export class BocSmartSaverInfo extends AccountInfo {
   constructor() {
     super({
       slug: "boc-smartsaver",
+      routeSegment: "smartsaver",
       name: "BOC SmartSaver",
       url: "https://sethisfy.com/boc-smartsaver-getting-up-to-4-60-p-a-with-this-savings-account/",
       description:

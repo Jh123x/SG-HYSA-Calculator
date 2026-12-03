@@ -7,6 +7,7 @@ export class TrustBankInfo extends BankInfo {
       id: "trust",
       name: "Trust Bank",
       website: "https://trustbank.sg/",
+      description: 'Trust Bank is a Singapore digital bank backed by Standard Chartered and FairPrice Group, offering the Signature, Zen and Flex savings plans.',
       logo,
       mas: {
         tier: "Full Bank",

@@ -4,6 +4,7 @@ export class ChocolateFinanceInfo extends AccountInfo {
   constructor() {
     super({
       slug: "chocolate-finance",
+      routeSegment: "savings",
       name: "Chocolate Finance",
       url: "https://www.chocolatefinance.com/",
       description:

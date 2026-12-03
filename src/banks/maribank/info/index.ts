@@ -7,6 +7,7 @@ export class MaribankInfo extends BankInfo {
       id: "maribank",
       name: "Maribank",
       website: "https://www.maribank.sg/",
+      description: 'Maribank is a Singapore digital bank backed by Sea, offering the Mari Savings account with salary and ShopeeVIP bonus tiers.',
       logo,
       mas: {
         tier: "Local Bank",

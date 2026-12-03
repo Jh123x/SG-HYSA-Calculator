@@ -4,6 +4,7 @@ export class CitiWealthFirstInfo extends AccountInfo {
   constructor() {
     super({
       slug: "citi-wealth-first-account",
+      routeSegment: "wealth-first-account",
       name: "Citi Wealth First",
       url: "https://www.citibank.com.sg/personal-banking/deposits/citi-wealth-first-saving-account",
       description:

@@ -4,6 +4,7 @@ export class MaybankIsavvyPlusInfo extends AccountInfo {
   constructor() {
     super({
       slug: "maybank-isavvy-plus",
+      routeSegment: "isavvy-plus",
       name: "Maybank iSAVvy Plus",
       url: "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
       description:

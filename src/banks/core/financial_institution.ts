@@ -23,6 +23,10 @@ export abstract class FinancialInstitution {
     return this.info.id;
   }
 
+  get routeSegment(): string {
+    return this.info.routeSegment;
+  }
+
   get name(): string {
     return this.info.name;
   }
@@ -33,5 +37,9 @@ export abstract class FinancialInstitution {
 
   get logo(): string {
     return this.info.logo;
+  }
+
+  get description(): string {
+    return this.info.description;
   }
 }

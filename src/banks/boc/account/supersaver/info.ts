@@ -4,6 +4,7 @@ export class BocSuperSaverInfo extends AccountInfo {
   constructor() {
     super({
       slug: "boc-supersaver",
+      routeSegment: "supersaver",
       name: "BOC SuperSaver",
       url: "https://www.bankofchina.com/sg/bocinfo/bi1/202509/t20250929_25516576.html",
       description:

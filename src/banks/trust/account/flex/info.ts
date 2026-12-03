@@ -4,6 +4,7 @@ export class TrustFlexInfo extends AccountInfo {
   constructor() {
     super({
       slug: "trust-bank-flex",
+      routeSegment: "flex",
       name: "Trust Bank (Flex)",
       url: "https://trustbank.sg/trust-plus/",
       description:

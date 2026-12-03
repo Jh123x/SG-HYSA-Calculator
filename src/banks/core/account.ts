@@ -6,8 +6,9 @@ import type { RateSnapshot } from "./rate_snapshot";
 /**
  * A savings product offered by an institution.
  *
- * The public identity is `slug` (used in `/bank/:slug` URLs); `name` is the
- * display name. Rate changes live in `history` as dated snapshots.
+ * `slug` is the internal/legacy account id. Public URLs are built from the
+ * owning institution route plus `routeSegment` (`/bank/<bank>/<account>`).
+ * Rate changes live in `history` as dated snapshots.
  */
 export abstract class Account {
   abstract readonly info: AccountInfo;
@@ -17,6 +18,10 @@ export abstract class Account {
 
   get slug(): string {
     return this.info.slug;
+  }
+
+  get routeSegment(): string {
+    return this.info.routeSegment;
   }
 
   get name(): string {

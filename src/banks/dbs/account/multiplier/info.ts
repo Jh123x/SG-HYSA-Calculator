@@ -4,6 +4,7 @@ export class DbsMultiplierInfo extends AccountInfo {
   constructor() {
     super({
       slug: "dbs-multiplier-account",
+      routeSegment: "multiplier-account",
       name: "DBS Multiplier",
       url: "https://www.dbs.com.sg/personal/deposits/bank-earn/multiplier",
       description:
