@@ -139,17 +139,24 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
                 >
                   GXS Savings
                 </h1>
-                <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                <a
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1iohgq3-MuiTypography-root-MuiLink-root"
+                  data-discover="true"
                   data-mui-internal-clone-element="true"
+                  href="/tiers"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
-                </span>
+                </a>
               </div>
               <a
                 aria-label="Visit official website"
@@ -665,17 +672,24 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
               >
                 GXS Savings
               </h1>
-              <span
-                aria-label="MAS licence tier: Local Bank"
-                class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+              <a
+                aria-label="Local Bank — learn about MAS licence tiers"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1iohgq3-MuiTypography-root-MuiLink-root"
+                data-discover="true"
                 data-mui-internal-clone-element="true"
+                href="/tiers"
               >
                 <span
-                  class="MuiChip-label css-19m61dl-MuiChip-label"
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                 >
-                  Local Bank
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
                 </span>
-              </span>
+              </a>
             </div>
             <a
               aria-label="Visit official website"

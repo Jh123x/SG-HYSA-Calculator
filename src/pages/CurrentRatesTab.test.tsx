@@ -75,7 +75,7 @@ describe("CurrentRatesTab desktop", () => {
     const chocolateCard = within(cards).getByText("Chocolate Finance").closest(".MuiCard-root");
     expect(chocolateCard).not.toBeNull();
     expect(
-      within(chocolateCard as HTMLElement).queryByLabelText(/MAS licence tier/),
+      within(chocolateCard as HTMLElement).queryByLabelText(/^MAS licence tier:/),
     ).toBeNull();
     expect(
       within(chocolateCard as HTMLElement).getByLabelText("Not a bank"),

@@ -31,7 +31,9 @@ import {
 import type { Profile } from "../types/profile";
 import type { OptimizeGraph } from "../types/optimize";
 import { BankWebsiteLink } from "./BankWebsiteLink";
+import { BankTierBadge } from "./BankTierBadge";
 import { EligibleTransactionChoice } from "./EligibleTransactionChoice";
+import { bankInfo } from "../logic/constants";
 
 interface OptimizeCandidatesTableProps {
   graph: OptimizeGraph;
@@ -137,16 +139,28 @@ export const OptimizeCandidatesTable = ({
               >
                 Your current best
               </Typography>
-              <Typography
+              <Box
                 sx={{
-                  color: textColor,
-                  fontSize: "0.8rem",
-                  fontWeight: 700,
-                  lineHeight: 1.25,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.75,
+                  flexWrap: "wrap",
                 }}
               >
-                {graph.current.bankName}
-              </Typography>
+                <Typography
+                  sx={{
+                    color: textColor,
+                    fontSize: "0.8rem",
+                    fontWeight: 700,
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {graph.current.bankName}
+                </Typography>
+                <BankTierBadge
+                  mas={bankInfo[graph.current.bankSlug]?.mas}
+                />
+              </Box>
               <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
                 Current profile
               </Typography>
@@ -246,16 +260,28 @@ export const OptimizeCandidatesTable = ({
                 data-testid="optimize-candidate-row"
               >
                 <TableCell sx={bodyCellSx}>
-                  <Typography
+                  <Box
                     sx={{
-                      color: textColor,
-                      fontSize: "0.8rem",
-                      fontWeight: 700,
-                      lineHeight: 1.25,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 0.75,
+                      flexWrap: "wrap",
                     }}
                   >
-                    {candidate.bankName}
-                  </Typography>
+                    <Typography
+                      sx={{
+                        color: textColor,
+                        fontSize: "0.8rem",
+                        fontWeight: 700,
+                        lineHeight: 1.25,
+                      }}
+                    >
+                      {candidate.bankName}
+                    </Typography>
+                    <BankTierBadge
+                      mas={bankInfo[candidate.bankSlug]?.mas}
+                    />
+                  </Box>
                   {otherSources.length > 0 && (
                     <Typography
                       title={sourceNames(otherSources).join(" / ")}

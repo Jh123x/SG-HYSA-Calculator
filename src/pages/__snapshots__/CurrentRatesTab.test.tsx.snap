@@ -1776,14 +1776,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Chocolate Finance
                 </p>
                 <span
-                  aria-label="Not a bank"
-                  class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorDefault css-17uy6db-MuiChip-root"
+                  aria-label="Not a bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-eccknh-MuiChip-label"
+                    aria-label="Not a bank"
+                    class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorDefault css-1yzc0we-MuiChip-root"
                   >
-                    Not a bank
+                    <span
+                      class="MuiChip-label css-eccknh-MuiChip-label"
+                    >
+                      Not a bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -1872,14 +1879,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   GXS Savings
                 </p>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -1963,14 +1977,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Mari Savings
                 </p>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2062,14 +2083,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   BOC SuperSaver
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2143,14 +2171,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Trust Bank (Zen)
                 </p>
                 <span
-                  aria-label="MAS licence tier: Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  aria-label="Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-jxv85r-MuiChip-root"
                   >
-                    Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2221,14 +2256,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Maybank iSAVvy
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2300,14 +2342,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Maybank iSAVvy Plus
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2381,14 +2430,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Maybank SaveUp
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2460,14 +2516,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   BOC SmartSaver
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2549,14 +2612,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   UOB One
                 </p>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2638,14 +2708,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   OCBC 360 (Current)
                 </p>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2727,14 +2804,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   OCBC 360 (2026/12)
                 </p>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
                 <div
@@ -2825,14 +2909,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Standard Chartered Bonus$aver
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -2915,14 +3006,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Trust Bank (Signature)
                 </p>
                 <span
-                  aria-label="MAS licence tier: Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  aria-label="Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-jxv85r-MuiChip-root"
                   >
-                    Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -3004,14 +3102,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Trust Bank (Flex)
                 </p>
                 <span
-                  aria-label="MAS licence tier: Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  aria-label="Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-jxv85r-MuiChip-root"
                   >
-                    Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -3098,14 +3203,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   HSBC Everyday Global
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -3202,14 +3314,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   DBS Multiplier
                 </p>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -3296,14 +3415,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Citi Wealth First
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -3388,14 +3514,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   Citi Interest Booster
                 </p>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -3482,14 +3615,21 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
                   CIMB FastSaver
                 </p>
                 <span
-                  aria-label="MAS licence tier: Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  aria-label="Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-jxv85r-MuiChip-root"
                   >
-                    Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -5433,14 +5573,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Chocolate Finance
                 </h6>
                 <span
-                  aria-label="Not a bank"
-                  class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorDefault css-17uy6db-MuiChip-root"
+                  aria-label="Not a bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-eccknh-MuiChip-label"
+                    aria-label="Not a bank"
+                    class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorDefault css-1yzc0we-MuiChip-root"
                   >
-                    Not a bank
+                    <span
+                      class="MuiChip-label css-eccknh-MuiChip-label"
+                    >
+                      Not a bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -5548,14 +5695,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   GXS Savings
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -5661,14 +5815,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Mari Savings
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -5785,14 +5946,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   BOC SuperSaver
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -5898,14 +6066,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Trust Bank (Zen)
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  aria-label="Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-jxv85r-MuiChip-root"
                   >
-                    Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -6011,14 +6186,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Maybank iSAVvy
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -6124,14 +6306,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Maybank iSAVvy Plus
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -6237,14 +6426,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Maybank SaveUp
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -6350,14 +6546,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   BOC SmartSaver
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -6474,14 +6677,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   UOB One
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -6598,14 +6808,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   OCBC 360 (Current)
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -6722,14 +6939,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   OCBC 360 (2026/12)
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
                 <div
@@ -6855,14 +7079,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Standard Chartered Bonus$aver
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -6979,14 +7210,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Trust Bank (Signature)
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  aria-label="Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-jxv85r-MuiChip-root"
                   >
-                    Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -7103,14 +7341,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Trust Bank (Flex)
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  aria-label="Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-jxv85r-MuiChip-root"
                   >
-                    Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -7227,14 +7472,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   HSBC Everyday Global
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -7351,14 +7603,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   DBS Multiplier
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Local Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1o5tswn-MuiChip-root"
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
                   >
-                    Local Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -7475,14 +7734,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Citi Wealth First
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -7599,14 +7865,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   Citi Interest Booster
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Qualifying Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-152zqh8-MuiChip-root"
+                  aria-label="Qualifying Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Qualifying Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-sq9zp9-MuiChip-root"
                   >
-                    Qualifying Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Qualifying Full Bank
+                    </span>
                   </span>
                 </span>
               </div>
@@ -7723,14 +7996,21 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
                   CIMB FastSaver
                 </h6>
                 <span
-                  aria-label="MAS licence tier: Full Bank"
-                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-n3v9k8-MuiChip-root"
+                  aria-label="Full Bank — learn about MAS licence tiers"
+                  class="MuiBox-root css-1wbs9ha"
                   data-mui-internal-clone-element="true"
+                  role="link"
+                  tabindex="0"
                 >
                   <span
-                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                    aria-label="MAS licence tier: Full Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-jxv85r-MuiChip-root"
                   >
-                    Full Bank
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Full Bank
+                    </span>
                   </span>
                 </span>
               </div>

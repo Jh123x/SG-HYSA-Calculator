@@ -205,7 +205,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                     <Typography sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
                       {interest.label}
                     </Typography>
-                    <BankTierBadge mas={bankInfo[interest.slug]?.mas} />
+                    <BankTierBadge mas={bankInfo[interest.slug]?.mas} nested />
                     {interest.isFuture && (
                       <Chip
                         label="Future"
@@ -381,7 +381,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                     <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
                       {interest.label}
                     </Typography>
-                    <BankTierBadge mas={bankInfo[interest.slug]?.mas} />
+                    <BankTierBadge mas={bankInfo[interest.slug]?.mas} nested />
                     {interest.isFuture && (
                       <Chip
                         label="Future"

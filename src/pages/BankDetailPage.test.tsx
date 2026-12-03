@@ -212,6 +212,6 @@ describe("BankDetailPage non-bank providers", () => {
   it("flags a product that is not a MAS-regulated bank", () => {
     renderAt("/bank/chocolate-finance");
     expect(screen.getByLabelText("Not a bank")).toBeTruthy();
-    expect(screen.queryByLabelText(/MAS licence tier/)).toBeNull();
+    expect(screen.queryByLabelText(/^MAS licence tier:/)).toBeNull();
   });
 });

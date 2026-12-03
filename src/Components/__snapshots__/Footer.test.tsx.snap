@@ -31,6 +31,13 @@ exports[`Footer > should match snapshot 1`] = `
       <a
         class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
         data-discover="true"
+        href="/tiers"
+      >
+        Tier guide
+      </a>
+      <a
+        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
+        data-discover="true"
         href="/optimize"
       >
         Optimize

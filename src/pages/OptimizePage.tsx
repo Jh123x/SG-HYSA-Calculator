@@ -8,6 +8,7 @@ import { OptimizeCandidatesTable } from "../Components/OptimizeCandidatesTable";
 import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
 import { BankWebsiteLink } from "../Components/BankWebsiteLink";
+import { BankTierBadge } from "../Components/BankTierBadge";
 import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoice";
 import { ShareButton } from "../Components/ShareButton";
 import { SharedProfileDialog } from "../Components/SharedProfileDialog";
@@ -19,6 +20,7 @@ import {
   buildPageStructuredData,
 } from "../seo/site";
 import { latestRateDate } from "../seo/accounts";
+import { bankInfo } from "../logic/constants";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -104,9 +106,19 @@ const CurrentCard = ({
       >
         {caption}
       </Typography>
-      <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
-        {node.bankName}
-      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: 0.75,
+          flexWrap: "wrap",
+        }}
+      >
+        <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
+          {node.bankName}
+        </Typography>
+        <BankTierBadge mas={bankInfo[node.bankSlug]?.mas} />
+      </Box>
       <Typography
         sx={{
           fontSize: "0.9rem",
@@ -168,9 +180,19 @@ const CandidateCard = ({
         color: textColor,
       }}
     >
-      <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
-        {candidate.bankName}
-      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: 0.75,
+          flexWrap: "wrap",
+        }}
+      >
+        <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
+          {candidate.bankName}
+        </Typography>
+        <BankTierBadge mas={bankInfo[candidate.bankSlug]?.mas} />
+      </Box>
       <Typography sx={{ fontSize: "0.9rem", color: accentGreen, fontWeight: 700 }}>
         {candidate.eir.toFixed(2)}% p.a. ·{" "}
         <Box component="span" sx={{ color: textColor }}>
