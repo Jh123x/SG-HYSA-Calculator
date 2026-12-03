@@ -7,11 +7,11 @@ const { mockUseMobile } = vi.hoisted(() => ({
   mockUseMobile: vi.fn(),
 }));
 
-vi.mock("../hooks/useMobile", () => ({
+vi.mock("@/hooks/useMobile", () => ({
   useMobile: mockUseMobile,
 }));
 
-vi.mock("../walkthrough/WalkthroughPlayerCard", () => ({
+vi.mock("@/walkthrough/WalkthroughPlayerCard", () => ({
   default: ({
     timeline,
   }: {

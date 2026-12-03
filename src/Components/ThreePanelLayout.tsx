@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { useMobile } from "../hooks/useMobile";
+import { useMobile } from "@/hooks/useMobile";
 
 interface ThreePanelLayoutProps {
   /** Top panel — spans full width on desktop. */

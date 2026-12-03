@@ -18,7 +18,7 @@ import {
   primaryColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
+} from "@/consts/theme";
 import {
   changeTrend,
   formatChange,
@@ -27,13 +27,14 @@ import {
   formatYearly,
   sourceLabel,
   sourceNames,
-} from "../logic/optimizeFormat";
-import type { Profile } from "../types/profile";
-import type { OptimizeGraph } from "../types/optimize";
+} from "@/logic/optimizeFormat";
+import type { Profile } from "@/types/profile";
+import type { OptimizeGraph } from "@/types/optimize";
 import { BankWebsiteLink } from "./BankWebsiteLink";
 import { BankTierBadge } from "./BankTierBadge";
+import { BankLogo } from "./BankLogo";
 import { EligibleTransactionChoice } from "./EligibleTransactionChoice";
-import { bankInfo } from "../logic/constants";
+import { bankRegistry } from "@/banks";
 
 interface OptimizeCandidatesTableProps {
   graph: OptimizeGraph;
@@ -147,6 +148,7 @@ export const OptimizeCandidatesTable = ({
                   flexWrap: "wrap",
                 }}
               >
+                <BankLogo bankSlug={graph.current.bankSlug} size={20} />
                 <Typography
                   sx={{
                     color: textColor,
@@ -158,7 +160,7 @@ export const OptimizeCandidatesTable = ({
                   {graph.current.bankName}
                 </Typography>
                 <BankTierBadge
-                  mas={bankInfo[graph.current.bankSlug]?.mas}
+                  mas={bankRegistry.getInstitutionForAccount(graph.current.bankSlug)?.mas}
                 />
               </Box>
               <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
@@ -268,6 +270,7 @@ export const OptimizeCandidatesTable = ({
                       flexWrap: "wrap",
                     }}
                   >
+                    <BankLogo bankSlug={candidate.bankSlug} size={20} />
                     <Typography
                       sx={{
                         color: textColor,
@@ -279,7 +282,7 @@ export const OptimizeCandidatesTable = ({
                       {candidate.bankName}
                     </Typography>
                     <BankTierBadge
-                      mas={bankInfo[candidate.bankSlug]?.mas}
+                      mas={bankRegistry.getInstitutionForAccount(candidate.bankSlug)?.mas}
                     />
                   </Box>
                   {otherSources.length > 0 && (

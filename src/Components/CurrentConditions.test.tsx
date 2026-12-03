@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { CurrentConditions } from "./CurrentConditions";
-import { NewProfile } from "../types/profile";
+import { NewProfile } from "@/types/profile";
 
 describe("CurrentConditions", () => {
   it("marks increased values green and decreased values red", () => {

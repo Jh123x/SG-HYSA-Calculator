@@ -1,5 +1,5 @@
-import { Interest } from "../types/interest";
-import { ResultInterest } from "../types/interest_result";
+import { Interest } from "@/types/interest";
+import { ResultInterest } from "@/types/interest_result";
 
 /**
  * Calculate interest for cumulative (additive) tiered rates.

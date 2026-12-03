@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FULL_FAQ } from "./faq";
-import { WALKTHROUGH_FLOWS } from "../walkthrough/flows";
+import { WALKTHROUGH_FLOWS } from "@/walkthrough/flows";
 
 describe("FAQ walkthrough links", () => {
   const flowIds = new Set(WALKTHROUGH_FLOWS.map((flow) => flow.id));

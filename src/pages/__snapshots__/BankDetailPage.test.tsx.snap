@@ -134,6 +134,15 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
               <div
                 class="MuiBox-root css-1dlhvih"
               >
+                <span
+                  class="MuiBox-root css-53lpuu"
+                >
+                  <img
+                    alt=""
+                    class="MuiBox-root css-1bfca7k"
+                    src="/src/banks/gxs/info/logo.png"
+                  />
+                </span>
                 <h1
                   class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
                 >
@@ -667,6 +676,15 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
             <div
               class="MuiBox-root css-1dlhvih"
             >
+              <span
+                class="MuiBox-root css-53lpuu"
+              >
+                <img
+                  alt=""
+                  class="MuiBox-root css-1bfca7k"
+                  src="/src/banks/gxs/info/logo.png"
+                />
+              </span>
               <h1
                 class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
               >

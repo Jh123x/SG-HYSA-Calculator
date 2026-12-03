@@ -23,9 +23,9 @@ import {
     latestRateDate,
     schemaAccounts,
 } from "./accounts";
-import { banks } from "../data/banks";
-import { FULL_FAQ } from "../data/faq";
-import { todayISO } from "../logic/dates";
+import { bankRegistry } from "@/banks";
+import { FULL_FAQ } from "@/data/faq";
+import { todayISO } from "@/logic/dates";
 
 beforeEach(() => {
     document.head.innerHTML = [
@@ -82,7 +82,7 @@ describe("structured data", () => {
             numberOfItems: number;
             itemListElement: { name: string; url: string; position: number }[];
         };
-        const accountCount = Object.keys(banks).length;
+        const accountCount = bankRegistry.accounts.length;
 
         expect(list["@type"]).toBe("ItemList");
         expect(list.numberOfItems).toBe(accountCount);

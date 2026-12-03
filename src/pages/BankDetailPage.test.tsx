@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { BankDetailPage } from "./BankDetailPage";
-import { NewProfile } from "../types/profile";
+import { NewProfile } from "@/types/profile";
 
 const { mockUseMobile, chartChildren, chartXAxes, chartSeries } = vi.hoisted(
   () => ({
@@ -22,7 +22,7 @@ const { mockUseMobile, chartChildren, chartXAxes, chartSeries } = vi.hoisted(
   }),
 );
 
-vi.mock("../hooks/useMobile", () => ({
+vi.mock("@/hooks/useMobile", () => ({
   useMobile: mockUseMobile,
 }));
 

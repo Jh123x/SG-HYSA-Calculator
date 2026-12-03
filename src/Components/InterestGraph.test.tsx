@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { InterestGraph } from "./InterestGraph";
-import { NewProfile } from "../types/profile";
+import { NewProfile } from "@/types/profile";
 import { expect, it, describe, beforeEach, afterEach, vi } from "vitest";
 
 describe("Interest Graph", () => {

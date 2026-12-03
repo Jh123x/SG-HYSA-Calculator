@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import type { Profile } from "../types/profile";
-import { profileToSearch } from "../logic/profileUrl";
+import type { Profile } from "@/types/profile";
+import { profileToSearch } from "@/logic/profileUrl";
 
 /**
  * Keep the address bar in sync with a page-local profile so the URL can be

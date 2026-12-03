@@ -5,8 +5,8 @@
  * (FAQ, walkthrough) never pull the bank registry into their bundle.
  */
 
-import { banks } from "../data/banks";
-import { todayISO } from "../logic/dates";
+import { bankRegistry } from "@/banks";
+import { todayISO } from "@/logic/dates";
 import {
   buildHomeStructuredData as buildHomeGraph,
   type SchemaAccount,
@@ -14,10 +14,10 @@ import {
 
 /** Every registered account, shaped for structured data. */
 export function schemaAccounts(): SchemaAccount[] {
-  return Object.entries(banks).map(([slug, bank]) => ({
-    name: bank.name,
-    path: `/bank/${slug}`,
-    factors: bank.factors,
+  return bankRegistry.accounts.map((account) => ({
+    name: account.name,
+    path: `/bank/${account.slug}`,
+    factors: account.factors,
   }));
 }
 
@@ -27,8 +27,8 @@ export function schemaAccounts(): SchemaAccount[] {
  */
 export function latestRateDate(today: string = todayISO()): string {
   let latest = "";
-  for (const bank of Object.values(banks)) {
-    for (const snapshot of bank.history) {
+  for (const account of bankRegistry.accounts) {
+    for (const snapshot of account.history) {
       if (snapshot.effectiveDate <= today && snapshot.effectiveDate > latest) {
         latest = snapshot.effectiveDate;
       }

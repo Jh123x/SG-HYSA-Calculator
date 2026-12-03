@@ -25,6 +25,8 @@ yarn-error.log*
 /logs
 /scripts/*
 !/scripts/generate-sitemap.mjs
+!/scripts/bank-registry.mjs
+!/scripts/generate-llms.mjs
 !/scripts/generate-optimize-tables.ts
 !/scripts/run-generate-optimize-tables.mjs
 !/scripts/node-shims.d.ts

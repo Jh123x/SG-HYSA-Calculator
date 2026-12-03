@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { BankTierBadge } from "./BankTierBadge";
-import type { MasRegistration } from "../types/mas";
+import type { MasRegistration } from "@/banks/core/mas_registration";
 
 const registration: MasRegistration = {
   tier: "Local Bank",

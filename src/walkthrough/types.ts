@@ -1,4 +1,4 @@
-import type { Profile } from "../types/profile";
+import type { Profile } from "@/types/profile";
 
 /** Recording viewport that a flow is captured for. */
 export type WalkthroughDevice = "desktop" | "mobile";

@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BANK_SLUGS, banks } from "../data/banks";
-import optimizeTablesJson from "../data/optimizeTables.json";
-import { FIELDS } from "../consts/fields";
-import { NewProfile } from "../types/profile";
+import { bankRegistry } from "@/banks";
+
+const BANK_SLUGS = bankRegistry.accountSlugs;
+import optimizeTablesJson from "@/data/optimizeTables.json";
+import { FIELDS } from "@/consts/fields";
+import { NewProfile } from "@/types/profile";
 import {
   generateTablesInMemory,
   serializeTables,
@@ -22,10 +24,10 @@ import type {
   ActionPriorities,
   CandidateNode,
   OptimizeGraph,
-} from "../types/optimize";
+} from "@/types/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
 import { searchToProfile } from "./profileUrl";
-import { dbs_multiplier_interest } from "./dbs_multiplier";
+import { dbs_multiplier_interest } from "@/banks/dbs/account/multiplier/interest";
 
 const tables = optimizeTablesJson as unknown as OptimizeTablesFile;
 const NUMERIC_FIELDS = FIELDS.filter((f) => !f.isBoolean && f.key !== "Age");
@@ -107,7 +109,7 @@ function findCandidate(
 describe("optimize tables", () => {
   it("covers every product snapshot", () => {
     for (const slug of BANK_SLUGS) {
-      for (const snapshot of banks[slug].history) {
+      for (const snapshot of bankRegistry.requireAccount(slug).history) {
         const entry = tables.bySlug?.[slug]?.[snapshot.effectiveDate];
         expect(
           entry,
@@ -126,7 +128,7 @@ describe("optimize tables", () => {
 
   it("only changes rate between the recorded breakpoints", () => {
     for (const slug of BANK_SLUGS) {
-      for (const snapshot of banks[slug].history) {
+      for (const snapshot of bankRegistry.requireAccount(slug).history) {
         const table = tables.bySlug[slug][snapshot.effectiveDate];
 
         for (const meta of NON_SAVINGS_FIELDS) {

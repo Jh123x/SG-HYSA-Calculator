@@ -1,7 +1,7 @@
 import { Button } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { bankInfo } from "../logic/constants";
-import { mutedColor, primaryColor } from "../consts/theme";
+import { bankRegistry } from "@/banks";
+import { mutedColor, primaryColor } from "@/consts/theme";
 
 /** External link to the selected bank's official product page. */
 export const BankWebsiteLink = ({
@@ -11,7 +11,7 @@ export const BankWebsiteLink = ({
   bankSlug: string;
   compact?: boolean;
 }) => {
-  const url = bankInfo[bankSlug]?.url;
+  const url = bankRegistry.getAccount(bankSlug)?.url;
   if (!url) return null;
 
   return (

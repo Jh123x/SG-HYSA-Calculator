@@ -1,7 +1,7 @@
 import { Link as RouterLink } from "react-router";
 import { Box, Button, Link as MuiLink, Typography } from "@mui/material";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
-import { mutedColor, borderColor, primaryColor } from "../consts/theme";
+import { mutedColor, borderColor, primaryColor } from "@/consts/theme";
 import Socials from "./Socials";
 
 const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";

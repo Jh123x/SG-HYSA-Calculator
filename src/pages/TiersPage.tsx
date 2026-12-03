@@ -12,8 +12,8 @@ import {
 } from "@mui/material";
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import { Link as RouterLink } from "react-router";
-import { NonBankChip, TierChip } from "../Components/BankTierBadge";
-import { MAS_TIER_COLORS } from "../consts/masTiers";
+import { NonBankChip, TierChip } from "@/Components/BankTierBadge";
+import { masTierColor } from "@/banks/core/mas_tier_color";
 import {
   borderColor,
   dangerColor,
@@ -21,7 +21,7 @@ import {
   primaryColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
+} from "@/consts/theme";
 import {
   LICENCE_TIERS,
   NOT_A_BANK_POINTS,
@@ -33,15 +33,14 @@ import {
   banksByPrimaryTier,
   banksWithAdditionalTier,
   nonBankAccounts,
-  NON_BANK_ICONS,
   type TierBank,
-} from "../data/masTiers";
-import { useSeo } from "../seo/useSeo";
+} from "@/data/masTiers";
+import { useSeo } from "@/seo/useSeo";
 import {
   TIERS_DESCRIPTION,
   TIERS_TITLE,
   buildPageStructuredData,
-} from "../seo/site";
+} from "@/seo/site";
 
 const headCellSx = {
   color: mutedColor,
@@ -205,7 +204,7 @@ const NonBankLinks = () => (
       <BankItem
         key={account.slug}
         to={`/bank/${account.slug}`}
-        icon={NON_BANK_ICONS[account.slug] ?? ""}
+        icon={account.icon}
         label={account.name}
         title={account.name}
       />
@@ -319,7 +318,7 @@ export const TiersPage = () => {
                         ...tierCellSx,
                         backgroundColor: isNotABank
                           ? dangerColor
-                          : MAS_TIER_COLORS[tier],
+                          : masTierColor(tier),
                         color: isNotABank ? "#fff" : "#0a0a0c",
                       }}
                     >
@@ -566,7 +565,7 @@ export const TiersPage = () => {
                   <TableCell
                     sx={{
                       ...tierCellSx,
-                      backgroundColor: MAS_TIER_COLORS["SGS Primary Dealer"],
+                      backgroundColor: masTierColor("SGS Primary Dealer"),
                     }}
                   >
                     SGS Primary Dealer

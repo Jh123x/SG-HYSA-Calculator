@@ -1,7 +1,7 @@
 /**
  * Site-wide SEO / AEO constants and structured-data builders.
  *
- * Everything here is derived from the same bank registry (`src/data/banks.ts`)
+ * Everything here is derived from the same bank registry (`src/banks/index.ts`)
  * the UI renders, so the JSON-LD account list can never drift from the page.
  *
  * AEO (answer engine optimisation) relies on this module for:
@@ -10,9 +10,9 @@
  *   - an explicit "last updated" date derived from the rate history.
  */
 
-import { todayISO } from "../logic/dates";
-import type { FaqEntry } from "../data/faq";
-import type { RateSnapshot } from "../types/history";
+import { todayISO } from "@/logic/dates";
+import type { FaqEntry } from "@/data/faq";
+import type { RateSnapshot } from "@/banks/core/rate_snapshot";
 
 export const SITE_URL = "https://hysa.jh123x.com";
 export const SITE_NAME = "SG HYSA Calculator";
@@ -86,7 +86,7 @@ export function bankDescription(name: string): string {
 
 /** Newest effective date for one account's history, capped at today. */
 export function latestHistoryDate(
-    history: RateSnapshot[],
+    history: readonly RateSnapshot[],
     today: string = todayISO(),
 ): string | undefined {
     let latest: string | undefined;
@@ -161,7 +161,7 @@ const breadcrumbNode = (crumbs: Breadcrumb[]): object => ({
 export interface SchemaAccount {
     name: string;
     path: string;
-    factors?: string[];
+    factors?: readonly string[];
 }
 
 /** `ListItem` entries for the accounts the calculator compares. */

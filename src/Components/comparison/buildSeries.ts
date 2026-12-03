@@ -1,5 +1,5 @@
-import { bankInfo } from "../../logic/constants";
-import { lineColors } from "../../consts/theme";
+import { bankRegistry } from "@/banks";
+import { lineColors } from "@/consts/theme";
 
 type YAxisMetric = "yearlyInterest" | "eir";
 
@@ -19,7 +19,7 @@ interface ChartSeriesItem {
  * Labels use bank display names.
  */
 export function buildComparisonSeries(
-  selectedBanks: string[],
+  selectedBanks: readonly string[],
   metric: YAxisMetric,
 ): ChartSeriesItem[] {
   return selectedBanks.map((slug, idx) => {
@@ -27,7 +27,7 @@ export function buildComparisonSeries(
 
     return {
       dataKey,
-      label: bankInfo[slug]?.name ?? slug,
+      label: bankRegistry.getAccount(slug)?.name ?? slug,
       showMark: false,
       color: lineColors[idx % lineColors.length],
       curve: "stepAfter" as const,

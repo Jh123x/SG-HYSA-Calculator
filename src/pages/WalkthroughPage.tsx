@@ -24,18 +24,18 @@ import {
   WALKTHROUGH_FLOWS,
   getWalkthroughFlow,
   getWalkthroughSteps,
-} from "../walkthrough/flows";
+} from "@/walkthrough/flows";
 import {
   WALKTHROUGH_DEVICES,
   getWalkthroughDevice,
-} from "../walkthrough/devices";
+} from "@/walkthrough/devices";
 import {
   buildChapters,
   formatRuntime,
   formatTimestamp,
   getTimeline,
   timelineKey,
-} from "../walkthrough/timeline";
+} from "@/walkthrough/timeline";
 import {
   borderColor,
   mutedColor,
@@ -43,19 +43,19 @@ import {
   surfaceColor,
   textColor,
   TOGGLE_SX,
-} from "../consts/theme";
-import { useMobile } from "../hooks/useMobile";
-import { scrollToElement } from "../Components/scrollToElement";
-import { useSeo } from "../seo/useSeo";
+} from "@/consts/theme";
+import { useMobile } from "@/hooks/useMobile";
+import { scrollToElement } from "@/Components/scrollToElement";
+import { useSeo } from "@/seo/useSeo";
 import {
   WALKTHROUGH_TITLE,
   WALKTHROUGH_DESCRIPTION,
   buildPageStructuredData,
-} from "../seo/site";
-import type { WalkthroughTimeline } from "../walkthrough/types";
+} from "@/seo/site";
+import type { WalkthroughTimeline } from "@/walkthrough/types";
 
 const WalkthroughPlayerCard = lazy(
-  () => import("../walkthrough/WalkthroughPlayerCard"),
+  () => import("@/walkthrough/WalkthroughPlayerCard"),
 );
 
 const FLOW_TIMELINES: Record<string, WalkthroughTimeline | null> =

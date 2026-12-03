@@ -1,9 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { banks } from "./banks";
-import { MAS_BANKING_TIERS } from "../types/mas";
+import { bankRegistry } from "@/banks";
+import { MAS_BANKING_TIERS } from "@/types/mas";
 import {
   LICENCE_TIERS,
-  NON_BANK_ICONS,
   TIER_DESCRIPTIONS,
   TIER_ROWS,
   banksByPrimaryTier,
@@ -34,7 +33,7 @@ describe("MAS tier guide data", () => {
       0,
     );
     expect(primaryAccounts + nonBankAccounts.length).toBe(
-      Object.keys(banks).length,
+      bankRegistry.accounts.length,
     );
   });
 
@@ -91,16 +90,12 @@ describe("MAS tier guide data", () => {
   it("has an icon path for every tracked bank and non-bank provider", () => {
     for (const tier of LICENCE_TIERS) {
       for (const bank of banksByPrimaryTier[tier]) {
-        expect(bank.icon, bank.label).toMatch(
-          /^\/bank-icons\/[a-z0-9-]+\.(png|svg)$/,
-        );
+        expect(bank.icon, bank.label).toMatch(/logo\.(png|svg)$/);
       }
     }
 
     for (const account of nonBankAccounts) {
-      expect(NON_BANK_ICONS[account.slug], account.slug).toMatch(
-        /^\/bank-icons\/[a-z0-9-]+\.(png|svg)$/,
-      );
+      expect(account.icon, account.slug).toMatch(/logo\.(png|svg)$/);
     }
   });
 });

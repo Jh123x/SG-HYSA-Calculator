@@ -8,18 +8,17 @@
  * hand-authored per-bank threshold table.
  */
 
-import { BANK_SLUGS, banks } from "../data/banks";
-import { FIELDS } from "../consts/fields";
-import { deriveCurrentFromHistory } from "./history";
-import { DBS_MIN_MONTHLY_INVESTMENT } from "./dbs_multiplier";
-import optimizeTablesJson from "../data/optimizeTables.json";
+import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { FIELDS } from "@/consts/fields";
+import { DBS_MIN_MONTHLY_INVESTMENT } from "@/banks/dbs/account/multiplier/interest";
+import optimizeTablesJson from "@/data/optimizeTables.json";
 import {
   buildOptimizeLattice,
   computeSnapshotTable,
   type OptimizeTablesFile,
   type SnapshotTable,
 } from "./optimizeProbe";
-import { NewProfile, type Profile } from "../types/profile";
+import { NewProfile, type Profile } from "@/types/profile";
 import type {
   ActionCost,
   ActionCostKind,
@@ -30,8 +29,11 @@ import type {
   ChangedField,
   OptimizeGraph,
   OptimizeNode,
-} from "../types/optimize";
+} from "@/types/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
+
+const BANK_SLUGS = bankRegistry.accountSlugs;
+const accountFor = (slug: string) => bankRegistry.requireAccount(slug);
 
 const EPS = 1e-9;
 const CANDIDATE_CACHE_LIMIT = 64;
@@ -97,7 +99,7 @@ const resolvedBanks = new Map<string, ResolvedBank>();
 function resolveBank(slug: string): ResolvedBank {
   const cached = resolvedBanks.get(slug);
   if (cached) return cached;
-  const resolved = deriveCurrentFromHistory(banks[slug].history);
+  const resolved = deriveCurrentFromHistory(accountFor(slug).history);
   resolvedBanks.set(slug, resolved);
   return resolved;
 }
@@ -228,7 +230,7 @@ export function bestBank(profile: Profile): BankChoice {
       eir > best.eir + EPS ||
       (Math.abs(eir - best.eir) <= EPS && yearly > best.yearly + EPS)
     ) {
-      best = { slug, name: banks[slug].name, eir, yearly };
+      best = { slug, name: accountFor(slug).name, eir, yearly };
     }
   }
 
@@ -934,7 +936,7 @@ function dbsGroupedCandidate(
     id,
     profile: base.profile,
     bankSlug: DBS_SLUG,
-    bankName: banks[DBS_SLUG].name,
+    bankName: accountFor(DBS_SLUG).name,
     eir: base.eir,
     yearly: base.yearly,
     deltaEir: base.deltaEir,

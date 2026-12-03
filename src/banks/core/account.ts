@@ -1,0 +1,48 @@
+import type { AccountInfo } from "./account_info";
+import { deriveCurrentFromHistory } from "./current_rate";
+import { deriveFactors } from "./factors";
+import type { RateSnapshot } from "./rate_snapshot";
+
+/**
+ * A savings product offered by an institution.
+ *
+ * The public identity is `slug` (used in `/bank/:slug` URLs); `name` is the
+ * display name. Rate changes live in `history` as dated snapshots.
+ */
+export abstract class Account {
+  abstract readonly info: AccountInfo;
+  abstract readonly history: readonly RateSnapshot[];
+
+  private factorsCache?: readonly string[];
+
+  get slug(): string {
+    return this.info.slug;
+  }
+
+  get name(): string {
+    return this.info.name;
+  }
+
+  get url(): string {
+    return this.info.url;
+  }
+
+  get description(): string {
+    return this.info.description;
+  }
+
+  /** Profile factors that affect this account's current rate (auto-derived). */
+  get factors(): readonly string[] {
+    if (!this.factorsCache) {
+      this.factorsCache = deriveFactors(
+        deriveCurrentFromHistory(this.history).interestFn,
+      );
+    }
+    return this.factorsCache;
+  }
+
+  /** True when the current rate reads the profile's age. */
+  get isAgeDependent(): boolean {
+    return this.factors.includes("Age");
+  }
+}

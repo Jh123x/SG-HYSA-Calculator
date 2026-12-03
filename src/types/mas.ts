@@ -18,20 +18,3 @@ export const MAS_BANKING_TIERS = [
 ] as const;
 
 export type MasBankingTier = (typeof MAS_BANKING_TIERS)[number];
-
-/**
- * A tracked bank's registration in the MAS Financial Institutions Directory.
- *
- * Only banks that appear in the directory should have one of these. Products
- * from non-bank providers (e.g. Chocolate Finance) leave it undefined.
- */
-export interface MasRegistration {
-  /** Primary banking licence type — the tier shown on the rate card. */
-  tier: MasBankingTier;
-  /** Exact institution name in the MAS Financial Institutions Directory. */
-  institution: string;
-  /** MAS FID detail page for the institution. */
-  url: string;
-  /** Other MAS licence types/statuses held by the same institution. */
-  also?: MasBankingTier[];
-}

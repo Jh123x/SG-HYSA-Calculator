@@ -4,7 +4,7 @@
  *
  * The lattice is deliberately independent of any hand-authored per-bank
  * threshold table: it is a geometric sweep plus every integer literal that
- * actually appears in `src/logic/*.ts`. Probing then records where each
+ * actually appears in `src/logic` and `src/banks`. Probing then records where each
  * function changes, and the exact integer is tightened by the shared probe in
  * `src/logic/optimizeProbe.ts`.
  *
@@ -22,6 +22,8 @@ import {
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LOGIC_DIR = resolve(ROOT, "src", "logic");
+const BANKS_DIR = resolve(ROOT, "src", "banks");
+const SOURCE_DIRS = [LOGIC_DIR, BANKS_DIR];
 const OUTPUT_PATH = resolve(ROOT, "src", "data", "optimizeTables.json");
 
 /**
@@ -33,15 +35,12 @@ const OUTPUT_PATH = resolve(ROOT, "src", "data", "optimizeTables.json");
  * only makes the lattice denser — never less complete.
  */
 export function collectLiteralConstants(
-  logicDir: string = LOGIC_DIR,
+  sourceDirs: readonly string[] = SOURCE_DIRS,
 ): number[] {
   const values = new Set<number>();
-  const files = readdirSync(logicDir).filter(
-    (file) => file.endsWith(".ts") && !file.endsWith(".test.ts"),
-  );
 
-  for (const file of files) {
-    const source = readFileSync(resolve(logicDir, file), "utf8");
+  for (const file of sourceDirs.flatMap(readSourceFiles)) {
+    const source = readFileSync(file, "utf8");
     const numberPattern = /\b\d[\d_]*\b/g;
     let match: RegExpExecArray | null;
     while ((match = numberPattern.exec(source)) !== null) {
@@ -53,6 +52,27 @@ export function collectLiteralConstants(
   }
 
   return [...values].sort((a, b) => a - b);
+}
+
+/** Every non-test TypeScript source file under the given directories. */
+function readSourceFiles(dir: string): string[] {
+  const files: string[] = [];
+
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = resolve(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...readSourceFiles(path));
+    } else if (
+      entry.isFile() &&
+      entry.name.endsWith(".ts") &&
+      !entry.name.endsWith(".test.ts") &&
+      !entry.name.endsWith(".d.ts")
+    ) {
+      files.push(path);
+    }
+  }
+
+  return files;
 }
 
 /** Regenerate the table object in memory (used by the drift test too). */

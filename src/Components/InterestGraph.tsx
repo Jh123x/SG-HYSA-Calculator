@@ -1,11 +1,11 @@
 import { ChartsReferenceLine } from "@mui/x-charts";
 import { Paper, Typography } from "@mui/material";
-import { bankInfo } from "../logic/constants";
-import { deriveRateNodes } from "../logic/history";
-import { todayISO } from "../logic/dates";
-import { lineColors, mutedColor, textColor } from "../consts/theme";
-import { useMobile } from "../hooks/useMobile";
-import type {Profile} from "../types/profile";
+import { bankRegistry } from "@/banks";
+import { deriveRateNodes } from "@/logic/history";
+import { todayISO } from "@/logic/dates";
+import { lineColors, mutedColor, textColor } from "@/consts/theme";
+import { useMobile } from "@/hooks/useMobile";
+import type {Profile} from "@/types/profile";
 import {
   InterestVsSavingsChart,
   type ChartLine,
@@ -42,11 +42,11 @@ export const InterestGraph = ({
   height = 500,
 }: InterestGraphProps) => {
   const { isCompact } = useMobile();
-  const lines: ChartLine[] = Object.entries(bankInfo)
-    .filter(([, value]) => value.history.length > 0)
-    .flatMap(([slug, value], idx) => {
+  const lines: ChartLine[] = bankRegistry.accounts
+    .filter((account) => account.history.length > 0)
+    .flatMap((account, idx) => {
       const color = lineColors[idx % lineColors.length];
-      return deriveRateNodes(slug, value.name, value.history).map((node) => ({
+      return deriveRateNodes(account.slug, account.name, account.history).map((node) => ({
         dataKey: node.key,
         label: node.label,
         interestFn: node.interestFn,

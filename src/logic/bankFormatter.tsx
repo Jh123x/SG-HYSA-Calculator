@@ -13,12 +13,12 @@
  */
 
 import { type ReactElement } from "react";
-import { LocalLink } from "../Components/LocalLink";
+import { LocalLink } from "@/Components/LocalLink";
 
 /**
  * Parse remark text into React elements.
  *
- * @param text - Plain text from BankData.remarks
+ * @param text - Plain text from AccountInfo.description
  * @returns A string (for simple text) or a React fragment with formatting.
  */
 export function formatRemarks(text: string): string | ReactElement {

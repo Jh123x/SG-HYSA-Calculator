@@ -1,9 +1,10 @@
 import type { KeyboardEvent, MouseEvent } from "react";
 import { Box, Chip, Link as MuiLink, Tooltip } from "@mui/material";
 import { Link as RouterLink, useNavigate } from "react-router";
-import { MAS_TIER_COLORS } from "../consts/masTiers";
-import { dangerColor, primaryColor } from "../consts/theme";
-import type { MasBankingTier, MasRegistration } from "../types/mas";
+import { masTierColor } from "@/banks/core/mas_tier_color";
+import { dangerColor, primaryColor } from "@/consts/theme";
+import type { MasBankingTier } from "@/types/mas";
+import type { MasRegistration } from "@/banks/core/mas_registration";
 
 const chipSx = {
   height: 20,
@@ -24,7 +25,7 @@ const linkSx = {
 
 /** Non-interactive tier chip, reused by the tier guide. */
 export const TierChip = ({ tier }: { tier: MasBankingTier }) => {
-  const color = MAS_TIER_COLORS[tier];
+  const color = masTierColor(tier);
   return (
     <Chip
       component="span"

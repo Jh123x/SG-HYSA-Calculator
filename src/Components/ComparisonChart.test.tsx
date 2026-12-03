@@ -2,9 +2,8 @@ import { vi, describe, it, expect, beforeEach } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import { ComparisonChart } from "./ComparisonChart";
-import { NewProfile } from "../types/profile";
-import { ALL_SLUGS } from "../logic/slugs";
-import { bankInfo } from "../logic/constants";
+import { NewProfile } from "@/types/profile";
+import { bankRegistry } from "@/banks";
 
 interface MockChartProps {
   series: Array<{ dataKey: string; label: string }>;
@@ -41,23 +40,23 @@ describe("Comparison Chart", () => {
   it("renders one series per selected bank", () => {
     render(
       <ComparisonChart
-        selectedBanks={ALL_SLUGS}
+        selectedBanks={bankRegistry.accountSlugs}
         profile={profile}
         chartMode="yearly"
       />,
     );
 
     const props = chartProps[chartProps.length - 1];
-    expect(props.series).toHaveLength(ALL_SLUGS.length);
+    expect(props.series).toHaveLength(bankRegistry.accountSlugs.length);
     expect(props.series.map((s) => s.label)).toEqual(
-      ALL_SLUGS.map((slug) => bankInfo[slug].name),
+      bankRegistry.accountSlugs.map((slug) => bankRegistry.requireAccount(slug).name),
     );
   });
 
   it("uses yearly-interest data keys in yearly mode", () => {
     render(
       <ComparisonChart
-        selectedBanks={ALL_SLUGS}
+        selectedBanks={bankRegistry.accountSlugs}
         profile={profile}
         chartMode="yearly"
       />,
@@ -72,7 +71,7 @@ describe("Comparison Chart", () => {
   it("uses EIR data keys in EIR mode", () => {
     render(
       <ComparisonChart
-        selectedBanks={ALL_SLUGS}
+        selectedBanks={bankRegistry.accountSlugs}
         profile={profile}
         chartMode="eir"
       />,

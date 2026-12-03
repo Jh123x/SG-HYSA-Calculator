@@ -1,13 +1,13 @@
 import { describe, it, expect } from "vitest";
 import {
   resolveHistoryForChart,
-  deriveCurrentFromHistory,
   deriveRateNodes,
 } from "./history";
-import { ResultInterest } from "../types/interest_result";
-import type {Profile} from "../types/profile";
-import type { RateSnapshot } from "../types/history";
-import { bankInfo } from "./constants";
+import { deriveCurrentFromHistory } from "@/banks";
+import { ResultInterest } from "@/types/interest_result";
+import type {Profile} from "@/types/profile";
+import type { RateSnapshot } from "@/banks/core/rate_snapshot";
+import { bankRegistry } from "@/banks";
 
 /**
  * Creates a ResultInterest whose toYearlyPercent() returns `yearlyPercent`.
@@ -465,10 +465,11 @@ describe("resolveHistoryForChart", () => {
     expect(result[1].date.getTime()).toBeLessThan(result[2].date.getTime());
   });
 
-  it("all bankInfo histories are chronologically sorted (oldest first)", () => {
+  it("all account histories are chronologically sorted (oldest first)", () => {
     const invalid: string[] = [];
-    for (const [name, info] of Object.entries(bankInfo)) {
-      const dates = info.history.map((h) => h.effectiveDate);
+    for (const account of bankRegistry.accounts) {
+      const name = account.slug;
+      const dates = account.history.map((h) => h.effectiveDate);
       for (let i = 1; i < dates.length; i++) {
         if (dates[i] < dates[i - 1]) {
           invalid.push(`${name}: ${dates[i - 1]} > ${dates[i]}`);

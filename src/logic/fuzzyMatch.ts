@@ -11,8 +11,8 @@
  * but unrelated target like the homepage.
  */
 
-import { banks, BANK_SLUGS } from "../data/banks";
-import { type BankData } from "../types/bank_data";
+import { bankRegistry } from "@/banks";
+import type { Account } from "@/banks";
 
 // ── Jaro-Winkler similarity ──────────────────────────────────────────
 
@@ -121,7 +121,7 @@ export function jaroWinkler(
 const MIN_SIMILARITY = 0.7;
 
 interface FuzzyResult {
-  bank: BankData;
+  account: Account;
   slug: string;
   /** Jaro-Winkler similarity score (0–1). */
   similarity: number;
@@ -139,10 +139,11 @@ export function findClosestBank(query: string): FuzzyResult | null {
 
   let best: FuzzyResult | null = null;
 
-  for (const candidate of BANK_SLUGS) {
+  for (const account of bankRegistry.accounts) {
+    const candidate = account.slug;
     const sim = jaroWinkler(query, candidate);
     if (best === null || sim > best.similarity) {
-      best = { bank: banks[candidate], slug: candidate, similarity: sim };
+      best = { account, slug: candidate, similarity: sim };
     }
   }
 

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { TiersPage } from "./TiersPage";
-import { LICENCE_TIERS } from "../data/masTiers";
+import { LICENCE_TIERS } from "@/data/masTiers";
 
 function renderPage() {
   return render(
@@ -37,7 +37,7 @@ describe("TiersPage", () => {
     const icons = table.querySelectorAll("img");
     expect(icons.length).toBeGreaterThan(0);
     for (const icon of Array.from(icons)) {
-      expect(icon.getAttribute("src")).toMatch(/^\/bank-icons\//);
+      expect(icon.getAttribute("src")).toMatch(/logo\.(png|svg)$/);
     }
   });
 

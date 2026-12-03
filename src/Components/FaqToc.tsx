@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Box, Chip, Typography } from "@mui/material";
-import { primaryColor, textColor } from "../consts/theme";
-import { useMobile } from "../hooks/useMobile";
+import { primaryColor, textColor } from "@/consts/theme";
+import { useMobile } from "@/hooks/useMobile";
 import { scrollToElement } from "./scrollToElement";
-import type { FaqEntry } from "../data/faq";
+import type { FaqEntry } from "@/data/faq";
 
 const ACTIVE_DOT = "●";
 const INACTIVE_DOT = "○";

@@ -18,7 +18,7 @@ import {
   primaryColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
+} from "@/consts/theme";
 
 export interface WalkthroughPlayerCardProps {
   timeline: WalkthroughTimeline;

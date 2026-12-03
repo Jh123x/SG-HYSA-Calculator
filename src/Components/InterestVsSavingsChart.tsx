@@ -20,11 +20,11 @@ import {
   primaryColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
-import { useMobile } from "../hooks/useMobile";
-import { todayISO } from "../logic/dates";
-import type {Profile }from "../types/profile";
-import type { InterestFn } from "../types/interest";
+} from "@/consts/theme";
+import { useMobile } from "@/hooks/useMobile";
+import { todayISO } from "@/logic/dates";
+import type {Profile }from "@/types/profile";
+import type { InterestFn } from "@/types/interest";
 
 export interface ChartLine {
   dataKey: string;
