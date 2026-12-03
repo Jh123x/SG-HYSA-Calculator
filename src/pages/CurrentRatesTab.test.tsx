@@ -2,7 +2,7 @@ import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { CurrentRatesTab } from "./CurrentRatesTab";
-import { NewProfile } from "../types/profile";
+import { NewProfile, type Profile } from "../types/profile";
 
 const { mockUseMobile } = vi.hoisted(() => ({
   mockUseMobile: vi.fn(),
@@ -23,10 +23,10 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-function renderTab() {
+function renderTab(p: Profile = profile) {
   return render(
     <MemoryRouter>
-      <CurrentRatesTab profile={profile} />
+      <CurrentRatesTab profile={p} />
     </MemoryRouter>,
   );
 }
@@ -54,6 +54,22 @@ describe("CurrentRatesTab desktop", () => {
     ).toBeTruthy();
     expect(screen.getByText(/Your current best is/)).toBeTruthy();
   });
+
+  it("shows Set age for age-dependent accounts when age is blank", () => {
+    renderTab();
+    expect(screen.getAllByText("Set age").length).toBeGreaterThan(0);
+  });
+
+  it("does not show Set age once an age is entered", () => {
+    renderTab(NewProfile({ ...profile, Age: 30 }));
+    expect(screen.queryByText("Set age")).toBeNull();
+  });
+
+  it("does not rank age-dependent accounts as the current best", () => {
+    renderTab();
+    const cta = screen.getByText(/Your current best is/);
+    expect(cta.textContent).not.toMatch(/CIMB|DBS Multiplier|Citi/);
+  });
 });
 
 describe("CurrentRatesTab mobile", () => {
@@ -78,6 +94,11 @@ describe("CurrentRatesTab mobile", () => {
       screen.getByRole("button", { name: /Optimize my rate/ }),
     ).toBeTruthy();
     expect(screen.getByText(/Your current best is/)).toBeTruthy();
+  });
+
+  it("shows Set age to compare for age-dependent accounts when age is blank", () => {
+    renderTab();
+    expect(screen.getAllByText("Set age to compare").length).toBeGreaterThan(0);
   });
 });
 

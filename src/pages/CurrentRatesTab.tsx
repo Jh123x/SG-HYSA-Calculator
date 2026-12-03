@@ -24,6 +24,7 @@ import { primaryColor, mutedColor, bgColor, textColor, TOGGLE_SX, FACTOR_CHIP_SX
 import { useMobile } from "../hooks/useMobile";
 import type {Profile} from "../types/profile";
 import { bankInfo } from "../logic/constants";
+import { isAgeDependent } from "../data/banks";
 import { deriveRateNodes } from "../logic/history";
 import { InterestGraph } from "../Components/InterestGraph";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
@@ -175,8 +176,8 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
             gap: 2,
             pb: 1,
           }}>
-            {sortedResults.map(([key, interest], index) => (
-              <Card key={key} data-walkthrough={index === 0 ? "rate-card-best" : undefined} sx={{
+            {sortedResults.map(([key, interest]) => (
+              <Card key={key} data-walkthrough={interest === best ? "rate-card-best" : undefined} sx={{
                 backgroundColor: bgColor,
                 border: `1px solid ${textColor}10`,
                 borderRadius: 2,
@@ -219,26 +220,44 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                     <ChipRow factors={bankInfo[interest.slug]?.factors ?? []} />
                   )}
 
-                  {/* EIR large */}
+                  {/* EIR large, or the age prompt when the profile has no age */}
                   <Box sx={{ mt: "auto", textAlign: "center", width: "100%" }}>
-                    <Typography
-                      data-walkthrough={index === 0 ? "rate-eir-best" : undefined}
-                      sx={{ color: primaryColor, fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}
-                    >
-                      {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
-                    </Typography>
-                    <Typography sx={{ color: mutedColor, fontSize: "0.75rem" }}>
-                      EIR
-                    </Typography>
+                    {interest.needsAge ? (
+                      <>
+                        <Typography
+                          data-walkthrough={interest === best ? "rate-eir-best" : undefined}
+                          sx={{ color: primaryColor, fontSize: "1.4rem", fontWeight: 700, lineHeight: 1.2 }}
+                        >
+                          Set age
+                        </Typography>
+                        <Typography sx={{ color: mutedColor, fontSize: "0.75rem" }}>
+                          to compare
+                        </Typography>
+                      </>
+                    ) : (
+                      <>
+                        <Typography
+                          data-walkthrough={interest === best ? "rate-eir-best" : undefined}
+                          sx={{ color: primaryColor, fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}
+                        >
+                          {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
+                        </Typography>
+                        <Typography sx={{ color: mutedColor, fontSize: "0.75rem" }}>
+                          EIR
+                        </Typography>
+                      </>
+                    )}
                   </Box>
 
                   {/* Yearly interest */}
-                  <Typography
-                    data-walkthrough={index === 0 ? "rate-yearly-best" : undefined}
-                    sx={{ color: textColor, fontSize: "1rem", fontWeight: 600, mt: 0.5, textAlign: "center", width: "100%" }}
-                  >
-                    ${(interest.interest.toYearly() ?? 0).toFixed(2)}/yr
-                  </Typography>
+                  {!interest.needsAge && (
+                    <Typography
+                      data-walkthrough={interest === best ? "rate-yearly-best" : undefined}
+                      sx={{ color: textColor, fontSize: "1rem", fontWeight: 600, mt: 0.5, textAlign: "center", width: "100%" }}
+                    >
+                      ${(interest.interest.toYearly() ?? 0).toFixed(2)}/yr
+                    </Typography>
+                  )}
 
                 </CardActionArea>
 
@@ -358,10 +377,10 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
 
       {/* Cards — stacked */}
       <Box sx={{ display: "flex", flexDirection: "column", gap: 1, width: "100%", overflow: "hidden" }}>
-        {mobileSorted.map(([key, interest], index) => (
+        {mobileSorted.map(([key, interest]) => (
           <Card
             key={key}
-            data-walkthrough={index === 0 ? "rate-card-best" : undefined}
+            data-walkthrough={interest === best ? "rate-card-best" : undefined}
             sx={{
               backgroundColor: bgColor,
               border: "1px solid rgba(255,255,255,0.08)",
@@ -391,32 +410,38 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                   {(bankInfo[interest.slug]?.factors ?? []).length > 0 && (
                     <ChipRow factors={bankInfo[interest.slug]?.factors ?? []} />
                   )}
-                  <Box sx={{ display: "flex", gap: 2 }}>
-                    <Box>
-                      <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
-                        Yearly Interest
-                      </Typography>
-                      <Typography
-                        data-walkthrough={index === 0 ? "rate-yearly-best" : undefined}
-                        variant="body2"
-                        sx={{ color: textColor, fontWeight: 600, fontSize: "1rem" }}
-                      >
-                        ${(interest.interest.toYearly() ?? 0).toFixed(2)}
-                      </Typography>
+                  {interest.needsAge ? (
+                    <Typography sx={{ color: primaryColor, fontWeight: 700, fontSize: "0.95rem", py: 0.75 }}>
+                      Set age to compare
+                    </Typography>
+                  ) : (
+                    <Box sx={{ display: "flex", gap: 2 }}>
+                      <Box>
+                        <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
+                          Yearly Interest
+                        </Typography>
+                        <Typography
+                          data-walkthrough={interest === best ? "rate-yearly-best" : undefined}
+                          variant="body2"
+                          sx={{ color: textColor, fontWeight: 600, fontSize: "1rem" }}
+                        >
+                          ${(interest.interest.toYearly() ?? 0).toFixed(2)}
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
+                          EIR
+                        </Typography>
+                        <Typography
+                          data-walkthrough={interest === best ? "rate-eir-best" : undefined}
+                          variant="body2"
+                          sx={{ color: textColor, fontWeight: 600, fontSize: "1.1rem" }}
+                        >
+                          {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
+                        </Typography>
+                      </Box>
                     </Box>
-                    <Box>
-                      <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
-                        EIR
-                      </Typography>
-                      <Typography
-                        data-walkthrough={index === 0 ? "rate-eir-best" : undefined}
-                        variant="body2"
-                        sx={{ color: textColor, fontWeight: 600, fontSize: "1.1rem" }}
-                      >
-                        {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
-                      </Typography>
-                    </Box>
-                  </Box>
+                  )}
                 </CardContent>
               </CardActionArea>
               {interest.url && (
@@ -556,7 +581,7 @@ function pickBestCurrentResult(
   let best: ResultProp | null = null;
 
   for (const result of Object.values(results)) {
-    if (result.isFuture) continue;
+    if (result.isFuture || result.needsAge) continue;
     if (!best) {
       best = result;
       continue;
@@ -579,7 +604,9 @@ function pickBestCurrentResult(
 function useResults(profile: Profile): Record<string, ResultProp> {
   return useMemo(() => {
     const map: Record<string, ResultProp> = {};
+    const ageUnknown = profile.Age <= 0;
     for (const [slug, info] of Object.entries(bankInfo)) {
+      const ageDependent = isAgeDependent(slug);
       for (const node of deriveRateNodes(slug, info.name, info.history)) {
         map[node.key] = {
           interest: node.interestFn(profile),
@@ -590,6 +617,7 @@ function useResults(profile: Profile): Record<string, ResultProp> {
           name: node.name,
           label: node.label,
           isFuture: node.isFuture,
+          needsAge: ageUnknown && ageDependent,
         };
       }
     }
@@ -603,8 +631,7 @@ function sortEntries(
   sortOrder: "asc" | "desc",
 ): [string, ResultProp][] {
   const entries = Object.entries(results);
-  if (!sortBy) return entries;
-  return [...entries].sort((a, b) => {
+  const compare = (a: [string, ResultProp], b: [string, ResultProp]) => {
     let cmp = 0;
     switch (sortBy) {
       case "name":
@@ -626,5 +653,10 @@ function sortEntries(
         break;
     }
     return sortOrder === "asc" ? cmp : -cmp;
-  });
+  };
+
+  // Accounts that need an age are kept out of the ranking and always last.
+  const ranked = entries.filter(([, result]) => !result.needsAge).sort(compare);
+  const unranked = entries.filter(([, result]) => result.needsAge).sort(compare);
+  return [...ranked, ...unranked];
 }
