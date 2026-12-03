@@ -111,7 +111,15 @@ export const FormInputs = ({
         }}
       >
         {compactNumericalFields.map(
-          ({ label, getStateFromProfile, fn, tooltip, placeholder }) => {
+          ({
+            label,
+            getStateFromProfile,
+            fn,
+            tooltip,
+            placeholder,
+            alwaysShowPlaceholder,
+            compactWidth,
+          }) => {
             const value = getStateFromProfile(profile);
             return (
               <InputNumberField
@@ -119,6 +127,8 @@ export const FormInputs = ({
                 label={label}
                 tooltip={tooltip}
                 placeholder={placeholder}
+                alwaysShowPlaceholder={alwaysShowPlaceholder}
+                compactWidth={compactWidth}
                 compact
                 onChange={(v) => setCurrProfile(fn(profile, Number(v)))}
                 value={value}
@@ -169,7 +179,14 @@ export const FormInputs = ({
             }}
           >
             {expandedNumericalFields.map(
-              ({ label, getStateFromProfile, fn, tooltip, placeholder }) => {
+              ({
+                label,
+                getStateFromProfile,
+                fn,
+                tooltip,
+                placeholder,
+                alwaysShowPlaceholder,
+              }) => {
                 const value = getStateFromProfile(profile);
                 return (
                   <InputNumberField
@@ -177,6 +194,7 @@ export const FormInputs = ({
                     label={label}
                     tooltip={tooltip}
                     placeholder={placeholder}
+                    alwaysShowPlaceholder={alwaysShowPlaceholder}
                     onChange={(v) => setCurrProfile(fn(profile, Number(v)))}
                     value={value}
                   />
@@ -337,6 +355,8 @@ const InputNumberField = ({
   value,
   tooltip,
   placeholder,
+  alwaysShowPlaceholder,
+  compactWidth,
   compact,
 }: Field<number>) => {
   const [inputValue, setInputValue] = useState<string>(
@@ -378,9 +398,9 @@ const InputNumberField = ({
         formHelperText: {
           sx: { fontSize: "0.7rem", mx: 0, mt: 0.25, color: mutedColor },
         },
-        // Keep the Age label lifted so its "e.g. 30" placeholder is visible
-        // even before the field is focused.
-        inputLabel: { shrink: label === "Age" ? true : undefined },
+        // Fields with a persistent placeholder keep their label lifted so
+        // the placeholder is visible even before the field is focused.
+        inputLabel: { shrink: alwaysShowPlaceholder ? true : undefined },
       }}
       sx={{
         "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button":
@@ -388,7 +408,7 @@ const InputNumberField = ({
         "& input[type=number]": { MozAppearance: "textfield" },
         width: {
           xs: "100%",
-          sm: compact ? (label === "Age" ? 120 : 200) : 260,
+          sm: compact ? (compactWidth ?? 200) : 260,
         },
         "& .MuiInputBase-root": {
           fontSize: "1rem",
