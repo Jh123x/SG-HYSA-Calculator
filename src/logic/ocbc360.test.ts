@@ -296,7 +296,7 @@ describe("OCBC 360 — December 2026 rates", () => {
    * Rate structure (effective 2026-12-01):
    *   Base: 0.05% on all tiers
    *   Salary (≥$1,800):  +1.20% first $75K / +2.40% next $25K
-   *   Save (ADB +$500):   +0.85% first $75K / +0.85% next $25K
+   *   Save (ADB +$500):   +0.60% first $75K / +1.60% next $25K
    *   Spend (≥$500):      +0.35% first $75K / +0.35% next $25K
    *   Insure (>$0):       +1.00% first $75K / +2.00% next $25K
    *   Invest (>$0):       +1.00% first $75K / +2.00% next $25K
@@ -312,8 +312,8 @@ describe("OCBC 360 — December 2026 rates", () => {
       spending: 1_000,
       insurance: true,
       investment: true,
-      // T1: 0.05+1.20+0.85+0.35+1.00+1.00 = 4.45% → $75K * 0.0445 = $3,337.50
-      // T2: 0.05+2.40+0.85+0.35+2.00+2.00 = 7.65% → $25K * 0.0765 = $1,912.50
+      // T1: 0.05+1.20+0.60+0.35+1.00+1.00 = 4.20% → $75K * 0.042 = $3,150
+      // T2: 0.05+2.40+1.60+0.35+2.00+2.00 = 8.40% → $25K * 0.084 = $2,100
       // Total = $5,250
       expectedResult: 5250,
       eir: 5.25,
@@ -326,8 +326,8 @@ describe("OCBC 360 — December 2026 rates", () => {
       spending: 1_000,
       insurance: true,
       investment: true,
-      // T1: 4.45 + 2.00 = 6.45% → $75K * 0.0645 = $4,837.50
-      // T2: 7.65 + 2.00 = 9.65% → $25K * 0.0965 = $2,412.50
+      // T1: 4.20 + 2.00 = 6.20% → $75K * 0.062 = $4,650
+      // T2: 8.40 + 2.00 = 10.40% → $25K * 0.104 = $2,600
       // Remaining $150K at 0.05% base = $75
       // Total = $7,325
       expectedResult: 7325,
@@ -341,8 +341,8 @@ describe("OCBC 360 — December 2026 rates", () => {
       spending: 1_000,
       insurance: false,
       investment: false,
-      // T1: 0.05+1.20+0.85+0.35 = 2.45% → $75K * 0.0245 = $1,837.50
-      // T2: 0.05+2.40+0.85+0.35 = 3.65% → $25K * 0.0365 = $912.50
+      // T1: 0.05+1.20+0.60+0.35 = 2.20% → $75K * 0.022 = $1,650
+      // T2: 0.05+2.40+1.60+0.35 = 4.40% → $25K * 0.044 = $1,100
       // Total = $2,750
       expectedResult: 2750,
       eir: 2.75,
@@ -355,9 +355,9 @@ describe("OCBC 360 — December 2026 rates", () => {
       spending: 1_000,
       insurance: true,
       investment: true,
-      // T1: 4.45% → $75K * 0.0445 = $3,337.50
-      expectedResult: 3337.5,
-      eir: 4.45,
+      // T1: 4.20% → $75K * 0.042 = $3,150
+      expectedResult: 3150,
+      eir: 4.2,
     },
     {
       caseName: "$50K salary only",
