@@ -77,6 +77,13 @@ describe("BankRoutePage", () => {
     );
   });
 
+  it("redirects the non-bank provider legacy account URL", () => {
+    renderBankRoute("/bank/chocolate-finance");
+    expect(screen.getByTestId("location").textContent).toBe(
+      "/bank/chocolate/savings",
+    );
+  });
+
   it("suggests a legacy account after fuzzy-matching bank then account", () => {
     renderBankRoute("/bank/uob-on-account");
     expect(screen.getByText(/Did you mean/)).toBeDefined();
