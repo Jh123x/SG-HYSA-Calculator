@@ -33,7 +33,6 @@ import {
   banksByPrimaryTier,
   banksWithAdditionalTier,
   nonBankAccounts,
-  NON_BANK_ICONS,
   type TierBank,
 } from "../data/masTiers";
 import { useSeo } from "../seo/useSeo";
@@ -205,7 +204,7 @@ const NonBankLinks = () => (
       <BankItem
         key={account.slug}
         to={`/bank/${account.slug}`}
-        icon={NON_BANK_ICONS[account.slug] ?? ""}
+        icon={account.icon}
         label={account.name}
         title={account.name}
       />

@@ -19,6 +19,7 @@ import {
   extractReadmeBlock,
   withWalkthroughModules,
 } from "./walkthrough/harness.mjs";
+import { withBankRegistry } from "./bank-registry.mjs";
 
 const SITE = "https://hysa.jh123x.com";
 const STATIC_ROUTES = ["/", "/history", "/faq", "/tiers", "/optimize", "/walkthrough"];
@@ -165,23 +166,13 @@ function checkTimeline(flow, steps, device, timeline, key) {
 
 }
 
-function checkSitemap() {
+function checkSitemap(registry) {
   const sitemap = readText("public/sitemap.xml");
   if (!sitemap) return;
 
-  const bankSource = readText("src/data/banks.ts");
-  const bankSlugs = [];
-  if (bankSource) {
-    const regex = /^\s*"([^"]+)":\s*\{/gm;
-    let match;
-    while ((match = regex.exec(bankSource)) !== null) {
-      bankSlugs.push(match[1]);
-    }
-  }
-
   const expected = new Set([
     ...STATIC_ROUTES.map((route) => `${SITE}${route}`),
-    ...bankSlugs.map((slug) => `${SITE}/bank/${slug}`),
+    ...registry.accountSlugs.map((slug) => `${SITE}/bank/${slug}`),
   ]);
   const actual = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => match[1],
@@ -202,7 +193,9 @@ function checkSitemap() {
   }
 }
 
-await withWalkthroughModules(({ flows, devices, docs, timelines }) => {
+const registry = await withBankRegistry((loaded) => loaded);
+
+await withWalkthroughModules(async ({ flows, devices, docs, timelines }) => {
   const docsPath = docs.DOCS_PATH;
   const expectedDocs = docs.renderWalkthroughDocs(flows, timelines);
   const actualDocs = readText(docsPath);
@@ -329,7 +322,7 @@ await withWalkthroughModules(({ flows, devices, docs, timelines }) => {
     }
   }
 
-  checkSitemap();
+  checkSitemap(registry);
 });
 
 if (errors.length > 0) {

@@ -7,7 +7,7 @@ import {
 import { LineChart } from "@mui/x-charts/LineChart";
 import { ChartsReferenceLine } from "@mui/x-charts";
 import { textColor, bgColor, mutedColor, borderColor, primaryColor } from "../consts/theme";
-import { bankInfo } from "../logic/constants";
+import { bankRegistry } from "../banks";
 import type {Profile} from "../types/profile";
 import { parseISODate, todayISO } from "../logic/dates";
 import {
@@ -20,7 +20,7 @@ import { dateFormatter } from "../consts/formatter";
 import { useMobile } from "../hooks/useMobile";
 
 interface ComparisonChartProps {
-  selectedBanks: string[];
+  selectedBanks: readonly string[];
   profile: Profile;
   /** Controlled chart mode from parent */
   chartMode: "yearly" | "eir";
@@ -43,15 +43,16 @@ export const ComparisonChart = ({
   const validation = useMemo(() => {
     if (selectedBanks.length === 0) return { valid: false, error: "noBanks" } as const;
 
-    const unknown = selectedBanks.filter((b) => !bankInfo[b]);
+    const unknown = selectedBanks.filter((b) => !bankRegistry.getAccount(b));
     if (unknown.length > 0) {
-      const names = unknown.map((s) => bankInfo[s]?.name ?? s);
+      const names = unknown.map((s) => bankRegistry.getAccount(s)?.name ?? s);
       return { valid: false, error: "unknownBanks", banks: names } as const;
     }
 
-    const noHistory = selectedBanks.filter(
-      (b) => bankInfo[b] && bankInfo[b].history.length === 0,
-    );
+    const noHistory = selectedBanks.filter((b) => {
+      const account = bankRegistry.getAccount(b);
+      return account !== undefined && account.history.length === 0;
+    });
     if (noHistory.length === selectedBanks.length) {
       return { valid: false, error: "noHistory" } as const;
     }
@@ -138,7 +139,7 @@ const ComparisonChartContent = ({
       };
 
     const hasFuture = selectedBanks.some((slug) =>
-      (bankInfo[slug]?.history ?? []).some(
+      (bankRegistry.getAccount(slug)?.history ?? []).some(
         (snapshot) => snapshot.effectiveDate > today,
       ),
     );

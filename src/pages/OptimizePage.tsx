@@ -20,7 +20,7 @@ import {
   buildPageStructuredData,
 } from "../seo/site";
 import { latestRateDate } from "../seo/accounts";
-import { bankInfo } from "../logic/constants";
+import { bankRegistry } from "../banks";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -117,7 +117,7 @@ const CurrentCard = ({
         <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
           {node.bankName}
         </Typography>
-        <BankTierBadge mas={bankInfo[node.bankSlug]?.mas} />
+        <BankTierBadge mas={bankRegistry.getInstitutionForAccount(node.bankSlug)?.mas} />
       </Box>
       <Typography
         sx={{
@@ -191,7 +191,7 @@ const CandidateCard = ({
         <Typography sx={{ fontSize: "0.95rem", fontWeight: 700 }}>
           {candidate.bankName}
         </Typography>
-        <BankTierBadge mas={bankInfo[candidate.bankSlug]?.mas} />
+        <BankTierBadge mas={bankRegistry.getInstitutionForAccount(candidate.bankSlug)?.mas} />
       </Box>
       <Typography sx={{ fontSize: "0.9rem", color: accentGreen, fontWeight: 700 }}>
         {candidate.eir.toFixed(2)}% p.a. ·{" "}

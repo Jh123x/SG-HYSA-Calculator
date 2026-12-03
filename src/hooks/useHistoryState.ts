@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { useSearchParams, useNavigate } from "react-router";
 import type {Profile} from "../types/profile";
-import { bankInfo } from "../logic/constants";
-import { deriveCurrentFromHistory, resolveHistoryForChart } from "../logic/history";
-import { isValidSlug, ALL_SLUGS } from "../logic/slugs";
+import { bankRegistry, deriveCurrentFromHistory } from "../banks";
+import { resolveHistoryForChart } from "../logic/history";
+import { isValidSlug } from "../logic/slugs";
 import { formatDate } from "../logic/dates";
 import { MAX_COMPARISON_BANKS } from "../consts/keys";
 import type { BankHistoryGroup } from "./useHistoryState.types";
@@ -43,16 +43,16 @@ function readSessionBanks(): string[] {
 function useHistoryData(profile: Profile, selectedBanks: string[]) {
   const bankEirs = useMemo(() => {
     const eirs: Record<string, string> = {};
-    for (const [slug, info] of Object.entries(bankInfo)) {
-      const { interestFn } = deriveCurrentFromHistory(info.history);
-      eirs[slug] = interestFn(profile).toYearlyPercent().toFixed(2);
+    for (const account of bankRegistry.accounts) {
+      const { interestFn } = deriveCurrentFromHistory(account.history);
+      eirs[account.slug] = interestFn(profile).toYearlyPercent().toFixed(2);
     }
     return eirs;
   }, [profile]);
 
   const sortedOptions = useMemo(
     () =>
-      [...ALL_SLUGS].sort(
+      [...bankRegistry.accountSlugs].sort(
         (a, b) => parseFloat(bankEirs[b] ?? "0") - parseFloat(bankEirs[a] ?? "0"),
       ),
     [bankEirs],
@@ -60,7 +60,7 @@ function useHistoryData(profile: Profile, selectedBanks: string[]) {
 
   const displayNames = useMemo(() => {
     const map: Record<string, string> = {};
-    for (const [slug, info] of Object.entries(bankInfo)) map[slug] = info.name;
+    for (const account of bankRegistry.accounts) map[account.slug] = account.name;
     return map;
   }, []);
 
@@ -69,12 +69,12 @@ function useHistoryData(profile: Profile, selectedBanks: string[]) {
   const bankHistories: BankHistoryGroup[] = useMemo(() => {
     const result: BankHistoryGroup[] = [];
     for (const slug of selectedBanks) {
-      const info = bankInfo[slug];
-      if (!info) continue;
-      const resolved = resolveHistoryForChart(info.history, profile);
+      const account = bankRegistry.getAccount(slug);
+      if (!account) continue;
+      const resolved = resolveHistoryForChart(account.history, profile);
       result.push({
         slug,
-        name: info.name,
+        name: account.name,
         rows: [...resolved].reverse().map((snapshot) => {
           const isTbd = snapshot.date.getTime() === 0;
           return {

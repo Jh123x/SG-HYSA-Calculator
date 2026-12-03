@@ -1,10 +1,14 @@
 import { MAS_BANKING_TIERS, type MasBankingTier } from "../types/mas";
-import { banks } from "./banks";
+import { bankRegistry } from "../banks";
+import { Bank } from "../banks/core/bank";
+import type { FinancialInstitution } from "../banks/core/financial_institution";
 
 /** A tracked account belonging to a bank. */
 export interface TierAccount {
   slug: string;
   name: string;
+  /** Provider logo used by the tier guide. */
+  icon: string;
 }
 
 /** A bank-level row in the tier guide, with all its tracked accounts. */
@@ -85,44 +89,6 @@ export const NOT_A_BANK_SOURCE_URL =
 export const NOT_A_BANK_SOURCE_LABEL =
   "CNA Explains: What happens if a Singapore-licensed investment platform goes under?";
 
-/** Short, recognisable bank names for the tier table. */
-const BANK_LABELS: Record<string, string> = {
-  "United Overseas Bank Limited": "UOB",
-  "Oversea-Chinese Banking Corporation Limited": "OCBC",
-  "Maribank Singapore Private Limited": "Maribank",
-  "Standard Chartered Bank (Singapore) Limited": "Standard Chartered",
-  "Trust Bank Singapore Limited": "Trust Bank",
-  "DBS Bank Ltd.": "DBS",
-  "GXS Bank Pte. Ltd.": "GXS",
-  "Bank of China Limited": "Bank of China",
-  "Maybank Singapore Limited": "Maybank",
-  "Citibank Singapore Limited": "Citibank",
-  "HSBC Bank (Singapore) Limited": "HSBC",
-  "CIMB Bank Berhad": "CIMB",
-};
-
-/** Committed bank marks under public/bank-icons. */
-const BANK_ICONS: Record<string, string> = {
-  "United Overseas Bank Limited": "/bank-icons/uob.png",
-  "Oversea-Chinese Banking Corporation Limited": "/bank-icons/ocbc.png",
-  "Maribank Singapore Private Limited": "/bank-icons/maribank.png",
-  "Standard Chartered Bank (Singapore) Limited":
-    "/bank-icons/standard-chartered.png",
-  "Trust Bank Singapore Limited": "/bank-icons/trust-bank.png",
-  "DBS Bank Ltd.": "/bank-icons/dbs.png",
-  "GXS Bank Pte. Ltd.": "/bank-icons/gxs.png",
-  "Bank of China Limited": "/bank-icons/bank-of-china.png",
-  "Maybank Singapore Limited": "/bank-icons/maybank.svg",
-  "Citibank Singapore Limited": "/bank-icons/citibank.png",
-  "HSBC Bank (Singapore) Limited": "/bank-icons/hsbc.png",
-  "CIMB Bank Berhad": "/bank-icons/cimb.png",
-};
-
-/** Icons for products that are not MAS-regulated banks. */
-export const NON_BANK_ICONS: Record<string, string> = {
-  "chocolate-finance": "/bank-icons/chocolate-finance.png",
-};
-
 function emptyTierMap(): Record<MasBankingTier, TierBank[]> {
   return Object.fromEntries(
     MAS_BANKING_TIERS.map((tier) => [tier, [] as TierBank[]]),
@@ -142,39 +108,47 @@ export const banksWithAdditionalTier = emptyTierMap();
 /** Tracked providers that are not MAS-regulated banks. */
 export const nonBankAccounts: TierAccount[] = [];
 
-function addAccount(
-  map: Record<MasBankingTier, TierBank[]>,
-  tier: MasBankingTier,
-  account: TierAccount,
-  mas: { institution: string; url: string },
-) {
-  let bank = map[tier].find(
-    (entry) => entry.institution === mas.institution,
-  );
-  if (!bank) {
-    bank = {
-      institution: mas.institution,
-      label: BANK_LABELS[mas.institution] ?? mas.institution,
-      masUrl: mas.url,
-      icon: BANK_ICONS[mas.institution] ?? "",
-      accounts: [],
-    };
-    map[tier].push(bank);
-  }
-  bank.accounts.push(account);
+function toTierAccounts(institution: FinancialInstitution): TierAccount[] {
+  return institution.accounts.map((account) => ({
+    slug: account.slug,
+    name: account.name,
+    icon: institution.logo,
+  }));
 }
 
-for (const [slug, bank] of Object.entries(banks)) {
-  const account: TierAccount = { slug, name: bank.name };
+function addBank(
+  map: Record<MasBankingTier, TierBank[]>,
+  tier: MasBankingTier,
+  bank: Bank,
+  accounts: TierAccount[],
+) {
+  let entry = map[tier].find(
+    (candidate) => candidate.institution === bank.mas.institution,
+  );
+  if (!entry) {
+    entry = {
+      institution: bank.mas.institution,
+      label: bank.name,
+      masUrl: bank.mas.url,
+      icon: bank.logo,
+      accounts: [],
+    };
+    map[tier].push(entry);
+  }
+  entry.accounts.push(...accounts);
+}
 
-  if (!bank.mas) {
-    nonBankAccounts.push(account);
+for (const institution of bankRegistry.institutions) {
+  const accounts = toTierAccounts(institution);
+
+  if (!(institution instanceof Bank)) {
+    nonBankAccounts.push(...accounts);
     continue;
   }
 
-  addAccount(banksByPrimaryTier, bank.mas.tier, account, bank.mas);
-  for (const tier of bank.mas.also ?? []) {
-    addAccount(banksWithAdditionalTier, tier, account, bank.mas);
+  addBank(banksByPrimaryTier, institution.mas.tier, institution, accounts);
+  for (const tier of institution.mas.also ?? []) {
+    addBank(banksWithAdditionalTier, tier, institution, accounts);
   }
 }
 

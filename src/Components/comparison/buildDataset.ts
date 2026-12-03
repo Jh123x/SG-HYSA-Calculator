@@ -1,5 +1,5 @@
 import type { Profile } from "../../types/profile";
-import { bankInfo } from "../../logic/constants";
+import { bankRegistry } from "../../banks";
 import { parseISODate } from "../../logic/dates";
 
 /** A single (date, yearlyInterest, eir) point for one bank. */
@@ -14,16 +14,16 @@ interface BankPoint {
  * grouped by bank name and sorted chronologically.
  */
 export function collectBankPoints(
-  selectedBanks: string[],
+  selectedBanks: readonly string[],
   profile: Profile,
 ): Record<string, BankPoint[]> {
   const bankPoints: Record<string, BankPoint[]> = {};
 
   for (const slug of selectedBanks) {
-    const info = bankInfo[slug];
-    if (!info) continue;
+    const account = bankRegistry.getAccount(slug);
+    if (!account) continue;
 
-    bankPoints[slug] = info.history
+    bankPoints[slug] = account.history
       .map((snapshot) => {
         const result = snapshot.interestFn(profile);
         return {
@@ -64,7 +64,7 @@ export function collectAllDates(bankPoints: Record<string, BankPoint[]>): string
  * Back-fill: if no point ≤ date, use the bank's earliest known rate.
  */
 export function buildComparisonDataset(
-  selectedBanks: string[],
+  selectedBanks: readonly string[],
   bankPoints: Record<string, BankPoint[]>,
   allDates: string[],
 ): Record<string, number | Date | null>[] {

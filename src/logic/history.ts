@@ -1,8 +1,9 @@
 import type {Profile} from "../types/profile";
-import type { RateSnapshot } from "../types/history";
-import { ResultInterest } from "../types/interest_result";
+import type { RateSnapshot } from "../banks/core/rate_snapshot";
+import { ZERO_INTEREST } from "../banks/core/current_rate";
 import { parseISODate, todayISO, TBD_DATE } from "./dates";
-import { InterestFn } from "../types/interest";
+import type { InterestFn } from "../types/interest";
+
 
 /** A resolved snapshot ready for charting / display */
 interface ResolvedHistoryItem {
@@ -16,61 +17,6 @@ interface ResolvedHistoryItem {
   changeSummary: string;
   /** Optional link to the official rate announcement or source */
   sourceUrl?: string;
-}
-
-/** Zero-interest fallback function for banks with no history entries yet. */
-const ZERO_INTEREST = (_profile: Profile): ResultInterest =>
-  new ResultInterest(0, 0);
-
-/** The resolved "current" state for a bank: its interest function + when it was last updated. */
-interface DerivedCurrent {
-  interestFn: InterestFn; 
-  lastUpdated: string;
-}
-
-/**
- * Derive the "current" interest function and last-updated date from a
- * bank's rate history array.
- *
- * Walks backwards through the (chronologically sorted) history to find
- * the latest entry whose effectiveDate is not in the future. This
- * prevents showing rates that haven't taken effect yet.
- *
- * When history is empty or all entries are future-dated, returns a
- * zero-interest fallback.
- *
- * All effectiveDate strings are validated via parseISODate — a malformed
- * date will throw rather than silently produce wrong results.
- */
-export function deriveCurrentFromHistory(
-  history: RateSnapshot[],
-): DerivedCurrent {
-  const today = todayISO();
-
-  // Walk backwards to find the latest entry that is not in the future.
-  // effectiveDate is validated before comparison so invalid dates surface early.
-  for (let i = history.length - 1; i >= 0; i--) {
-    const entry = history[i];
-
-    // Validate the date before using it — throws on malformed strings
-    parseISODate(entry.effectiveDate);
-
-    if (entry.effectiveDate <= today) {
-      return {
-        interestFn: entry.interestFn,
-        lastUpdated: entry.effectiveDate,
-      };
-    }
-  }
-
-  // Empty history or all entries are future-dated
-  return {
-    interestFn: ZERO_INTEREST,
-    lastUpdated:
-      history.length > 0
-        ? `Effective ${history[0].effectiveDate}`
-        : "Coming soon",
-  };
 }
 
 /**
@@ -118,7 +64,7 @@ function formatNodeMonth(isoDate: string): string {
 export function deriveRateNodes(
   slug: string,
   name: string,
-  history: RateSnapshot[],
+  history: readonly RateSnapshot[],
   today = todayISO(),
 ): RateNode[] {
   for (const entry of history) {
@@ -192,7 +138,7 @@ export function deriveRateNodes(
  * with a zero-date (epoch).
  */
 export function resolveHistoryForChart(
-  history: RateSnapshot[],
+  history: readonly RateSnapshot[],
   profile: Profile,
 ): ResolvedHistoryItem[] {
   if (history.length === 0) {

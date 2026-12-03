@@ -8,14 +8,15 @@
  * in the UI; the overrides are persisted in localStorage.
  */
 
-import { BANK_SLUGS, banks } from "../data/banks";
+import { bankRegistry, deriveCurrentFromHistory } from "../banks";
 import { FIELDS } from "../consts/fields";
 import { OPTIMIZE_PRIORITIES_KEY } from "../consts/keys";
 import optimizeTablesJson from "../data/optimizeTables.json";
-import { deriveCurrentFromHistory } from "./history";
 import type { OptimizeTablesFile } from "./optimizeProbe";
 import type { Profile } from "../types/profile";
 import type { ActionPriorities, ActionPriorityList } from "../types/optimize";
+
+const BANK_SLUGS = bankRegistry.accountSlugs;
 
 const ALL_ACTION_FIELDS = FIELDS.filter(
   (field) => field.key !== "Age",
@@ -47,7 +48,9 @@ const tables = optimizeTablesJson as unknown as OptimizeTablesFile;
 
 /** Fields that the current snapshot for an account can actually act on. */
 function usedFieldsForSlug(slug: string): ActionPriorityList {
-  const { lastUpdated } = deriveCurrentFromHistory(banks[slug].history);
+  const { lastUpdated } = deriveCurrentFromHistory(
+    bankRegistry.requireAccount(slug).history,
+  );
   const table = tables.bySlug?.[slug]?.[lastUpdated];
   if (!table) return [...DEFAULT_ACTION_ORDER];
 

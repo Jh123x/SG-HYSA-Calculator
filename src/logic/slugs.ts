@@ -6,7 +6,7 @@
  * bank registry.
  */
 
-import { banks } from "../data/banks";
+import { bankRegistry } from "../banks";
 
 /**
  * Sentinel slug returned by slugToBankName when the input slug
@@ -20,16 +20,12 @@ export const ERROR_SLUG = "__error__";
  * Returns the {@link ERROR_SLUG} sentinel when no bank matches.
  */
 export function slugToBankName(slug: string): string {
-  const bank = banks[slug];
-  return bank ? bank.name : ERROR_SLUG;
+  return bankRegistry.getAccount(slug)?.name ?? ERROR_SLUG;
 }
 
 /**
  * Validate that a slug corresponds to a known bank.
  */
 export function isValidSlug(slug: string): boolean {
-  return slug in banks;
+  return bankRegistry.isValidAccountSlug(slug);
 }
-
-/** All known bank slugs. */
-export const ALL_SLUGS = Object.keys(banks);

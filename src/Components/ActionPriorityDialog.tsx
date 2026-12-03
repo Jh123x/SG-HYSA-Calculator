@@ -14,12 +14,14 @@ import {
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
-import { BANK_SLUGS, banks } from "../data/banks";
+import { bankRegistry } from "../banks";
 import {
   DEFAULT_ACTION_PRIORITIES,
   cloneActionPriorities,
 } from "../logic/optimizePriorities";
 import { fieldLabel } from "../logic/optimizeFormat";
+
+const BANK_SLUGS = bankRegistry.accountSlugs;
 import {
   borderColor,
   mutedColor,
@@ -106,7 +108,7 @@ export const ActionPriorityDialog = ({
         >
           {BANK_SLUGS.map((slug) => (
             <MenuItem key={slug} value={slug}>
-              {banks[slug].name}
+              {bankRegistry.getAccount(slug)?.name ?? slug}
             </MenuItem>
           ))}
         </TextField>

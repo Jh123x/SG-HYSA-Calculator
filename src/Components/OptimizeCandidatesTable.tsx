@@ -33,7 +33,7 @@ import type { OptimizeGraph } from "../types/optimize";
 import { BankWebsiteLink } from "./BankWebsiteLink";
 import { BankTierBadge } from "./BankTierBadge";
 import { EligibleTransactionChoice } from "./EligibleTransactionChoice";
-import { bankInfo } from "../logic/constants";
+import { bankRegistry } from "../banks";
 
 interface OptimizeCandidatesTableProps {
   graph: OptimizeGraph;
@@ -158,7 +158,7 @@ export const OptimizeCandidatesTable = ({
                   {graph.current.bankName}
                 </Typography>
                 <BankTierBadge
-                  mas={bankInfo[graph.current.bankSlug]?.mas}
+                  mas={bankRegistry.getInstitutionForAccount(graph.current.bankSlug)?.mas}
                 />
               </Box>
               <Typography sx={{ color: mutedColor, fontSize: "0.62rem" }}>
@@ -279,7 +279,7 @@ export const OptimizeCandidatesTable = ({
                       {candidate.bankName}
                     </Typography>
                     <BankTierBadge
-                      mas={bankInfo[candidate.bankSlug]?.mas}
+                      mas={bankRegistry.getInstitutionForAccount(candidate.bankSlug)?.mas}
                     />
                   </Box>
                   {otherSources.length > 0 && (

@@ -12,7 +12,7 @@
  * on-demand fallback if a snapshot is missing from the shipped table.
  */
 
-import { BANK_SLUGS, banks } from "../data/banks";
+import { bankRegistry } from "../banks";
 import { FIELDS } from "../consts/fields";
 import { NewProfile, type Profile } from "../types/profile";
 import type { InterestFn } from "../types/interest";
@@ -30,6 +30,7 @@ export interface OptimizeTablesFile {
   bySlug: Record<string, Record<string, SnapshotTable>>;
 }
 
+const BANK_SLUGS = bankRegistry.accountSlugs;
 const OPTIMIZE_MAX_VALUE = 5_000_000;
 
 /**
@@ -302,7 +303,7 @@ export function generateOptimizeTables(
 
   for (const slug of BANK_SLUGS) {
     const perSnapshot: Record<string, SnapshotTable> = {};
-    for (const snapshot of banks[slug].history) {
+    for (const snapshot of bankRegistry.requireAccount(slug).history) {
       let table = probed.get(snapshot.interestFn);
       if (!table) {
         table = computeSnapshotTable(snapshot.interestFn, lattice);

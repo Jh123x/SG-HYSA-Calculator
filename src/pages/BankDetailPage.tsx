@@ -24,10 +24,10 @@ import { LineChart } from "@mui/x-charts/LineChart";
 import { ChartsReferenceLine } from "@mui/x-charts";
 import { textColor, bgColor, primaryColor, lineColors,  TOGGLE_SX, FACTOR_CHIP_SX } from "../consts/theme";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
-import { bankInfo } from "../logic/constants";
-import { isAgeDependent } from "../data/banks";
+import { bankRegistry, deriveCurrentFromHistory } from "../banks";
+import { formatRemarks } from "../logic/bankFormatter";
 import { slugToBankName, ERROR_SLUG } from "../logic/slugs";
-import { resolveHistoryForChart, deriveCurrentFromHistory } from "../logic/history";
+import { resolveHistoryForChart } from "../logic/history";
 import { formatDate, parseISODate, todayISO } from "../logic/dates";
 import { dateFormatter } from "../consts/formatter";
 import type { Profile } from "../types/profile";
@@ -68,7 +68,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
   const [suggestion, setSuggestion] = useState<{ bankName: string; slug: string } | null>(null);
   const [countdown, setCountdown] = useState(AUTO_REDIRECT_SECONDS);
 
-  const knownBank = bankName !== ERROR_SLUG ? bankInfo[slug ?? ""] : undefined;
+  const knownBank = bankName !== ERROR_SLUG ? bankRegistry.getAccount(slug ?? "") : undefined;
   const seoDescription = knownBank
     ? bankDescription(knownBank.name)
     : "View detailed interest rate history for a Singapore high yield savings account.";
@@ -95,12 +95,12 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
 
   // Unknown bank — find closest match
   useEffect(() => {
-    if (bankName === ERROR_SLUG || !bankInfo[slug ?? ""]) {
+    if (bankName === ERROR_SLUG || !bankRegistry.getAccount(slug ?? "")) {
       if (!slug) { navigate("/", { replace: true }); return; }
       let bestSlug = "/", bestName = "Home", bestSimilarity = jaroWinkler(slug, "/");
-      for (const [bankSlug, info] of Object.entries(bankInfo)) {
-        const sim = jaroWinkler(slug, bankSlug);
-        if (sim > bestSimilarity) { bestSimilarity = sim; bestSlug = bankSlug; bestName = info.name; }
+      for (const account of bankRegistry.accounts) {
+        const sim = jaroWinkler(slug, account.slug);
+        if (sim > bestSimilarity) { bestSimilarity = sim; bestSlug = account.slug; bestName = account.name; }
       }
       setSuggestion({ bankName: bestName, slug: bestSlug });
       setCountdown(AUTO_REDIRECT_SECONDS);
@@ -137,10 +137,11 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       </>
     );
   }
-  if (bankName === ERROR_SLUG || !bankInfo[slug ?? ""]) return null;
+  if (bankName === ERROR_SLUG || !bankRegistry.getAccount(slug ?? "")) return null;
 
-  const info = bankInfo[slug ?? ""];
-  const needsAge = profile.Age <= 0 && isAgeDependent(slug ?? "");
+  const info = bankRegistry.requireAccount(slug ?? "");
+  const mas = bankRegistry.getInstitutionForAccount(info.slug)?.mas;
+  const needsAge = profile.Age <= 0 && info.isAgeDependent;
   const resolved = resolveHistoryForChart(info.history, profile);
 
   // Build chart datasets
@@ -375,7 +376,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 1 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", minWidth: 0 }}>
           <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>{info.name}</Typography>
-          <BankTierBadge mas={info.mas} />
+          <BankTierBadge mas={mas} />
         </Box>
         {info.url && (
           <Tooltip title="Visit official website">
@@ -395,7 +396,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
         <Chip label={`${info.history.length} rate snapshot${info.history.length !== 1 ? "s" : ""}`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}30` }} />
       </Box>
 
-      <Typography variant="body2" sx={{ color: textColor, opacity: 0.75, mb: 1.5 }}>{info.remarks}</Typography>
+      <Typography variant="body2" sx={{ color: textColor, opacity: 0.75, mb: 1.5 }}>{formatRemarks(info.description)}</Typography>
 
       {info.factors && info.factors.length > 0 && (
         <Box sx={{ mb: 2 }}>

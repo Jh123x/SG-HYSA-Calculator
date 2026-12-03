@@ -3,7 +3,8 @@ import { Box, Chip, Link as MuiLink, Tooltip } from "@mui/material";
 import { Link as RouterLink, useNavigate } from "react-router";
 import { MAS_TIER_COLORS } from "../consts/masTiers";
 import { dangerColor, primaryColor } from "../consts/theme";
-import type { MasBankingTier, MasRegistration } from "../types/mas";
+import type { MasBankingTier } from "../types/mas";
+import type { MasRegistration } from "../banks/core/mas_registration";
 
 const chipSx = {
   height: 20,

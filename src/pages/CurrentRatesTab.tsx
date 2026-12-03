@@ -23,8 +23,8 @@ import type { ResultProp } from "../types/props";
 import { primaryColor, mutedColor, bgColor, textColor, TOGGLE_SX, FACTOR_CHIP_SX } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import type {Profile} from "../types/profile";
-import { bankInfo } from "../logic/constants";
-import { isAgeDependent } from "../data/banks";
+import { bankRegistry } from "../banks";
+import { formatRemarks } from "../logic/bankFormatter";
 import { deriveRateNodes } from "../logic/history";
 import { BankTierBadge } from "../Components/BankTierBadge";
 import { InterestGraph } from "../Components/InterestGraph";
@@ -206,7 +206,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                     <Typography sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
                       {interest.label}
                     </Typography>
-                    <BankTierBadge mas={bankInfo[interest.slug]?.mas} nested />
+                    <BankTierBadge mas={bankRegistry.getInstitutionForAccount(interest.slug)?.mas} nested />
                     {interest.isFuture && (
                       <Chip
                         label="Future"
@@ -218,8 +218,8 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                   </Box>
 
                   {/* Factor chips — single row with dynamic overflow */}
-                  {(bankInfo[interest.slug]?.factors ?? []).length > 0 && (
-                    <ChipRow factors={bankInfo[interest.slug]?.factors ?? []} />
+                  {(bankRegistry.getAccount(interest.slug)?.factors ?? []).length > 0 && (
+                    <ChipRow factors={bankRegistry.getAccount(interest.slug)?.factors ?? []} />
                   )}
 
                   {/* EIR large, or the age prompt when the profile has no age */}
@@ -400,7 +400,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                     <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
                       {interest.label}
                     </Typography>
-                    <BankTierBadge mas={bankInfo[interest.slug]?.mas} nested />
+                    <BankTierBadge mas={bankRegistry.getInstitutionForAccount(interest.slug)?.mas} nested />
                     {interest.isFuture && (
                       <Chip
                         label="Future"
@@ -410,8 +410,8 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                       />
                     )}
                   </Box>
-                  {(bankInfo[interest.slug]?.factors ?? []).length > 0 && (
-                    <ChipRow factors={bankInfo[interest.slug]?.factors ?? []} />
+                  {(bankRegistry.getAccount(interest.slug)?.factors ?? []).length > 0 && (
+                    <ChipRow factors={bankRegistry.getAccount(interest.slug)?.factors ?? []} />
                   )}
                   {interest.needsAge ? (
                     <Typography sx={{ color: primaryColor, fontWeight: 700, fontSize: "0.95rem", py: 0.75 }}>
@@ -479,7 +479,7 @@ export default CurrentRatesTab;
 /** Single-row chip display with dynamic overflow detection.
  *  Renders all chips, measures available width via useLayoutEffect,
  *  and shows a "+N" badge with Tooltip for any overflow. */
-function ChipRow({ factors }: { factors: string[] }) {
+function ChipRow({ factors }: { factors: readonly string[] }) {
   const [visibleCount, setVisibleCount] = useState(factors.length);
   const chipRowRef = useRef<HTMLDivElement>(null);
   const measuredRef = useRef(false);
@@ -608,15 +608,19 @@ function useResults(profile: Profile): Record<string, ResultProp> {
   return useMemo(() => {
     const map: Record<string, ResultProp> = {};
     const ageUnknown = profile.Age <= 0;
-    for (const [slug, info] of Object.entries(bankInfo)) {
-      const ageDependent = isAgeDependent(slug);
-      for (const node of deriveRateNodes(slug, info.name, info.history)) {
+    for (const account of bankRegistry.accounts) {
+      const ageDependent = account.isAgeDependent;
+      for (const node of deriveRateNodes(
+        account.slug,
+        account.name,
+        account.history,
+      )) {
         map[node.key] = {
           interest: node.interestFn(profile),
-          url: info.url,
-          remarks: info.remarks,
+          url: account.url,
+          remarks: formatRemarks(account.description),
           lastUpdated: node.effectiveDate,
-          slug,
+          slug: account.slug,
           name: node.name,
           label: node.label,
           isFuture: node.isFuture,

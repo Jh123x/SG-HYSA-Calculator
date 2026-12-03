@@ -4,7 +4,7 @@
  */
 
 import { FIELDS } from "../consts/fields";
-import { banks } from "../data/banks";
+import { bankRegistry } from "../banks";
 import { isSingleUnitPurchase } from "./optimize";
 import type { Profile } from "../types/profile";
 import type { ChangedField } from "../types/optimize";
@@ -77,7 +77,7 @@ export function formatYearly(value: number): string {
 
 /** Display names of the rows' source banks, falling back to slugs. */
 export function sourceNames(sources: string[]): string[] {
-  return sources.map((slug) => banks[slug]?.name ?? slug);
+  return sources.map((slug) => bankRegistry.getAccount(slug)?.name ?? slug);
 }
 
 /** Compact source note; the full list is available as a tooltip. */

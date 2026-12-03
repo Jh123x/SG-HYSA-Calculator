@@ -4,12 +4,12 @@ import {
   ERROR_SLUG,
   isValidSlug,
 } from "./slugs";
-import { banks } from "../data/banks";
+import { bankRegistry } from "../banks";
 
 describe("slugToBankName", () => {
   it("maps slugs to display names", () => {
-    for (const [slug, data] of Object.entries(banks)) {
-      expect(slugToBankName(slug)).toBe(data.name);
+    for (const account of bankRegistry.accounts) {
+      expect(slugToBankName(account.slug)).toBe(account.name);
     }
   });
 
@@ -22,7 +22,7 @@ describe("slugToBankName", () => {
   });
 
   it("ERROR_SLUG cannot collide with real slugs", () => {
-    const allSlugs = Object.keys(banks);
+    const allSlugs = bankRegistry.accounts.map((account) => account.slug);
     expect(allSlugs).not.toContain(ERROR_SLUG);
   });
 });

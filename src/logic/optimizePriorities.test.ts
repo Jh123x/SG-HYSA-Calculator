@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { BANK_SLUGS } from "../data/banks";
+import { bankRegistry } from "../banks";
+
+const BANK_SLUGS = bankRegistry.accountSlugs;
 import { FIELDS } from "../consts/fields";
 import { OPTIMIZE_PRIORITIES_KEY } from "../consts/keys";
 import {
