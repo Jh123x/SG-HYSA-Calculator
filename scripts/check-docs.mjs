@@ -190,7 +190,13 @@ function checkSitemap(registry) {
   for (const url of expected) {
     if (!actualSet.has(url)) fail(`sitemap.xml is missing ${url}`);
   }
+  const legacyAccountUrls = new Set(
+    registry.accountSlugs.map((slug) => `${SITE}/bank/${slug}`),
+  );
   for (const url of actualSet) {
+    if (legacyAccountUrls.has(url)) {
+      fail(`sitemap.xml must not list legacy account URL: ${url}`);
+    }
     if (!expected.has(url)) fail(`sitemap.xml has an unexpected route: ${url}`);
   }
   if (actual.length !== actualSet.size) {

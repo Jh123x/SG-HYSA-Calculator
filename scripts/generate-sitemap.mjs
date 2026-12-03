@@ -43,6 +43,8 @@ function generate(registry) {
     );
   }
 
+  // Only canonical bank and account pages belong in the sitemap. Legacy
+  // /bank/<account-slug> redirects and fuzzy-resolution targets are not pages.
   for (const institution of registry.institutions) {
     lines.push(
       "    <url>",
