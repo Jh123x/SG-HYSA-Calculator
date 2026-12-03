@@ -1,5 +1,5 @@
 import { lazy, useState, useEffect, useCallback, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router";
 import { Box, CircularProgress } from "@mui/material";
 import { Layout } from "./Layout";
 import { TabbedContent } from "./Components/TabbedContent";
@@ -16,6 +16,7 @@ const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
 const HistoryTab = lazy(() => import("./pages/HistoryTab"));
 const BankDetailPage = lazy(() => import("./pages/BankDetailPage"));
 const BankRoutePage = lazy(() => import("./pages/BankRoutePage"));
+const LegacyRootBankRedirect = lazy(() => import("./pages/LegacyRootBankRedirect"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
 const TiersPage = lazy(() => import("./pages/TiersPage"));
 const OptimizePage = lazy(() => import("./pages/OptimizePage"));
@@ -129,6 +130,19 @@ export const App = () => {
                   </Box>
                 }>
                   <BankRoutePage />
+                </Suspense>
+              }
+            />
+            <Route path="/bank" element={<Navigate to="/" replace />} />
+            <Route
+              path="/:legacySlug"
+              element={
+                <Suspense fallback={
+                  <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                    <CircularProgress sx={{ color: primaryColor }} />
+                  </Box>
+                }>
+                  <LegacyRootBankRedirect />
                 </Suspense>
               }
             />

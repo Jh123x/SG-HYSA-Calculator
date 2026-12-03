@@ -136,8 +136,8 @@ src/
 ```
 
 Public routes are `/bank/<bank>` for the bank overview and
-`/bank/<bank>/<account>` for an account. Legacy `/bank/<account-slug>` URLs
-redirect to the new account path. Build links with
+`/bank/<bank>/<account>` for an account. Legacy `/bank/<account-slug>` and
+root-level `/<account-slug>` URLs redirect to the canonical account path. Build links with
 `bankRegistry.getInstitutionPath()` / `getAccountPath()`.
 
 Cross-directory imports use the `@/` alias for `src/` (same-directory imports

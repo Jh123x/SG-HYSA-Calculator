@@ -148,9 +148,9 @@ current-rate exports needed.
 - `/bank/<bankSegment>` renders the bank overview (logo, MAS status, website,
   description and tracked accounts).
 - `/bank/<bankSegment>/<accountSegment>` renders the account detail.
-- `/bank/<legacyAccountSlug>` redirects to the canonical account path. Unknown
-  legacy segments are fuzzy-matched bank-first, then account-first inside that
-  bank.
+- `/bank/<legacyAccountSlug>` and root-level `/<legacyAccountSlug>` redirect to
+  the canonical account path. Unknown legacy segments are fuzzy-matched
+  bank-first, then account-first inside that bank.
 
 Always build URLs from `bankRegistry.getInstitutionPath()` /
 `bankRegistry.getAccountPath()`. Never build `/bank/${account.slug}`.
@@ -444,9 +444,10 @@ npx vitest --update   # Update snapshots
 
 17. **SEO files are generated** — run `npm run generate-seo` after changing the bank registry. It regenerates `public/sitemap.xml` and `public/llms.txt` (the Markdown index for answer engines). `public/robots.txt` explicitly allows AI crawlers and must keep the sitemap URL.
 
-18. **Legacy bank URLs redirect** — `/bank/uob-one-account` redirects to
-    `/bank/uob/one-account`. Do not add new `/bank/<account-slug>` links; use
-    `bankRegistry.getAccountPath()` and the bank overview at `/bank/uob`.
+18. **Legacy bank URLs redirect** — `/bank/uob-one-account` and
+    `/uob-one-account` both redirect to `/bank/uob/one-account`. Do not add new
+    legacy links; use `bankRegistry.getAccountPath()` and the bank overview at
+    `/bank/uob`.
 
 ## Adding New Test Cases for an Account
 
