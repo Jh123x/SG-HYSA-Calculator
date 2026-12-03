@@ -17,8 +17,8 @@ export interface TierBank {
   institution: string;
   /** Short display label used in the tier table. */
   label: string;
-  /** MAS FID detail page for the institution. */
-  masUrl: string;
+  /** Canonical `/bank/<bank>` overview path. */
+  path: string;
   /** Icon shown above the bank name. */
   icon: string;
   /** Tracked accounts offered by this institution. */
@@ -129,7 +129,7 @@ function addBank(
     entry = {
       institution: bank.mas.institution,
       label: bank.name,
-      masUrl: bank.mas.url,
+      path: bankRegistry.getInstitutionPath(bank),
       icon: bank.logo,
       accounts: [],
     };

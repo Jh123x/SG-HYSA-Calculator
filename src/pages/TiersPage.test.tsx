@@ -80,14 +80,12 @@ describe("TiersPage", () => {
     expect(screen.getByText(/market-making role/)).toBeTruthy();
   });
 
-  it("links bank names to their MAS directory registration", () => {
+  it("links bank names to their bank overview page", () => {
     renderPage();
 
     const links = screen.getAllByRole("link", { name: "UOB" });
     expect(
-      links.some((link) =>
-        link.getAttribute("href")?.includes("eservices.mas.gov.sg/fid"),
-      ),
+      links.some((link) => link.getAttribute("href") === "/bank/uob"),
     ).toBe(true);
   });
 });

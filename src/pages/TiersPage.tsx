@@ -180,7 +180,7 @@ const BankLinks = ({ banks }: { banks: TierBank[] }) => {
       {banks.map((bank) => (
         <BankItem
           key={bank.institution}
-          href={bank.masUrl}
+          to={bank.path}
           icon={bank.icon}
           label={bank.label}
           title={`${bank.institution} — ${bank.accounts
