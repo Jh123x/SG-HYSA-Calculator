@@ -52,3 +52,43 @@ export const scrollToElement = (
 
   window.scrollTo({ top: window.scrollY + delta, behavior: "smooth" });
 };
+
+/**
+ * Scroll `element` to the top of its nearest scrolling ancestor.
+ *
+ * Pagination controls sit inside the calculator's independently scrolling
+ * result panel, so scrolling `<main>` (what {@link scrollToElement} does)
+ * would miss the panel. When no ancestor scrolls — the mobile layout — this
+ * falls back to the page scroller.
+ */
+export const scrollInsideNearest = (
+  element: HTMLElement,
+  offset = SCROLL_OFFSET,
+): void => {
+  let parent = element.parentElement;
+  while (parent && parent !== document.body) {
+    const { overflowY } = window.getComputedStyle(parent);
+    const scrolls =
+      (overflowY === "auto" || overflowY === "scroll") &&
+      parent.scrollHeight > parent.clientHeight + 1;
+
+    if (scrolls) {
+      const top = Math.max(
+        0,
+        parent.scrollTop +
+          element.getBoundingClientRect().top -
+          parent.getBoundingClientRect().top -
+          offset,
+      );
+      if (typeof parent.scrollTo === "function") {
+        parent.scrollTo({ top, behavior: "smooth" });
+      } else {
+        parent.scrollTop = top;
+      }
+      return;
+    }
+    parent = parent.parentElement;
+  }
+
+  scrollToElement(element, offset);
+};

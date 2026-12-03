@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useLayoutEffect } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link as RouterLink } from "react-router";
 import {
   Box,
@@ -32,6 +32,9 @@ import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
 import { useSeo } from "../seo/useSeo";
 import { HOME_TITLE, HOME_DESCRIPTION } from "../seo/site";
 import { buildHomeStructuredData } from "../seo/accounts";
+import { ResultsPagination } from "../Components/ResultsPagination";
+import { usePagination } from "../hooks/usePagination";
+import { scrollInsideNearest } from "../Components/scrollToElement";
 
 type SortableColumns = "name" | "yearlyInterest" | "effectiveInterest";
 
@@ -45,6 +48,10 @@ const SORT_OPTIONS: { value: SortableColumns; label: string }[] = [
   { value: "yearlyInterest", label: "Yearly Interest" },
   { value: "name", label: "Account Name" },
 ];
+
+/** Three rows of the desktop grid, or six stacked cards on a phone. */
+const DESKTOP_RESULTS_PER_PAGE = 9;
+const MOBILE_RESULTS_PER_PAGE = 6;
 
 /**
  * Current Rates tab:
@@ -80,6 +87,19 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
   const sortedResults = useMemo(() => {
     return sortEntries(results, orderBy, order);
   }, [results, orderBy, order]);
+
+  const pagination = usePagination(sortedResults, {
+    pageSize: DESKTOP_RESULTS_PER_PAGE,
+    resetKey: `${orderBy}:${order}`,
+  });
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const handlePageChange = useCallback(
+    (nextPage: number) => {
+      pagination.setPage(nextPage);
+      if (resultsRef.current) scrollInsideNearest(resultsRef.current, 0);
+    },
+    [pagination.setPage],
+  );
 
   return (
     <>
@@ -118,7 +138,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
         </Box>
       }
       bottomRight={
-        <>
+        <Box ref={resultsRef}>
           {/* Sort bar: dropdown + asc/desc toggle */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
             <SortIcon sx={{ color: textColor, fontSize: 20 }} />
@@ -181,7 +201,10 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                 border: `1px solid ${textColor}10`,
                 borderRadius: 2,
                 overflow: "hidden",
-                display: "flex",
+                display:
+                  index >= pagination.startIndex && index < pagination.endIndex
+                    ? "flex"
+                    : "none",
                 flexDirection: "column",
                 transform: "scale(0.99)",
                 transition: "transform 0.15s ease, box-shadow 0.15s ease",
@@ -255,7 +278,15 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
               </Card>
             ))}
           </Box>
-        </>
+          <ResultsPagination
+            page={pagination.page}
+            pageCount={pagination.pageCount}
+            total={pagination.total}
+            startIndex={pagination.startIndex}
+            endIndex={pagination.endIndex}
+            onChange={handlePageChange}
+          />
+        </Box>
       }
     />
     </>
@@ -274,6 +305,19 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
   const mobileSorted = useMemo(() => {
     return sortEntries(results, mobileSort, mobileOrder);
   }, [results, mobileSort, mobileOrder]);
+
+  const pagination = usePagination(mobileSorted, {
+    pageSize: MOBILE_RESULTS_PER_PAGE,
+    resetKey: `${mobileSort}:${mobileOrder}`,
+  });
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const handlePageChange = useCallback(
+    (nextPage: number) => {
+      pagination.setPage(nextPage);
+      if (resultsRef.current) scrollInsideNearest(resultsRef.current, 0);
+    },
+    [pagination.setPage],
+  );
 
   return (
     <Box component="section" aria-label="Current interest rates comparison" sx={{ maxWidth: "100%", pt: 1 }}>
@@ -307,6 +351,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
         <InterestGraph profile={profile} height={460} />
       </Box>
 
+      <Box ref={resultsRef}>
       {/* Sort bar: dropdown + asc/desc toggle */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 3, flexWrap: "wrap" }}>
         <SortIcon sx={{ color: textColor, fontSize: 20 }} />
@@ -366,6 +411,9 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
               backgroundColor: bgColor,
               border: "1px solid rgba(255,255,255,0.08)",
               overflow: "hidden",
+              ...(index >= pagination.startIndex && index < pagination.endIndex
+                ? {}
+                : { display: "none" }),
             }}
           >
             <Box sx={{ display: "flex", alignItems: "stretch", minWidth: 0 }}>
@@ -439,6 +487,15 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
             </Box>
           </Card>
         ))}
+      </Box>
+        <ResultsPagination
+          page={pagination.page}
+          pageCount={pagination.pageCount}
+          total={pagination.total}
+          startIndex={pagination.startIndex}
+          endIndex={pagination.endIndex}
+          onChange={handlePageChange}
+        />
       </Box>
     </Box>
   );

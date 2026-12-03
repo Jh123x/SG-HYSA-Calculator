@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SCROLL_OFFSET, scrollToElement } from "./scrollToElement";
+import {
+  SCROLL_OFFSET,
+  scrollInsideNearest,
+  scrollToElement,
+} from "./scrollToElement";
 
 const rectAt = (top: number): DOMRect =>
   ({
@@ -101,6 +105,44 @@ describe("scrollToElement", () => {
     scrollToElement(target);
 
     expect(main.scrollTo).toBeUndefined();
+    expect(documentScroll).toHaveBeenCalledWith({
+      top: 300 - SCROLL_OFFSET,
+      behavior: "smooth",
+    });
+  });
+});
+
+describe("scrollInsideNearest", () => {
+  it("scrolls the nearest scrolling ancestor instead of the page", () => {
+    const panel = document.createElement("div");
+    panel.style.overflowY = "auto";
+    Object.defineProperty(panel, "clientHeight", { configurable: true, value: 400 });
+    Object.defineProperty(panel, "scrollHeight", { configurable: true, value: 1200 });
+    panel.scrollTop = 100;
+    panel.getBoundingClientRect = () => rectAt(50);
+    panel.scrollTo = vi.fn();
+
+    const target = document.createElement("div");
+    target.getBoundingClientRect = () => rectAt(250);
+    panel.appendChild(target);
+    document.body.appendChild(panel);
+    const documentScroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    scrollInsideNearest(target, 0);
+
+    expect(panel.scrollTo).toHaveBeenCalledWith({
+      top: 300,
+      behavior: "smooth",
+    });
+    expect(documentScroll).not.toHaveBeenCalled();
+  });
+
+  it("falls back to the page scroller when no ancestor scrolls", () => {
+    const target = appendTarget(300);
+    const documentScroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    scrollInsideNearest(target);
+
     expect(documentScroll).toHaveBeenCalledWith({
       top: 300 - SCROLL_OFFSET,
       behavior: "smooth",
