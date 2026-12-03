@@ -13,34 +13,56 @@ function renderPage() {
 }
 
 describe("TiersPage", () => {
-  it("shows a bank-level table for every licence tier", () => {
+  it("shows a bank-level table with icons for every tier and Not a bank", () => {
     renderPage();
 
     const table = screen.getByRole("table", {
-      name: "MAS bank licence tiers",
+      name: "Bank tiers and Not a bank",
     });
     for (const tier of LICENCE_TIERS) {
       expect(within(table).getByText(tier)).toBeTruthy();
     }
+    expect(within(table).getByText("Not a bank")).toBeTruthy();
 
     expect(within(table).getByText("UOB")).toBeTruthy();
     expect(within(table).getByText("CIMB")).toBeTruthy();
     expect(within(table).getByText("Trust Bank")).toBeTruthy();
     expect(within(table).getByText("Bank of China")).toBeTruthy();
+    expect(within(table).getByText("Chocolate Finance")).toBeTruthy();
 
     // The table is bank-level, not account-level.
     expect(within(table).queryByText("UOB One")).toBeNull();
     expect(within(table).queryByText("CIMB FastSaver")).toBeNull();
+
+    const icons = table.querySelectorAll("img");
+    expect(icons.length).toBeGreaterThan(0);
+    for (const icon of Array.from(icons)) {
+      expect(icon.getAttribute("src")).toMatch(/^\/bank-icons\//);
+    }
   });
 
-  it("explains every licence tier below the table", () => {
+  it("explains every licence tier and the Not a bank tier", () => {
     renderPage();
 
     for (const tier of LICENCE_TIERS) {
       expect(screen.getAllByText(tier).length).toBeGreaterThan(0);
     }
+    expect(screen.getAllByText("Not a bank").length).toBeGreaterThan(0);
     expect(screen.getByText("What the tiers mean")).toBeTruthy();
-    expect(screen.getByText(/not a ranking of product quality or safety/)).toBeTruthy();
+    expect(
+      screen.getByText(/not a ranking of product quality or safety/),
+    ).toBeTruthy();
+    expect(screen.getByText(/No SDIC deposit insurance/)).toBeTruthy();
+    expect(screen.getByText(/S\$100,000/)).toBeTruthy();
+  });
+
+  it("links to the CNA explainer from the Not a bank explanation", () => {
+    renderPage();
+
+    const link = screen.getByRole("link", { name: /CNA Explains/ });
+    expect(link.getAttribute("href")).toBe(
+      "https://www.channelnewsasia.com/singapore/mas-licence-sdic-investment-chocolate-finance-4995486",
+    );
   });
 
   it("places SGS Primary Dealer in its own table and explains it", () => {
@@ -58,25 +80,13 @@ describe("TiersPage", () => {
     expect(screen.getByText(/market-making role/)).toBeTruthy();
   });
 
-  it("lists non-bank providers separately", () => {
-    renderPage();
-
-    const table = screen.getByRole("table", {
-      name: "Non-bank providers",
-    });
-    expect(within(table).getByText("Chocolate Finance")).toBeTruthy();
-    expect(screen.getByText(/not a bank deposit/)).toBeTruthy();
-  });
-
   it("links bank names to their MAS directory registration", () => {
     renderPage();
 
     const links = screen.getAllByRole("link", { name: "UOB" });
     expect(
       links.some((link) =>
-        link
-          .getAttribute("href")
-          ?.includes("eservices.mas.gov.sg/fid"),
+        link.getAttribute("href")?.includes("eservices.mas.gov.sg/fid"),
       ),
     ).toBe(true);
   });

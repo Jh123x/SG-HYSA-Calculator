@@ -10,6 +10,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import { Link as RouterLink } from "react-router";
 import { NonBankChip, TierChip } from "../Components/BankTierBadge";
 import { MAS_TIER_COLORS } from "../consts/masTiers";
@@ -23,11 +24,16 @@ import {
 } from "../consts/theme";
 import {
   LICENCE_TIERS,
-  NON_BANK_DESCRIPTION,
+  NOT_A_BANK_POINTS,
+  NOT_A_BANK_SOURCE_LABEL,
+  NOT_A_BANK_SOURCE_URL,
+  NOT_A_BANK_SUMMARY,
   TIER_DESCRIPTIONS,
+  TIER_ROWS,
   banksByPrimaryTier,
   banksWithAdditionalTier,
   nonBankAccounts,
+  NON_BANK_ICONS,
   type TierBank,
 } from "../data/masTiers";
 import { useSeo } from "../seo/useSeo";
@@ -64,15 +70,95 @@ const bankCellSx = {
   py: 1.25,
 } as const;
 
-const bankLinkSx = {
-  color: textColor,
-  fontSize: "0.85rem",
-  fontWeight: 600,
-  textDecoration: "none",
-  "&:hover": { color: primaryColor, textDecoration: "underline" },
-} as const;
+interface BankItemProps {
+  href?: string;
+  to?: string;
+  icon: string;
+  label: string;
+  title: string;
+}
 
-/** Bank-level links for a tier row; each points at its MAS FID registration. */
+/** Bank icon with its name underneath, linked to the bank's MAS registration. */
+const BankItem = ({ href, to, icon, label, title }: BankItemProps) => {
+  const content = (
+    <>
+      <Box
+        sx={{
+          width: 44,
+          height: 44,
+          borderRadius: 1.5,
+          bgcolor: "#fff",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          p: 0.5,
+          boxSizing: "border-box",
+          flexShrink: 0,
+        }}
+      >
+        {icon ? (
+          <Box
+            component="img"
+            src={icon}
+            alt=""
+            sx={{ width: "100%", height: "100%", objectFit: "contain" }}
+          />
+        ) : (
+          <AccountBalanceOutlinedIcon
+            sx={{ color: primaryColor, fontSize: 24 }}
+          />
+        )}
+      </Box>
+      <Typography
+        component="span"
+        sx={{
+          color: "inherit",
+          fontSize: "0.68rem",
+          fontWeight: 600,
+          lineHeight: 1.2,
+          textAlign: "center",
+          mt: 0.5,
+        }}
+      >
+        {label}
+      </Typography>
+    </>
+  );
+
+  const itemSx = {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    width: 88,
+    textDecoration: "none",
+    color: textColor,
+    "&:hover": { color: primaryColor },
+  } as const;
+
+  return href ? (
+    <MuiLink
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={title}
+      underline="none"
+      sx={itemSx}
+    >
+      {content}
+    </MuiLink>
+  ) : (
+    <MuiLink
+      component={RouterLink}
+      to={to ?? "#"}
+      title={title}
+      underline="none"
+      sx={itemSx}
+    >
+      {content}
+    </MuiLink>
+  );
+};
+
 const BankLinks = ({ banks }: { banks: TierBank[] }) => {
   if (banks.length === 0) {
     return (
@@ -83,36 +169,46 @@ const BankLinks = ({ banks }: { banks: TierBank[] }) => {
   }
 
   return (
-    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.25 }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 1.5,
+        alignItems: "flex-start",
+      }}
+    >
       {banks.map((bank) => (
-        <MuiLink
+        <BankItem
           key={bank.institution}
           href={bank.masUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          icon={bank.icon}
+          label={bank.label}
           title={`${bank.institution} — ${bank.accounts
             .map((account) => account.name)
             .join(", ")}`}
-          sx={bankLinkSx}
-        >
-          {bank.label}
-        </MuiLink>
+        />
       ))}
     </Box>
   );
 };
 
 const NonBankLinks = () => (
-  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.25 }}>
+  <Box
+    sx={{
+      display: "flex",
+      flexWrap: "wrap",
+      gap: 1.5,
+      alignItems: "flex-start",
+    }}
+  >
     {nonBankAccounts.map((account) => (
-      <MuiLink
+      <BankItem
         key={account.slug}
-        component={RouterLink}
         to={`/bank/${account.slug}`}
-        sx={bankLinkSx}
-      >
-        {account.name}
-      </MuiLink>
+        icon={NON_BANK_ICONS[account.slug] ?? ""}
+        label={account.name}
+        title={account.name}
+      />
     ))}
   </Box>
 );
@@ -189,8 +285,9 @@ export const TiersPage = () => {
         ranking of product quality or safety. A bank can hold more than one
         licence or status; the badge on an account card shows its primary
         banking licence. SGS Primary Dealer is a separate designation, not a
-        licence tier, so it appears in its own table below. Products that are
-        not offered by a MAS-regulated bank are shown separately at the end.
+        licence tier, so it appears in its own table below. “Not a bank” is
+        shown as its own tier for products from providers that are not
+        MAS-regulated banks.
       </Typography>
 
       <Paper
@@ -201,31 +298,43 @@ export const TiersPage = () => {
         }}
       >
         <TableContainer>
-          <Table size="small" aria-label="MAS bank licence tiers">
+          <Table size="small" aria-label="Bank tiers and Not a bank">
             <TableHead>
               <TableRow>
                 <TableCell sx={{ ...headCellSx, width: { xs: "38%", sm: 220 } }}>
                   Tier
                 </TableCell>
-                <TableCell sx={headCellSx}>Tracked banks</TableCell>
+                <TableCell sx={headCellSx}>
+                  Tracked banks / providers
+                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {LICENCE_TIERS.map((tier) => (
-                <TableRow key={tier}>
-                  <TableCell
-                    sx={{
-                      ...tierCellSx,
-                      backgroundColor: MAS_TIER_COLORS[tier],
-                    }}
-                  >
-                    {tier}
-                  </TableCell>
-                  <TableCell sx={bankCellSx}>
-                    <BankLinks banks={banksByPrimaryTier[tier]} />
-                  </TableCell>
-                </TableRow>
-              ))}
+              {TIER_ROWS.map((tier) => {
+                const isNotABank = tier === "Not a bank";
+                return (
+                  <TableRow key={tier}>
+                    <TableCell
+                      sx={{
+                        ...tierCellSx,
+                        backgroundColor: isNotABank
+                          ? dangerColor
+                          : MAS_TIER_COLORS[tier],
+                        color: isNotABank ? "#fff" : "#0a0a0c",
+                      }}
+                    >
+                      {tier}
+                    </TableCell>
+                    <TableCell sx={bankCellSx}>
+                      {isNotABank ? (
+                        <NonBankLinks />
+                      ) : (
+                        <BankLinks banks={banksByPrimaryTier[tier]} />
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         </TableContainer>
@@ -311,6 +420,96 @@ export const TiersPage = () => {
             </Paper>
           ))}
         </Box>
+
+        <Paper
+          component="section"
+          sx={{
+            mt: 1.5,
+            p: 2,
+            bgcolor: surfaceColor,
+            border: `1px solid ${dangerColor}66`,
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+              flexWrap: "wrap",
+              mb: 1,
+            }}
+          >
+            <NonBankChip />
+            <Typography
+              component="h3"
+              sx={{ color: textColor, fontWeight: 700, fontSize: "1rem" }}
+            >
+              Not a bank
+            </Typography>
+          </Box>
+          <Typography
+            sx={{
+              color: textColor,
+              opacity: 0.8,
+              fontSize: "0.82rem",
+              lineHeight: 1.65,
+              mb: 1.5,
+            }}
+          >
+            {NOT_A_BANK_SUMMARY}
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+              gap: 1.5,
+            }}
+          >
+            {NOT_A_BANK_POINTS.map((point) => (
+              <Box key={point.title}>
+                <Typography
+                  sx={{
+                    color: textColor,
+                    fontWeight: 700,
+                    fontSize: "0.8rem",
+                    mb: 0.25,
+                  }}
+                >
+                  {point.title}
+                </Typography>
+                <Typography
+                  sx={{
+                    color: textColor,
+                    opacity: 0.8,
+                    fontSize: "0.78rem",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {point.body}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+          <Typography
+            sx={{
+              color: mutedColor,
+              fontSize: "0.72rem",
+              mt: 1.5,
+              lineHeight: 1.6,
+            }}
+          >
+            Source:{" "}
+            <MuiLink
+              href={NOT_A_BANK_SOURCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{ color: primaryColor }}
+            >
+              {NOT_A_BANK_SOURCE_LABEL}
+            </MuiLink>{" "}
+            (14 Mar 2025). General information only, not financial advice.
+          </Typography>
+        </Paper>
       </Box>
 
       <Box
@@ -393,83 +592,6 @@ export const TiersPage = () => {
           }}
         >
           {TIER_DESCRIPTIONS["SGS Primary Dealer"]}
-        </Typography>
-      </Box>
-
-      <Box component="section" aria-labelledby="not-a-bank" sx={{ mt: 3 }}>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            flexWrap: "wrap",
-            mb: 1,
-          }}
-        >
-          <NonBankChip />
-          <Typography
-            id="not-a-bank"
-            component="h2"
-            variant="h5"
-            sx={{
-              color: textColor,
-              fontWeight: 700,
-              fontSize: { xs: "1.1rem", sm: "1.25rem" },
-            }}
-          >
-            Not a bank
-          </Typography>
-        </Box>
-        <Typography
-          sx={{
-            color: mutedColor,
-            fontSize: "0.8rem",
-            mb: 1.5,
-            maxWidth: 820,
-          }}
-        >
-          Some tracked products are not offered by a MAS-regulated bank. They
-          are listed separately instead of being placed in a licence tier.
-        </Typography>
-        <Paper
-          sx={{
-            border: `1px solid ${dangerColor}66`,
-            borderRadius: 2,
-            overflow: "hidden",
-          }}
-        >
-          <TableContainer>
-            <Table size="small" aria-label="Non-bank providers">
-              <TableBody>
-                <TableRow>
-                  <TableCell
-                    sx={{
-                      ...tierCellSx,
-                      backgroundColor: dangerColor,
-                      color: "#fff",
-                    }}
-                  >
-                    Not a bank
-                  </TableCell>
-                  <TableCell sx={bankCellSx}>
-                    <NonBankLinks />
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </Paper>
-        <Typography
-          sx={{
-            color: textColor,
-            opacity: 0.8,
-            fontSize: "0.8rem",
-            lineHeight: 1.65,
-            mt: 1.5,
-            maxWidth: 820,
-          }}
-        >
-          {NON_BANK_DESCRIPTION}
         </Typography>
       </Box>
 

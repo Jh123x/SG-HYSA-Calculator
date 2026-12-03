@@ -3,7 +3,9 @@ import { banks } from "./banks";
 import { MAS_BANKING_TIERS } from "../types/mas";
 import {
   LICENCE_TIERS,
+  NON_BANK_ICONS,
   TIER_DESCRIPTIONS,
+  TIER_ROWS,
   banksByPrimaryTier,
   banksWithAdditionalTier,
   nonBankAccounts,
@@ -14,6 +16,11 @@ describe("MAS tier guide data", () => {
     for (const tier of MAS_BANKING_TIERS) {
       expect(TIER_DESCRIPTIONS[tier].length, tier).toBeGreaterThan(20);
     }
+  });
+
+  it("includes Not a bank as the final tier row", () => {
+    expect(TIER_ROWS[TIER_ROWS.length - 1]).toBe("Not a bank");
+    expect(TIER_ROWS).toHaveLength(LICENCE_TIERS.length + 1);
   });
 
   it("groups every tracked account into a bank under one primary tier or the non-bank group", () => {
@@ -79,5 +86,21 @@ describe("MAS tier guide data", () => {
     expect(nonBankAccounts.map((account) => account.slug)).toContain(
       "chocolate-finance",
     );
+  });
+
+  it("has an icon path for every tracked bank and non-bank provider", () => {
+    for (const tier of LICENCE_TIERS) {
+      for (const bank of banksByPrimaryTier[tier]) {
+        expect(bank.icon, bank.label).toMatch(
+          /^\/bank-icons\/[a-z0-9-]+\.(png|svg)$/,
+        );
+      }
+    }
+
+    for (const account of nonBankAccounts) {
+      expect(NON_BANK_ICONS[account.slug], account.slug).toMatch(
+        /^\/bank-icons\/[a-z0-9-]+\.(png|svg)$/,
+      );
+    }
   });
 });

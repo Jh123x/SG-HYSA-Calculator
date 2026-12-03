@@ -15,6 +15,8 @@ export interface TierBank {
   label: string;
   /** MAS FID detail page for the institution. */
   masUrl: string;
+  /** Icon shown above the bank name. */
+  icon: string;
   /** Tracked accounts offered by this institution. */
   accounts: TierAccount[];
 }
@@ -47,13 +49,41 @@ export const TIER_DESCRIPTIONS: Record<MasBankingTier, string> = {
     "An institution appointed by MAS as a primary dealer for Singapore Government Securities (SGS). This is a market-making role, not a separate retail banking licence; the institution's banking tier is listed separately.",
 };
 
-export const NON_BANK_DESCRIPTION =
-  "This product is not offered by a MAS-regulated bank or finance company. It is not a bank deposit, so bank deposit protections may not apply. Check the provider's terms before depositing.";
-
 /** Tiers shown in the main tier table; SGS Primary Dealer is shown separately. */
 export const LICENCE_TIERS: MasBankingTier[] = MAS_BANKING_TIERS.filter(
   (tier) => tier !== "SGS Primary Dealer",
 );
+
+/** Main table rows: the eight licence tiers plus the non-bank "tier". */
+export type TierRow = MasBankingTier | "Not a bank";
+export const TIER_ROWS: TierRow[] = [...LICENCE_TIERS, "Not a bank"];
+
+export const NOT_A_BANK_SUMMARY =
+  "Chocolate Finance is a MAS-licensed investment platform, not a bank. Money placed there is an investment, not a Singapore-dollar bank deposit, so the protections that apply to bank deposits do not all apply.";
+
+export const NOT_A_BANK_POINTS: { title: string; body: string }[] = [
+  {
+    title: "No SDIC deposit insurance",
+    body: "SDIC's Deposit Insurance Scheme protects Singapore-dollar deposits of up to S$100,000 per customer at full banks and finance companies. Foreign-currency deposits and investment products such as Chocolate Finance are not covered by SDIC.",
+  },
+  {
+    title: "Customer funds must be segregated",
+    body: "MAS requires fund managers to keep customer monies separate from the company's own money under independent custody. Chocolate Finance says customer funds are held in segregated, ringfenced accounts.",
+  },
+  {
+    title: "A licence is not a guarantee",
+    body: "MAS licensing means there is regulatory oversight, not a capital guarantee. If an investment platform winds down, segregated investments can be redeemed and returned, but their value can still fall.",
+  },
+  {
+    title: "Check before you deposit",
+    body: "Use the MAS Financial Institutions Directory and the MAS Investor Alert List to check a provider's status, and read its terms and custody arrangements before depositing.",
+  },
+];
+
+export const NOT_A_BANK_SOURCE_URL =
+  "https://www.channelnewsasia.com/singapore/mas-licence-sdic-investment-chocolate-finance-4995486";
+export const NOT_A_BANK_SOURCE_LABEL =
+  "CNA Explains: What happens if a Singapore-licensed investment platform goes under?";
 
 /** Short, recognisable bank names for the tier table. */
 const BANK_LABELS: Record<string, string> = {
@@ -69,6 +99,28 @@ const BANK_LABELS: Record<string, string> = {
   "Citibank Singapore Limited": "Citibank",
   "HSBC Bank (Singapore) Limited": "HSBC",
   "CIMB Bank Berhad": "CIMB",
+};
+
+/** Committed bank marks under public/bank-icons. */
+const BANK_ICONS: Record<string, string> = {
+  "United Overseas Bank Limited": "/bank-icons/uob.png",
+  "Oversea-Chinese Banking Corporation Limited": "/bank-icons/ocbc.png",
+  "Maribank Singapore Private Limited": "/bank-icons/maribank.png",
+  "Standard Chartered Bank (Singapore) Limited":
+    "/bank-icons/standard-chartered.png",
+  "Trust Bank Singapore Limited": "/bank-icons/trust-bank.png",
+  "DBS Bank Ltd.": "/bank-icons/dbs.png",
+  "GXS Bank Pte. Ltd.": "/bank-icons/gxs.png",
+  "Bank of China Limited": "/bank-icons/bank-of-china.png",
+  "Maybank Singapore Limited": "/bank-icons/maybank.svg",
+  "Citibank Singapore Limited": "/bank-icons/citibank.png",
+  "HSBC Bank (Singapore) Limited": "/bank-icons/hsbc.png",
+  "CIMB Bank Berhad": "/bank-icons/cimb.png",
+};
+
+/** Icons for products that are not MAS-regulated banks. */
+export const NON_BANK_ICONS: Record<string, string> = {
+  "chocolate-finance": "/bank-icons/chocolate-finance.png",
 };
 
 function emptyTierMap(): Record<MasBankingTier, TierBank[]> {
@@ -104,6 +156,7 @@ function addAccount(
       institution: mas.institution,
       label: BANK_LABELS[mas.institution] ?? mas.institution,
       masUrl: mas.url,
+      icon: BANK_ICONS[mas.institution] ?? "",
       accounts: [],
     };
     map[tier].push(bank);

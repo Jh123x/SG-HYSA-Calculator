@@ -54,7 +54,7 @@ export const WALKTHROUGH_DESCRIPTION =
 export const TIERS_TITLE =
     "MAS Bank Licence Tiers — What the Badges Mean";
 export const TIERS_DESCRIPTION =
-    "What Local Bank, Qualifying Full Bank, Full Bank, Wholesale Bank, Merchant Bank, Finance Company, Representative Office and Financial Holding Company mean, with every tracked Singapore bank grouped by MAS licence tier. SGS Primary Dealer is explained separately.";
+    "What MAS bank licence tiers mean, which tracked Singapore banks are in each tier, and what 'Not a bank' means for SDIC deposit protection and segregated investment funds. SGS Primary Dealer is explained separately.";
 
 export const BANK_NOT_FOUND_TITLE = "Bank Not Found — SG HYSA Calculator";
 
