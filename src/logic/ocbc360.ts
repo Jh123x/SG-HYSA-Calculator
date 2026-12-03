@@ -250,8 +250,8 @@ export const ocbc_interest_12_2026 = (profile: Profile): ResultInterest => {
   }
 
   if (MonthlyAccIncrease >= 500) {
-    interest[0] += 0.85;
-    interest[1] += 0.85;
+    interest[0] += 0.6;
+    interest[1] += 1.6;
   }
 
   if (Spending >= 500) {
@@ -316,7 +316,7 @@ export const ocbcHistory: RateSnapshot[] = [
     effectiveDate: "2026-12-01",
     interestFn: ocbc_interest_12_2026,
     changeSummary:
-      "Rates raised (1st $75K / next $25K):\nSalary: +1.20% / +2.40%\nSave: +0.85% (both tiers)\nSpend: +0.35% (both tiers)\nInsure: +1.00% / +2.00% (unchanged)\nInvestment: +1.00% / +2.00% (unchanged)\n$250K balance: +2.00% (both tiers)\nMax EIR: 4.45% standard (4.70% with promo) → 5.25%.\nLimited-time Save promo superseded.",
+      "Rates raised (1st $75K / next $25K):\nSalary: +1.20% / +2.40%\nSave: +0.60% / +1.60% (0.85% EIR)\nSpend: +0.35% (both tiers)\nInsure: +1.00% / +2.00% (unchanged)\nInvestment: +1.00% / +2.00% (unchanged)\n$250K balance: +2.00% (both tiers)\nMax EIR: 4.45% standard (4.70% with promo) → 5.25%.\nLimited-time Save promo superseded.",
     sourceUrl:
       "https://www.channelnewsasia.com/singapore/ocbc-raise-interest-rates-savings-360-account-dec-1-6592086",
   },

@@ -78,7 +78,7 @@ const FULL: FaqEntry[] = [
         label: "OCBC 360 Interest Rates",
         url: "https://www.ocbc.com/personal-banking/deposits/360-savings-account",
         confirms:
-          "Advertised maximum rate (4.70% EIR, including the limited-time Save bonus until 31 December 2026) requires meeting all 6 bonus categories: Salary, Save, Spend, Grow, Insure, and Invest. Missing any category reduces the rate.",
+          "Advertised maximum rate (5.25% EIR from 1 December 2026) requires meeting the Salary, Save, Spend, Insure and Invest categories; the Grow category adds a further 2.00% for balances of S$250,000 or more. Missing any category reduces the rate.",
       },
       {
         label: "UOB One Rate Revision (Dec 2025)",
@@ -453,7 +453,7 @@ const FULL: FaqEntry[] = [
         label: "OCBC 360 — Additive Bonus Structure",
         url: "https://www.ocbc.com/personal-banking/deposits/360-savings-account",
         confirms:
-          "Stacks individual bonus interest rates additively: Salary (1.50%), Save (0.60%), Spend (0.60%), Grow (0.50%), Insure (0.50%), Invest (0.75%) — each added independently.",
+          "Stacks individual bonus interest rates additively: Salary (1.50%), Save (0.85%), Spend (0.35%), Insure (1.25%), Invest (1.25%) and Grow (2.00%) — each added independently.",
       },
       {
         label: "Maybank SaveUp Programme",
