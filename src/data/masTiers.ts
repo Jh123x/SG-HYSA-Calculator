@@ -59,16 +59,16 @@ export type TierRow = MasBankingTier | "Not a bank";
 export const TIER_ROWS: TierRow[] = [...LICENCE_TIERS, "Not a bank"];
 
 export const NOT_A_BANK_SUMMARY =
-  "Chocolate Finance is a MAS-licensed investment platform, not a bank. Money placed there is an investment, not a Singapore-dollar bank deposit, so the protections that apply to bank deposits do not all apply.";
+  "Products in this group are not bank deposits. They are offered by MAS-licensed investment platforms rather than banks, so money placed there is an investment — not a Singapore-dollar deposit — and the protections that apply to bank deposits do not all apply.";
 
 export const NOT_A_BANK_POINTS: { title: string; body: string }[] = [
   {
     title: "No SDIC deposit insurance",
-    body: "SDIC's Deposit Insurance Scheme protects Singapore-dollar deposits of up to S$100,000 per customer at full banks and finance companies. Foreign-currency deposits and investment products such as Chocolate Finance are not covered by SDIC.",
+    body: "SDIC's Deposit Insurance Scheme protects Singapore-dollar deposits of up to S$100,000 per customer at full banks and finance companies. Foreign-currency deposits and investment products are not covered by SDIC.",
   },
   {
     title: "Customer funds must be segregated",
-    body: "MAS requires fund managers to keep customer monies separate from the company's own money under independent custody. Chocolate Finance says customer funds are held in segregated, ringfenced accounts.",
+    body: "MAS requires fund managers to keep customer monies separate from the company's own money under independent custody, typically in segregated, ringfenced accounts rather than on the platform's own balance sheet.",
   },
   {
     title: "A licence is not a guarantee",
