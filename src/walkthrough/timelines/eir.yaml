@@ -5,7 +5,7 @@ viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-02
+capturedAt: 2026-12-03
 steps:
   - id: open
     caption: Open the calculator. This one ah, all the numbers follow your profile one.
@@ -18,35 +18,35 @@ steps:
     cursor: null
     actionDescription: Open the current rates page
   - id: profile
-    caption: Key in Savings, Salary and Spending — everything update straight away one.
-    narration: Just key in your savings, monthly salary and card spending. Everything update straight away one, no need to press anything.
+    caption: Key in Savings, Age, Salary and Spending — everything update straight away one.
+    narration: Just key in your savings, age, monthly salary and card spending. Some accounts are age-gated, so include your age. Everything updates straight away one, no need to press anything.
     image: /walkthrough/eir/step-02-profile.jpg
     audio: /walkthrough/eir/audio/profile.mp3
-    audioDurationMs: 10008
-    durationMs: 10408
+    audioDurationMs: 15168
+    durationMs: 15568
     focus:
       x: 40
       y: 77
       width: 1360
       height: 60.59375
     cursor:
-      x: 170
+      x: 140
       y: 97
-    actionDescription: Set Savings to $50,000
+    actionDescription: Set Savings to $50,000 → Set Age to 30
   - id: more-cta
     caption: Need more fields? Click More to show everything.
-    narration: Need age, GIRO, loans or the other fields? Click More to show everything.
+    narration: Need GIRO, loans or the other fields? Click More to show everything.
     image: /walkthrough/eir/step-03-more-cta.jpg
     audio: /walkthrough/eir/audio/more-cta.mp3
-    audioDurationMs: 7776
-    durationMs: 8176
+    audioDurationMs: 6840
+    durationMs: 7240
     focus:
-      x: 856
+      x: 808
       y: 92.09375
       width: 71.140625
       height: 30.390625
     cursor:
-      x: 945.140625
+      x: 897.140625
       y: 107.2890625
     actionDescription: Show the current screen
   - id: more
@@ -92,10 +92,10 @@ steps:
       x: 726.75
       y: 610.140625
       width: 328.625
-      height: 208.40625
+      height: 212.40625
     cursor:
       x: 1073.375
-      y: 714.34375
+      y: 716.34375
     actionDescription: Show the current screen
   - id: yearly
     caption: Yearly interest show the actual dollars you earn in one year.
@@ -138,12 +138,12 @@ steps:
     durationMs: 9232
     focus:
       x: 57
-      y: 441.75
+      y: 380.75
       width: 639.25
-      height: 458.25
+      height: 519.25
     cursor:
       x: 453.335
-      y: 652.5450000000001
+      y: 619.605
     actionDescription: Hover the middle of the comparison chart
   - id: next
     caption: Want better? Optimize will show you the next step one.
@@ -161,4 +161,4 @@ steps:
       x: 1123.2
       y: 419.03125
     actionDescription: Open the Optimize page from the CTA
-totalDurationMs: 94504
+totalDurationMs: 98728

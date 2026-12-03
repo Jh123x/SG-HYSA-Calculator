@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-02
+capturedAt: 2026-12-03
 steps:
   - id: open
     caption: Optimize starts from your current best account one.
@@ -122,12 +122,12 @@ steps:
     durationMs: 5320
     focus:
       x: 16
-      y: 19.953125
+      y: 11.953125
       width: 358
       height: 766.796875
     cursor:
       x: 61
-      y: 330.734375
+      y: 322.734375
     actionDescription: Go back one optimization step
   - id: priorities-cta
     caption: Want to change what Optimize tries first? Press Priorities.

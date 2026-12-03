@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-02
+capturedAt: 2026-12-03
 steps:
   - id: open
     caption: Start on Current Rates — hover over the History tab.
@@ -16,12 +16,12 @@ steps:
     durationMs: 6688
     focus:
       x: 123.640625
-      y: 431.671875
+      y: 504.265625
       width: 70.265625
       height: 38.390625
     cursor:
       x: 211.90625
-      y: 450.8671875
+      y: 523.4609375
     actionDescription: Hover the History tab
   - id: open-history
     caption: Click History to compare accounts over time.
@@ -32,12 +32,12 @@ steps:
     durationMs: 4408
     focus:
       x: 12
-      y: 580.421875
+      y: 710.390625
       width: 366
       height: 40
     cursor:
       x: 304.8
-      y: 600.421875
+      y: 730.390625
     actionDescription: Open the History tab
   - id: mode
     caption: Can switch between EIR and yearly interest, whichever you prefer one.
@@ -48,12 +48,12 @@ steps:
     durationMs: 9736
     focus:
       x: 76.125
-      y: 530.03125
+      y: 660
       width: 61.5
       height: 38.390625
     cursor:
       x: 155.625
-      y: 549.2265625
+      y: 679.1953125
     actionDescription: Switch the chart to EIR
   - id: select
     caption: Pick up to five accounts to compare together.
@@ -64,12 +64,12 @@ steps:
     durationMs: 9352
     focus:
       x: 12
-      y: 337.421875
+      y: 337.390625
       width: 366
       height: 506.390625
     cursor:
       x: 304.8
-      y: 590.6171875
+      y: 590.5859375
     actionDescription: Open the bank picker → Select UOB One → Close the bank picker
   - id: chart
     caption: Timeline is forward-filled, so no gaps one.
@@ -80,12 +80,12 @@ steps:
     durationMs: 8416
     focus:
       x: 12
-      y: 337.421875
+      y: 337.390625
       width: 366
       height: 506.390625
     cursor:
       x: 304.8
-      y: 590.6171875
+      y: 590.5859375
     actionDescription: Show the current screen
   - id: logs
     caption: Every change got its date and explanation inside the table.
@@ -96,12 +96,12 @@ steps:
     durationMs: 9592
     focus:
       x: 12
-      y: 610.8125
+      y: 602.78125
       width: 366
       height: 192.453125
     cursor:
       x: 304.8
-      y: 707.0390625
+      y: 699.0078125
     actionDescription: Show the current screen
   - id: details
     caption: Click a bank to see its full history.
@@ -112,12 +112,12 @@ steps:
     durationMs: 6880
     focus:
       x: 12
-      y: 0.0625
+      y: 0
       width: 366
       height: 498.1875
     cursor:
       x: 304.8
-      y: 249.15625
+      y: 249.09375
     actionDescription: Open the UOB One detail page
   - id: bank-chart
     caption: Bank page chart EIR over time, step by step.
@@ -128,12 +128,12 @@ steps:
     durationMs: 9424
     focus:
       x: 12
-      y: 0.0625
+      y: 0
       width: 366
       height: 498.1875
     cursor:
       x: 304.8
-      y: 249.15625
+      y: 249.09375
     actionDescription: Show the current screen
   - id: bank-log
     caption: Below that, every snapshot listed newest first.
@@ -144,11 +144,11 @@ steps:
     durationMs: 11080
     focus:
       x: 29
-      y: 0
+      y: 0.359375
       width: 332
-      height: 844
+      height: 843.640625
     cursor:
       x: 294.6
-      y: 422
+      y: 422.1796875
     actionDescription: Show the current screen
 totalDurationMs: 75576

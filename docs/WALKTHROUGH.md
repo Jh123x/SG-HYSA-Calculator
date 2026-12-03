@@ -16,7 +16,7 @@ cannot drift apart.
 
 | Flow | Route | Desktop | Mobile |
 | --- | --- | --- | --- |
-| [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 10 chapters · 1:35 | 10 chapters · 1:35 |
+| [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 10 chapters · 1:39 | 10 chapters · 1:39 |
 | [Track historical rates](#track-historical-rates) | `/history` | 9 chapters · 1:16 | 9 chapters · 1:16 |
 | [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 12 chapters · 1:37 | 12 chapters · 1:37 |
 
@@ -24,14 +24,14 @@ cannot drift apart.
 
 **Route:** [`/`](https://hysa.jh123x.com)
 
-**Desktop:** 10 chapters · 1:35 · captured 2026-12-02
-**Mobile:** 10 chapters · 1:35 · captured 2026-12-02
+**Desktop:** 10 chapters · 1:39 · captured 2026-12-03
+**Mobile:** 10 chapters · 1:39 · captured 2026-12-03
 
 Start from your profile, rank every supported account by effective interest rate (EIR) or by the dollars you would earn this year, and read the comparison chart.
 
 **What you'll learn**
 
-- How your Savings, Salary and Spending inputs change every result.
+- How your Savings, Age, Salary and Spending inputs change every result.
 - The difference between EIR (% p.a.) and yearly interest ($).
 - How to sort the comparison and read the best account for your profile.
 - How the chart compares projected interest up to a $200,000 balance.
@@ -41,30 +41,30 @@ Start from your profile, rank every supported account by effective interest rate
 | # | Time | Chapter |
 | --- | --- | --- |
 | 1 | `0:00` | Open the calculator. This one ah, all the numbers follow your profile one. |
-| 2 | `0:09` | Key in Savings, Salary and Spending — everything update straight away one. |
-| 3 | `0:20` | Need more fields? Click More to show everything. |
-| 4 | `0:28` | All fields visible now — fill in the ones that apply to you. |
-| 5 | `0:36` | Sort by EIR — best rate sure go to the top one. |
-| 6 | `0:46` | Top card = highest EIR for your profile. That one best already. |
-| 7 | `0:56` | Yearly interest show the actual dollars you earn in one year. |
-| 8 | `1:05` | See how the interest compare from $0 all the way to $200,000. |
-| 9 | `1:16` | Hover or swipe the chart to check any balance. |
-| 10 | `1:25` | Want better? Optimize will show you the next step one. |
+| 2 | `0:09` | Key in Savings, Age, Salary and Spending — everything update straight away one. |
+| 3 | `0:25` | Need more fields? Click More to show everything. |
+| 4 | `0:32` | All fields visible now — fill in the ones that apply to you. |
+| 5 | `0:40` | Sort by EIR — best rate sure go to the top one. |
+| 6 | `0:50` | Top card = highest EIR for your profile. That one best already. |
+| 7 | `1:00` | Yearly interest show the actual dollars you earn in one year. |
+| 8 | `1:10` | See how the interest compare from $0 all the way to $200,000. |
+| 9 | `1:20` | Hover or swipe the chart to check any balance. |
+| 10 | `1:29` | Want better? Optimize will show you the next step one. |
 
 ### Chapters — mobile
 
 | # | Time | Chapter |
 | --- | --- | --- |
 | 1 | `0:00` | Open the calculator. This one ah, all the numbers follow your profile one. |
-| 2 | `0:09` | Key in Savings, Salary and Spending — everything update straight away one. |
-| 3 | `0:20` | Need more fields? Click More to show everything. |
-| 4 | `0:28` | All fields visible now — fill in the ones that apply to you. |
-| 5 | `0:36` | Sort by EIR — best rate sure go to the top one. |
-| 6 | `0:46` | Top card = highest EIR for your profile. That one best already. |
-| 7 | `0:56` | Yearly interest show the actual dollars you earn in one year. |
-| 8 | `1:05` | See how the interest compare from $0 all the way to $200,000. |
-| 9 | `1:16` | Hover or swipe the chart to check any balance. |
-| 10 | `1:25` | Want better? Optimize will show you the next step one. |
+| 2 | `0:09` | Key in Savings, Age, Salary and Spending — everything update straight away one. |
+| 3 | `0:25` | Need more fields? Click More to show everything. |
+| 4 | `0:32` | All fields visible now — fill in the ones that apply to you. |
+| 5 | `0:40` | Sort by EIR — best rate sure go to the top one. |
+| 6 | `0:50` | Top card = highest EIR for your profile. That one best already. |
+| 7 | `1:00` | Yearly interest show the actual dollars you earn in one year. |
+| 8 | `1:10` | See how the interest compare from $0 all the way to $200,000. |
+| 9 | `1:20` | Hover or swipe the chart to check any balance. |
+| 10 | `1:29` | Want better? Optimize will show you the next step one. |
 
 **Good to know**
 
@@ -76,8 +76,8 @@ Start from your profile, rank every supported account by effective interest rate
 
 **Route:** [`/history`](https://hysa.jh123x.com/history)
 
-**Desktop:** 9 chapters · 1:16 · captured 2026-12-02
-**Mobile:** 9 chapters · 1:16 · captured 2026-12-02
+**Desktop:** 9 chapters · 1:16 · captured 2026-12-03
+**Mobile:** 9 chapters · 1:16 · captured 2026-12-03
 
 Compare up to five accounts on one timeline, switch between EIR and yearly interest, then open a bank to read every rate snapshot and its change summary.
 
@@ -126,8 +126,8 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 
 **Route:** [`/optimize`](https://hysa.jh123x.com/optimize)
 
-**Desktop:** 12 chapters · 1:37 · captured 2026-12-02
-**Mobile:** 12 chapters · 1:37 · captured 2026-12-02
+**Desktop:** 12 chapters · 1:37 · captured 2026-12-03
+**Mobile:** 12 chapters · 1:37 · captured 2026-12-03
 
 Start from your current best account, read the conditions and net cost of each candidate, explore a change, and set which levers the optimizer should prefer.
 

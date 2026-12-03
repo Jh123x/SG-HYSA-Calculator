@@ -37,7 +37,7 @@ and a Remotion player.
 
 | Flow | Route | Desktop | Mobile |
 | --- | --- | --- | --- |
-| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 10 chapters · 1:35 | 10 chapters · 1:35 |
+| [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 10 chapters · 1:39 | 10 chapters · 1:39 |
 | [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 9 chapters · 1:16 | 9 chapters · 1:16 |
 | [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 12 chapters · 1:37 | 12 chapters · 1:37 |
 
