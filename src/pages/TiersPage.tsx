@@ -12,8 +12,8 @@ import {
 } from "@mui/material";
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import { Link as RouterLink } from "react-router";
-import { NonBankChip, TierChip } from "../Components/BankTierBadge";
-import { MAS_TIER_COLORS } from "../consts/masTiers";
+import { NonBankChip, TierChip } from "@/Components/BankTierBadge";
+import { MAS_TIER_COLORS } from "@/consts/masTiers";
 import {
   borderColor,
   dangerColor,
@@ -21,7 +21,7 @@ import {
   primaryColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
+} from "@/consts/theme";
 import {
   LICENCE_TIERS,
   NOT_A_BANK_POINTS,
@@ -34,13 +34,13 @@ import {
   banksWithAdditionalTier,
   nonBankAccounts,
   type TierBank,
-} from "../data/masTiers";
-import { useSeo } from "../seo/useSeo";
+} from "@/data/masTiers";
+import { useSeo } from "@/seo/useSeo";
 import {
   TIERS_DESCRIPTION,
   TIERS_TITLE,
   buildPageStructuredData,
-} from "../seo/site";
+} from "@/seo/site";
 
 const headCellSx = {
   color: mutedColor,

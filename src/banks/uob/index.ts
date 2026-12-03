@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { UobOneAccount } from "./account/one";
 import { UobInfo } from "./info";
 

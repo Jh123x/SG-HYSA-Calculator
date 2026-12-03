@@ -2,13 +2,13 @@ import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { CurrentRatesTab } from "./CurrentRatesTab";
-import { NewProfile, type Profile } from "../types/profile";
+import { NewProfile, type Profile } from "@/types/profile";
 
 const { mockUseMobile } = vi.hoisted(() => ({
   mockUseMobile: vi.fn(),
 }));
 
-vi.mock("../hooks/useMobile", () => ({
+vi.mock("@/hooks/useMobile", () => ({
   useMobile: mockUseMobile,
 }));
 

@@ -1,6 +1,6 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import type {Profile} from "../../../../types/profile";
-import { calculate_ir } from "../../../../logic/common";
+import { ResultInterest } from "@/types/interest_result";
+import type {Profile} from "@/types/profile";
+import { calculate_ir } from "@/logic/common";
 
 export const gxs_interest_08_2025 = (profile: Profile): ResultInterest => {
   const { Savings } = profile;

@@ -13,8 +13,8 @@ import {
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import RemoveIcon from "@mui/icons-material/Remove";
-import type { Profile } from "../types/profile";
-import { FIELDS } from "../consts/fields";
+import type { Profile } from "@/types/profile";
+import { FIELDS } from "@/consts/fields";
 
 interface Props {
   open: boolean;

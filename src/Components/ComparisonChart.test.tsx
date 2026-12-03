@@ -2,8 +2,8 @@ import { vi, describe, it, expect, beforeEach } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import { ComparisonChart } from "./ComparisonChart";
-import { NewProfile } from "../types/profile";
-import { bankRegistry } from "../banks";
+import { NewProfile } from "@/types/profile";
+import { bankRegistry } from "@/banks";
 
 interface MockChartProps {
   series: Array<{ dataKey: string; label: string }>;

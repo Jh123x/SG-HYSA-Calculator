@@ -2,10 +2,10 @@ import { Outlet, useNavigate, useLocation, useOutletContext } from "react-router
 import { Box, ToggleButton, ToggleButtonGroup } from "@mui/material";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { FormInputs } from "./Inputs";
-import { primaryColor, TOGGLE_SX } from "../consts/theme";
-import { useMobile } from "../hooks/useMobile";
-import { prefetchRoute } from "../data/prefetch";
-import type {Profile} from "../types/profile";
+import { primaryColor, TOGGLE_SX } from "@/consts/theme";
+import { useMobile } from "@/hooks/useMobile";
+import { prefetchRoute } from "@/data/prefetch";
+import type {Profile} from "@/types/profile";
 
 /** Single source of truth for tab labels — kept concise for mobile screen widths */
 const TAB_LABELS = {

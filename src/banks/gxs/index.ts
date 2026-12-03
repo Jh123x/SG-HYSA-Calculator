@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { GxsSavingsAccount } from "./account/savings";
 import { GxsInfo } from "./info";
 

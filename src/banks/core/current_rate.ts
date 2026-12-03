@@ -1,6 +1,6 @@
-import { ResultInterest } from "../../types/interest_result";
-import type { InterestFn } from "../../types/interest";
-import { parseISODate, todayISO } from "../../logic/dates";
+import { ResultInterest } from "@/types/interest_result";
+import type { InterestFn } from "@/types/interest";
+import { parseISODate, todayISO } from "@/logic/dates";
 import type { RateSnapshot } from "./rate_snapshot";
 
 /** Zero-interest fallback for accounts with no history entries yet. */

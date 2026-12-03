@@ -11,8 +11,8 @@
  * but unrelated target like the homepage.
  */
 
-import { bankRegistry } from "../banks";
-import type { Account } from "../banks";
+import { bankRegistry } from "@/banks";
+import type { Account } from "@/banks";
 
 // ── Jaro-Winkler similarity ──────────────────────────────────────────
 

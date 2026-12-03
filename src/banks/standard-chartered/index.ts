@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { StandardCharteredBonusSaverAccount } from "./account/bonus-saver";
 import { StandardCharteredInfo } from "./info";
 

@@ -1,6 +1,6 @@
-import { Account } from "../../../core/account";
-import { deriveCurrentFromHistory } from "../../../core/current_rate";
-import { NewProfile } from "../../../../types/profile";
+import { Account } from "@/banks/core/account";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
+import { NewProfile } from "@/types/profile";
 import { MaribankHistory } from "./history";
 import { MariSavingsInfo } from "./info";
 

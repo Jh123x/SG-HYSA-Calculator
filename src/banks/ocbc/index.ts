@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { Ocbc360Account } from "./account/360";
 import { OcbcInfo } from "./info";
 

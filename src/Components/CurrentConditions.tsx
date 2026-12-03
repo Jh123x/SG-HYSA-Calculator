@@ -1,5 +1,5 @@
 import { Box, Paper, Typography } from "@mui/material";
-import { FIELDS } from "../consts/fields";
+import { FIELDS } from "@/consts/fields";
 import {
   accentGreen,
   borderColor,
@@ -7,12 +7,12 @@ import {
   mutedColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
+} from "@/consts/theme";
 import {
   formatFieldDelta,
   formatFieldValue,
-} from "../logic/optimizeFormat";
-import type { Profile } from "../types/profile";
+} from "@/logic/optimizeFormat";
+import type { Profile } from "@/types/profile";
 
 /** The profile the optimizer is currently working from. */
 export const CurrentConditions = ({

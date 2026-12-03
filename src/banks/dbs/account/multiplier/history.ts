@@ -1,4 +1,4 @@
-import { RateSnapshot } from "../../../core/rate_snapshot";
+import { RateSnapshot } from "@/banks/core/rate_snapshot";
 import { dbs_multiplier_interest } from "./interest";
 
 export class DbsMultiplierHistory {

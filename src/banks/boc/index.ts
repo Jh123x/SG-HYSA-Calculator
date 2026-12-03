@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { BocSmartSaverAccount } from "./account/smartsaver";
 import { BocSuperSaverAccount } from "./account/supersaver";
 import { BocInfo } from "./info";

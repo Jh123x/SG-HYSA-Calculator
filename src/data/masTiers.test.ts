@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { bankRegistry } from "../banks";
-import { MAS_BANKING_TIERS } from "../types/mas";
+import { bankRegistry } from "@/banks";
+import { MAS_BANKING_TIERS } from "@/types/mas";
 import {
   LICENCE_TIERS,
   TIER_DESCRIPTIONS,

@@ -1,7 +1,7 @@
-import { MAS_BANKING_TIERS, type MasBankingTier } from "../types/mas";
-import { bankRegistry } from "../banks";
-import { Bank } from "../banks/core/bank";
-import type { FinancialInstitution } from "../banks/core/financial_institution";
+import { MAS_BANKING_TIERS, type MasBankingTier } from "@/types/mas";
+import { bankRegistry } from "@/banks";
+import { Bank } from "@/banks/core/bank";
+import type { FinancialInstitution } from "@/banks/core/financial_institution";
 
 /** A tracked account belonging to a bank. */
 export interface TierAccount {

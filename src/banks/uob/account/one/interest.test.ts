@@ -1,6 +1,6 @@
-import { ResultInterest } from "../../../../types/interest_result";
+import { ResultInterest } from "@/types/interest_result";
 import { uob_interest_2025_09, uob_interest_2025_12 } from "./interest";
-import { NewProfile } from "../../../../types/profile";
+import { NewProfile } from "@/types/profile";
 
 interface testCase {
   caseName: string;

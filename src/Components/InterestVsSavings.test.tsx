@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { type ChartLine, InterestVsSavingsChart } from "./InterestVsSavingsChart";
 import { expect, it, describe } from "vitest";
-import { NewProfile } from "../types/profile";
+import { NewProfile } from "@/types/profile";
 
 describe("InterestVsSavingsChart", () => {
   it("should match snapshot", () => {

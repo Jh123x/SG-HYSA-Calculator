@@ -1,4 +1,4 @@
-import { RateSnapshot } from "../../../core/rate_snapshot";
+import { RateSnapshot } from "@/banks/core/rate_snapshot";
 import {
   bank_of_china_smart_saver_08_2025,
   bank_of_china_smart_saver_11_2025,

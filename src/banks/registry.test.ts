@@ -7,7 +7,7 @@ import { BankInfo } from "./core/bank_info";
 import { FinancialInstitution } from "./core/financial_institution";
 import { InstitutionInfo } from "./core/institution_info";
 import { RateSnapshot } from "./core/rate_snapshot";
-import { MAS_BANKING_TIERS, type MasBankingTier } from "../types/mas";
+import { MAS_BANKING_TIERS, type MasBankingTier } from "@/types/mas";
 
 /**
  * Expected MAS Financial Institutions Directory tier per tracked product.

@@ -1,6 +1,6 @@
-import { calculate_ir } from "../../../../logic/common";
-import { ResultInterest } from "../../../../types/interest_result";
-import type { Profile } from "../../../../types/profile";
+import { calculate_ir } from "@/logic/common";
+import { ResultInterest } from "@/types/interest_result";
+import type { Profile } from "@/types/profile";
 
 const baseInterestPercent = 0.01;
 const boostedInterestCap = 100_000;

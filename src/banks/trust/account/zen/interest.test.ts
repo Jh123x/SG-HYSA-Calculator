@@ -1,5 +1,5 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import { type Profile, NewProfile } from "../../../../types/profile";
+import { ResultInterest } from "@/types/interest_result";
+import { type Profile, NewProfile } from "@/types/profile";
 
 import { trust_bank_zen_06_2026 } from "./interest";
 

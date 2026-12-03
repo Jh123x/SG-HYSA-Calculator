@@ -1,5 +1,5 @@
-import { bankRegistry } from "../../banks";
-import { lineColors } from "../../consts/theme";
+import { bankRegistry } from "@/banks";
+import { lineColors } from "@/consts/theme";
 
 type YAxisMetric = "yearlyInterest" | "eir";
 

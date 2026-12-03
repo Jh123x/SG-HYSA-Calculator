@@ -1,4 +1,4 @@
-import { Account } from "../../../core/account";
+import { Account } from "@/banks/core/account";
 import { UobOneHistory } from "./history";
 import { UobOneInfo } from "./info";
 

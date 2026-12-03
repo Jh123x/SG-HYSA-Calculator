@@ -1,5 +1,5 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import { NewProfile } from "../../../../types/profile";
+import { ResultInterest } from "@/types/interest_result";
+import { NewProfile } from "@/types/profile";
 import {
   gxs_interest_07_2025,
   gxs_interest_06_2026,

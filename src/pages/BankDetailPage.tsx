@@ -22,27 +22,27 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import LanguageIcon from "@mui/icons-material/Language";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { ChartsReferenceLine } from "@mui/x-charts";
-import { textColor, bgColor, primaryColor, lineColors,  TOGGLE_SX, FACTOR_CHIP_SX } from "../consts/theme";
-import { ThreePanelLayout } from "../Components/ThreePanelLayout";
-import { bankRegistry, deriveCurrentFromHistory } from "../banks";
-import { formatRemarks } from "../logic/bankFormatter";
-import { slugToBankName, ERROR_SLUG } from "../logic/slugs";
-import { resolveHistoryForChart } from "../logic/history";
-import { formatDate, parseISODate, todayISO } from "../logic/dates";
-import { dateFormatter } from "../consts/formatter";
-import type { Profile } from "../types/profile";
-import { useMobile } from "../hooks/useMobile";
-import { jaroWinkler } from "../logic/fuzzyMatch";
-import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
-import { BankTierBadge } from "../Components/BankTierBadge";
-import { useSeo } from "../seo/useSeo";
+import { textColor, bgColor, primaryColor, lineColors,  TOGGLE_SX, FACTOR_CHIP_SX } from "@/consts/theme";
+import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
+import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { formatRemarks } from "@/logic/bankFormatter";
+import { slugToBankName, ERROR_SLUG } from "@/logic/slugs";
+import { resolveHistoryForChart } from "@/logic/history";
+import { formatDate, parseISODate, todayISO } from "@/logic/dates";
+import { dateFormatter } from "@/consts/formatter";
+import type { Profile } from "@/types/profile";
+import { useMobile } from "@/hooks/useMobile";
+import { jaroWinkler } from "@/logic/fuzzyMatch";
+import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
+import { BankTierBadge } from "@/Components/BankTierBadge";
+import { useSeo } from "@/seo/useSeo";
 import {
   BANK_NOT_FOUND_TITLE,
   bankDescription,
   bankTitle,
   buildBankStructuredData,
   latestHistoryDate,
-} from "../seo/site";
+} from "@/seo/site";
 
 interface BankDetailPageProps {
   profile: Profile;

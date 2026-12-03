@@ -10,9 +10,9 @@
  *   - an explicit "last updated" date derived from the rate history.
  */
 
-import { todayISO } from "../logic/dates";
-import type { FaqEntry } from "../data/faq";
-import type { RateSnapshot } from "../banks/core/rate_snapshot";
+import { todayISO } from "@/logic/dates";
+import type { FaqEntry } from "@/data/faq";
+import type { RateSnapshot } from "@/banks/core/rate_snapshot";
 
 export const SITE_URL = "https://hysa.jh123x.com";
 export const SITE_NAME = "SG HYSA Calculator";

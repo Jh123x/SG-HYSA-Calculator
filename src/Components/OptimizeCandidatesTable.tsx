@@ -18,7 +18,7 @@ import {
   primaryColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
+} from "@/consts/theme";
 import {
   changeTrend,
   formatChange,
@@ -27,13 +27,13 @@ import {
   formatYearly,
   sourceLabel,
   sourceNames,
-} from "../logic/optimizeFormat";
-import type { Profile } from "../types/profile";
-import type { OptimizeGraph } from "../types/optimize";
+} from "@/logic/optimizeFormat";
+import type { Profile } from "@/types/profile";
+import type { OptimizeGraph } from "@/types/optimize";
 import { BankWebsiteLink } from "./BankWebsiteLink";
 import { BankTierBadge } from "./BankTierBadge";
 import { EligibleTransactionChoice } from "./EligibleTransactionChoice";
-import { bankRegistry } from "../banks";
+import { bankRegistry } from "@/banks";
 
 interface OptimizeCandidatesTableProps {
   graph: OptimizeGraph;

@@ -1,14 +1,14 @@
 import { Box, MenuItem, Select, Typography } from "@mui/material";
-import type { Profile } from "../types/profile";
-import type { CandidateChoice } from "../types/optimize";
-import { formatMoney } from "../logic/optimizeFormat";
+import type { Profile } from "@/types/profile";
+import type { CandidateChoice } from "@/types/optimize";
+import { formatMoney } from "@/logic/optimizeFormat";
 import {
   bgColor,
   borderColor,
   mutedColor,
   primaryColor,
   textColor,
-} from "../consts/theme";
+} from "@/consts/theme";
 
 const EPS = 1e-6;
 

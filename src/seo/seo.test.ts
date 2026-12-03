@@ -23,9 +23,9 @@ import {
     latestRateDate,
     schemaAccounts,
 } from "./accounts";
-import { bankRegistry } from "../banks";
-import { FULL_FAQ } from "../data/faq";
-import { todayISO } from "../logic/dates";
+import { bankRegistry } from "@/banks";
+import { FULL_FAQ } from "@/data/faq";
+import { todayISO } from "@/logic/dates";
 
 beforeEach(() => {
     document.head.innerHTML = [

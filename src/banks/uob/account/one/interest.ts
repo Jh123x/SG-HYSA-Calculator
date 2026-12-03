@@ -1,7 +1,7 @@
-import { calculate_ir } from "../../../../logic/common";
-import { Interest } from "../../../../types/interest";
-import { ResultInterest } from "../../../../types/interest_result";
-import type {Profile} from "../../../../types/profile";
+import { calculate_ir } from "@/logic/common";
+import { Interest } from "@/types/interest";
+import { ResultInterest } from "@/types/interest_result";
+import type {Profile} from "@/types/profile";
 
 const ir_2024_05_cutoff: Array<Interest> = [
   // Spend 500 + Salary Credit

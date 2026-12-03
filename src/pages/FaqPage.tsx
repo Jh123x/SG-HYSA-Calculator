@@ -4,18 +4,18 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import PlayCircleOutlineOutlinedIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
 import { Link as RouterLink, useNavigate } from "react-router";
-import { FULL_FAQ, FAQ_LAST_VERIFIED } from "../data/faq";
-import { useMobile } from "../hooks/useMobile";
-import { bgColor, textColor, primaryColor } from "../consts/theme";
-import { FaqToc, questionId } from "../Components/FaqToc";
-import { WALKTHROUGH_FLOWS } from "../walkthrough/flows";
-import type { FaqEntry } from "../data/faq";
-import { useSeo } from "../seo/useSeo";
+import { FULL_FAQ, FAQ_LAST_VERIFIED } from "@/data/faq";
+import { useMobile } from "@/hooks/useMobile";
+import { bgColor, textColor, primaryColor } from "@/consts/theme";
+import { FaqToc, questionId } from "@/Components/FaqToc";
+import { WALKTHROUGH_FLOWS } from "@/walkthrough/flows";
+import type { FaqEntry } from "@/data/faq";
+import { useSeo } from "@/seo/useSeo";
 import {
   FAQ_TITLE,
   FAQ_DESCRIPTION,
   buildFaqStructuredData,
-} from "../seo/site";
+} from "@/seo/site";
 
 const WALKTHROUGH_BY_ID = new Map(
   WALKTHROUGH_FLOWS.map((flow) => [flow.id, flow]),

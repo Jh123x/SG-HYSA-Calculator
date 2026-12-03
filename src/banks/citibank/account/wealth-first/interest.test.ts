@@ -1,5 +1,5 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import { type Profile, NewProfile } from "../../../../types/profile";
+import { ResultInterest } from "@/types/interest_result";
+import { type Profile, NewProfile } from "@/types/profile";
 
 import {
   citi_wealth_first_05_2025,

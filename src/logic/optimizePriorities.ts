@@ -8,13 +8,13 @@
  * in the UI; the overrides are persisted in localStorage.
  */
 
-import { bankRegistry, deriveCurrentFromHistory } from "../banks";
-import { FIELDS } from "../consts/fields";
-import { OPTIMIZE_PRIORITIES_KEY } from "../consts/keys";
-import optimizeTablesJson from "../data/optimizeTables.json";
+import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { FIELDS } from "@/consts/fields";
+import { OPTIMIZE_PRIORITIES_KEY } from "@/consts/keys";
+import optimizeTablesJson from "@/data/optimizeTables.json";
 import type { OptimizeTablesFile } from "./optimizeProbe";
-import type { Profile } from "../types/profile";
-import type { ActionPriorities, ActionPriorityList } from "../types/optimize";
+import type { Profile } from "@/types/profile";
+import type { ActionPriorities, ActionPriorityList } from "@/types/optimize";
 
 const BANK_SLUGS = bankRegistry.accountSlugs;
 

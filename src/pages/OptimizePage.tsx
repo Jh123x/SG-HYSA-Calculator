@@ -4,34 +4,34 @@ import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TuneIcon from "@mui/icons-material/Tune";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import { OptimizeCandidatesTable } from "../Components/OptimizeCandidatesTable";
-import { CurrentConditions } from "../Components/CurrentConditions";
-import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
-import { BankWebsiteLink } from "../Components/BankWebsiteLink";
-import { BankTierBadge } from "../Components/BankTierBadge";
-import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoice";
-import { ShareButton } from "../Components/ShareButton";
-import { SharedProfileDialog } from "../Components/SharedProfileDialog";
-import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
-import { useSeo } from "../seo/useSeo";
+import { OptimizeCandidatesTable } from "@/Components/OptimizeCandidatesTable";
+import { CurrentConditions } from "@/Components/CurrentConditions";
+import { ActionPriorityDialog } from "@/Components/ActionPriorityDialog";
+import { BankWebsiteLink } from "@/Components/BankWebsiteLink";
+import { BankTierBadge } from "@/Components/BankTierBadge";
+import { EligibleTransactionChoice } from "@/Components/EligibleTransactionChoice";
+import { ShareButton } from "@/Components/ShareButton";
+import { SharedProfileDialog } from "@/Components/SharedProfileDialog";
+import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
+import { useSeo } from "@/seo/useSeo";
 import {
   OPTIMIZE_TITLE,
   OPTIMIZE_DESCRIPTION,
   buildPageStructuredData,
-} from "../seo/site";
-import { latestRateDate } from "../seo/accounts";
-import { bankRegistry } from "../banks";
+} from "@/seo/site";
+import { latestRateDate } from "@/seo/accounts";
+import { bankRegistry } from "@/banks";
 import {
   bestBank,
   buildOptimizeGraph,
   normalizeProfile,
-} from "../logic/optimize";
+} from "@/logic/optimize";
 import {
   loadActionPriorities,
   saveActionPriorities,
-} from "../logic/optimizePriorities";
-import { useMobile } from "../hooks/useMobile";
-import { useProfileUrlSync } from "../hooks/useProfileUrlSync";
+} from "@/logic/optimizePriorities";
+import { useMobile } from "@/hooks/useMobile";
+import { useProfileUrlSync } from "@/hooks/useProfileUrlSync";
 import {
   accentAmber,
   accentGreen,
@@ -42,21 +42,21 @@ import {
   primaryColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
-import type { Profile } from "../types/profile";
+} from "@/consts/theme";
+import type { Profile } from "@/types/profile";
 import type {
   ActionPriorities,
   CandidateNode,
   OptimizeNode,
-} from "../types/optimize";
-import type { LayoutContext } from "../Layout";
+} from "@/types/optimize";
+import type { LayoutContext } from "@/Layout";
 import {
   changeTrend,
   formatChange,
   formatDelta,
   formatMoney,
   formatYearly,
-} from "../logic/optimizeFormat";
+} from "@/logic/optimizeFormat";
 
 // ── Shared cards ────────────────────────────────────────────────────
 

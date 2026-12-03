@@ -1,4 +1,4 @@
-import type { MasBankingTier } from "../../types/mas";
+import type { MasBankingTier } from "@/types/mas";
 
 export interface MasRegistrationInit {
   /** Primary banking licence type — the tier shown on the rate card. */

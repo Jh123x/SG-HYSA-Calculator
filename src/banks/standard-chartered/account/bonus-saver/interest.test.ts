@@ -1,10 +1,10 @@
-import { ResultInterest } from "../../../../types/interest_result";
+import { ResultInterest } from "@/types/interest_result";
 import {
   stand_chart_interest_before_06_25,
   stand_chart_interest_06_2025,
   stand_chart_interest_06_2026,
 } from "./interest";
-import  { type Profile, NewProfile } from "../../../../types/profile";
+import  { type Profile, NewProfile } from "@/types/profile";
 
 describe("Standard Chartered I/R (Jun 2026)", () => {
   const tests: {

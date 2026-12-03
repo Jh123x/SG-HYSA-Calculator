@@ -1,4 +1,4 @@
-import { Account } from "../../../core/account";
+import { Account } from "@/banks/core/account";
 import { HsbcEgaHistory } from "./history";
 import { HsbcEgaInfo } from "./info";
 

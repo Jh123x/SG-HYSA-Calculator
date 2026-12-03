@@ -1,6 +1,6 @@
-import type { Profile } from "../../types/profile";
-import { bankRegistry } from "../../banks";
-import { parseISODate } from "../../logic/dates";
+import type { Profile } from "@/types/profile";
+import { bankRegistry } from "@/banks";
+import { parseISODate } from "@/logic/dates";
 
 /** A single (date, yearlyInterest, eir) point for one bank. */
 interface BankPoint {

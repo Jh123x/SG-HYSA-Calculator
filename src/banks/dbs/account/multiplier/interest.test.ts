@@ -1,5 +1,5 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import { NewProfile } from "../../../../types/profile";
+import { ResultInterest } from "@/types/interest_result";
+import { NewProfile } from "@/types/profile";
 import { dbs_multiplier_interest } from "./interest";
 
 interface testCase {

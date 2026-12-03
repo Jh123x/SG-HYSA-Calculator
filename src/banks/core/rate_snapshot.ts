@@ -1,4 +1,4 @@
-import type { InterestFn } from "../../types/interest";
+import type { InterestFn } from "@/types/interest";
 
 export interface RateSnapshotInit {
   /** ISO date the rate takes effect (YYYY-MM-DD). */

@@ -1,4 +1,4 @@
-import { RateSnapshot } from "../../../core/rate_snapshot";
+import { RateSnapshot } from "@/banks/core/rate_snapshot";
 import {
   ocbc_interest_07_2025,
   ocbc_interest_08_2025,

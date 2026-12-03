@@ -6,7 +6,7 @@
  * bank registry.
  */
 
-import { bankRegistry } from "../banks";
+import { bankRegistry } from "@/banks";
 
 /**
  * Sentinel slug returned by slugToBankName when the input slug

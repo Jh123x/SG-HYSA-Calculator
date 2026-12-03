@@ -1,5 +1,5 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import { NewProfile } from "../../../../types/profile";
+import { ResultInterest } from "@/types/interest_result";
+import { NewProfile } from "@/types/profile";
 import {
   maribank_interest_09_2025,
   mariInterestRate_09_2025,

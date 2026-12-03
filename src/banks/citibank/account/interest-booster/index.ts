@@ -1,4 +1,4 @@
-import { Account } from "../../../core/account";
+import { Account } from "@/banks/core/account";
 import { CitiInterestBoosterHistory } from "./history";
 import { CitiInterestBoosterInfo } from "./info";
 

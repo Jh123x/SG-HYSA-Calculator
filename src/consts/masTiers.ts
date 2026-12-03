@@ -1,4 +1,4 @@
-import type { MasBankingTier } from "../types/mas";
+import type { MasBankingTier } from "@/types/mas";
 
 /**
  * Badge colours per MAS banking licence tier.

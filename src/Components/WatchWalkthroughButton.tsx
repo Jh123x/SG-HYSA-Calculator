@@ -1,8 +1,8 @@
 import { Button } from "@mui/material";
 import PlayCircleOutlineOutlinedIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
 import { Link } from "react-router";
-import { bgColor, primaryColor, textColor } from "../consts/theme";
-import { getWalkthroughFlow } from "../walkthrough/flows";
+import { bgColor, primaryColor, textColor } from "@/consts/theme";
+import { getWalkthroughFlow } from "@/walkthrough/flows";
 
 interface WatchWalkthroughButtonProps {
   flowId: string;

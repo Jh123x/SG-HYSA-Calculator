@@ -1,6 +1,6 @@
-import { calculate_ir } from "../../../../logic/common";
-import { ResultInterest } from "../../../../types/interest_result";
-import type { Profile } from "../../../../types/profile";
+import { calculate_ir } from "@/logic/common";
+import { ResultInterest } from "@/types/interest_result";
+import type { Profile } from "@/types/profile";
 
 /** Salary/card add-ons apply only to the first S$25,000. */
 const bonusCap = 25_000;

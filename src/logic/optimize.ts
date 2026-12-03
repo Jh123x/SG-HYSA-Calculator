@@ -8,17 +8,17 @@
  * hand-authored per-bank threshold table.
  */
 
-import { bankRegistry, deriveCurrentFromHistory } from "../banks";
-import { FIELDS } from "../consts/fields";
-import { DBS_MIN_MONTHLY_INVESTMENT } from "../banks/dbs/account/multiplier/interest";
-import optimizeTablesJson from "../data/optimizeTables.json";
+import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { FIELDS } from "@/consts/fields";
+import { DBS_MIN_MONTHLY_INVESTMENT } from "@/banks/dbs/account/multiplier/interest";
+import optimizeTablesJson from "@/data/optimizeTables.json";
 import {
   buildOptimizeLattice,
   computeSnapshotTable,
   type OptimizeTablesFile,
   type SnapshotTable,
 } from "./optimizeProbe";
-import { NewProfile, type Profile } from "../types/profile";
+import { NewProfile, type Profile } from "@/types/profile";
 import type {
   ActionCost,
   ActionCostKind,
@@ -29,7 +29,7 @@ import type {
   ChangedField,
   OptimizeGraph,
   OptimizeNode,
-} from "../types/optimize";
+} from "@/types/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
 
 const BANK_SLUGS = bankRegistry.accountSlugs;

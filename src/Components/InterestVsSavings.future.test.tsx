@@ -4,8 +4,8 @@ import {
   InterestVsSavingsChart,
   type ChartLine,
 } from "./InterestVsSavingsChart";
-import { NewProfile } from "../types/profile";
-import { ResultInterest } from "../types/interest_result";
+import { NewProfile } from "@/types/profile";
+import { ResultInterest } from "@/types/interest_result";
 
 interface MockChartProps {
   series: Array<{

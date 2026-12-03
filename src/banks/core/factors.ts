@@ -1,6 +1,6 @@
-import type { Profile } from "../../types/profile";
-import type { InterestFn } from "../../types/interest";
-import { FIELDS } from "../../consts/fields";
+import type { Profile } from "@/types/profile";
+import type { InterestFn } from "@/types/interest";
+import { FIELDS } from "@/consts/fields";
 
 /**
  * Auto-detect which Profile fields an account's interest function reads.

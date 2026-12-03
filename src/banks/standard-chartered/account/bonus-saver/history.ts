@@ -1,4 +1,4 @@
-import { RateSnapshot } from "../../../core/rate_snapshot";
+import { RateSnapshot } from "@/banks/core/rate_snapshot";
 import {
   stand_chart_interest_before_06_25,
   stand_chart_interest_06_2025,

@@ -5,8 +5,8 @@
  * (FAQ, walkthrough) never pull the bank registry into their bundle.
  */
 
-import { bankRegistry } from "../banks";
-import { todayISO } from "../logic/dates";
+import { bankRegistry } from "@/banks";
+import { todayISO } from "@/logic/dates";
 import {
   buildHomeStructuredData as buildHomeGraph,
   type SchemaAccount,

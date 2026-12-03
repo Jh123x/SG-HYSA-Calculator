@@ -1,5 +1,5 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import { NewProfile, type Profile } from "../../../../types/profile";
+import { ResultInterest } from "@/types/interest_result";
+import { NewProfile, type Profile } from "@/types/profile";
 import {
   hsbc_ega_11_2025,
   hsbc_ega_11_2026,

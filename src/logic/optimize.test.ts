@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { bankRegistry } from "../banks";
+import { bankRegistry } from "@/banks";
 
 const BANK_SLUGS = bankRegistry.accountSlugs;
-import optimizeTablesJson from "../data/optimizeTables.json";
-import { FIELDS } from "../consts/fields";
-import { NewProfile } from "../types/profile";
+import optimizeTablesJson from "@/data/optimizeTables.json";
+import { FIELDS } from "@/consts/fields";
+import { NewProfile } from "@/types/profile";
 import {
   generateTablesInMemory,
   serializeTables,
@@ -24,10 +24,10 @@ import type {
   ActionPriorities,
   CandidateNode,
   OptimizeGraph,
-} from "../types/optimize";
+} from "@/types/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
 import { searchToProfile } from "./profileUrl";
-import { dbs_multiplier_interest } from "../banks/dbs/account/multiplier/interest";
+import { dbs_multiplier_interest } from "@/banks/dbs/account/multiplier/interest";
 
 const tables = optimizeTablesJson as unknown as OptimizeTablesFile;
 const NUMERIC_FIELDS = FIELDS.filter((f) => !f.isBoolean && f.key !== "Age");

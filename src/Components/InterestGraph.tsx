@@ -1,11 +1,11 @@
 import { ChartsReferenceLine } from "@mui/x-charts";
 import { Paper, Typography } from "@mui/material";
-import { bankRegistry } from "../banks";
-import { deriveRateNodes } from "../logic/history";
-import { todayISO } from "../logic/dates";
-import { lineColors, mutedColor, textColor } from "../consts/theme";
-import { useMobile } from "../hooks/useMobile";
-import type {Profile} from "../types/profile";
+import { bankRegistry } from "@/banks";
+import { deriveRateNodes } from "@/logic/history";
+import { todayISO } from "@/logic/dates";
+import { lineColors, mutedColor, textColor } from "@/consts/theme";
+import { useMobile } from "@/hooks/useMobile";
+import type {Profile} from "@/types/profile";
 import {
   InterestVsSavingsChart,
   type ChartLine,

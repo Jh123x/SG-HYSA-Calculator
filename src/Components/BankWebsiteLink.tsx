@@ -1,7 +1,7 @@
 import { Button } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { bankRegistry } from "../banks";
-import { mutedColor, primaryColor } from "../consts/theme";
+import { bankRegistry } from "@/banks";
+import { mutedColor, primaryColor } from "@/consts/theme";
 
 /** External link to the selected bank's official product page. */
 export const BankWebsiteLink = ({

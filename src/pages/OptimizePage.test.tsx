@@ -2,17 +2,17 @@ import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { OptimizePageView } from "./OptimizePage";
-import { formatChange, sourceLabel } from "../logic/optimizeFormat";
-import { buildOptimizeGraph, clearOptimizeCaches } from "../logic/optimize";
-import { DEFAULT_ACTION_PRIORITIES } from "../logic/optimizePriorities";
-import { OPTIMIZE_PRIORITIES_KEY } from "../consts/keys";
-import { NewProfile, type Profile } from "../types/profile";
+import { formatChange, sourceLabel } from "@/logic/optimizeFormat";
+import { buildOptimizeGraph, clearOptimizeCaches } from "@/logic/optimize";
+import { DEFAULT_ACTION_PRIORITIES } from "@/logic/optimizePriorities";
+import { OPTIMIZE_PRIORITIES_KEY } from "@/consts/keys";
+import { NewProfile, type Profile } from "@/types/profile";
 
 const { mockUseMobile } = vi.hoisted(() => ({
   mockUseMobile: vi.fn(),
 }));
 
-vi.mock("../hooks/useMobile", () => ({
+vi.mock("@/hooks/useMobile", () => ({
   useMobile: mockUseMobile,
 }));
 

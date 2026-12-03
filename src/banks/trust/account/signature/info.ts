@@ -1,4 +1,4 @@
-import { AccountInfo } from "../../../core/account_info";
+import { AccountInfo } from "@/banks/core/account_info";
 
 export class TrustSignatureInfo extends AccountInfo {
   constructor() {

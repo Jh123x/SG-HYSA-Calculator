@@ -1,6 +1,6 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import type { Profile } from "../../../../types/profile";
-import { calculate_ir } from "../../../../logic/common";
+import { ResultInterest } from "@/types/interest_result";
+import type { Profile } from "@/types/profile";
+import { calculate_ir } from "@/logic/common";
 
 /**
  * Maybank iSAVvy Savings Account (effective 11 June 2026)

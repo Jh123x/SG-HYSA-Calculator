@@ -1,5 +1,5 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import { NewProfile } from "../../../../types/profile";
+import { ResultInterest } from "@/types/interest_result";
+import { NewProfile } from "@/types/profile";
 import { Ocbc360History } from "./history";
 import {
   ocbc_interest_07_2025,
@@ -7,7 +7,7 @@ import {
   ocbc_interest_08_2026,
   ocbc_interest_12_2026,
 } from "./interest";
-import { deriveRateNodes } from "../../../../logic/history";
+import { deriveRateNodes } from "@/logic/history";
 
 interface testCase {
   caseName: string;

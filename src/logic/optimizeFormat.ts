@@ -3,11 +3,11 @@
  * conditions panel. Pure functions only — no React or MUI imports.
  */
 
-import { FIELDS } from "../consts/fields";
-import { bankRegistry } from "../banks";
+import { FIELDS } from "@/consts/fields";
+import { bankRegistry } from "@/banks";
 import { isSingleUnitPurchase } from "./optimize";
-import type { Profile } from "../types/profile";
-import type { ChangedField } from "../types/optimize";
+import type { Profile } from "@/types/profile";
+import type { ChangedField } from "@/types/optimize";
 
 const MONTHLY_FIELDS = new Set<keyof Profile>([
   "Spending",

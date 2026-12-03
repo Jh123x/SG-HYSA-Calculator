@@ -12,10 +12,10 @@
  * on-demand fallback if a snapshot is missing from the shipped table.
  */
 
-import { bankRegistry } from "../banks";
-import { FIELDS } from "../consts/fields";
-import { NewProfile, type Profile } from "../types/profile";
-import type { InterestFn } from "../types/interest";
+import { bankRegistry } from "@/banks";
+import { FIELDS } from "@/consts/fields";
+import { NewProfile, type Profile } from "@/types/profile";
+import type { InterestFn } from "@/types/interest";
 
 /** One snapshot's probed one-dimensional breakpoints. */
 export interface SnapshotTable {

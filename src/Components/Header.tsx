@@ -5,9 +5,9 @@ import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import QuestionMarkOutlinedIcon from "@mui/icons-material/QuestionMarkOutlined";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
-import { primaryColor, borderColor, textColor, bgColor } from "../consts/theme";
-import { useMobile } from "../hooks/useMobile";
-import { prefetchRoute } from "../data/prefetch";
+import { primaryColor, borderColor, textColor, bgColor } from "@/consts/theme";
+import { useMobile } from "@/hooks/useMobile";
+import { prefetchRoute } from "@/data/prefetch";
 
 /** Outline treatment shared by the secondary header actions, matching Share. */
 const headerOutlineButtonSx = {

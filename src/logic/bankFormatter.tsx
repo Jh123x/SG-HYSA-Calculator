@@ -13,7 +13,7 @@
  */
 
 import { type ReactElement } from "react";
-import { LocalLink } from "../Components/LocalLink";
+import { LocalLink } from "@/Components/LocalLink";
 
 /**
  * Parse remark text into React elements.

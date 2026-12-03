@@ -6,18 +6,18 @@ import {
 } from "@mui/material";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { ChartsReferenceLine } from "@mui/x-charts";
-import { textColor, bgColor, mutedColor, borderColor, primaryColor } from "../consts/theme";
-import { bankRegistry } from "../banks";
-import type {Profile} from "../types/profile";
-import { parseISODate, todayISO } from "../logic/dates";
+import { textColor, bgColor, mutedColor, borderColor, primaryColor } from "@/consts/theme";
+import { bankRegistry } from "@/banks";
+import type {Profile} from "@/types/profile";
+import { parseISODate, todayISO } from "@/logic/dates";
 import {
   collectBankPoints,
   collectAllDates,
   buildComparisonDataset,
 } from "./comparison/buildDataset";
 import { buildComparisonSeries } from "./comparison/buildSeries";
-import { dateFormatter } from "../consts/formatter";
-import { useMobile } from "../hooks/useMobile";
+import { dateFormatter } from "@/consts/formatter";
+import { useMobile } from "@/hooks/useMobile";
 
 interface ComparisonChartProps {
   selectedBanks: readonly string[];

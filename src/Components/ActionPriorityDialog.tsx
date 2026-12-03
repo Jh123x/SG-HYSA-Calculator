@@ -14,12 +14,12 @@ import {
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
-import { bankRegistry } from "../banks";
+import { bankRegistry } from "@/banks";
 import {
   DEFAULT_ACTION_PRIORITIES,
   cloneActionPriorities,
-} from "../logic/optimizePriorities";
-import { fieldLabel } from "../logic/optimizeFormat";
+} from "@/logic/optimizePriorities";
+import { fieldLabel } from "@/logic/optimizeFormat";
 
 const BANK_SLUGS = bankRegistry.accountSlugs;
 import {
@@ -27,8 +27,8 @@ import {
   mutedColor,
   primaryColor,
   textColor,
-} from "../consts/theme";
-import type { ActionPriorities, ActionPriorityList } from "../types/optimize";
+} from "@/consts/theme";
+import type { ActionPriorities, ActionPriorityList } from "@/types/optimize";
 
 interface ActionPriorityDialogProps {
   open: boolean;

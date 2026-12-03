@@ -1,6 +1,6 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import type { Profile } from "../../../../types/profile";
-import { calculate_ir } from "../../../../logic/common";
+import { ResultInterest } from "@/types/interest_result";
+import type { Profile } from "@/types/profile";
+import { calculate_ir } from "@/logic/common";
 
 const table_1st_50k = [0, 0.3, 1, 2.75];
 const table_nxt_25k = [0, 1, 1.5, 3.75];

@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { MaybankIsavvyAccount } from "./account/isavvy";
 import { MaybankIsavvyPlusAccount } from "./account/isavvy-plus";
 import { MaybankSaveUpAccount } from "./account/saveup";

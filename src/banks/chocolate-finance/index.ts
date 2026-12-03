@@ -1,4 +1,4 @@
-import { NonBankProvider } from "../core/non_bank_provider";
+import { NonBankProvider } from "@/banks/core/non_bank_provider";
 import { ChocolateFinanceAccount } from "./account/savings";
 import { ChocolateFinanceInfo } from "./info";
 

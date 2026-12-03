@@ -5,7 +5,7 @@ import {
   profileToSearch,
   searchToProfile,
 } from "./profileUrl";
-import { NewProfile } from "../types/profile";
+import { NewProfile } from "@/types/profile";
 
 describe("profileToSearch", () => {
   it("returns empty string for default profile", () => {

@@ -25,22 +25,22 @@ import {
   OpenInNew,
   Language,
 } from "@mui/icons-material";
-import { ComparisonChart } from "../Components/ComparisonChart";
-import { ThreePanelLayout } from "../Components/ThreePanelLayout";
-import type {Profile} from "../types/profile";
-import { textColor, bgColor, primaryColor, TOGGLE_SX } from "../consts/theme";
-import { useMobile } from "../hooks/useMobile";
-import { MAX_COMPARISON_BANKS } from "../consts/keys";
-import { useHistoryState, type BankHistoryGroup } from "../hooks/useHistoryState";
-import { prefetchRoute } from "../data/prefetch";
-import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
-import { useSeo } from "../seo/useSeo";
+import { ComparisonChart } from "@/Components/ComparisonChart";
+import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
+import type {Profile} from "@/types/profile";
+import { textColor, bgColor, primaryColor, TOGGLE_SX } from "@/consts/theme";
+import { useMobile } from "@/hooks/useMobile";
+import { MAX_COMPARISON_BANKS } from "@/consts/keys";
+import { useHistoryState, type BankHistoryGroup } from "@/hooks/useHistoryState";
+import { prefetchRoute } from "@/data/prefetch";
+import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
+import { useSeo } from "@/seo/useSeo";
 import {
   HISTORY_TITLE,
   HISTORY_DESCRIPTION,
   buildPageStructuredData,
-} from "../seo/site";
-import { latestRateDate } from "../seo/accounts";
+} from "@/seo/site";
+import { latestRateDate } from "@/seo/accounts";
 
 interface Props {
   profile: Profile;

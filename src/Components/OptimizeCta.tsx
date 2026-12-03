@@ -1,13 +1,13 @@
 import { Box, Button, Paper, Typography } from "@mui/material";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import { useNavigate } from "react-router";
-import { prefetchRoute } from "../data/prefetch";
+import { prefetchRoute } from "@/data/prefetch";
 import {
   mutedColor,
   primaryColor,
   surfaceColor,
   textColor,
-} from "../consts/theme";
+} from "@/consts/theme";
 
 interface OptimizeCtaProps {
   /** Display name of the current best bank, when known. */

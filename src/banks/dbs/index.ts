@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { DbsMultiplierAccount } from "./account/multiplier";
 import { DbsInfo } from "./info";
 

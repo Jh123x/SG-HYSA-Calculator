@@ -1,6 +1,6 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import type {Profile} from "../../../../types/profile";
-import { calculate_ir } from "../../../../logic/common";
+import { ResultInterest } from "@/types/interest_result";
+import type {Profile} from "@/types/profile";
+import { calculate_ir } from "@/logic/common";
 
 export const bank_of_china_super_saver_07_2025 = (
   profile: Profile,

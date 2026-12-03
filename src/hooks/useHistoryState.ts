@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { useSearchParams, useNavigate } from "react-router";
-import type {Profile} from "../types/profile";
-import { bankRegistry, deriveCurrentFromHistory } from "../banks";
-import { resolveHistoryForChart } from "../logic/history";
-import { isValidSlug } from "../logic/slugs";
-import { formatDate } from "../logic/dates";
-import { MAX_COMPARISON_BANKS } from "../consts/keys";
+import type {Profile} from "@/types/profile";
+import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { resolveHistoryForChart } from "@/logic/history";
+import { isValidSlug } from "@/logic/slugs";
+import { formatDate } from "@/logic/dates";
+import { MAX_COMPARISON_BANKS } from "@/consts/keys";
 import type { BankHistoryGroup } from "./useHistoryState.types";
 
 export type { BankHistoryGroup };

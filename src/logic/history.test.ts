@@ -3,11 +3,11 @@ import {
   resolveHistoryForChart,
   deriveRateNodes,
 } from "./history";
-import { deriveCurrentFromHistory } from "../banks";
-import { ResultInterest } from "../types/interest_result";
-import type {Profile} from "../types/profile";
-import type { RateSnapshot } from "../banks/core/rate_snapshot";
-import { bankRegistry } from "../banks";
+import { deriveCurrentFromHistory } from "@/banks";
+import { ResultInterest } from "@/types/interest_result";
+import type {Profile} from "@/types/profile";
+import type { RateSnapshot } from "@/banks/core/rate_snapshot";
+import { bankRegistry } from "@/banks";
 
 /**
  * Creates a ResultInterest whose toYearlyPercent() returns `yearlyPercent`.

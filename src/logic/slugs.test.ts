@@ -4,7 +4,7 @@ import {
   ERROR_SLUG,
   isValidSlug,
 } from "./slugs";
-import { bankRegistry } from "../banks";
+import { bankRegistry } from "@/banks";
 
 describe("slugToBankName", () => {
   it("maps slugs to display names", () => {

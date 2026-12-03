@@ -1,5 +1,5 @@
-import { ResultInterest } from "../../../../types/interest_result";
-import { NewProfile, type Profile } from "../../../../types/profile";
+import { ResultInterest } from "@/types/interest_result";
+import { NewProfile, type Profile } from "@/types/profile";
 import {
   cimb_fastsaver_interest_11_2022,
   cimb_fastsaver_interest_10_2024,

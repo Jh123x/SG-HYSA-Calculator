@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { CitiInterestBoosterAccount } from "./account/interest-booster";
 import { CitiWealthFirstAccount } from "./account/wealth-first";
 import { CitibankInfo } from "./info";

@@ -1,8 +1,8 @@
-import type {Profile} from "../types/profile";
-import type { RateSnapshot } from "../banks/core/rate_snapshot";
-import { ZERO_INTEREST } from "../banks/core/current_rate";
+import type {Profile} from "@/types/profile";
+import type { RateSnapshot } from "@/banks/core/rate_snapshot";
+import { ZERO_INTEREST } from "@/banks/core/current_rate";
 import { parseISODate, todayISO, TBD_DATE } from "./dates";
-import type { InterestFn } from "../types/interest";
+import type { InterestFn } from "@/types/interest";
 
 
 /** A resolved snapshot ready for charting / display */

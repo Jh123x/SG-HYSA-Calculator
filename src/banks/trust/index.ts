@@ -1,4 +1,4 @@
-import { Bank } from "../core/bank";
+import { Bank } from "@/banks/core/bank";
 import { TrustFlexAccount } from "./account/flex";
 import { TrustSignatureAccount } from "./account/signature";
 import { TrustZenAccount } from "./account/zen";

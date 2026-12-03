@@ -1,4 +1,4 @@
-import { RateSnapshot } from "../../../core/rate_snapshot";
+import { RateSnapshot } from "@/banks/core/rate_snapshot";
 import {
   cimb_fastsaver_interest_11_2022,
   cimb_fastsaver_interest_10_2024,

@@ -1,4 +1,4 @@
-import { RateSnapshot } from "../../../core/rate_snapshot";
+import { RateSnapshot } from "@/banks/core/rate_snapshot";
 import { maybank_isavvy_06_2026 } from "./interest";
 
 export class MaybankIsavvyHistory {

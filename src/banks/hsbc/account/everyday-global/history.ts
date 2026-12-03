@@ -1,4 +1,4 @@
-import { RateSnapshot } from "../../../core/rate_snapshot";
+import { RateSnapshot } from "@/banks/core/rate_snapshot";
 import { hsbc_ega_11_2025, hsbc_ega_11_2026 } from "./interest";
 
 export class HsbcEgaHistory {

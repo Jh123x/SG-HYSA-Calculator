@@ -1,4 +1,4 @@
-import { InstitutionInfo } from "../../core/institution_info";
+import { InstitutionInfo } from "@/banks/core/institution_info";
 import logo from "./logo.png";
 
 export class ChocolateFinanceInfo extends InstitutionInfo {

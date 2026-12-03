@@ -1,4 +1,4 @@
-import { RateSnapshot } from "../../../core/rate_snapshot";
+import { RateSnapshot } from "@/banks/core/rate_snapshot";
 import { citi_interest_booster_11_2025 } from "./interest";
 
 export class CitiInterestBoosterHistory {

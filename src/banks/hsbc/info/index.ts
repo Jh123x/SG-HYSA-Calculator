@@ -1,4 +1,4 @@
-import { BankInfo } from "../../core/bank_info";
+import { BankInfo } from "@/banks/core/bank_info";
 import logo from "./logo.png";
 
 export class HsbcInfo extends BankInfo {
