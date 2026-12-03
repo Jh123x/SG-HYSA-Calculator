@@ -36,6 +36,9 @@ type CardBonus = "legacy" | "current";
 const makeFastSaverInterest =
   (tiers: TierRates, cardBonus: CardBonus) =>
   (profile: Profile): ResultInterest => {
+    // CIMB FastSaver is open to applicants aged 16 and above.
+    if (profile.Age < 16) return new ResultInterest(0, profile.Savings);
+
     const [firstTier, secondTier, thirdTier, aboveTier] = tiers;
 
     const result = calculate_ir(profile.Savings, {

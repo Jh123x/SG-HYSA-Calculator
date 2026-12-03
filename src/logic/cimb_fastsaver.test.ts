@@ -13,6 +13,7 @@ import {
 interface TestCase {
   caseName: string;
   savings: number;
+  age?: number;
   salary?: number;
   spending?: number;
   expectedResult: number;
@@ -26,6 +27,7 @@ const runCases = (
     it(testCase.caseName, () => {
       const profile = NewProfile({
         Savings: testCase.savings,
+        Age: testCase.age ?? 16,
         Salary: testCase.salary ?? 0,
         Spending: testCase.spending ?? 0,
       });
@@ -341,4 +343,37 @@ describe("CIMB FastSaver (Jan 2026) — current card bonus", () => {
       expectedResult: 5_790,
     },
   ]);
+});
+
+describe("CIMB FastSaver — age restriction", () => {
+  it("earns nothing below age 16", () => {
+    const result = cimb_fastsaver_interest_01_2026(
+      NewProfile({
+        Savings: 25_000,
+        Age: 15,
+        Salary: 1_000,
+        Spending: 800,
+      }),
+    );
+    expect(result).toEqual(new ResultInterest(0, 25_000));
+  });
+
+  it("earns from age 16 onwards", () => {
+    const result = cimb_fastsaver_interest_01_2026(
+      NewProfile({
+        Savings: 25_000,
+        Age: 16,
+        Salary: 1_000,
+        Spending: 800,
+      }),
+    );
+    expect(result).toEqual(new ResultInterest(500, 25_000));
+  });
+
+  it("applies the restriction to historical snapshots too", () => {
+    const result = cimb_fastsaver_interest_11_2022(
+      NewProfile({ Savings: 25_000, Age: 15 }),
+    );
+    expect(result).toEqual(new ResultInterest(0, 25_000));
+  });
 });
