@@ -120,18 +120,14 @@
             }
         </script>
 
-        <script
-            async
-            defer
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1199924535485592"
-            crossorigin="anonymous"
-        ></script>
         <script type="module" src="/src/index.tsx"></script>
     </head>
     <body>
         <noscript>
             <header>
-                <h1>High Yield Savings Account Calculator Singapore</h1>
+                <p role="heading" aria-level="1" style="font-size: 1.5rem; font-weight: 700; margin: 0 0 1rem;">
+                    High Yield Savings Account Calculator Singapore
+                </p>
             </header>
             <p>
                 This free calculator compares Singapore high-yield savings
@@ -184,5 +180,33 @@
             </p>
         </noscript>
         <div id="root"></div>
+
+        <!--
+            AdSense is third-party JavaScript that is not needed for the first
+            paint. Load it after the page's load event (and while the browser is
+            idle) so it does not compete with the calculator for main-thread
+            time during the Core Web Vitals window.
+        -->
+        <script>
+            window.addEventListener(
+                "load",
+                function () {
+                    var loadAds = function () {
+                        var script = document.createElement("script");
+                        script.async = true;
+                        script.crossOrigin = "anonymous";
+                        script.src =
+                            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1199924535485592";
+                        document.head.appendChild(script);
+                    };
+                    if ("requestIdleCallback" in window) {
+                        window.requestIdleCallback(loadAds, { timeout: 3000 });
+                    } else {
+                        window.setTimeout(loadAds, 1500);
+                    }
+                },
+                { once: true },
+            );
+        </script>
     </body>
 </html>

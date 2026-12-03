@@ -10,7 +10,7 @@ steps:
   - id: open
     caption: Start on Current Rates — hover over the History tab.
     narration: Start on Current Rates. Hover over the History tab to see where to click.
-    image: /walkthrough/history-mobile/step-01-open.jpg
+    image: /walkthrough/history-mobile/step-01-open.webp
     audio: /walkthrough/history-mobile/audio/open.mp3
     audioDurationMs: 6288
     durationMs: 6688
@@ -26,7 +26,7 @@ steps:
   - id: open-history
     caption: Click History to compare accounts over time.
     narration: Click History to open the rate history for every account.
-    image: /walkthrough/history-mobile/step-02-open-history.jpg
+    image: /walkthrough/history-mobile/step-02-open-history.webp
     audio: /walkthrough/history-mobile/audio/open-history.mp3
     audioDurationMs: 4008
     durationMs: 4408
@@ -42,7 +42,7 @@ steps:
   - id: mode
     caption: Can switch between EIR and yearly interest, whichever you prefer one.
     narration: Can switch the chart between effective interest rate and yearly interest in dollars, whichever you prefer one. Both also can.
-    image: /walkthrough/history-mobile/step-03-mode.jpg
+    image: /walkthrough/history-mobile/step-03-mode.webp
     audio: /walkthrough/history-mobile/audio/mode.mp3
     audioDurationMs: 9336
     durationMs: 9736
@@ -58,7 +58,7 @@ steps:
   - id: select
     caption: Pick up to five accounts to compare together.
     narration: Pick up to five accounts to compare. Here we add UOB One to the chart. Don't need to open five tabs.
-    image: /walkthrough/history-mobile/step-04-select.jpg
+    image: /walkthrough/history-mobile/step-04-select.webp
     audio: /walkthrough/history-mobile/audio/select.mp3
     audioDurationMs: 8952
     durationMs: 9352
@@ -74,7 +74,7 @@ steps:
   - id: chart
     caption: Timeline is forward-filled, so no gaps one.
     narration: The chart keeps each account's last known rate, so the timeline no gaps one. Every period got covered.
-    image: /walkthrough/history-mobile/step-05-chart.jpg
+    image: /walkthrough/history-mobile/step-05-chart.webp
     audio: /walkthrough/history-mobile/audio/chart.mp3
     audioDurationMs: 8016
     durationMs: 8416
@@ -90,7 +90,7 @@ steps:
   - id: logs
     caption: Every change got its date and explanation inside the table.
     narration: The table on the right got every rate snapshot, with the date and a plain-English explanation of what changed. No need to guess.
-    image: /walkthrough/history-mobile/step-06-logs.jpg
+    image: /walkthrough/history-mobile/step-06-logs.webp
     audio: /walkthrough/history-mobile/audio/logs.mp3
     audioDurationMs: 9192
     durationMs: 9592
@@ -106,7 +106,7 @@ steps:
   - id: details
     caption: Click a bank to see its full history.
     narration: Click a bank to see its complete rate history on one page. One click only.
-    image: /walkthrough/history-mobile/step-07-details.jpg
+    image: /walkthrough/history-mobile/step-07-details.webp
     audio: /walkthrough/history-mobile/audio/details.mp3
     audioDurationMs: 6480
     durationMs: 6880
@@ -122,7 +122,7 @@ steps:
   - id: bank-chart
     caption: Bank page chart EIR over time, step by step.
     narration: The bank page chart the effective interest rate over time, stepping at each rate change. Very easy to see the pattern.
-    image: /walkthrough/history-mobile/step-08-bank-chart.jpg
+    image: /walkthrough/history-mobile/step-08-bank-chart.webp
     audio: /walkthrough/history-mobile/audio/bank-chart.mp3
     audioDurationMs: 9024
     durationMs: 9424
@@ -138,7 +138,7 @@ steps:
   - id: bank-log
     caption: Below that, every snapshot listed newest first.
     narration: Below the chart, every rate snapshot is listed newest first, with the yearly interest and EIR at your current balance. Latest one on top.
-    image: /walkthrough/history-mobile/step-09-bank-log.jpg
+    image: /walkthrough/history-mobile/step-09-bank-log.webp
     audio: /walkthrough/history-mobile/audio/bank-log.mp3
     audioDurationMs: 10680
     durationMs: 11080

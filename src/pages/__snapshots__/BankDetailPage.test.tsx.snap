@@ -150,9 +150,13 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
                   class="MuiBox-root css-53lpuu"
                 >
                   <img
-                    alt=""
+                    alt="GXS logo"
                     class="MuiBox-root css-1bfca7k"
-                    src="/src/banks/gxs/info/logo.png"
+                    decoding="async"
+                    height="34"
+                    loading="lazy"
+                    src="/src/banks/gxs/info/logo.webp"
+                    width="34"
                   />
                 </span>
                 <h1
@@ -245,11 +249,11 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
             <div
               class="MuiBox-root css-1qm1lh"
             >
-              <h6
+              <h2
                 class="MuiTypography-root MuiTypography-h6 css-108ryg4-MuiTypography-root"
               >
                 Factors Affecting Rate
-              </h6>
+              </h2>
               <div
                 class="MuiBox-root css-wq87pz"
               >
@@ -264,11 +268,11 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
                 </div>
               </div>
             </div>
-            <h6
+            <h2
               class="MuiTypography-root MuiTypography-h6 css-108ryg4-MuiTypography-root"
             >
               Rate Change History
-            </h6>
+            </h2>
             <div
               class="MuiTableContainer-root css-70zvr5-MuiTableContainer-root"
               data-walkthrough="bank-detail-log"
@@ -704,9 +708,13 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
                 class="MuiBox-root css-53lpuu"
               >
                 <img
-                  alt=""
+                  alt="GXS logo"
                   class="MuiBox-root css-1bfca7k"
-                  src="/src/banks/gxs/info/logo.png"
+                  decoding="async"
+                  height="34"
+                  loading="lazy"
+                  src="/src/banks/gxs/info/logo.webp"
+                  width="34"
                 />
               </span>
               <h1
@@ -799,11 +807,11 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
           <div
             class="MuiBox-root css-1qm1lh"
           >
-            <h6
+            <h2
               class="MuiTypography-root MuiTypography-h6 css-108ryg4-MuiTypography-root"
             >
               Factors Affecting Rate
-            </h6>
+            </h2>
             <div
               class="MuiBox-root css-wq87pz"
             >
@@ -818,11 +826,11 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
               </div>
             </div>
           </div>
-          <h6
+          <h2
             class="MuiTypography-root MuiTypography-h6 css-108ryg4-MuiTypography-root"
           >
             Rate Change History
-          </h6>
+          </h2>
           <div
             class="MuiTableContainer-root css-70zvr5-MuiTableContainer-root"
             data-walkthrough="bank-detail-log"

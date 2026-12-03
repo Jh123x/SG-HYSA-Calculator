@@ -229,6 +229,7 @@ const ComparisonChartContent = ({
                 },
               ]}
               height={isMobile ? 260 : undefined}
+              skipAnimation
               grid={{ vertical: true, horizontal: true }}
               slotProps={{
                 legend: {
@@ -238,6 +239,7 @@ const ComparisonChartContent = ({
               }}
               sx={{
                 ...AXIS_SX,
+                "& .MuiLineChart-line": { transition: "none" },
                 ...(isMobile ? {} : { height: "100%", width: "100%" }),
               }}
             >

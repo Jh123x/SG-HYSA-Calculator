@@ -90,12 +90,12 @@ describe("MAS tier guide data", () => {
   it("has an icon path for every tracked bank and non-bank provider", () => {
     for (const tier of LICENCE_TIERS) {
       for (const bank of banksByPrimaryTier[tier]) {
-        expect(bank.icon, bank.label).toMatch(/logo\.(png|svg)$/);
+        expect(bank.icon, bank.label).toMatch(/logo\.(webp|svg)$/);
       }
     }
 
     for (const account of nonBankAccounts) {
-      expect(account.icon, account.slug).toMatch(/logo\.(png|svg)$/);
+      expect(account.icon, account.slug).toMatch(/logo\.(webp|svg)$/);
     }
   });
 });

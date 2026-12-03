@@ -37,8 +37,9 @@ export const WALKTHROUGH_DEVICES: WalkthroughDeviceConfig[] = [
     viewport: { width: 390, height: 844 },
     isMobile: true,
     hasTouch: true,
-    // Retina assets keep the scaled-down phone video crisp.
-    deviceScaleFactor: 2,
+    // 1.5x keeps the scaled-down phone video crisp without shipping 2x
+    // screenshots the player never displays at full size.
+    deviceScaleFactor: 1.5,
   },
 ];
 

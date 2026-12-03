@@ -100,7 +100,11 @@ const BankItem = ({ href, to, icon, label, title }: BankItemProps) => {
           <Box
             component="img"
             src={icon}
-            alt=""
+            alt={`${label} logo`}
+            width={44}
+            height={44}
+            loading="lazy"
+            decoding="async"
             sx={{ width: "100%", height: "100%", objectFit: "contain" }}
           />
         ) : (

@@ -336,11 +336,13 @@ const AccountDetail = ({
             {...chartProps}
             yAxis={[{ label: yLabel, scaleType: "linear", min: 0, valueFormatter: yFormatter }]}
             height={isMobile ? 180 : undefined}
+            skipAnimation
             grid={{ vertical: true, horizontal: true }}
             sx={{
               ".MuiChartsAxis-label": { fill: textColor },
               ".MuiChartsAxis-tick": { fill: textColor },
               ".MuiChartsLegend-label": { fill: textColor },
+              "& .MuiLineChart-line": { transition: "none" },
               "& .MuiChartsSurface-root": { background: "transparent" },
               ...(isMobile ? {} : { height: "100%", width: "100%" }),
             }}
@@ -422,7 +424,7 @@ const AccountDetail = ({
 
       {info.factors && info.factors.length > 0 && (
         <Box sx={{ mb: 2 }}>
-          <Typography variant="h6" sx={{ color: textColor, fontWeight: 600, mb: 1 }}>
+          <Typography component="h2" variant="h6" sx={{ color: textColor, fontWeight: 600, mb: 1 }}>
             Factors Affecting Rate
           </Typography>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
@@ -439,7 +441,7 @@ const AccountDetail = ({
         </Box>
       )}
 
-      <Typography variant="h6" sx={{ color: textColor, fontWeight: 600, mb: 1 }}>Rate Change History</Typography>
+      <Typography component="h2" variant="h6" sx={{ color: textColor, fontWeight: 600, mb: 1 }}>Rate Change History</Typography>
       <TableContainer data-walkthrough="bank-detail-log">
         <Table size="small" stickyHeader>
           <TableHead>

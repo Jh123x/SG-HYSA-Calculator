@@ -128,6 +128,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
             <FormControl size="small" sx={{ minWidth: 140 }}>
               <Select
                 data-walkthrough="sort-select"
+                inputProps={{ "aria-label": "Sort accounts by" }}
                 value={orderBy}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -162,10 +163,10 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
               size="small"
               onChange={(_, v) => v && setOrder(v)}
             >
-              <ToggleButton value="asc" aria-label="Sort ascending" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
+              <ToggleButton value="asc" aria-label="Asc sort" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
                 <ArrowUpwardIcon fontSize="small" sx={{ mr: 0.5 }} />Asc
               </ToggleButton>
-              <ToggleButton value="desc" aria-label="Sort descending" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
+              <ToggleButton value="desc" aria-label="Desc sort" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
                 <ArrowDownwardIcon fontSize="small" sx={{ mr: 0.5 }} />Desc
               </ToggleButton>
             </ToggleButtonGroup>
@@ -187,7 +188,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                 display: "flex",
                 flexDirection: "column",
                 transform: "scale(0.99)",
-                transition: "transform 0.15s ease, box-shadow 0.15s ease",
+                transition: "transform 0.15s ease",
                 "&:hover": { transform: "scale(1)", boxShadow: `0 4px 20px ${primaryColor}20` },
               }}>
                 <CardActionArea
@@ -205,7 +206,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                   {/* Bank name + current/future label */}
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.5 }}>
                     <BankLogo bankSlug={interest.slug} size={26} />
-                    <Typography sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
+                    <Typography component="h2" sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
                       {interest.label}
                     </Typography>
                     <BankTierBadge mas={bankRegistry.getInstitutionForAccount(interest.slug)?.mas} nested />
@@ -336,6 +337,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
         <FormControl size="small" sx={{ minWidth: 140 }}>
           <Select
             data-walkthrough="sort-select"
+            inputProps={{ "aria-label": "Sort accounts by" }}
             value={mobileSort}
             onChange={(e) => {
               const val = e.target.value;
@@ -370,10 +372,10 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
           size="small"
           onChange={(_, v) => v && setMobileOrder(v)}
         >
-          <ToggleButton value="asc" aria-label="Sort ascending" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
+          <ToggleButton value="asc" aria-label="Asc sort" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
             <ArrowUpwardIcon fontSize="small" sx={{ mr: 0.5 }} />Asc
           </ToggleButton>
-          <ToggleButton value="desc" aria-label="Sort descending" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
+          <ToggleButton value="desc" aria-label="Desc sort" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
             <ArrowDownwardIcon fontSize="small" sx={{ mr: 0.5 }} />Desc
           </ToggleButton>
         </ToggleButtonGroup>
@@ -400,7 +402,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                 <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 } }}>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.25 }}>
                     <BankLogo bankSlug={interest.slug} size={22} />
-                    <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
+                    <Typography component="h2" variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
                       {interest.label}
                     </Typography>
                     <BankTierBadge mas={bankRegistry.getInstitutionForAccount(interest.slug)?.mas} nested />

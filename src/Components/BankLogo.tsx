@@ -19,11 +19,10 @@ interface BankLogoProps {
  * Renders a neutral icon fallback if an institution has no logo.
  */
 export const BankLogo = ({ bankSlug, logo: explicitLogo, size = 24 }: BankLogoProps) => {
-  const logo =
-    explicitLogo ??
-    (bankSlug
-      ? bankRegistry.getInstitutionForAccount(bankSlug)?.logo
-      : undefined);
+  const institution = bankSlug
+    ? bankRegistry.getInstitutionForAccount(bankSlug)
+    : undefined;
+  const logo = explicitLogo ?? institution?.logo;
 
   return (
     <Box
@@ -46,7 +45,11 @@ export const BankLogo = ({ bankSlug, logo: explicitLogo, size = 24 }: BankLogoPr
         <Box
           component="img"
           src={logo}
-          alt=""
+          alt={`${institution?.name ?? "Bank"} logo`}
+          width={size}
+          height={size}
+          loading="lazy"
+          decoding="async"
           sx={{
             width: "100%",
             height: "100%",

@@ -41,6 +41,11 @@ describe("CurrentRatesTab desktop", () => {
     expect(asFragment()).toMatchSnapshot();
   });
 
+  it("renders exactly one page heading", () => {
+    const { container } = renderTab();
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+  });
+
   it("renders current and announced future rates as separate nodes", () => {
     renderTab();
     expect(screen.getAllByText("OCBC 360 (Current)").length).toBeGreaterThan(0);
@@ -107,6 +112,11 @@ describe("CurrentRatesTab mobile", () => {
   it("should match snapshot", () => {
     const { asFragment } = renderTab();
     expect(asFragment()).toMatchSnapshot();
+  });
+
+  it("renders exactly one page heading", () => {
+    const { container } = renderTab();
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
   });
 
   it("renders current and announced future rates as separate nodes", () => {

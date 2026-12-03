@@ -10,7 +10,7 @@ steps:
   - id: open
     caption: Optimize starts from your current best account one.
     narration: Optimize starts from your current profile and the account that pays you the most now.
-    image: /walkthrough/optimize/step-01-open.jpg
+    image: /walkthrough/optimize/step-01-open.webp
     audio: /walkthrough/optimize/audio/open.mp3
     audioDurationMs: 4944
     durationMs: 5344
@@ -20,7 +20,7 @@ steps:
   - id: candidates
     caption: Each row is one change that can raise your rate one.
     narration: Each candidate row is one change that can raise your effective interest rate one. One step at a time.
-    image: /walkthrough/optimize/step-02-candidates.jpg
+    image: /walkthrough/optimize/step-02-candidates.webp
     audio: /walkthrough/optimize/audio/candidates.mp3
     audioDurationMs: 7920
     durationMs: 8320
@@ -36,7 +36,7 @@ steps:
   - id: cost
     caption: Conditions, cost and net yearly gain — all there, no need to guess.
     narration: For every option, you can see the conditions, the cost and the net yearly gain — so you can judge whether worth it or not.
-    image: /walkthrough/optimize/step-03-cost.jpg
+    image: /walkthrough/optimize/step-03-cost.webp
     audio: /walkthrough/optimize/audio/cost.mp3
     audioDurationMs: 8856
     durationMs: 9256
@@ -52,7 +52,7 @@ steps:
   - id: explore-cta
     caption: See something good? Press Explore to try it out.
     narration: See something promising? Press Explore to apply it to your working profile. Don't shy.
-    image: /walkthrough/optimize/step-04-explore-cta.jpg
+    image: /walkthrough/optimize/step-04-explore-cta.webp
     audio: /walkthrough/optimize/audio/explore-cta.mp3
     audioDurationMs: 7800
     durationMs: 8200
@@ -68,7 +68,7 @@ steps:
   - id: explore
     caption: Explore apply the change and recalculate from there.
     narration: Explore apply the change to your working profile and recalculate the next round of opportunities. Straight away one.
-    image: /walkthrough/optimize/step-05-explore.jpg
+    image: /walkthrough/optimize/step-05-explore.webp
     audio: /walkthrough/optimize/audio/explore.mp3
     audioDurationMs: 8256
     durationMs: 8656
@@ -84,7 +84,7 @@ steps:
   - id: keep-exploring
     caption: New profile become the starting point for the next step.
     narration: The applied change become your new profile, and Optimize recalculate the next set of candidates from there. Keep going can already.
-    image: /walkthrough/optimize/step-06-keep-exploring.jpg
+    image: /walkthrough/optimize/step-06-keep-exploring.webp
     audio: /walkthrough/optimize/audio/keep-exploring.mp3
     audioDurationMs: 9288
     durationMs: 9688
@@ -100,7 +100,7 @@ steps:
   - id: back-cta
     caption: Back one step is just above your current conditions.
     narration: The Back one step button sits just above your current conditions. Press it to return to the comparison.
-    image: /walkthrough/optimize/step-07-back-cta.jpg
+    image: /walkthrough/optimize/step-07-back-cta.webp
     audio: /walkthrough/optimize/audio/back-cta.mp3
     audioDurationMs: 7824
     durationMs: 8224
@@ -116,7 +116,7 @@ steps:
   - id: back
     caption: Back one step bring you back to the comparison.
     narration: Use Back one step to return to the comparison and try another path lah.
-    image: /walkthrough/optimize/step-08-back.jpg
+    image: /walkthrough/optimize/step-08-back.webp
     audio: /walkthrough/optimize/audio/back.mp3
     audioDurationMs: 4920
     durationMs: 5320
@@ -132,7 +132,7 @@ steps:
   - id: priorities-cta
     caption: Want to change what Optimize tries first? Press Priorities.
     narration: Want to control which levers the optimizer tries first? Press Priorities.
-    image: /walkthrough/optimize/step-09-priorities-cta.jpg
+    image: /walkthrough/optimize/step-09-priorities-cta.webp
     audio: /walkthrough/optimize/audio/priorities-cta.mp3
     audioDurationMs: 6384
     durationMs: 6784
@@ -148,7 +148,7 @@ steps:
   - id: priorities
     caption: Priorities decide which levers the optimizer try first.
     narration: Open Priorities to choose which requirements the optimizer should try first for each account. Set until you happy.
-    image: /walkthrough/optimize/step-10-priorities.jpg
+    image: /walkthrough/optimize/step-10-priorities.webp
     audio: /walkthrough/optimize/audio/priorities.mp3
     audioDurationMs: 8328
     durationMs: 8728
@@ -164,7 +164,7 @@ steps:
   - id: save
     caption: Your preferred order stored on your local device.
     narration: Your preferred order is stored on your local device and used for future suggestions. Next time no need to set again.
-    image: /walkthrough/optimize/step-11-save.jpg
+    image: /walkthrough/optimize/step-11-save.webp
     audio: /walkthrough/optimize/audio/save.mp3
     audioDurationMs: 8424
     durationMs: 8824
@@ -180,7 +180,7 @@ steps:
   - id: disclaimer
     caption: Rates and conditions can change — check with the bank first, okay?
     narration: Rates and conditions can change, so check the latest terms with the bank before acting. Better verify first, can or not?
-    image: /walkthrough/optimize/step-12-disclaimer.jpg
+    image: /walkthrough/optimize/step-12-disclaimer.webp
     audio: /walkthrough/optimize/audio/disclaimer.mp3
     audioDurationMs: 9240
     durationMs: 9640

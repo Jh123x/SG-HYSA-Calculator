@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<Props, State> {
           border: `1px solid ${dangerColor}40`,
         }}
       >
-        <Typography variant="h6" sx={{ color: dangerColor, mb: 1 }}>
+        <Typography component="h2" variant="h6" sx={{ color: dangerColor, mb: 1 }}>
           Something went wrong
         </Typography>
         <Typography variant="body2" sx={{ color: textColor, opacity: 0.7, mb: 2 }}>
