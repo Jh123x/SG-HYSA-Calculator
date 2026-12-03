@@ -15,24 +15,46 @@
 
 ```
 src/
+├── banks/           # THE single source of truth for banks + accounts
+│   ├── core/        # Entity classes (no bank-specific data)
+│   │   ├── financial_institution.ts  # abstract id/name/website/logo/accounts
+│   │   ├── bank.ts                   # abstract Bank (requires MasRegistration)
+│   │   ├── non_bank_provider.ts      # Chocolate-Finance-style provider
+│   │   ├── account.ts                # abstract Account (+ derived factors)
+│   │   ├── account_info.ts           # slug/name/url/description value object
+│   │   ├── rate_snapshot.ts          # RateSnapshot class
+│   │   ├── current_rate.ts           # deriveCurrentFromHistory()
+│   │   ├── factors.ts                # auto-detect Profile fields
+│   │   └── registry.ts               # BankRegistry class
+│   ├── index.ts     # Composition root: exports the read-only bankRegistry
+│   └── <bank>/      # e.g. ocbc/, boc/, maybank/, trust/
+│       ├── index.ts # class OcbcBank extends Bank (wires info + accounts)
+│       ├── info/    # institution info, MAS registration, logo asset
+│       └── account/<product>/   # e.g. account/360/
+│           ├── index.ts    # class Ocbc360Account extends Account
+│           ├── info.ts     # slug/name/url/description
+│           ├── interest.ts # dated interest functions
+│           ├── history.ts  # History class holding RateSnapshot objects
+│           └── interest.test.ts
 ├── types/           # Shared TypeScript interfaces
 │   ├── profile.ts       # Profile (Savings, Age, Salary, etc.) + NewProfile() factory
-│   ├── history.ts       # RateSnapshot interface
 │   ├── interest.ts      # Interest + CutoffInterest types
 │   ├── interest_result.ts  # ResultInterest class
+│   ├── mas.ts           # MAS licence tier names/type
 │   └── props.ts         # ResultProp interface
-├── data/            # Static content — single source of truth for FAQ, etc.
-│   └── faq.ts           # FaqEntry[], ACCORDION_FAQ, FULL_FAQ — shared by FaqAccordion & FaqPage
-├── logic/           # One file per bank + shared utilities + tests
+├── data/            # Static non-bank content
+│   ├── faq.ts           # FaqEntry[], ACCORDION_FAQ, FULL_FAQ
+│   ├── masTiers.ts      # Tier guide derived from bankRegistry
+│   └── optimizeTables.json  # GENERATED breakpoint cache
+├── logic/           # Shared utilities (no bank-specific files)
 │   ├── common.ts        # calculate_ir() — shared tiered interest calculator
-│   ├── history.ts       # deriveCurrentFromHistory(), resolveHistoryForChart()
-│   ├── constants.tsx     # bankInfo registry — THE single source of truth for bank list
-│   ├── {bank}.ts        # Per-bank interest functions + history array
-│   └── {bank}.test.ts   # Per-bank tests
+│   ├── history.ts       # deriveRateNodes(), resolveHistoryForChart()
+│   ├── bankFormatter.tsx # Renders AccountInfo.description markdown-lite
+│   └── optimize*.ts     # Optimizer, priorities, probe, formatting
 ├── pages/           # Route-level page components
 │   ├── CurrentRatesTab.tsx   # Homepage: sortable bank table + InterestGraph + FaqAccordion
 │   ├── HistoryTab.tsx        # Per-bank rate history accordions + charts
-│   ├── BankDetailPage.tsx    # Single bank detail view
+│   ├── BankDetailPage.tsx    # Single account detail view
 │   ├── FaqPage.tsx           # Full FAQ page with FAQPage JSON-LD structured data
 │   └── WalkthroughPage.tsx   # Narrated product tours + written guides
 ├── Components/      # Reusable React components + tests
@@ -57,7 +79,7 @@ src/
 ├── hooks/           # Custom React hooks (useMobile, useHistoryState, …)
 ├── seo/             # Per-route metadata + JSON-LD
 │   ├── site.ts          # Titles, descriptions, schema builders, absolute URLs
-│   ├── accounts.ts      # Bank-derived ItemList + latest rate date
+│   ├── accounts.ts      # Registry-derived ItemList + latest rate date
 │   └── useSeo.ts        # Adopts/injects head tags; one canonical per route
 └── consts/
     ├── colors.ts       # Theme, lineColors[], primaryColor, bgColor, textColor
@@ -82,51 +104,78 @@ User inputs → Profile → interestFn(Profile) → ResultInterest
 
 ### How Banks Are Registered
 
-**Single source of truth**: `src/logic/constants.tsx` → `bankInfo` record.
+**Single source of truth**: `src/banks/` → the `bankRegistry` singleton exported by `src/banks/index.ts`.
 
-Each entry maps a bank display name to:
-```typescript
-{
-  url: string;           // Link to bank's official rate page
-  remarks: string | ReactElement;  // Notes / caveats / referral codes
-  history: RateSnapshot[];         // Chronologically sorted rate history
-}
+Entity model:
+```
+FinancialInstitution (id, name, website, logo, accounts)
+├── Bank               (requires MasRegistration)
+└── NonBankProvider    (no MAS licence, e.g. Chocolate Finance)
+
+Account (slug, name, url, description, history)
+RateSnapshot (effectiveDate, interestFn, changeSummary, sourceUrl)
 ```
 
-The app auto-derives "current" rates from `history` via `deriveCurrentFromHistory()` — no manual current-rate exports needed.
+Consumers never rebuild bank data; they look it up through the registry:
+```typescript
+bankRegistry.accounts                 // display order
+bankRegistry.getAccount(slug)         // Account | undefined
+bankRegistry.requireAccount(slug)     // Account (throws on unknown slug)
+bankRegistry.getInstitutionForAccount(slug) // Bank | NonBankProvider | undefined
+bankRegistry.accountSlugs             // public /bank/:slug ids
+```
+`src/banks/index.ts` constructs the registry in display order. Each `Bank` owns its
+`accounts`; account slugs remain the public identifiers.
+
+The app auto-derives "current" rates from `account.history` via
+`deriveCurrentFromHistory()` (in `src/banks/core/current_rate.ts`) — no manual
+current-rate exports needed.
 
 ### RateSnapshot Structure
 
 ```typescript
-interface RateSnapshot {
+class RateSnapshot {
   effectiveDate: string;  // "YYYY-MM-DD" ISO date
   interestFn: InterestFn;
   changeSummary: string;  // Human-readable diff from previous snapshot
+  sourceUrl?: string;
 }
 ```
 
 **History arrays MUST be sorted chronologically** (oldest first). `deriveCurrentFromHistory()` walks backwards to find the latest entry with `effectiveDate ≤ today`. Future-dated entries are skipped automatically.
 
+Factors (`account.factors`) and `account.isAgeDependent` are auto-derived from the
+current interest function; do not hand-maintain them.
+
 ## Pattern Catalog
 
 ### Pattern A: Adding a New Bank
 
-1. Create `src/logic/{bank}.ts` — export interest functions + `{bank}History: RateSnapshot[]`
-2. Create `src/logic/{bank}.test.ts` — table-driven tests (see "Testing Patterns" below)
-3. Register in `src/logic/constants.tsx`:
-   - Add import for `{bank}History`
-   - Add entry to `bankInfo` record with `url`, `remarks`, and `history`
-4. Run `npx vitest run` — all tests must pass before pushing
+1. Create `src/banks/<bank>/info/index.ts` — class extending `BankInfo` (id, name,
+   website, imported logo, MAS registration). Drop the logo in the same `info/` dir.
+2. Create `src/banks/<bank>/account/<product>/` with:
+   - `info.ts` — class extending `AccountInfo` (slug, name, url, description)
+   - `interest.ts` — dated interest functions
+   - `history.ts` — class whose `snapshots` array holds `new RateSnapshot({...})`
+   - `index.ts` — class extending `Account` that wires `info` + `history`
+   - `interest.test.ts` — table-driven tests (see "Testing Patterns" below)
+3. Create `src/banks/<bank>/index.ts` — class extending `Bank` that wires the
+   `info` instance and `accounts` array.
+4. Register the new bank instance in `src/banks/index.ts` (display order matters:
+   rate-card order and optimizer tie-breaks follow it).
+5. Run `npm run generate-seo` (sitemap + llms.txt) and `npx vitest run`.
 
-### Pattern B: Adding a Rate Change to an Existing Bank
+### Pattern B: Adding a Rate Change to an Existing Account
 
-1. Add a new interest function in the bank's `src/logic/{bank}.ts` (name it with `_MM_YYYY` suffix convention)
-2. Append a new `RateSnapshot` to the bank's history array with:
+1. Add a new interest function in that account's `interest.ts` (name it with the
+   `_MM_YYYY` suffix convention) and export it so `history.ts` can import it.
+2. Append a `new RateSnapshot({...})` to the account's history class:
    - `effectiveDate`: the date the rate takes effect
    - `interestFn`: the new function
    - `changeSummary`: what changed (e.g., "Reduced to 1.88% p.a. (from 2.28%).")
-3. Add test cases for the new function in the bank's test file
-4. Run `npx vitest run`
+   - `sourceUrl`: official notice/changelog when available
+3. Add test cases for the new function in the account's `interest.test.ts`.
+4. Run `npx vitest run` and `npm run generate-optimize-tables` (if thresholds changed).
 
 ### Pattern C: Interest Function Variants
 
@@ -162,7 +211,7 @@ return calculate_ir(s, { cutoffs: [], baseRatePercent: rate });
 
 **Category-based bonus (UOB, OCBC, DBS, Trust)** — build up interest rate by checking profile fields, then pass to `calculate_ir()`.
 
-**Multi-product banks (Maybank, Trust, BOC)** — one file exports multiple history arrays. Register each as a separate `bankInfo` entry.
+**Multi-product banks (Maybank, Trust, BOC)** — the bank directory owns one `account/<product>/` per product, each with its own history class. Slugs stay globally unique.
 
 ### Pattern D: Component Conventions
 
@@ -291,9 +340,9 @@ with macOS `say`, Linux `espeak-ng` and a silent track as fallbacks. Set
 - **Environment**: `jsdom`
 - **Assertions**: `@testing-library/jest-dom` + `vitest`'s built-in `expect`
 
-### Bank Logic Tests (table-driven)
+### Account Logic Tests (table-driven)
 
-All bank tests follow this exact pattern:
+All account tests live beside their account (`src/banks/<bank>/account/<product>/interest.test.ts`) and follow this exact pattern:
 ```typescript
 interface testCase {
   caseName: string;
@@ -351,7 +400,7 @@ npx vitest --update   # Update snapshots
 
 7. **No ESLint** — code style is enforced by convention only. Follow existing patterns.
 
-8. **Maribank rate in remarks** — the `mariCurrentRate` string in `constants.tsx` is computed at module load time from `maribankHistory`. It auto-updates when you add rate changes. Use `{ Savings: 10000 }` as the dummy profile for this computation.
+8. **Maribank rate in its description** — `MariSavingsAccount` derives the current base rate from its own history in its constructor, so the description auto-updates when you add a rate change. The dummy profile is `{ Savings: 10000 }`.
 
 9. **MUI v9 slot props** — chart legends use `slotProps.legend` (not the old `legend` prop).
 
@@ -371,9 +420,9 @@ npx vitest --update   # Update snapshots
 
 17. **SEO files are generated** — run `npm run generate-seo` after changing the bank registry. It regenerates `public/sitemap.xml` and `public/llms.txt` (the Markdown index for answer engines). `public/robots.txt` explicitly allows AI crawlers and must keep the sitemap URL.
 
-## Adding New Test Cases for a Bank
+## Adding New Test Cases for an Account
 
-When adding a rate change (new `RateSnapshot`), add a test `describe` block with:
+When adding a rate change (new `RateSnapshot`), add a test `describe` block to the account's `interest.test.ts` with:
 - Zero savings → zero interest
 - At least one mid-tier value
 - Max effective savings (the highest cutoff or applicable cap)

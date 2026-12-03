@@ -113,6 +113,12 @@ See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full guide.
 
 ```
 src/
+├── banks/            # Single source of truth for institutions + accounts
+│   ├── core/         # Bank/Account/RateSnapshot/Registry entity classes
+│   ├── index.ts      # Composition root (bankRegistry)
+│   ├── ocbc/         # Bank info (MAS, logo) + accounts/360 (rates, history)
+│   ├── boc/          # Bank info + account/supersaver, account/smartsaver
+│   └── ...
 ├── Components/       # Reusable UI components
 │   ├── BankToggleChips.tsx
 │   ├── ComparisonChart.tsx
@@ -120,18 +126,20 @@ src/
 │   ├── Inputs.tsx
 │   └── ...
 ├── consts/           # Keys, colours
-├── logic/            # Bank-specific interest calculations
-│   ├── constants.tsx # Bank registry (bankInfo)
-│   ├── uob.ts        # UOB One interest logic
-│   ├── ocbc360.ts    # OCBC 360 interest logic
-│   ├── maybank.ts    # Maybank iSAVvy/iSAVvy Plus/SaveUp
-│   └── ...           # One file per bank
+├── data/             # FAQ, MAS tier guide copy, generated optimize tables
+├── logic/            # Shared utilities (calculate_ir, history, optimizer)
 ├── pages/            # Route-level pages
 │   ├── CurrentRatesTab.tsx
 │   ├── HistoryTab.tsx
 │   └── BankDetailPage.tsx
 └── types/            # TypeScript interfaces
 ```
+
+Each `src/banks/<bank>/account/<product>/` directory is self-contained:
+`index.ts` declares the account class, `info.ts` holds its public metadata,
+`interest.ts` holds the dated rate functions, and `history.ts` wires them into
+`RateSnapshot` objects. Add a bank by creating its directory and registering the
+new `Bank` instance in `src/banks/index.ts`.
 
 ---
 
