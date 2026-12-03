@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { FormInputs } from "./Inputs";
 import  {type Profile, NewProfile } from "../types/profile";
 import { describe, it, expect } from "vitest";
@@ -15,6 +15,18 @@ describe("Form Inputs", () => {
       ></FormInputs>,
     ).asFragment();
     expect(tree).toMatchSnapshot();
+  });
+  it("shows Age in the compact row with a placeholder", () => {
+    render(
+      <FormInputs
+        currProfile={NewProfile({})}
+        setCurrProfile={(_: Profile) => { }}
+        pendingUrlProfile={null}
+        onAcceptShared={() => { }}
+        onRejectShared={() => { }}
+      ></FormInputs>,
+    );
+    expect(screen.getByPlaceholderText("e.g. 30")).toBeTruthy();
   });
   it("should match snapshot if profile is not empty", () => {
     const tree = render(

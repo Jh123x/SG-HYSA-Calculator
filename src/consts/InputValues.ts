@@ -15,6 +15,7 @@ export const numericalInputs: InputArg<number>[] = [
   {
     label: "Age",
     tooltip: "Current age",
+    placeholder: "e.g. 30",
     fn: (profile, v) => ({ ...profile, Age: v }),
     getStateFromProfile: (profile: Profile) => makeDefaultNumber(profile.Age),
   },
