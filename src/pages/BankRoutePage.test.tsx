@@ -53,7 +53,7 @@ describe("BankRoutePage", () => {
       screen.getByText(/United Overseas Bank is a Singapore bank/),
     ).toBeDefined();
     expect(
-      document.querySelector('img[src$="/uob/info/logo.png"]'),
+      document.querySelector('img[src$="/uob/info/logo.webp"]'),
     ).toBeTruthy();
   });
 

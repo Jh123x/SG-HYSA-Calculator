@@ -23,8 +23,35 @@ const walkthroughYamlPlugin = () => ({
   },
 });
 
+/**
+ * Vite injects the entry module into <head>. Module scripts are deferred, but
+ * some SEO/performance audits still classify a head script as render-blocking.
+ * Move it to the end of <body> so the HTML parser can paint the static shell
+ * first; the module's execution order is unchanged.
+ */
+const moveEntryScriptToBody = () => ({
+  name: "move-entry-script-to-body",
+  enforce: "post",
+  transformIndexHtml: {
+    order: "post",
+    handler(html) {
+      const entryScript =
+        /<script type="module"[^>]*src="[^"]+"[^>]*><\/script>/;
+      const match = html.match(entryScript);
+      if (!match) return html;
+      const deferred = match[0].replace(
+        '<script type="module"',
+        '<script type="module" defer',
+      );
+      return html
+        .replace(match[0], "")
+        .replace("</body>", `        ${deferred}\n    </body>`);
+    },
+  },
+});
+
 export default defineConfig({
-  plugins: [walkthroughYamlPlugin(), react()],
+  plugins: [walkthroughYamlPlugin(), react(), moveEntryScriptToBody()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

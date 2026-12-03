@@ -20,8 +20,8 @@
  *   npm run walkthrough:capture -- --only=eir --device=mobile
  *
  * The generated files are committed:
- *   public/walkthrough/<flow>/step-XX-<id>.jpg          (desktop)
- *   public/walkthrough/<flow>-mobile/step-XX-<id>.jpg   (mobile)
+ *   public/walkthrough/<flow>/step-XX-<id>.webp          (desktop)
+ *   public/walkthrough/<flow>-mobile/step-XX-<id>.webp   (mobile)
  *   public/walkthrough/<flow>[-mobile]/audio/<step>.<ext>
  *   src/walkthrough/timelines/<flow>[-mobile].yaml
  */
@@ -324,12 +324,12 @@ async function captureFlow(browser, base, flow, device, flowSteps) {
       focus = clampBox(await highlightLocator.boundingBox(), device.viewport);
     }
 
-    const imageName = `step-${stepNumber}-${step.id}.jpg`;
+    const imageName = `step-${stepNumber}-${step.id}.webp`;
     const imagePath = resolve(flowPublic, imageName);
     assertInside(flowPublic, imagePath);
     await page.screenshot({
       path: imagePath,
-      type: "jpeg",
+      type: "webp",
       quality: 82,
       animations: "disabled",
       caret: "hide",

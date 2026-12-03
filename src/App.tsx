@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import { Box, CircularProgress } from "@mui/material";
 import { Layout } from "./Layout";
 import { TabbedContent } from "./Components/TabbedContent";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import {type Profile, NewProfile } from "./types/profile";
 import { STORE_KEY } from "./consts/keys";
 import {
@@ -171,6 +172,7 @@ export const App = () => {
               <WalkthroughPage />
             </Suspense>
           } />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

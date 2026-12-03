@@ -6,7 +6,7 @@ exports[`InterestVsSavingsChart > should match snapshot 1`] = `
     class="MuiBox-root css-0"
   >
     <div
-      class="css-bpey27-MuiChartsWrapper-root"
+      class="css-1u0posu-MuiChartsWrapper-root"
     >
       <div
         class="MuiChartsSurface-root MuiChartsSurface-root css-gicut1-MuiChartsLayerContainer-root"

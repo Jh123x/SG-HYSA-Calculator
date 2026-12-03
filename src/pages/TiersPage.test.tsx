@@ -37,7 +37,7 @@ describe("TiersPage", () => {
     const icons = table.querySelectorAll("img");
     expect(icons.length).toBeGreaterThan(0);
     for (const icon of Array.from(icons)) {
-      expect(icon.getAttribute("src")).toMatch(/logo\.(png|svg)$/);
+      expect(icon.getAttribute("src")).toMatch(/logo\.(webp|svg)$/);
     }
   });
 
@@ -83,7 +83,7 @@ describe("TiersPage", () => {
   it("links bank names to their bank overview page", () => {
     renderPage();
 
-    const links = screen.getAllByRole("link", { name: "UOB" });
+    const links = screen.getAllByRole("link", { name: /UOB/ });
     expect(
       links.some((link) => link.getAttribute("href") === "/bank/uob"),
     ).toBe(true);

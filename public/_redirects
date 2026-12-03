@@ -1,1 +1,18 @@
-/*    /index.html   200
+# SPA routes that must serve the React shell with a 200 status.
+# Keep this list in sync with the <Route> definitions in src/App.tsx.
+/               /index.html   200
+/history        /index.html   200
+/history/       /index.html   200
+/faq            /index.html   200
+/faq/           /index.html   200
+/tiers          /index.html   200
+/tiers/         /index.html   200
+/optimize       /index.html   200
+/optimize/      /index.html   200
+/walkthrough    /index.html   200
+/walkthrough/   /index.html   200
+/bank/*         /index.html   200
+
+# Anything else is a missing page: serve the custom 404 page with a real
+# 404 status so search engines never index it as content.
+/*              /404.html     404

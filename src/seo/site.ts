@@ -57,6 +57,9 @@ export const TIERS_DESCRIPTION =
     "What MAS bank licence tiers mean, which tracked Singapore banks are in each tier, and what 'Not a bank' means for SDIC deposit protection and segregated investment funds. SGS Primary Dealer is explained separately.";
 
 export const BANK_NOT_FOUND_TITLE = "Bank Not Found — SG HYSA Calculator";
+export const NOT_FOUND_TITLE = "Page Not Found — SG HYSA Calculator";
+export const NOT_FOUND_DESCRIPTION =
+    "The page you requested does not exist. Use the links to compare Singapore savings accounts, browse dated rate history, optimize your rate or read the FAQ.";
 
 export interface Breadcrumb {
     name: string;

@@ -242,6 +242,7 @@ const StepScene = ({
         >
           <Img
             src={step.image}
+            alt={step.caption}
             style={{
               width,
               height,

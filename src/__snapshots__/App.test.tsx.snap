@@ -522,6 +522,7 @@ exports[`App > should render correctly 1`] = `
         class="MuiBox-root css-171onha"
       >
         <a
+          aria-label="Jh123x personal website"
           class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-1k0rmsq-MuiButtonBase-root-MuiIconButton-root"
           data-mui-internal-clone-element="true"
           href="https://jh123x.com"
@@ -542,6 +543,7 @@ exports[`App > should render correctly 1`] = `
           </svg>
         </a>
         <a
+          aria-label="Sitemap"
           class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-1k0rmsq-MuiButtonBase-root-MuiIconButton-root"
           data-mui-internal-clone-element="true"
           href="/sitemap.xml"
@@ -567,6 +569,7 @@ exports[`App > should render correctly 1`] = `
           </svg>
         </a>
         <a
+          aria-label="High-yield savings blog post"
           class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-1k0rmsq-MuiButtonBase-root-MuiIconButton-root"
           data-mui-internal-clone-element="true"
           href="https://jh123x.com/blog/2024/high-yield-saving-accounts/"
@@ -587,6 +590,7 @@ exports[`App > should render correctly 1`] = `
           </svg>
         </a>
         <a
+          aria-label="GitHub repository"
           class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-1k0rmsq-MuiButtonBase-root-MuiIconButton-root"
           data-mui-internal-clone-element="true"
           href="https://github.com/jh123x/SG-HYSA-Calculator"

@@ -242,12 +242,14 @@ export const InterestVsSavingsChart = ({
             },
           ]}
           height={height}
+          skipAnimation
           grid={{ vertical: true, horizontal: true }}
           sx={{
             ".MuiChartsAxis-line": { stroke: borderColor },
             ".MuiChartsAxis-tick": { fill: mutedColor },
             ".MuiChartsAxis-label": { fill: mutedColor, fontSize: 12, fontWeight: 400 },
             ".MuiChartsLegend-label": { fill: mutedColor },
+            "& .MuiLineChart-line": { transition: "none" },
             "& .MuiLineChart-line[data-series-id$='__future']": {
               strokeDasharray: "10 6",
               strokeWidth: 3,

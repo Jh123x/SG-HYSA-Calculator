@@ -1,5 +1,5 @@
 import { BankInfo } from "@/banks/core/bank_info";
-import logo from "./logo.png";
+import logo from "./logo.webp";
 
 export class HsbcInfo extends BankInfo {
   constructor() {

@@ -38,3 +38,6 @@ yarn-error.log*
 /.tmp-tts
 
 /.playwright-browsers
+
+# Local Netlify folder
+.netlify

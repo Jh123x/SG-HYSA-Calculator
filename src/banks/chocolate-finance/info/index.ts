@@ -1,5 +1,5 @@
 import { InstitutionInfo } from "@/banks/core/institution_info";
-import logo from "./logo.png";
+import logo from "./logo.webp";
 
 export class ChocolateFinanceInfo extends InstitutionInfo {
   constructor() {

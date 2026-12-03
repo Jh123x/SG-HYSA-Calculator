@@ -39,7 +39,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
           class="MuiBox-root css-0"
         >
           <div
-            class="css-bpey27-MuiChartsWrapper-root"
+            class="css-1u0posu-MuiChartsWrapper-root"
           >
             <ul
               class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
@@ -1680,7 +1680,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
           class="MuiBox-root css-0"
         >
           <div
-            class="css-bpey27-MuiChartsWrapper-root"
+            class="css-1u0posu-MuiChartsWrapper-root"
           >
             <ul
               class="MuiChartsLegend-root MuiChartsLegend-horizontal css-1gf1r2y-MuiChartsLegend-root"
