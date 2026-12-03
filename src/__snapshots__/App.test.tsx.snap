@@ -127,7 +127,7 @@ exports[`App > should render correctly 1`] = `
                 data-walkthrough="profile-inputs"
               >
                 <div
-                  class="MuiFormControl-root MuiTextField-root css-13yblst-MuiFormControl-root-MuiTextField-root"
+                  class="MuiFormControl-root MuiTextField-root css-oca9df-MuiFormControl-root-MuiTextField-root"
                   data-walkthrough="input-savings"
                 >
                   <label
@@ -170,16 +170,16 @@ exports[`App > should render correctly 1`] = `
                   </p>
                 </div>
                 <div
-                  class="MuiFormControl-root MuiTextField-root css-13yblst-MuiFormControl-root-MuiTextField-root"
-                  data-walkthrough="input-salary"
+                  class="MuiFormControl-root MuiTextField-root css-1u9yzu3-MuiFormControl-root-MuiTextField-root"
+                  data-walkthrough="input-age"
                 >
                   <label
-                    class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1g6cdam-MuiFormLabel-root-MuiInputLabel-root"
-                    data-shrink="false"
+                    class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1y8etia-MuiFormLabel-root-MuiInputLabel-root"
+                    data-shrink="true"
                     for="_r_6_"
                     id="_r_6_-label"
                   >
-                    Salary
+                    Age
                   </label>
                   <div
                     class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-n01x3l-MuiInputBase-root-MuiOutlinedInput-root"
@@ -189,6 +189,7 @@ exports[`App > should render correctly 1`] = `
                       aria-invalid="false"
                       class="MuiInputBase-input MuiOutlinedInput-input css-1fe3xww-MuiInputBase-input-MuiOutlinedInput-input"
                       id="_r_6_"
+                      placeholder="e.g. 30"
                       type="number"
                       value=""
                     />
@@ -197,10 +198,10 @@ exports[`App > should render correctly 1`] = `
                       class="MuiOutlinedInput-notchedOutline css-vy4cj6-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
                     >
                       <legend
-                        class="css-1n64csd-MuiNotchedOutlined-root"
+                        class="css-ex8a5f-MuiNotchedOutlined-root"
                       >
                         <span>
-                          Salary
+                          Age
                         </span>
                       </legend>
                     </fieldset>
@@ -209,12 +210,12 @@ exports[`App > should render correctly 1`] = `
                     class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained css-xkbyl4-MuiFormHelperText-root"
                     id="_r_6_-helper-text"
                   >
-                    Salary credited to the bank monthly
+                    Current age
                   </p>
                 </div>
                 <div
-                  class="MuiFormControl-root MuiTextField-root css-13yblst-MuiFormControl-root-MuiTextField-root"
-                  data-walkthrough="input-spending"
+                  class="MuiFormControl-root MuiTextField-root css-oca9df-MuiFormControl-root-MuiTextField-root"
+                  data-walkthrough="input-salary"
                 >
                   <label
                     class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1g6cdam-MuiFormLabel-root-MuiInputLabel-root"
@@ -222,7 +223,7 @@ exports[`App > should render correctly 1`] = `
                     for="_r_7_"
                     id="_r_7_-label"
                   >
-                    Spending
+                    Salary
                   </label>
                   <div
                     class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-n01x3l-MuiInputBase-root-MuiOutlinedInput-root"
@@ -243,7 +244,7 @@ exports[`App > should render correctly 1`] = `
                         class="css-1n64csd-MuiNotchedOutlined-root"
                       >
                         <span>
-                          Spending
+                          Salary
                         </span>
                       </legend>
                     </fieldset>
@@ -251,6 +252,49 @@ exports[`App > should render correctly 1`] = `
                   <p
                     class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained css-xkbyl4-MuiFormHelperText-root"
                     id="_r_7_-helper-text"
+                  >
+                    Salary credited to the bank monthly
+                  </p>
+                </div>
+                <div
+                  class="MuiFormControl-root MuiTextField-root css-oca9df-MuiFormControl-root-MuiTextField-root"
+                  data-walkthrough="input-spending"
+                >
+                  <label
+                    class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1g6cdam-MuiFormLabel-root-MuiInputLabel-root"
+                    data-shrink="false"
+                    for="_r_8_"
+                    id="_r_8_-label"
+                  >
+                    Spending
+                  </label>
+                  <div
+                    class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-n01x3l-MuiInputBase-root-MuiOutlinedInput-root"
+                  >
+                    <input
+                      aria-describedby="_r_8_-helper-text"
+                      aria-invalid="false"
+                      class="MuiInputBase-input MuiOutlinedInput-input css-1fe3xww-MuiInputBase-input-MuiOutlinedInput-input"
+                      id="_r_8_"
+                      type="number"
+                      value=""
+                    />
+                    <fieldset
+                      aria-hidden="true"
+                      class="MuiOutlinedInput-notchedOutline css-vy4cj6-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
+                    >
+                      <legend
+                        class="css-1n64csd-MuiNotchedOutlined-root"
+                      >
+                        <span>
+                          Spending
+                        </span>
+                      </legend>
+                    </fieldset>
+                  </div>
+                  <p
+                    class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained css-xkbyl4-MuiFormHelperText-root"
+                    id="_r_8_-helper-text"
                   >
                     On eligible cards monthly
                   </p>

@@ -14,4 +14,6 @@ export interface ResultProp {
   label: string;
   /** True when this node is an announced future rate. */
   isFuture: boolean;
+  /** True when the account is age-gated and the profile has no age set. */
+  needsAge: boolean;
 }

@@ -38,8 +38,9 @@ interface FormInput {
   leftChildren?: React.ReactNode;
 }
 
-// The three core numeric inputs to show in the compact row
-const COMPACT_INPUTS = ["Savings", "Salary", "Spending"];
+// The core numeric inputs to show in the compact row. Age is included
+// because three accounts are age-gated and a blank age otherwise reads as 0%.
+const COMPACT_INPUTS = ["Savings", "Age", "Salary", "Spending"];
 
 export const FormInputs = ({
   currProfile,
@@ -110,13 +111,25 @@ export const FormInputs = ({
         }}
       >
         {compactNumericalFields.map(
-          ({ label, getStateFromProfile, fn, tooltip }) => {
+          ({
+            label,
+            getStateFromProfile,
+            fn,
+            tooltip,
+            placeholder,
+            alwaysShowPlaceholder,
+            compactWidth,
+          }) => {
             const value = getStateFromProfile(profile);
             return (
               <InputNumberField
                 key={`compact_${label.replace(" ", "_")}`}
                 label={label}
                 tooltip={tooltip}
+                placeholder={placeholder}
+                alwaysShowPlaceholder={alwaysShowPlaceholder}
+                compactWidth={compactWidth}
+                compact
                 onChange={(v) => setCurrProfile(fn(profile, Number(v)))}
                 value={value}
               />
@@ -166,13 +179,22 @@ export const FormInputs = ({
             }}
           >
             {expandedNumericalFields.map(
-              ({ label, getStateFromProfile, fn, tooltip }) => {
+              ({
+                label,
+                getStateFromProfile,
+                fn,
+                tooltip,
+                placeholder,
+                alwaysShowPlaceholder,
+              }) => {
                 const value = getStateFromProfile(profile);
                 return (
                   <InputNumberField
                     key={`expanded_${label.replace(" ", "_")}`}
                     label={label}
                     tooltip={tooltip}
+                    placeholder={placeholder}
+                    alwaysShowPlaceholder={alwaysShowPlaceholder}
                     onChange={(v) => setCurrProfile(fn(profile, Number(v)))}
                     value={value}
                   />
@@ -332,6 +354,10 @@ const InputNumberField = ({
   onChange,
   value,
   tooltip,
+  placeholder,
+  alwaysShowPlaceholder,
+  compactWidth,
+  compact,
 }: Field<number>) => {
   const [inputValue, setInputValue] = useState<string>(
     value === 0 ? "" : value.toString(),
@@ -372,12 +398,18 @@ const InputNumberField = ({
         formHelperText: {
           sx: { fontSize: "0.7rem", mx: 0, mt: 0.25, color: mutedColor },
         },
+        // Fields with a persistent placeholder keep their label lifted so
+        // the placeholder is visible even before the field is focused.
+        inputLabel: { shrink: alwaysShowPlaceholder ? true : undefined },
       }}
       sx={{
         "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button":
           { display: "none" },
         "& input[type=number]": { MozAppearance: "textfield" },
-        width: { xs: "100%", sm: 260 },
+        width: {
+          xs: "100%",
+          sm: compact ? (compactWidth ?? 200) : 260,
+        },
         "& .MuiInputBase-root": {
           fontSize: "1rem",
         },
@@ -386,6 +418,7 @@ const InputNumberField = ({
         },
       }}
       onChange={handleChange}
+      placeholder={placeholder}
       value={inputValue}
     />
   );

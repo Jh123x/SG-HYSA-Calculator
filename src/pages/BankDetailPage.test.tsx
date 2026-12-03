@@ -47,13 +47,13 @@ vi.mock("@mui/x-charts/LineChart", () => ({
 
 const profile = NewProfile({ Savings: 50000 });
 
-function renderAt(path: string) {
+function renderAt(path: string, currentProfile = profile) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route
           path="/bank/:slug"
-          element={<BankDetailPage profile={profile} />}
+          element={<BankDetailPage profile={currentProfile} />}
         />
       </Routes>
     </MemoryRouter>,
@@ -87,6 +87,23 @@ describe("BankDetailPage desktop", () => {
     renderAt("/bank/gxs-savings-account");
     const eirChip = screen.queryByText(/Current EIR:/);
     expect(eirChip).toBeDefined();
+  });
+
+  it("prompts for age on an age-dependent bank when age is blank", () => {
+    renderAt("/bank/dbs-multiplier-account");
+    expect(screen.getByText("Set your age to view this EIR")).toBeTruthy();
+    expect(
+      screen.getByText(/Set your age above to view DBS Multiplier's age-dependent rates/),
+    ).toBeTruthy();
+    expect(screen.queryByText(/Current EIR:/)).toBeNull();
+  });
+
+  it("shows the current EIR once age is entered", () => {
+    renderAt(
+      "/bank/dbs-multiplier-account",
+      NewProfile({ ...profile, Age: 30 }),
+    );
+    expect(screen.getByText(/Current EIR:/)).toBeTruthy();
   });
 
   it("renders the EIR over time chart section", () => {

@@ -25,6 +25,7 @@ import { ChartsReferenceLine } from "@mui/x-charts";
 import { textColor, bgColor, primaryColor, lineColors,  TOGGLE_SX, FACTOR_CHIP_SX } from "../consts/theme";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
 import { bankInfo } from "../logic/constants";
+import { isAgeDependent } from "../data/banks";
 import { slugToBankName, ERROR_SLUG } from "../logic/slugs";
 import { resolveHistoryForChart, deriveCurrentFromHistory } from "../logic/history";
 import { formatDate, parseISODate, todayISO } from "../logic/dates";
@@ -139,6 +140,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
   if (bankName === ERROR_SLUG || !bankInfo[slug ?? ""]) return null;
 
   const info = bankInfo[slug ?? ""];
+  const needsAge = profile.Age <= 0 && isAgeDependent(slug ?? "");
   const resolved = resolveHistoryForChart(info.history, profile);
 
   // Build chart datasets
@@ -244,6 +246,27 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
   const todayStr = `${months[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
 
   const renderChart = () => {
+    if (needsAge) {
+      return (
+        <Paper
+          component="section"
+          aria-label="Age required to view rates"
+          sx={{
+            p: 3,
+            backgroundColor: bgColor,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: 180,
+            height: isMobile ? undefined : "100%",
+          }}
+        >
+          <Typography sx={{ color: textColor, opacity: 0.7, textAlign: "center", maxWidth: 360 }}>
+            Set your age above to view {info.name}&apos;s age-dependent rates.
+          </Typography>
+        </Paper>
+      );
+    }
     if (chartData.length === 0) return null;
     const latestDate = chartData[chartData.length - 1].date;
     const xMax = new Date(latestDate);
@@ -362,8 +385,12 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       </Box>
 
       <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mb: 1.5 }}>
-        {resolved.length > 0 && resolved[resolved.length - 1].date.getTime() !== 0 && (
-          <Chip label={`Current EIR: ${resolved[resolved.length - 1].eir.toFixed(2)}%`} size="small" sx={{ backgroundColor: primaryColor, color: "#fff", fontWeight: 600 }} />
+        {needsAge ? (
+          <Chip label="Set your age to view this EIR" size="small" sx={{ backgroundColor: primaryColor, color: "#fff", fontWeight: 600 }} />
+        ) : (
+          resolved.length > 0 && resolved[resolved.length - 1].date.getTime() !== 0 && (
+            <Chip label={`Current EIR: ${resolved[resolved.length - 1].eir.toFixed(2)}%`} size="small" sx={{ backgroundColor: primaryColor, color: "#fff", fontWeight: 600 }} />
+          )
         )}
         <Chip label={`${info.history.length} rate snapshot${info.history.length !== 1 ? "s" : ""}`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}30` }} />
       </Box>
@@ -408,8 +435,8 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
                 <TableRow key={idx}>
                   <TableCell sx={{ color: textColor }}>{isTbd ? "TBD" : formatDate(snapshot.date)}</TableCell>
                   <TableCell sx={{ color: textColor, whiteSpace: "pre-line" }}>{snapshot.changeSummary}</TableCell>
-                  <TableCell sx={{ color: textColor, textAlign: "right" }}>{isTbd ? "—" : `$${snapshot.yearlyInterest.toFixed(2)}`}</TableCell>
-                  <TableCell sx={{ color: textColor, textAlign: "right" }}>{isTbd ? "—" : `${snapshot.eir.toFixed(2)}%`}</TableCell>
+                  <TableCell sx={{ color: textColor, textAlign: "right" }}>{isTbd || needsAge ? "—" : `$${snapshot.yearlyInterest.toFixed(2)}`}</TableCell>
+                  <TableCell sx={{ color: textColor, textAlign: "right" }}>{isTbd || needsAge ? "—" : `${snapshot.eir.toFixed(2)}%`}</TableCell>
                   <TableCell sx={{ color: textColor, textAlign: "center", p: 0.5 }}>
                     {snapshot.sourceUrl && (
                       <Tooltip title="Visit source page">

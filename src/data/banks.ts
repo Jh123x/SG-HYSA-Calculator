@@ -317,3 +317,13 @@ for (const bank of Object.values(banks)) {
 
 /** All bank slugs in registry order. */
 export const BANK_SLUGS = Object.keys(banks);
+
+/**
+ * True when an account's interest depends on the profile's age.
+ *
+ * Derived from the auto-detected factors so newly age-gated accounts are
+ * picked up without a separate registry.
+ */
+export function isAgeDependent(slug: string): boolean {
+  return (banks[slug]?.factors ?? []).includes("Age");
+}
