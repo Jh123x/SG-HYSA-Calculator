@@ -31,7 +31,7 @@ describe("Footer", () => {
       link.getAttribute("href"),
     );
     expect(hrefs).toEqual(
-      expect.arrayContaining(["/history", "/faq", "/optimize", "/walkthrough"]),
+      expect.arrayContaining(["/history", "/faq", "/tiers", "/optimize", "/walkthrough"]),
     );
   });
 });

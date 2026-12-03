@@ -1,5 +1,5 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { CurrentRatesTab } from "./CurrentRatesTab";
 import { NewProfile, type Profile } from "../types/profile";
@@ -53,6 +53,33 @@ describe("CurrentRatesTab desktop", () => {
       screen.getByRole("button", { name: /Optimize my rate/ }),
     ).toBeTruthy();
     expect(screen.getByText(/Your current best is/)).toBeTruthy();
+  });
+
+  it("shows MAS licence tiers on bank cards and flags non-banks", () => {
+    const { container } = renderTab();
+    expect(screen.getAllByLabelText("MAS licence tier: Local Bank").length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText("MAS licence tier: Qualifying Full Bank").length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText("MAS licence tier: Full Bank").length).toBeGreaterThan(0);
+
+    const cards = container.querySelector('[data-walkthrough="rate-cards"]') as HTMLElement;
+    const bankCards = cards.querySelectorAll(".MuiCard-root");
+    expect(bankCards.length).toBeGreaterThan(0);
+    for (const card of bankCards) {
+      expect(
+        card.querySelector(
+          '[aria-label^="MAS licence tier:"], [aria-label="Not a bank"]',
+        ),
+      ).not.toBeNull();
+    }
+
+    const chocolateCard = within(cards).getByText("Chocolate Finance").closest(".MuiCard-root");
+    expect(chocolateCard).not.toBeNull();
+    expect(
+      within(chocolateCard as HTMLElement).queryByLabelText(/^MAS licence tier:/),
+    ).toBeNull();
+    expect(
+      within(chocolateCard as HTMLElement).getByLabelText("Not a bank"),
+    ).toBeTruthy();
   });
 
   it("shows Set age for age-dependent accounts when age is blank", () => {

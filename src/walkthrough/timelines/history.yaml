@@ -5,7 +5,7 @@ viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-02
+capturedAt: 2026-12-03
 steps:
   - id: open
     caption: Start on Current Rates — hover over the History tab.

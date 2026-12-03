@@ -104,6 +104,23 @@ describe("OptimizePage desktop", () => {
     expect(screen.getByText("$100,000")).toBeTruthy();
   });
 
+  it("shows a licence badge beside every bank name in the table", () => {
+    renderPage(MID_PROFILE);
+
+    const rows = [
+      screen.getByTestId("optimize-current-row"),
+      ...screen.getAllByTestId("optimize-candidate-row"),
+    ];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(
+        row.querySelector(
+          '[aria-label^="MAS licence tier:"], [aria-label="Not a bank"]',
+        ),
+      ).not.toBeNull();
+    }
+  });
+
   it("only offers Explore as a candidate action", () => {
     renderPage(MID_PROFILE);
 
@@ -233,6 +250,23 @@ describe("OptimizePage mobile", () => {
     expect(screen.getAllByTestId("optimize-candidate").length).toBeGreaterThan(
       0,
     );
+  });
+
+  it("shows a licence badge on every bank card", () => {
+    renderPage(MID_PROFILE);
+
+    const cards = [
+      screen.getByTestId("optimize-current-card"),
+      ...screen.getAllByTestId("optimize-candidate"),
+    ];
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) {
+      expect(
+        card.querySelector(
+          '[aria-label^="MAS licence tier:"], [aria-label="Not a bank"]',
+        ),
+      ).not.toBeNull();
+    }
   });
 
   it("does not truncate when many candidates qualify", () => {

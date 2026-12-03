@@ -21,7 +21,7 @@ import {
 } from "./walkthrough/harness.mjs";
 
 const SITE = "https://hysa.jh123x.com";
-const STATIC_ROUTES = ["/", "/history", "/faq", "/optimize", "/walkthrough"];
+const STATIC_ROUTES = ["/", "/history", "/faq", "/tiers", "/optimize", "/walkthrough"];
 const errors = [];
 
 function fail(message) {

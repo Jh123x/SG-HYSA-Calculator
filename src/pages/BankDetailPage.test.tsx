@@ -72,6 +72,11 @@ describe("BankDetailPage desktop", () => {
     expect(screen.getByText("Back")).toBeDefined();
   });
 
+  it("shows the MAS licence tier", () => {
+    renderAt("/bank/gxs-savings-account");
+    expect(screen.getByLabelText("MAS licence tier: Local Bank")).toBeTruthy();
+  });
+
   it("redirects to homepage for invalid slug", () => {
     renderAt("/bank/nonexistent-bank");
     expect(screen.queryByText("Bank Not Found")).toBeNull();
@@ -213,5 +218,17 @@ describe("BankDetailPage mobile", () => {
     const { asFragment } = renderAt("/bank/gxs-savings-account");
     expect(asFragment()).toMatchSnapshot();
     vi.useRealTimers();
+  });
+});
+
+describe("BankDetailPage non-bank providers", () => {
+  beforeEach(() => {
+    mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
+  });
+
+  it("flags a product that is not a MAS-regulated bank", () => {
+    renderAt("/bank/chocolate-finance");
+    expect(screen.getByLabelText("Not a bank")).toBeTruthy();
+    expect(screen.queryByLabelText(/^MAS licence tier:/)).toBeNull();
   });
 });

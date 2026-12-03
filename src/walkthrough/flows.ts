@@ -39,7 +39,7 @@ const eirFlow: WalkthroughFlow = {
   route: "/",
   demoProfile: WALKTHROUGH_DEMO_PROFILE,
   learn: [
-    "How your Savings, Salary and Spending inputs change every result.",
+    "How your Savings, Age, Salary and Spending inputs change every result.",
     "The difference between EIR (% p.a.) and yearly interest ($).",
     "How to sort the comparison and read the best account for your profile.",
     "How the chart compares projected interest up to a $200,000 balance.",
@@ -59,15 +59,21 @@ const eirFlow: WalkthroughFlow = {
     },
     {
       id: "profile",
-      caption: "Key in Savings, Salary and Spending — everything update straight away one.",
+      caption: "Key in Savings, Age, Salary and Spending — everything update straight away one.",
       narration:
-        "Just key in your savings, monthly salary and card spending. Everything update straight away one, no need to press anything.",
+        "Just key in your savings, age, monthly salary and card spending. Some accounts are age-gated, so include your age. Everything updates straight away one, no need to press anything.",
       actions: [
         {
           kind: "fill",
           selector: '[data-walkthrough="input-savings"] input',
           value: "50000",
           description: "Set Savings to $50,000",
+        },
+        {
+          kind: "fill",
+          selector: '[data-walkthrough="input-age"] input',
+          value: "30",
+          description: "Set Age to 30",
         },
       ],
       highlight: '[data-walkthrough="profile-inputs"]',
@@ -77,7 +83,7 @@ const eirFlow: WalkthroughFlow = {
       id: "more-cta",
       caption: "Need more fields? Click More to show everything.",
       narration:
-        "Need age, GIRO, loans or the other fields? Click More to show everything.",
+        "Need GIRO, loans or the other fields? Click More to show everything.",
       highlight: '[data-walkthrough="profile-more"]',
       expectText: "More",
     },

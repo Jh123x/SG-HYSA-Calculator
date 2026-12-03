@@ -22,6 +22,7 @@ comparison tool, not financial advice.
 - [Rate history](https://hysa.jh123x.com/history): dated rate changes per account, with charts.
 - [Optimize](https://hysa.jh123x.com/optimize): the best account for a profile, plus one-step improvements and their yearly value.
 - [FAQ](https://hysa.jh123x.com/faq): answered questions on EIR, bonus criteria, balance caps, fees and rate updates, with sources.
+- [Tier guide](https://hysa.jh123x.com/tiers): what each MAS bank licence tier means, plus every tracked account grouped by tier.
 - [Walkthrough](https://hysa.jh123x.com/walkthrough): narrated product tours and written guides.
 
 ## Accounts compared (19)

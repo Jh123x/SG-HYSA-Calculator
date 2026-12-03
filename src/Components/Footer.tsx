@@ -13,6 +13,7 @@ const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
 const FOOTER_LINKS = [
   { to: "/history", label: "Rate history" },
   { to: "/faq", label: "FAQ" },
+  { to: "/tiers", label: "Tier guide" },
   { to: "/optimize", label: "Optimize" },
   { to: "/walkthrough", label: "Walkthrough" },
 ] as const;

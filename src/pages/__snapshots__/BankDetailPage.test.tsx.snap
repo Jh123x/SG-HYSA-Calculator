@@ -131,11 +131,33 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
             <div
               class="MuiBox-root css-1o6yox5"
             >
-              <h1
-                class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
+              <div
+                class="MuiBox-root css-1dlhvih"
               >
-                GXS Savings
-              </h1>
+                <h1
+                  class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
+                >
+                  GXS Savings
+                </h1>
+                <a
+                  aria-label="Local Bank — learn about MAS licence tiers"
+                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1iohgq3-MuiTypography-root-MuiLink-root"
+                  data-discover="true"
+                  data-mui-internal-clone-element="true"
+                  href="/tiers"
+                >
+                  <span
+                    aria-label="MAS licence tier: Local Bank"
+                    class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
+                  >
+                    <span
+                      class="MuiChip-label css-19m61dl-MuiChip-label"
+                    >
+                      Local Bank
+                    </span>
+                  </span>
+                </a>
+              </div>
               <a
                 aria-label="Visit official website"
                 class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-obrf0i-MuiButtonBase-root-MuiIconButton-root"
@@ -642,11 +664,33 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
           <div
             class="MuiBox-root css-1o6yox5"
           >
-            <h1
-              class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
+            <div
+              class="MuiBox-root css-1dlhvih"
             >
-              GXS Savings
-            </h1>
+              <h1
+                class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
+              >
+                GXS Savings
+              </h1>
+              <a
+                aria-label="Local Bank — learn about MAS licence tiers"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1iohgq3-MuiTypography-root-MuiLink-root"
+                data-discover="true"
+                data-mui-internal-clone-element="true"
+                href="/tiers"
+              >
+                <span
+                  aria-label="MAS licence tier: Local Bank"
+                  class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorDefault css-1sv6whe-MuiChip-root"
+                >
+                  <span
+                    class="MuiChip-label css-19m61dl-MuiChip-label"
+                  >
+                    Local Bank
+                  </span>
+                </span>
+              </a>
+            </div>
             <a
               aria-label="Visit official website"
               class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-obrf0i-MuiButtonBase-root-MuiIconButton-root"

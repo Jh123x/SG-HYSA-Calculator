@@ -51,6 +51,11 @@ export const WALKTHROUGH_TITLE =
 export const WALKTHROUGH_DESCRIPTION =
     "Watch narrated walkthroughs of the Singapore HYSA calculator: compare EIR, track rate history and find one-step improvements to your savings rate.";
 
+export const TIERS_TITLE =
+    "MAS Bank Licence Tiers — What the Badges Mean";
+export const TIERS_DESCRIPTION =
+    "What MAS bank licence tiers mean, which tracked Singapore banks are in each tier, and what 'Not a bank' means for SDIC deposit protection and segregated investment funds. SGS Primary Dealer is explained separately.";
+
 export const BANK_NOT_FOUND_TITLE = "Bank Not Found — SG HYSA Calculator";
 
 export interface Breadcrumb {

@@ -82,6 +82,33 @@ exports[`App > should render correctly 1`] = `
           Walkthrough
         </a>
         <a
+          aria-label="Tier guide"
+          class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-pu2t1m-MuiButtonBase-root-MuiButton-root"
+          data-discover="true"
+          href="/tiers"
+          tabindex="0"
+        >
+          <span
+            class="MuiButton-icon MuiButton-startIcon css-1ko2l2g-MuiButton-startIcon"
+          >
+            <svg
+              aria-hidden="true"
+              class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+              data-testid="VerifiedOutlinedIcon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M23 11.99 20.56 9.2l.34-3.69-3.61-.82L15.4 1.5 12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 11.99l2.44 2.79-.34 3.7 3.61.82 1.89 3.2 3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69zm-3.95 1.48-.56.65.08.85.18 1.95-1.9.43-.84.19-.44.74-.99 1.68-1.78-.77-.8-.34-.79.34-1.78.77-.99-1.67-.44-.74-.84-.19-1.9-.43.18-1.96.08-.85-.56-.65L3.67 12l1.29-1.48.56-.65-.09-.86-.18-1.94 1.9-.43.84-.19.44-.74.99-1.68 1.78.77.8.34.79-.34 1.78-.77.99 1.68.44.74.84.19 1.9.43-.18 1.95-.08.85.56.65 1.29 1.47z"
+              />
+              <path
+                d="m10.09 13.75-2.32-2.33-1.48 1.49 3.8 3.81 7.34-7.36-1.48-1.49z"
+              />
+            </svg>
+          </span>
+          Tiers
+        </a>
+        <a
           class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-c7og1g-MuiButtonBase-root-MuiButton-root"
           data-discover="true"
           href="/faq"
@@ -133,8 +160,8 @@ exports[`App > should render correctly 1`] = `
                   <label
                     class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1g6cdam-MuiFormLabel-root-MuiInputLabel-root"
                     data-shrink="false"
-                    for="_r_5_"
-                    id="_r_5_-label"
+                    for="_r_6_"
+                    id="_r_6_-label"
                   >
                     Savings
                   </label>
@@ -142,10 +169,10 @@ exports[`App > should render correctly 1`] = `
                     class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-n01x3l-MuiInputBase-root-MuiOutlinedInput-root"
                   >
                     <input
-                      aria-describedby="_r_5_-helper-text"
+                      aria-describedby="_r_6_-helper-text"
                       aria-invalid="false"
                       class="MuiInputBase-input MuiOutlinedInput-input css-1fe3xww-MuiInputBase-input-MuiOutlinedInput-input"
-                      id="_r_5_"
+                      id="_r_6_"
                       type="number"
                       value=""
                     />
@@ -164,7 +191,7 @@ exports[`App > should render correctly 1`] = `
                   </div>
                   <p
                     class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained css-xkbyl4-MuiFormHelperText-root"
-                    id="_r_5_-helper-text"
+                    id="_r_6_-helper-text"
                   >
                     Total savings balance to deposit
                   </p>
@@ -176,8 +203,8 @@ exports[`App > should render correctly 1`] = `
                   <label
                     class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1y8etia-MuiFormLabel-root-MuiInputLabel-root"
                     data-shrink="true"
-                    for="_r_6_"
-                    id="_r_6_-label"
+                    for="_r_7_"
+                    id="_r_7_-label"
                   >
                     Age
                   </label>
@@ -185,10 +212,10 @@ exports[`App > should render correctly 1`] = `
                     class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-n01x3l-MuiInputBase-root-MuiOutlinedInput-root"
                   >
                     <input
-                      aria-describedby="_r_6_-helper-text"
+                      aria-describedby="_r_7_-helper-text"
                       aria-invalid="false"
                       class="MuiInputBase-input MuiOutlinedInput-input css-1fe3xww-MuiInputBase-input-MuiOutlinedInput-input"
-                      id="_r_6_"
+                      id="_r_7_"
                       placeholder="e.g. 30"
                       type="number"
                       value=""
@@ -208,7 +235,7 @@ exports[`App > should render correctly 1`] = `
                   </div>
                   <p
                     class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained css-xkbyl4-MuiFormHelperText-root"
-                    id="_r_6_-helper-text"
+                    id="_r_7_-helper-text"
                   >
                     Current age
                   </p>
@@ -220,53 +247,10 @@ exports[`App > should render correctly 1`] = `
                   <label
                     class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1g6cdam-MuiFormLabel-root-MuiInputLabel-root"
                     data-shrink="false"
-                    for="_r_7_"
-                    id="_r_7_-label"
-                  >
-                    Salary
-                  </label>
-                  <div
-                    class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-n01x3l-MuiInputBase-root-MuiOutlinedInput-root"
-                  >
-                    <input
-                      aria-describedby="_r_7_-helper-text"
-                      aria-invalid="false"
-                      class="MuiInputBase-input MuiOutlinedInput-input css-1fe3xww-MuiInputBase-input-MuiOutlinedInput-input"
-                      id="_r_7_"
-                      type="number"
-                      value=""
-                    />
-                    <fieldset
-                      aria-hidden="true"
-                      class="MuiOutlinedInput-notchedOutline css-vy4cj6-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
-                    >
-                      <legend
-                        class="css-1n64csd-MuiNotchedOutlined-root"
-                      >
-                        <span>
-                          Salary
-                        </span>
-                      </legend>
-                    </fieldset>
-                  </div>
-                  <p
-                    class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained css-xkbyl4-MuiFormHelperText-root"
-                    id="_r_7_-helper-text"
-                  >
-                    Salary credited to the bank monthly
-                  </p>
-                </div>
-                <div
-                  class="MuiFormControl-root MuiTextField-root css-oca9df-MuiFormControl-root-MuiTextField-root"
-                  data-walkthrough="input-spending"
-                >
-                  <label
-                    class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1g6cdam-MuiFormLabel-root-MuiInputLabel-root"
-                    data-shrink="false"
                     for="_r_8_"
                     id="_r_8_-label"
                   >
-                    Spending
+                    Salary
                   </label>
                   <div
                     class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-n01x3l-MuiInputBase-root-MuiOutlinedInput-root"
@@ -287,7 +271,7 @@ exports[`App > should render correctly 1`] = `
                         class="css-1n64csd-MuiNotchedOutlined-root"
                       >
                         <span>
-                          Spending
+                          Salary
                         </span>
                       </legend>
                     </fieldset>
@@ -295,6 +279,49 @@ exports[`App > should render correctly 1`] = `
                   <p
                     class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained css-xkbyl4-MuiFormHelperText-root"
                     id="_r_8_-helper-text"
+                  >
+                    Salary credited to the bank monthly
+                  </p>
+                </div>
+                <div
+                  class="MuiFormControl-root MuiTextField-root css-oca9df-MuiFormControl-root-MuiTextField-root"
+                  data-walkthrough="input-spending"
+                >
+                  <label
+                    class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined css-1g6cdam-MuiFormLabel-root-MuiInputLabel-root"
+                    data-shrink="false"
+                    for="_r_9_"
+                    id="_r_9_-label"
+                  >
+                    Spending
+                  </label>
+                  <div
+                    class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall css-n01x3l-MuiInputBase-root-MuiOutlinedInput-root"
+                  >
+                    <input
+                      aria-describedby="_r_9_-helper-text"
+                      aria-invalid="false"
+                      class="MuiInputBase-input MuiOutlinedInput-input css-1fe3xww-MuiInputBase-input-MuiOutlinedInput-input"
+                      id="_r_9_"
+                      type="number"
+                      value=""
+                    />
+                    <fieldset
+                      aria-hidden="true"
+                      class="MuiOutlinedInput-notchedOutline css-vy4cj6-MuiNotchedOutlined-root-MuiOutlinedInput-notchedOutline"
+                    >
+                      <legend
+                        class="css-1n64csd-MuiNotchedOutlined-root"
+                      >
+                        <span>
+                          Spending
+                        </span>
+                      </legend>
+                    </fieldset>
+                  </div>
+                  <p
+                    class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained css-xkbyl4-MuiFormHelperText-root"
+                    id="_r_9_-helper-text"
                   >
                     On eligible cards monthly
                   </p>
@@ -468,6 +495,13 @@ exports[`App > should render correctly 1`] = `
           href="/faq"
         >
           FAQ
+        </a>
+        <a
+          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
+          data-discover="true"
+          href="/tiers"
+        >
+          Tier guide
         </a>
         <a
           class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"

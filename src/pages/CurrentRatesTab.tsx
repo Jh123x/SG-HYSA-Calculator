@@ -26,6 +26,7 @@ import type {Profile} from "../types/profile";
 import { bankInfo } from "../logic/constants";
 import { isAgeDependent } from "../data/banks";
 import { deriveRateNodes } from "../logic/history";
+import { BankTierBadge } from "../Components/BankTierBadge";
 import { InterestGraph } from "../Components/InterestGraph";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
 import { OptimizeCta } from "../Components/OptimizeCta";
@@ -205,6 +206,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                     <Typography sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
                       {interest.label}
                     </Typography>
+                    <BankTierBadge mas={bankInfo[interest.slug]?.mas} nested />
                     {interest.isFuture && (
                       <Chip
                         label="Future"
@@ -398,6 +400,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
                     <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
                       {interest.label}
                     </Typography>
+                    <BankTierBadge mas={bankInfo[interest.slug]?.mas} nested />
                     {interest.isFuture && (
                       <Chip
                         label="Future"
