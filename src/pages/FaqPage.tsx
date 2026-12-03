@@ -1,40 +1,25 @@
-import { useRef, useEffect } from "react";
+import { useMemo } from "react";
 import { Chip, Container, Typography, Box, Link as MuiLink, Button } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import PlayCircleOutlineOutlinedIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
 import { Link as RouterLink, useNavigate } from "react-router";
-import { Helmet } from "react-helmet-async";
-import { FULL_FAQ } from "../data/faq";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { FULL_FAQ, FAQ_LAST_VERIFIED } from "../data/faq";
 import { useMobile } from "../hooks/useMobile";
 import { bgColor, textColor, primaryColor } from "../consts/theme";
 import { FaqToc, questionId } from "../Components/FaqToc";
 import { WALKTHROUGH_FLOWS } from "../walkthrough/flows";
 import type { FaqEntry } from "../data/faq";
+import { useSeo } from "../seo/useSeo";
+import {
+  FAQ_TITLE,
+  FAQ_DESCRIPTION,
+  buildFaqStructuredData,
+} from "../seo/site";
 
 const WALKTHROUGH_BY_ID = new Map(
   WALKTHROUGH_FLOWS.map((flow) => [flow.id, flow]),
 );
-
-/**
- * FAQPage structured data — visible Q&A that Google can surface as rich results.
- * https://developers.google.com/search/docs/appearance/structured-data/faqpage
- */
-export const faqStructuredData = (): object => {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FULL_FAQ.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-};
 
 const questionSx = {
   color: textColor,
@@ -238,36 +223,19 @@ const FaqContent = ({ entries }: { entries: FaqEntry[] }) => (
 export const FaqPage = () => {
   const navigate = useNavigate();
   const { isMobile } = useMobile();
-  useDocumentTitle("FAQ — High Yield Savings Account Singapore");
-  const scriptRef = useRef<HTMLScriptElement>(null);
-
-  useEffect(() => {
-    if (scriptRef.current) {
-      scriptRef.current.textContent = JSON.stringify(faqStructuredData());
-    }
-  }, []);
+  const structuredData = useMemo(
+    () => buildFaqStructuredData(FULL_FAQ, FAQ_LAST_VERIFIED),
+    [],
+  );
+  useSeo({
+    title: FAQ_TITLE,
+    description: FAQ_DESCRIPTION,
+    path: "/faq",
+    structuredData,
+  });
 
   return (
     <>
-      <Helmet>
-        <title>FAQ — High Yield Savings Account Singapore</title>
-        <meta name="description" content="Frequently asked questions about high yield savings accounts in Singapore. Learn how high interest savings accounts work, how to find the highest interest rate savings account, how EIR is calculated, and how to maximise your high yield savings with bonus interest categories." />
-        <meta property="og:title" content="FAQ — High Yield Savings Account Singapore" />
-        <meta property="og:description" content="Frequently asked questions about high yield savings accounts in Singapore. Learn how high interest savings accounts work, how to find the highest interest rate savings account, how EIR is calculated, and how to maximise your high yield savings with bonus interest categories." />
-        <meta property="og:url" content="https://hysa.jh123x.com/faq" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
-        <meta property="og:image:alt" content="SG HYSA Calculator logo" />
-        <link rel="canonical" href="https://hysa.jh123x.com/faq" />
-      </Helmet>
-
-      {/* JSON-LD structured data */}
-      <script
-        ref={scriptRef}
-        type="application/ld+json"
-      />
 
       <Container
         sx={{
@@ -280,7 +248,19 @@ export const FaqPage = () => {
         {/* Page header */}
         <Box sx={{ mb: 3 }}>
           <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 1 }}>
-            Frequently Asked Questions
+            High Yield Savings Account FAQ
+          </Typography>
+          <Typography
+            variant="caption"
+            sx={{ color: textColor, opacity: 0.6, display: "block", mb: 1 }}
+          >
+            Last reviewed{" "}
+            {new Date(`${FAQ_LAST_VERIFIED}T00:00:00`).toLocaleDateString("en-SG", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}{" "}
+            · {FULL_FAQ.length} answered questions, each with its sources
           </Typography>
           <Typography variant="body1" sx={{ color: textColor, opacity: 0.7 }}>
             Everything you need to know about high yield and high interest savings accounts in Singapore — how they work, how to compare rates, and how to earn more from your savings.

@@ -8,8 +8,11 @@ exports[`App > should render correctly 1`] = `
     <header
       class="MuiBox-root css-16n9lli"
     >
-      <div
-        class="MuiBox-root css-13mxke4"
+      <a
+        aria-label="SG HYSA Calculator home"
+        class="MuiBox-root css-1hbok7c"
+        data-discover="true"
+        href="/"
       >
         <svg
           aria-hidden="true"
@@ -27,19 +30,15 @@ exports[`App > should render correctly 1`] = `
         >
           HYSA Calculator
         </p>
-        <h1
-          class="MuiBox-root css-zizc8t"
-        >
-          High Yield Savings Account Calculator Singapore — Compare the Best Rates
-        </h1>
-      </div>
+      </a>
       <div
         class="MuiBox-root css-ts5sa3"
       >
-        <button
+        <a
           class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeSmall MuiButton-colorPrimary css-vuqxpr-MuiButtonBase-root-MuiButton-root"
+          data-discover="true"
+          href="/optimize"
           tabindex="0"
-          type="button"
         >
           <span
             class="MuiButton-icon MuiButton-startIcon css-1ko2l2g-MuiButton-startIcon"
@@ -57,12 +56,13 @@ exports[`App > should render correctly 1`] = `
             </svg>
           </span>
           Optimize
-        </button>
-        <button
+        </a>
+        <a
           aria-label="Walkthrough"
           class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-pu2t1m-MuiButtonBase-root-MuiButton-root"
+          data-discover="true"
+          href="/walkthrough"
           tabindex="0"
-          type="button"
         >
           <span
             class="MuiButton-icon MuiButton-startIcon css-1ko2l2g-MuiButton-startIcon"
@@ -80,11 +80,12 @@ exports[`App > should render correctly 1`] = `
             </svg>
           </span>
           Walkthrough
-        </button>
-        <button
+        </a>
+        <a
           class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-c7og1g-MuiButtonBase-root-MuiButton-root"
+          data-discover="true"
+          href="/faq"
           tabindex="0"
-          type="button"
         >
           <span
             class="MuiButton-icon MuiButton-startIcon css-1ko2l2g-MuiButton-startIcon"
@@ -102,7 +103,7 @@ exports[`App > should render correctly 1`] = `
             </svg>
           </span>
           FAQs
-        </button>
+        </a>
       </div>
     </header>
     <main
@@ -399,13 +400,46 @@ exports[`App > should render correctly 1`] = `
       </div>
     </main>
     <footer
-      class="MuiBox-root css-1ju4mgl"
+      class="MuiBox-root css-1iivran"
     >
       <p
         class="MuiTypography-root MuiTypography-body1 css-1imfzl7-MuiTypography-root"
       >
         © Jh123x 2026
       </p>
+      <nav
+        aria-label="Site links"
+        class="MuiBox-root css-bj6no8"
+      >
+        <a
+          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
+          data-discover="true"
+          href="/history"
+        >
+          Rate history
+        </a>
+        <a
+          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
+          data-discover="true"
+          href="/faq"
+        >
+          FAQ
+        </a>
+        <a
+          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
+          data-discover="true"
+          href="/optimize"
+        >
+          Optimize
+        </a>
+        <a
+          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
+          data-discover="true"
+          href="/walkthrough"
+        >
+          Walkthrough
+        </a>
+      </nav>
       <div
         class="MuiBox-root css-171onha"
       >

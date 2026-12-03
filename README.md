@@ -89,6 +89,7 @@ After changing `src/walkthrough/flows.ts`:
 ```bash
 npm run walkthrough:capture   # screenshots + TTS + timelines
 npm run walkthrough:docs      # regenerate docs/WALKTHROUGH.md + README block
+npm run generate-seo          # regenerate sitemap.xml + llms.txt
 npm run docs:check            # what CI runs
 ```
 

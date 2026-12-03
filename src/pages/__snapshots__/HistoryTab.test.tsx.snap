@@ -5,11 +5,11 @@ exports[`HistoryTab desktop > should match snapshot 1`] = `
   <div
     class="MuiBox-root css-q3kiem"
   >
-    <h2
+    <h1
       class="MuiTypography-root MuiTypography-h4 css-2nuj9n-MuiTypography-root"
     >
-      Rate Change History
-    </h2>
+      Singapore Savings Account Rate History
+    </h1>
     <a
       aria-label="Watch the Historical rates walkthrough"
       class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-8inswb-MuiButtonBase-root-MuiButton-root"
@@ -157,11 +157,11 @@ exports[`HistoryTab mobile > should match snapshot 1`] = `
   <div
     class="MuiBox-root css-q3kiem"
   >
-    <h2
+    <h1
       class="MuiTypography-root MuiTypography-h4 css-2nuj9n-MuiTypography-root"
     >
-      Rate Change History
-    </h2>
+      Singapore Savings Account Rate History
+    </h1>
     <a
       aria-label="Watch the Historical rates walkthrough"
       class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-2cj0jd-MuiButtonBase-root-MuiButton-root"

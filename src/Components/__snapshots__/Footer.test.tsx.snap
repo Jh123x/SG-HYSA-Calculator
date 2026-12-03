@@ -3,13 +3,46 @@
 exports[`Footer > should match snapshot 1`] = `
 <DocumentFragment>
   <footer
-    class="MuiBox-root css-1ju4mgl"
+    class="MuiBox-root css-1iivran"
   >
     <p
       class="MuiTypography-root MuiTypography-body1 css-1qfk12i-MuiTypography-root"
     >
       © Jh123x 2026
     </p>
+    <nav
+      aria-label="Site links"
+      class="MuiBox-root css-bj6no8"
+    >
+      <a
+        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
+        data-discover="true"
+        href="/history"
+      >
+        Rate history
+      </a>
+      <a
+        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
+        data-discover="true"
+        href="/faq"
+      >
+        FAQ
+      </a>
+      <a
+        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
+        data-discover="true"
+        href="/optimize"
+      >
+        Optimize
+      </a>
+      <a
+        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
+        data-discover="true"
+        href="/walkthrough"
+      >
+        Walkthrough
+      </a>
+    </nav>
     <div
       class="MuiBox-root css-171onha"
     >

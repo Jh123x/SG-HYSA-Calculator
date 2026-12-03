@@ -1,7 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef } from "react";
 import type { PlayerRef } from "@remotion/player";
 import { Link, useSearchParams } from "react-router";
-import { Helmet } from "react-helmet-async";
 import {
   Alert,
   Box,
@@ -47,6 +46,12 @@ import {
 } from "../consts/theme";
 import { useMobile } from "../hooks/useMobile";
 import { scrollToElement } from "../Components/scrollToElement";
+import { useSeo } from "../seo/useSeo";
+import {
+  WALKTHROUGH_TITLE,
+  WALKTHROUGH_DESCRIPTION,
+  buildPageStructuredData,
+} from "../seo/site";
 import type { WalkthroughTimeline } from "../walkthrough/types";
 
 const WalkthroughPlayerCard = lazy(
@@ -67,10 +72,6 @@ const TOTAL_RUNTIME_MS = Object.values(FLOW_TIMELINES).reduce(
   (sum, entry) => sum + (entry?.totalDurationMs ?? 0),
   0,
 );
-
-const TITLE = "Walkthrough — See the HYSA Calculator in Action";
-const DESCRIPTION =
-  "Short, narrated walkthroughs of the SG HYSA Calculator: compare EIR and yearly interest, track historical rates, and optimize your savings accounts step by step.";
 
 const HOW_TO_USE = [
   {
@@ -168,18 +169,20 @@ export const WalkthroughPage = () => {
     [timeline],
   );
 
+  useSeo({
+    title: WALKTHROUGH_TITLE,
+    description: WALKTHROUGH_DESCRIPTION,
+    path: "/walkthrough",
+    structuredData: buildPageStructuredData({
+      title: WALKTHROUGH_TITLE,
+      description: WALKTHROUGH_DESCRIPTION,
+      path: "/walkthrough",
+      pageType: "CollectionPage",
+    }),
+  });
+
   return (
     <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:url" content="https://hysa.jh123x.com/walkthrough" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
-        <link rel="canonical" href="https://hysa.jh123x.com/walkthrough" />
-      </Helmet>
 
       <Box
         component="article"

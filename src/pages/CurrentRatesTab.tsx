@@ -1,6 +1,5 @@
 import { useState, useMemo, useRef, useLayoutEffect } from "react";
-import { useNavigate } from "react-router";
-import { Helmet } from "react-helmet-async";
+import { Link as RouterLink } from "react-router";
 import {
   Box,
   Typography,
@@ -16,7 +15,6 @@ import {
   ToggleButtonGroup,
   Chip,
 } from "@mui/material";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import LanguageIcon from "@mui/icons-material/Language";
 import SortIcon from "@mui/icons-material/Sort";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
@@ -31,6 +29,9 @@ import { InterestGraph } from "../Components/InterestGraph";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
 import { OptimizeCta } from "../Components/OptimizeCta";
 import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
+import { useSeo } from "../seo/useSeo";
+import { HOME_TITLE, HOME_DESCRIPTION } from "../seo/site";
+import { buildHomeStructuredData } from "../seo/accounts";
 
 type SortableColumns = "name" | "yearlyInterest" | "effectiveInterest";
 
@@ -52,35 +53,24 @@ const SORT_OPTIONS: { value: SortableColumns; label: string }[] = [
  */
 export const CurrentRatesTab = ({ profile }: Props) => {
   const { isMobile } = useMobile();
+  const structuredData = useMemo(() => buildHomeStructuredData(), []);
+  useSeo({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    path: "/",
+    structuredData,
+  });
 
-  return (
-    <>
-      <Helmet>
-        <title>High Yield Savings Account Calculator Singapore — Compare &amp; Maximise Your Interest</title>
-        <meta name="description" content="Find the highest interest rate savings account in Singapore. Our high yield savings account calculator compares high yield savings account rates across UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS, and more high interest savings accounts. Updated regularly with latest rates." />
-        <meta property="og:title" content="High Yield Savings Account Calculator Singapore — Compare &amp; Maximise Your Interest" />
-        <meta property="og:description" content="Find the highest interest rate savings account in Singapore. Compare high yield savings account rates across UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS, and more." />
-        <meta property="og:url" content="https://hysa.jh123x.com/" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
-        <meta property="og:image:alt" content="SG HYSA Calculator logo" />
-        <link rel="canonical" href="https://hysa.jh123x.com/" />
-      </Helmet>
-      {isMobile ? (
-        <CurrentRatesTabMobile profile={profile} />
-      ) : (
-        <CurrentRatesTabDesktop profile={profile} />
-      )}
-    </>
+  return isMobile ? (
+    <CurrentRatesTabMobile profile={profile} />
+  ) : (
+    <CurrentRatesTabDesktop profile={profile} />
   );
 };
 
 // ── Desktop ───────────────────────────────────────────────────────
 
 const CurrentRatesTabDesktop = ({ profile }: Props) => {
-  const navigate = useNavigate();
   const [orderBy, setOrderBy] = useState<SortableColumns>("effectiveInterest");
   const [order, setOrder] = useState<"asc" | "desc">("desc");
 
@@ -103,11 +93,11 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
         }}
       >
         <Typography
-          component="h2"
+          component="h1"
           variant="h5"
-          sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" } }}
+          sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" }, minWidth: 0 }}
         >
-          Rate Comparison
+          Best Savings Account Rates in Singapore
         </Typography>
         <WatchWalkthroughButton flowId="eir" />
       </Box>
@@ -191,11 +181,24 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                 border: `1px solid ${textColor}10`,
                 borderRadius: 2,
                 overflow: "hidden",
+                display: "flex",
+                flexDirection: "column",
                 transform: "scale(0.99)",
                 transition: "transform 0.15s ease, box-shadow 0.15s ease",
                 "&:hover": { transform: "scale(1)", boxShadow: `0 4px 20px ${primaryColor}20` },
               }}>
-                <CardActionArea onClick={() => navigate(`/bank/${interest.slug}`)} sx={{ p: 2, display: "flex", flexDirection: "column", alignItems: "flex-start", height: "100%" }}>
+                <CardActionArea
+                  component={RouterLink}
+                  to={`/bank/${interest.slug}`}
+                  sx={{
+                    p: 2,
+                    pb: interest.remarks ? 1 : 2,
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "flex-start",
+                  }}
+                >
                   {/* Bank name + current/future label */}
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.5 }}>
                     <Typography sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
@@ -237,15 +240,18 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
                     ${(interest.interest.toYearly() ?? 0).toFixed(2)}/yr
                   </Typography>
 
-                  {/* Remarks — truncated */}
-                  {interest.remarks && (
+                </CardActionArea>
+
+                {/* Remarks live outside the card link: they may contain their own links. */}
+                {interest.remarks && (
+                  <Box sx={{ px: 2, pb: 2 }}>
                     <Tooltip title={interest.remarks} placement="top">
-                      <Typography sx={{ color: mutedColor, fontSize: "0.65rem", mt: 0.5, textAlign: "center", width: "100%", overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
+                      <Typography sx={{ color: mutedColor, fontSize: "0.65rem", textAlign: "center", width: "100%", overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
                         {interest.remarks}
                       </Typography>
                     </Tooltip>
-                  )}
-                </CardActionArea>
+                  </Box>
+                )}
               </Card>
             ))}
           </Box>
@@ -259,7 +265,6 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
 // ── Mobile ────────────────────────────────────────────────────────
 
 const CurrentRatesTabMobile = ({ profile }: Props) => {
-  const navigate = useNavigate();
   const [mobileSort, setMobileSort] = useState<SortableColumns>("effectiveInterest");
   const [mobileOrder, setMobileOrder] = useState<"asc" | "desc">("desc");
 
@@ -282,11 +287,11 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
         }}
       >
         <Typography
-          component="h2"
+          component="h1"
           variant="h5"
-          sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" } }}
+          sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" }, minWidth: 0 }}
         >
-          Rate Comparison
+          Best Savings Account Rates in Singapore
         </Typography>
         <WatchWalkthroughButton flowId="eir" compact />
       </Box>
@@ -363,72 +368,75 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
               overflow: "hidden",
             }}
           >
-            <CardActionArea
-              onClick={() => navigate(`/bank/${interest.slug}`)}
-              sx={{ display: "flex", justifyContent: "space-between", alignItems: "stretch", minWidth: 0 }}
-            >
-              <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 }, flex: 1, minWidth: 0 }}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.25 }}>
-                  <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
-                    {interest.label}
-                  </Typography>
-                  {interest.isFuture && (
-                    <Chip
-                      label="Future"
-                      size="small"
-                      variant="outlined"
-                      sx={{ height: 18, fontSize: "0.6rem", color: primaryColor, borderColor: `${primaryColor}60`, "& .MuiChip-label": { px: 0.75 } }}
-                    />
-                  )}
-                </Box>
-                {(bankInfo[interest.slug]?.factors ?? []).length > 0 && (
-                  <ChipRow factors={bankInfo[interest.slug]?.factors ?? []} />
-                )}
-                <Box sx={{ display: "flex", gap: 2 }}>
-                  <Box>
-                    <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
-                      Yearly Interest
-                    </Typography>
-                    <Typography
-                      data-walkthrough={index === 0 ? "rate-yearly-best" : undefined}
-                      variant="body2"
-                      sx={{ color: textColor, fontWeight: 600, fontSize: "1rem" }}
-                    >
-                      ${(interest.interest.toYearly() ?? 0).toFixed(2)}
-                    </Typography>
-                  </Box>
-                  <Box>
-                    <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
-                      EIR
-                    </Typography>
-                    <Typography
-                      data-walkthrough={index === 0 ? "rate-eir-best" : undefined}
-                      variant="body2"
-                      sx={{ color: textColor, fontWeight: 600, fontSize: "1.1rem" }}
-                    >
-                      {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
-                    </Typography>
-                  </Box>
-                </Box>
-              </CardContent>
-              <Box
-                sx={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", pr: 0.5, gap: 0.5 }}
-                onClick={(e) => e.stopPropagation()}
+            <Box sx={{ display: "flex", alignItems: "stretch", minWidth: 0 }}>
+              <CardActionArea
+                component={RouterLink}
+                to={`/bank/${interest.slug}`}
+                sx={{ flex: 1, minWidth: 0, display: "block" }}
               >
-                <Tooltip title="View details" placement="left">
-                  <IconButton component="span" size="small" onClick={(e) => { e.stopPropagation(); navigate(`/bank/${interest.slug}`); }} sx={{ color: primaryColor }}>
-                    <OpenInNewIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-                {interest.url && (
-                  <Tooltip title="Visit official website" placement="right">
-                    <IconButton component="span" size="small" onClick={(e) => { e.stopPropagation(); window.open(interest.url, '_blank', 'noopener,noreferrer'); }} sx={{ color: primaryColor }}>
+                <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 } }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.25 }}>
+                    <Typography variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
+                      {interest.label}
+                    </Typography>
+                    {interest.isFuture && (
+                      <Chip
+                        label="Future"
+                        size="small"
+                        variant="outlined"
+                        sx={{ height: 18, fontSize: "0.6rem", color: primaryColor, borderColor: `${primaryColor}60`, "& .MuiChip-label": { px: 0.75 } }}
+                      />
+                    )}
+                  </Box>
+                  {(bankInfo[interest.slug]?.factors ?? []).length > 0 && (
+                    <ChipRow factors={bankInfo[interest.slug]?.factors ?? []} />
+                  )}
+                  <Box sx={{ display: "flex", gap: 2 }}>
+                    <Box>
+                      <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
+                        Yearly Interest
+                      </Typography>
+                      <Typography
+                        data-walkthrough={index === 0 ? "rate-yearly-best" : undefined}
+                        variant="body2"
+                        sx={{ color: textColor, fontWeight: 600, fontSize: "1rem" }}
+                      >
+                        ${(interest.interest.toYearly() ?? 0).toFixed(2)}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
+                        EIR
+                      </Typography>
+                      <Typography
+                        data-walkthrough={index === 0 ? "rate-eir-best" : undefined}
+                        variant="body2"
+                        sx={{ color: textColor, fontWeight: 600, fontSize: "1.1rem" }}
+                      >
+                        {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
+                      </Typography>
+                    </Box>
+                  </Box>
+                </CardContent>
+              </CardActionArea>
+              {interest.url && (
+                <Box sx={{ display: "flex", alignItems: "center", pr: 0.5 }}>
+                  <Tooltip title="Visit official website" placement="left">
+                    <IconButton
+                      component="a"
+                      href={interest.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      size="small"
+                      aria-label={`Visit the ${interest.name} website`}
+                      sx={{ color: primaryColor }}
+                    >
                       <LanguageIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
-                )}
-              </Box>
-            </CardActionArea>
+                </Box>
+              )}
+            </Box>
           </Card>
         ))}
       </Box>

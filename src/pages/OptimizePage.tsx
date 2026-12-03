@@ -4,7 +4,6 @@ import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TuneIcon from "@mui/icons-material/Tune";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import { Helmet } from "react-helmet-async";
 import { OptimizeCandidatesTable } from "../Components/OptimizeCandidatesTable";
 import { CurrentConditions } from "../Components/CurrentConditions";
 import { ActionPriorityDialog } from "../Components/ActionPriorityDialog";
@@ -13,6 +12,13 @@ import { EligibleTransactionChoice } from "../Components/EligibleTransactionChoi
 import { ShareButton } from "../Components/ShareButton";
 import { SharedProfileDialog } from "../Components/SharedProfileDialog";
 import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
+import { useSeo } from "../seo/useSeo";
+import {
+  OPTIMIZE_TITLE,
+  OPTIMIZE_DESCRIPTION,
+  buildPageStructuredData,
+} from "../seo/site";
+import { latestRateDate } from "../seo/accounts";
 import {
   bestBank,
   buildOptimizeGraph,
@@ -49,9 +55,6 @@ import {
   formatMoney,
   formatYearly,
 } from "../logic/optimizeFormat";
-
-const TITLE =
-  "Optimize Your High-Yield Savings Account Rate | SG HYSA Calculator";
 
 // ── Shared cards ────────────────────────────────────────────────────
 
@@ -378,25 +381,25 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
   }, []);
 
   const empty = displayGraph.candidates.length === 0;
+  const structuredData = useMemo(
+    () =>
+      buildPageStructuredData({
+        title: OPTIMIZE_TITLE,
+        description: OPTIMIZE_DESCRIPTION,
+        path: "/optimize",
+        dateModified: latestRateDate(),
+      }),
+    [],
+  );
+  useSeo({
+    title: OPTIMIZE_TITLE,
+    description: OPTIMIZE_DESCRIPTION,
+    path: "/optimize",
+    structuredData,
+  });
 
   return (
     <>
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta
-          name="description"
-          content="Optimize your high-yield savings account (HYSA) rate in Singapore. See the best bank for your profile, the changes that unlock a better rate, and the cost of each change."
-        />
-        <link rel="canonical" href="https://hysa.jh123x.com/optimize" />
-        <meta property="og:title" content={TITLE} />
-        <meta
-          property="og:description"
-          content="Optimize your high-yield savings account in Singapore: find the best bank for your profile and the one-step changes that improve your rate."
-        />
-        <meta property="og:url" content="https://hysa.jh123x.com/optimize" />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="SG HYSA Calculator" />
-      </Helmet>
 
       <Box
         sx={{

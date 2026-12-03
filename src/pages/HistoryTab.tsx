@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { useMemo, useState } from "react";
 import {
   Box,
   Typography,
@@ -30,12 +29,18 @@ import { ComparisonChart } from "../Components/ComparisonChart";
 import { ThreePanelLayout } from "../Components/ThreePanelLayout";
 import type {Profile} from "../types/profile";
 import { textColor, bgColor, primaryColor, TOGGLE_SX } from "../consts/theme";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMobile } from "../hooks/useMobile";
 import { MAX_COMPARISON_BANKS } from "../consts/keys";
 import { useHistoryState, type BankHistoryGroup } from "../hooks/useHistoryState";
 import { prefetchRoute } from "../data/prefetch";
 import { WatchWalkthroughButton } from "../Components/WatchWalkthroughButton";
+import { useSeo } from "../seo/useSeo";
+import {
+  HISTORY_TITLE,
+  HISTORY_DESCRIPTION,
+  buildPageStructuredData,
+} from "../seo/site";
+import { latestRateDate } from "../seo/accounts";
 
 interface Props {
   profile: Profile;
@@ -49,24 +54,25 @@ type ChartMode = "yearly" | "eir";
 export const HistoryTab = ({ profile }: Props) => {
   const { isMobile } = useMobile();
   const [chartMode, setChartMode] = useState<ChartMode>("yearly");
-
-  useDocumentTitle("High Yield Savings Account Rates History — Track Singapore HYSA Interest Changes");
+  const structuredData = useMemo(
+    () =>
+      buildPageStructuredData({
+        title: HISTORY_TITLE,
+        description: HISTORY_DESCRIPTION,
+        path: "/history",
+        dateModified: latestRateDate(),
+      }),
+    [],
+  );
+  useSeo({
+    title: HISTORY_TITLE,
+    description: HISTORY_DESCRIPTION,
+    path: "/history",
+    structuredData,
+  });
 
   return (
     <>
-      <Helmet>
-        <title>High Yield Savings Account Rates History — Track Singapore HYSA Interest Changes</title>
-        <meta name="description" content="Track how high yield savings account rates have changed over time. View historical interest rate changes for Singapore high yield savings accounts including UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS — find the highest interest rate savings account trends." />
-        <meta property="og:title" content="High Yield Savings Account Rates History — Track Singapore HYSA Interest Changes" />
-        <meta property="og:description" content="Track how high yield savings account rates have changed over time. View historical interest rate changes for Singapore high yield savings accounts including UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS — find the highest interest rate savings account trends." />
-        <meta property="og:url" content="https://hysa.jh123x.com/history" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
-        <meta property="og:image:alt" content="SG HYSA Calculator logo" />
-        <link rel="canonical" href="https://hysa.jh123x.com/history" />
-      </Helmet>
       <Box
         sx={{
           display: "flex",
@@ -77,8 +83,8 @@ export const HistoryTab = ({ profile }: Props) => {
           mb: 2.5,
         }}
       >
-        <Typography component="h2" variant="h4" sx={{ color: textColor, fontWeight: 700, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>
-          Rate Change History
+        <Typography component="h1" variant="h4" sx={{ color: textColor, fontWeight: 700, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>
+          Singapore Savings Account Rate History
         </Typography>
         <WatchWalkthroughButton flowId="history" compact={isMobile} />
       </Box>
