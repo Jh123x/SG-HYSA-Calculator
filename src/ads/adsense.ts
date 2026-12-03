@@ -1,4 +1,4 @@
-import { ADSENSE_CLIENT, ADS_ENABLED } from "./config";
+import { ADSENSE_CLIENT } from "./config";
 
 let loadRequested = false;
 
@@ -13,10 +13,7 @@ const addPreconnect = () => {
 };
 
 const inject = () => {
-    if (
-        !ADS_ENABLED ||
-        document.querySelector("script[data-hysa-adsense]")
-    ) {
+    if (document.querySelector("script[data-hysa-adsense]")) {
         return;
     }
 
@@ -40,7 +37,7 @@ const inject = () => {
  * does not compete with the calculator's first paint.
  */
 export function loadAdsense(): void {
-    if (!ADS_ENABLED || loadRequested) return;
+    if (loadRequested) return;
     if (typeof window === "undefined" || typeof document === "undefined") {
         return;
     }

@@ -26,8 +26,8 @@
         <!--
             Google Ads are loaded from src/ads/adsense.ts only after the
             ad-free flag has resolved. No AdSense script or preconnect is
-            hard-coded here, so VITE_ADS_ENABLED=false and flagged accounts
-            never download the ad script.
+            hard-coded here, so a flagged account never downloads the ad
+            script.
         -->
 
         <!-- Open Graph (page-independent defaults) -->
@@ -186,8 +186,8 @@
 
         <!--
             Ads are injected by src/ads/adsense.ts after the ad-free flag is
-            known, not from this shell. A flagged account (or a build with
-            VITE_ADS_ENABLED=false) never adds the AdSense script.
+            known, not from this shell. A flagged account never adds the
+            AdSense script.
         -->
     </body>
 </html>

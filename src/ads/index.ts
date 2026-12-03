@@ -6,7 +6,6 @@ export {
     type AdFreeStatus,
 } from "./AdFreeProvider";
 export { AdsBootstrap, type AdsBootstrapProps } from "./AdsBootstrap";
-export { ADS_ENABLED } from "./config";
 export {
     AD_FREE_STORAGE_KEY,
     NO_ENTITLEMENT,

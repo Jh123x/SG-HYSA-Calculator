@@ -6,8 +6,10 @@ without changing the ad gate.
 
 ## Behaviour
 
-1. **Google Ads are on by default.** Set `VITE_ADS_ENABLED=false` in the build
-   environment to turn them off completely.
+1. **Google Ads are attempted for every visitor by default.** There is no
+   JavaScript on/off switch; to stop ads for everyone, remove
+   `<AdsBootstrap />` from `src/index.tsx` or pause the ad unit in the AdSense
+   dashboard.
 2. **An account with the ad-free flag in Firebase gets no ads.** Anonymous
    visitors, and signed-in accounts without the flag, get ads.
 
@@ -42,7 +44,7 @@ account therefore makes **zero** AdSense requests, not "ads that are hidden".
 
 | File | Purpose |
 | --- | --- |
-| `src/ads/config.ts` | `ADS_ENABLED` build switch + publisher id |
+| `src/ads/config.ts` | AdSense publisher id (no on/off switch) |
 | `src/ads/entitlement.ts` | `AdFreeEntitlement` shape and localStorage cache |
 | `src/ads/AdFreeProvider.tsx` | Resolves the cache/Firebase flag; exposes `useAdFree()` |
 | `src/ads/AdsBootstrap.tsx` | Loads ads only when enabled, ready and not ad-free |
@@ -52,16 +54,18 @@ account therefore makes **zero** AdSense requests, not "ads that are hidden".
 `src/index.tsx` wraps the app in `AdFreeProvider` and renders `AdsBootstrap`
 above `App`.
 
-## Turning ads off
+## Disabling ads entirely
 
-```bash
-VITE_ADS_ENABLED=false npm run build
-```
+There is deliberately no on/off switch in JavaScript. If ads must stop for a
+deploy, pick one:
 
-The built shell contains no AdSense script and `loadAdsense()` is a no-op.
-Verify in the browser: with `VITE_ADS_ENABLED=false`, the Network panel should
-show no `pagead2` request and the DOM should have no
-`script[data-hysa-adsense]`.
+- **Code:** remove `<AdsBootstrap />` from `src/index.tsx` (and the now-unused
+  imports). This guarantees no AdSense request.
+- **Dashboard:** pause the ad unit in AdSense. This is reversible without a
+  deploy, but the AdSense script may still be requested.
+
+Either way, do not add an inline AdSense `<script>` to `index.html`; that would
+bypass the ad-free gate.
 
 ## Current default (Firebase not wired yet)
 
@@ -167,8 +171,8 @@ again because the flag belongs to the account.
 
 - AdSense is still deferred until `window.load` plus an idle callback, and the
   preconnect is only added when the script is actually about to load.
-- A flagged account or an `ADS_ENABLED=false` build makes no request to
-  `pagead2.googlesyndication.com` at all.
+- A flagged account makes no request to `pagead2.googlesyndication.com` at
+  all.
 - If the flag changes while ads are already loaded (for example a donation in
   another tab), the current page cannot reliably remove Auto Ads. Apply it on
   the next reload instead; the checkout redirect naturally provides one.
@@ -192,12 +196,8 @@ npx vitest run src/ads
 npx tsc --noEmit
 npm run build
 
-# Ads off
-VITE_ADS_ENABLED=false npm start
-
-# Ads on, local ad-free cache (simulates a flagged account)
-VITE_ADS_ENABLED=true npm start
-# then in devtools:
+npm start
+# In devtools:
 # localStorage.setItem("hysa_ad_free", '{"version":1,"adFree":true}')
 # reload and confirm no pagead2 request in the network panel
 ```

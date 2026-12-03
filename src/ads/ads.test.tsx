@@ -193,7 +193,7 @@ describe("AdsBootstrap", () => {
         const load = vi.fn();
         render(
             <AdFreeProvider initialEntitlement={{ version: 1, adFree: false }}>
-                <AdsBootstrap enabled load={load} />
+                <AdsBootstrap load={load} />
             </AdFreeProvider>,
         );
         expect(load).toHaveBeenCalledTimes(1);
@@ -203,7 +203,7 @@ describe("AdsBootstrap", () => {
         const load = vi.fn();
         render(
             <AdFreeProvider initialEntitlement={{ version: 1, adFree: true }}>
-                <AdsBootstrap enabled load={load} />
+                <AdsBootstrap load={load} />
             </AdFreeProvider>,
         );
         expect(load).not.toHaveBeenCalled();
@@ -221,7 +221,7 @@ describe("AdsBootstrap", () => {
 
         render(
             <AdFreeProvider loadEntitlement={loadEntitlement}>
-                <AdsBootstrap enabled load={load} />
+                <AdsBootstrap load={load} />
             </AdFreeProvider>,
         );
         expect(load).not.toHaveBeenCalled();
@@ -230,15 +230,5 @@ describe("AdsBootstrap", () => {
             resolve({ version: 1, adFree: false });
         });
         await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
-    });
-
-    it("never loads ads when the build switch is off", () => {
-        const load = vi.fn();
-        render(
-            <AdFreeProvider initialEntitlement={{ version: 1, adFree: false }}>
-                <AdsBootstrap enabled={false} load={load} />
-            </AdFreeProvider>,
-        );
-        expect(load).not.toHaveBeenCalled();
     });
 });

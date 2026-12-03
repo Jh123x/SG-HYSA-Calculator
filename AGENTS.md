@@ -365,7 +365,9 @@ Firebase flag, Stripe plan and policy notes.
 
 1. Ads are loaded by `AdsBootstrap` → `loadAdsense()`; never add an AdSense
    `<script>` to `index.html` or a page.
-2. `VITE_ADS_ENABLED=false` turns ads off for a build. Default is on.
+2. There is no JS on/off flag. To disable ads entirely, remove
+   `<AdsBootstrap />` from `src/index.tsx` or pause the AdSense unit in the
+   dashboard.
 3. `AdFreeProvider` resolves the account flag. When Firebase lands, pass a
    stable `loadEntitlement` resolver; do not read `auth.currentUser` directly,
    because it is null before the first `onAuthStateChanged` event.
