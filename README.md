@@ -7,7 +7,10 @@
 > Compare Singapore high-yield savings accounts side by side. Enter your profile and see which bank gives you the best returns.
 
 **Live site:** [hysa.jh123x.com](https://hysa.jh123x.com/)  
-**Blog post:** [A look at high yield saving accounts in Singapore](https://jh123x.com/blog/2024/high-yield-saving-accounts/)
+**Blog posts:**
+- [Making the HYSA Calculator explain itself](https://jh123x.com/blog/2026/making-the-hysa-calculator-explain-itself/) — how the narrated walkthrough tours are generated and kept in sync with the app.
+- [Making the HYSA Calculator suggest the next step](https://jh123x.com/blog/2026/making-the-hysa-calculator-suggest-the-next-step/) — how the Optimize page finds the next worthwhile move for your profile.
+- [A look at high yield saving accounts in Singapore](https://jh123x.com/blog/2024/high-yield-saving-accounts/) — the original write-up of the account conditions and rates the calculator compares.
 
 ![Home Page](./imgs/HYSA%20Page.png "Home Page")
 
