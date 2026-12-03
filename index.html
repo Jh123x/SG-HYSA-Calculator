@@ -23,9 +23,12 @@
         />
         <link rel="canonical" href="https://hysa.jh123x.com/" />
 
-        <!-- Preconnect & DNS-Prefetch -->
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <!--
+            Google Ads are loaded from src/ads/adsense.ts only after the
+            ad-free flag has resolved. No AdSense script or preconnect is
+            hard-coded here, so VITE_ADS_ENABLED=false and flagged accounts
+            never download the ad script.
+        -->
 
         <!-- Open Graph (page-independent defaults) -->
         <meta property="og:type" content="website" />
@@ -182,31 +185,9 @@
         <div id="root"></div>
 
         <!--
-            AdSense is third-party JavaScript that is not needed for the first
-            paint. Load it after the page's load event (and while the browser is
-            idle) so it does not compete with the calculator for main-thread
-            time during the Core Web Vitals window.
+            Ads are injected by src/ads/adsense.ts after the ad-free flag is
+            known, not from this shell. A flagged account (or a build with
+            VITE_ADS_ENABLED=false) never adds the AdSense script.
         -->
-        <script>
-            window.addEventListener(
-                "load",
-                function () {
-                    var loadAds = function () {
-                        var script = document.createElement("script");
-                        script.async = true;
-                        script.crossOrigin = "anonymous";
-                        script.src =
-                            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1199924535485592";
-                        document.head.appendChild(script);
-                    };
-                    if ("requestIdleCallback" in window) {
-                        window.requestIdleCallback(loadAds, { timeout: 3000 });
-                    } else {
-                        window.setTimeout(loadAds, 1500);
-                    }
-                },
-                { once: true },
-            );
-        </script>
     </body>
 </html>

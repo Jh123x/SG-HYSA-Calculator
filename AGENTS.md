@@ -81,6 +81,7 @@ src/
 │   ├── site.ts          # Titles, descriptions, schema builders, absolute URLs
 │   ├── accounts.ts      # Registry-derived ItemList + latest rate date
 │   └── useSeo.ts        # Adopts/injects head tags; one canonical per route
+├── ads/             # Google Ads switch + Firebase ad-free gate (docs/ADS.md)
 └── consts/
     ├── colors.ts       # Theme, lineColors[], primaryColor, bgColor, textColor
     └── keys.ts         # STORE_KEY for localStorage
@@ -356,6 +357,23 @@ the generated timeline, so no player code changes are needed per flow. Audio
 uses Microsoft Edge neural TTS by default (`en-SG-LunaNeural`, no API key),
 with macOS `say`, Linux `espeak-ng` and a silent track as fallbacks. Set
 `WALKTHROUGH_TTS_PROVIDER=system` to skip the network provider.
+
+### Pattern J: Google Ads and the Ad-Free Flag
+
+Ads are Google AdSense, not first-party creatives. `docs/ADS.md` covers the
+Firebase flag, Stripe plan and policy notes.
+
+1. Ads are loaded by `AdsBootstrap` → `loadAdsense()`; never add an AdSense
+   `<script>` to `index.html` or a page.
+2. `VITE_ADS_ENABLED=false` turns ads off for a build. Default is on.
+3. `AdFreeProvider` resolves the account flag. When Firebase lands, pass a
+   stable `loadEntitlement` resolver; do not read `auth.currentUser` directly,
+   because it is null before the first `onAuthStateChanged` event.
+4. `AdsBootstrap` waits for `status === "ready"` and loads ads only when
+   `adFree` is false. A flagged account must make **no** AdSense request, not
+   just hide the ads.
+5. `localStorage["hysa_ad_free"]` is only a cache for testing/offline. Firebase
+   is the source of truth once it resolves.
 
 ## Testing Patterns
 
