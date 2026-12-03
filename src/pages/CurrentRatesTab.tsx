@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useLayoutEffect } from "react";
+import { lazy, Suspense, useState, useMemo, useRef, useEffect } from "react";
 import { Link as RouterLink } from "react-router";
 import {
   Box,
@@ -20,21 +20,31 @@ import SortIcon from "@mui/icons-material/Sort";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import type { ResultProp } from "@/types/props";
-import { primaryColor, mutedColor, bgColor, textColor, TOGGLE_SX, FACTOR_CHIP_SX } from "@/consts/theme";
+import { primaryColor, mutedColor, bgColor, textColor, surfaceColor, TOGGLE_SX, FACTOR_CHIP_SX } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
 import type {Profile} from "@/types/profile";
 import { bankRegistry } from "@/banks";
 import { formatRemarks } from "@/logic/bankFormatter";
-import { deriveRateNodes } from "@/logic/history";
+import { deriveRateNodes } from "@/logic/rateNodes";
 import { BankTierBadge } from "@/Components/BankTierBadge";
 import { BankLogo } from "@/Components/BankLogo";
-import { InterestGraph } from "@/Components/InterestGraph";
 import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
 import { OptimizeCta } from "@/Components/OptimizeCta";
 import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
 import { useSeo } from "@/seo/useSeo";
 import { HOME_TITLE, HOME_DESCRIPTION } from "@/seo/site";
 import { buildHomeStructuredData } from "@/seo/accounts";
+
+/**
+ * The chart pulls in the whole MUI X Charts stack (~90 kB gzipped). Keeping it
+ * as a lazy chunk lets the rate cards and the Optimize CTA paint first, and
+ * the chart streams in immediately afterwards.
+ */
+const InterestGraph = lazy(() =>
+  import("@/Components/InterestGraph").then((mod) => ({
+    default: mod.InterestGraph,
+  })),
+);
 
 type SortableColumns = "name" | "yearlyInterest" | "effectiveInterest";
 
@@ -114,11 +124,8 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
         }
         bottomLeft={
           <Box sx={{ height: "40vh", minHeight: 0 }}>
-            <InterestGraph
-            profile={profile}
-            height="fill"
-          />
-        </Box>
+            <DeferredInterestGraph profile={profile} height="fill" />
+          </Box>
       }
       bottomRight={
         <>
@@ -328,7 +335,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
       {/* Graph + asterisks together. Edge-to-edge on phones so the plot keeps
           the full viewport width; overlay notes keep their own padding. */}
       <Box sx={{ mb: 2.5, mx: { xs: -1.5, sm: 0 } }}>
-        <InterestGraph profile={profile} height={460} />
+        <DeferredInterestGraph profile={profile} height={460} />
       </Box>
 
       {/* Sort bar: dropdown + asc/desc toggle */}
@@ -479,79 +486,143 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
 
 export default CurrentRatesTab;
 
+// ── Chart loading placeholder ──────────────────────────────────────
+
+/** Reserves the chart's box so the lazy chunk cannot shift the layout. */
+const ChartFallback = ({ height }: { height: number | string }) => (
+  <Box
+    aria-hidden="true"
+    sx={{
+      height,
+      width: "100%",
+      borderRadius: 2,
+      backgroundColor: surfaceColor,
+      border: `1px solid ${textColor}10`,
+    }}
+  />
+);
+
+/**
+ * Mount the chart one task after the rest of the route has painted.
+ *
+ * The LCP element is the Optimize CTA above the chart. Letting the lazy chart
+ * chunk download, parse and render during the first commit makes it compete
+ * with that paint for both bandwidth and main thread, so the fallback is
+ * committed first and the chart is requested immediately afterwards.
+ */
+const DeferredInterestGraph = ({
+  profile,
+  height,
+}: {
+  profile: Profile;
+  height: number | "fill";
+}) => {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setReady(true), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  const fallbackHeight = height === "fill" ? "100%" : height;
+
+  return ready ? (
+    <Suspense fallback={<ChartFallback height={fallbackHeight} />}>
+      <InterestGraph profile={profile} height={height} />
+    </Suspense>
+  ) : (
+    <ChartFallback height={fallbackHeight} />
+  );
+};
+
 // ── ChipRow component ──────────────────────────────────────────────
 
 /** Single-row chip display with dynamic overflow detection.
- *  Renders all chips, measures available width via useLayoutEffect,
- *  and shows a "+N" badge with Tooltip for any overflow. */
+ *
+ *  Overflow is measured from a ResizeObserver callback, which runs after the
+ *  browser has already laid the row out. The previous implementation measured
+ *  synchronously in `useLayoutEffect` for every card on first paint, which
+ *  forced a fresh layout each time (and was the page's main forced-reflow
+ *  source). Widths are cached per label so chips hidden behind "+N" can be
+ *  restored when the row gets wider.
+ */
 function ChipRow({ factors }: { factors: readonly string[] }) {
   const [visibleCount, setVisibleCount] = useState(factors.length);
   const chipRowRef = useRef<HTMLDivElement>(null);
-  const measuredRef = useRef(false);
+  const chipWidthsRef = useRef(new Map<string, number>());
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const container = chipRowRef.current;
-    if (!container) return;
+    if (!container || typeof ResizeObserver === "undefined") return;
 
-    const children = Array.from(container.children) as HTMLElement[];
-    if (children.length === 0) return;
+    const measure = () => {
+      const containerWidth = container.clientWidth;
+      if (containerWidth <= 0) return;
 
-    const containerWidth = container.getBoundingClientRect().width;
-    const gap = 4; // MUI spacing: gap:0.5 = 0.5 × 8px = 4px
-    const overflowBadgeWidth = 44; // "+N" chip width + gap
+      // Refresh the widths of chips that are currently mounted. Hidden chips
+      // keep their last measured width so they can reappear after a resize.
+      container
+        .querySelectorAll<HTMLElement>("[data-factor-chip]")
+        .forEach((chip) => {
+          const label = chip.dataset.factorChip;
+          if (label) chipWidthsRef.current.set(label, chip.offsetWidth);
+        });
 
-    // First pass: measure total width of all chips
-    let totalChipsWidth = 0;
-    const chipWidths: number[] = [];
-    for (let i = 0; i < children.length; i++) {
-      chipWidths.push(children[i].getBoundingClientRect().width);
-      if (i > 0) totalChipsWidth += gap;
-      totalChipsWidth += chipWidths[i];
-    }
+      const widths = factors.map((f) => chipWidthsRef.current.get(f) ?? 0);
+      if (widths.some((width) => width <= 0)) return;
 
-    // If all chips fit, show all
-    if (totalChipsWidth <= containerWidth) {
-      if (visibleCount !== factors.length) {
-        setVisibleCount(factors.length);
+      const gap = 4; // MUI spacing: gap:0.5 = 0.5 × 8px = 4px
+      const overflowBadgeWidth = 44; // "+N" chip width + gap
+      const totalWidth =
+        widths.reduce((sum, width) => sum + width, 0) +
+        gap * Math.max(0, widths.length - 1);
+
+      let nextCount = factors.length;
+      if (totalWidth > containerWidth) {
+        // Reserve room for the "+N" badge: chip0, gap, chip1, …, gap, badge.
+        let usedWidth = 0;
+        let count = 0;
+        for (let i = 0; i < widths.length; i++) {
+          const widthIfAdded = (count === 0 ? 0 : gap) + widths[i];
+          if (usedWidth + widthIfAdded + gap + overflowBadgeWidth > containerWidth) {
+            break;
+          }
+          usedWidth += widthIfAdded;
+          count++;
+        }
+        nextCount = Math.max(1, count);
       }
-      measuredRef.current = true;
-      return;
-    }
 
-    // Otherwise, find how many full chips fit, reserving space for +N badge
-    // Rendered layout: chip0, gap, chip1, gap, ..., chipN, gap, +N badge
-    let usedWidth = 0;
-    let count = 0;
-    for (let i = 0; i < children.length; i++) {
-      const chipWidth = chipWidths[i];
-      const widthIfAdded = (count === 0 ? 0 : gap) + chipWidth;
-      // After adding this chip, check: chips + gap + badge fits?
-      if (usedWidth + widthIfAdded + gap + overflowBadgeWidth > containerWidth) break;
-      usedWidth += widthIfAdded;
-      count++;
-    }
+      setVisibleCount((prev) => (prev === nextCount ? prev : nextCount));
+    };
 
-    // Ensure at least 1 chip is shown
-    const newCount = Math.max(1, Math.min(count, factors.length));
-    if (newCount !== visibleCount) {
-      setVisibleCount(newCount);
-    }
-    measuredRef.current = true;
-  }, [factors.length]); // eslint-disable-line react-hooks/exhaustive-deps
+    // An observer always delivers an initial notification after layout, so the
+    // first measurement is free of forced reflow.
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [factors]);
 
-  // Guard: if we haven't measured yet, render all chips (measurement pass)
-  const showCount = measuredRef.current ? visibleCount : factors.length;
+  const showCount = Math.min(visibleCount, factors.length);
   const visible = factors.slice(0, showCount);
   const overflow = factors.slice(showCount);
 
   return (
     <Box
       ref={chipRowRef}
-      sx={{ display: "flex", flexWrap: "nowrap", gap: 0.5, mb: 1, width: "100%" }}
+      sx={{
+        display: "flex",
+        flexWrap: "nowrap",
+        gap: 0.5,
+        mb: 1,
+        width: "100%",
+        overflow: "hidden",
+      }}
     >
       {visible.map((f) => (
         <Chip
           key={f}
+          data-factor-chip={f}
           label={f}
           size="small"
           variant="outlined"
