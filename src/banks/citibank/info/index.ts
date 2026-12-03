@@ -1,0 +1,18 @@
+import { BankInfo } from "../../core/bank_info";
+import logo from "./logo.png";
+
+export class CitibankInfo extends BankInfo {
+  constructor() {
+    super({
+      id: "citibank",
+      name: "Citibank",
+      website: "https://www.citibank.com.sg/",
+      logo,
+      mas: {
+        tier: "Qualifying Full Bank",
+        institution: "Citibank Singapore Limited",
+        url: "https://eservices.mas.gov.sg/fid/institution/detail/1285-CITIBANK-SINGAPORE-LIMITED",
+      },
+    });
+  }
+}

@@ -1,0 +1,169 @@
+import { describe, it, expect } from "vitest";
+import { bankRegistry } from "./index";
+import { Account } from "./core/account";
+import { AccountInfo } from "./core/account_info";
+import { Bank } from "./core/bank";
+import { BankInfo } from "./core/bank_info";
+import { FinancialInstitution } from "./core/financial_institution";
+import { InstitutionInfo } from "./core/institution_info";
+import { RateSnapshot } from "./core/rate_snapshot";
+import { MAS_BANKING_TIERS, type MasBankingTier } from "../types/mas";
+
+/**
+ * Expected MAS Financial Institutions Directory tier per tracked product.
+ * Source: https://eservices.mas.gov.sg/fid (retrieved 3 Dec 2026).
+ */
+const EXPECTED_TIERS: Record<string, MasBankingTier> = {
+  "uob-one-account": "Local Bank",
+  "ocbc-360-account": "Local Bank",
+  "mari-savings-account": "Local Bank",
+  "standard-chartered-bonus-saver": "Qualifying Full Bank",
+  "trust-bank-signature": "Full Bank",
+  "trust-bank-zen": "Full Bank",
+  "trust-bank-flex": "Full Bank",
+  "dbs-multiplier-account": "Local Bank",
+  "gxs-savings-account": "Local Bank",
+  "boc-supersaver": "Qualifying Full Bank",
+  "boc-smartsaver": "Qualifying Full Bank",
+  "maybank-saveup": "Qualifying Full Bank",
+  "maybank-isavvy": "Qualifying Full Bank",
+  "maybank-isavvy-plus": "Qualifying Full Bank",
+  "citi-wealth-first-account": "Qualifying Full Bank",
+  "citi-interest-booster-account": "Qualifying Full Bank",
+  "hsbc-everyday-global": "Qualifying Full Bank",
+  "cimb-fastsaver": "Full Bank",
+};
+
+const EXPECTED_ACCOUNT_ORDER = [
+  "uob-one-account",
+  "ocbc-360-account",
+  "mari-savings-account",
+  "standard-chartered-bonus-saver",
+  "trust-bank-signature",
+  "trust-bank-zen",
+  "trust-bank-flex",
+  "dbs-multiplier-account",
+  "gxs-savings-account",
+  "chocolate-finance",
+  "boc-supersaver",
+  "boc-smartsaver",
+  "maybank-saveup",
+  "maybank-isavvy",
+  "maybank-isavvy-plus",
+  "citi-wealth-first-account",
+  "citi-interest-booster-account",
+  "hsbc-everyday-global",
+  "cimb-fastsaver",
+];
+
+describe("Bank registry", () => {
+  it("keeps the public account slugs in display order", () => {
+    expect(bankRegistry.accountSlugs).toEqual(EXPECTED_ACCOUNT_ORDER);
+  });
+
+  it("groups every account under exactly one institution", () => {
+    for (const account of bankRegistry.accounts) {
+      expect(
+        bankRegistry.getInstitutionForAccount(account.slug),
+        account.slug,
+      ).toBeDefined();
+    }
+    expect(bankRegistry.accounts).toHaveLength(EXPECTED_ACCOUNT_ORDER.length);
+  });
+
+  it("groups multi-account banks under one institution", () => {
+    const institutionIds = ["boc-supersaver", "boc-smartsaver"].map(
+      (slug) => bankRegistry.getInstitutionForAccount(slug)?.id,
+    );
+    expect(institutionIds).toEqual(["boc", "boc"]);
+
+    expect(
+      bankRegistry.getInstitution("maybank")?.accounts.map((a) => a.slug),
+    ).toEqual(["maybank-saveup", "maybank-isavvy", "maybank-isavvy-plus"]);
+  });
+
+  it("models non-bank providers separately from banks", () => {
+    const chocolate = bankRegistry.getInstitution("chocolate-finance");
+    expect(chocolate).toBeDefined();
+    expect(chocolate instanceof Bank).toBe(false);
+    expect(chocolate?.mas).toBeUndefined();
+  });
+
+  it("stores every entity as a class instance", () => {
+    for (const institution of bankRegistry.institutions) {
+      expect(institution).toBeInstanceOf(FinancialInstitution);
+
+      if (institution instanceof Bank) {
+        expect(institution.info).toBeInstanceOf(BankInfo);
+      } else {
+        expect(institution.info).toBeInstanceOf(InstitutionInfo);
+      }
+
+      for (const account of institution.accounts) {
+        expect(account).toBeInstanceOf(Account);
+        expect(account.info).toBeInstanceOf(AccountInfo);
+        for (const snapshot of account.history) {
+          expect(snapshot).toBeInstanceOf(RateSnapshot);
+        }
+      }
+    }
+  });
+
+  it("requires a MAS registration for every bank", () => {
+    for (const institution of bankRegistry.institutions) {
+      if (institution instanceof Bank) {
+        expect(institution.mas, institution.id).toBeDefined();
+      }
+    }
+  });
+});
+
+describe("MAS registrations", () => {
+  it("maps every MAS-regulated tracked account to its FID tier", () => {
+    for (const [slug, tier] of Object.entries(EXPECTED_TIERS)) {
+      expect(
+        bankRegistry.getInstitutionForAccount(slug)?.mas?.tier,
+        slug,
+      ).toBe(tier);
+    }
+  });
+
+  it("leaves non-bank providers without a MAS tier", () => {
+    expect(
+      bankRegistry.getInstitutionForAccount("chocolate-finance")?.mas,
+    ).toBeUndefined();
+  });
+
+  it("has badge data for every tracked account", () => {
+    for (const slug of bankRegistry.accountSlugs) {
+      const institution = bankRegistry.getInstitutionForAccount(slug);
+      if (slug === "chocolate-finance") {
+        // Non-bank providers get the red "Not a bank" badge instead.
+        expect(institution?.mas, slug).toBeUndefined();
+      } else {
+        expect(institution?.mas, slug).toBeDefined();
+      }
+    }
+  });
+
+  it("uses only valid MAS banking tiers", () => {
+    for (const institution of bankRegistry.institutions) {
+      if (!institution.mas) continue;
+      expect(MAS_BANKING_TIERS, institution.id).toContain(
+        institution.mas.tier,
+      );
+      for (const tier of institution.mas.also ?? []) {
+        expect(MAS_BANKING_TIERS, institution.id).toContain(tier);
+      }
+    }
+  });
+
+  it("links every registration to the MAS FID detail page", () => {
+    for (const institution of bankRegistry.institutions) {
+      if (!institution.mas) continue;
+      expect(institution.mas.url, institution.id).toMatch(
+        /^https:\/\/eservices\.mas\.gov\.sg\/fid\/institution\/detail\//,
+      );
+    }
+  });
+});

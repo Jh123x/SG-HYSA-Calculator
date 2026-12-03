@@ -1,0 +1,13 @@
+import { AccountInfo } from "../../../core/account_info";
+
+export class MaybankIsavvyPlusInfo extends AccountInfo {
+  constructor() {
+    super({
+      slug: "maybank-isavvy-plus",
+      name: "Maybank iSAVvy Plus",
+      url: "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
+      description:
+        "Flat tiered base rates: 0.1875% (<$5K), 0.30% ($5K–$50K), 0.38% (≥$50K).\nRates effective from 25 November 2026.\n+1.52% p.a. bonus paid every 6 months if ADB increases each month (not included in the estimate).",
+    });
+  }
+}

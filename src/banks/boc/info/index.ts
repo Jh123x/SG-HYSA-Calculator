@@ -1,0 +1,19 @@
+import { BankInfo } from "../../core/bank_info";
+import logo from "./logo.png";
+
+export class BocInfo extends BankInfo {
+  constructor() {
+    super({
+      id: "boc",
+      name: "Bank of China",
+      website: "https://www.bankofchina.com/sg/",
+      logo,
+      mas: {
+        tier: "Qualifying Full Bank",
+        institution: "Bank of China Limited",
+        url: "https://eservices.mas.gov.sg/fid/institution/detail/3026-BANK-OF-CHINA-LIMITED",
+        also: ["SGS Primary Dealer"],
+      },
+    });
+  }
+}
