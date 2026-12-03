@@ -20,7 +20,7 @@ const STATIC_PATHS = [
   { path: "/walkthrough", priority: "0.7" },
 ];
 
-function generate(accountSlugs) {
+function generate(registry) {
   const today = new Date().toISOString().slice(0, 10);
   const base = "https://hysa.jh123x.com";
 
@@ -43,22 +43,37 @@ function generate(accountSlugs) {
     );
   }
 
-  for (const slug of accountSlugs) {
+  for (const institution of registry.institutions) {
     lines.push(
       "    <url>",
-      `        <loc>${base}/bank/${slug}</loc>`,
+      `        <loc>${base}${registry.getInstitutionPath(institution)}</loc>`,
       `        <lastmod>${today}</lastmod>`,
       "        <changefreq>weekly</changefreq>",
-      "        <priority>0.8</priority>",
+      "        <priority>0.7</priority>",
       "    </url>",
     );
+
+    for (const account of institution.accounts) {
+      const path = registry.getAccountPath(account.slug);
+      if (!path) continue;
+      lines.push(
+        "    <url>",
+        `        <loc>${base}${path}</loc>`,
+        `        <lastmod>${today}</lastmod>`,
+        "        <changefreq>weekly</changefreq>",
+        "        <priority>0.8</priority>",
+        "    </url>",
+      );
+    }
   }
 
   lines.push("</urlset>", "");
 
   const outPath = resolve(ROOT, "public", "sitemap.xml");
   writeFileSync(outPath, lines.join("\n"), "utf8");
-  console.log(`sitemap.xml written (${accountSlugs.length} account slugs)`);
+  console.log(
+    `sitemap.xml written (${registry.institutions.length} banks, ${registry.accounts.length} accounts)`,
+  );
 }
 
-await withBankRegistry((registry) => generate(registry.accountSlugs));
+await withBankRegistry(generate);

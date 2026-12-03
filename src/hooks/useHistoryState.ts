@@ -3,7 +3,6 @@ import { useSearchParams, useNavigate } from "react-router";
 import type {Profile} from "@/types/profile";
 import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
 import { resolveHistoryForChart } from "@/logic/history";
-import { isValidSlug } from "@/logic/slugs";
 import { formatDate } from "@/logic/dates";
 import { MAX_COMPARISON_BANKS } from "@/consts/keys";
 import type { BankHistoryGroup } from "./useHistoryState.types";
@@ -21,7 +20,7 @@ function parseBanks(raw: string): string[] {
   return raw
     .split(",")
     .map((s) => s.trim())
-    .filter((s) => s.length > 0 && isValidSlug(s));
+    .filter((s) => s.length > 0 && bankRegistry.isValidAccountSlug(s));
 }
 
 function readSessionBanks(): string[] {
@@ -31,7 +30,7 @@ function readSessionBanks(): string[] {
     const parsed: unknown = JSON.parse(stored);
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
-      (s): s is string => typeof s === "string" && isValidSlug(s),
+      (s): s is string => typeof s === "string" && bankRegistry.isValidAccountSlug(s),
     );
   } catch {
     return [];
@@ -74,6 +73,7 @@ function useHistoryData(profile: Profile, selectedBanks: string[]) {
       const resolved = resolveHistoryForChart(account.history, profile);
       result.push({
         slug,
+        path: bankRegistry.getAccountPath(account.slug) ?? "/",
         name: account.name,
         rows: [...resolved].reverse().map((snapshot) => {
           const isTbd = snapshot.date.getTime() === 0;

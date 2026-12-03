@@ -42,12 +42,17 @@ import {
   buildPageStructuredData,
 } from "@/seo/site";
 import { latestRateDate } from "@/seo/accounts";
+import { bankRegistry } from "@/banks";
 
 interface Props {
   profile: Profile;
 }
 
 type ChartMode = "yearly" | "eir";
+
+/** Stable walkthrough key for an account, derived from its public route. */
+const routeKey = (slug: string): string =>
+  bankRegistry.getAccountPath(slug)?.replace(/^\/bank\//, "") ?? slug;
 
 /**
  * Rate History tab — early split for clarity.
@@ -144,7 +149,7 @@ const HistoryTabDesktop = ({
               {bankHistories.flatMap((bank) => {
                 const isCollapsed = collapsedBanks.has(bank.slug);
                 return [
-                  <TableRow key={`hdr-${bank.slug}`} data-walkthrough={`history-group-${bank.slug}`} hover onClick={() => toggleCollapse(bank.slug)} sx={{ cursor: "pointer", backgroundColor: `${primaryColor}10`, "&:hover": { backgroundColor: `${primaryColor}1d` } }}>
+                  <TableRow key={`hdr-${bank.slug}`} data-walkthrough={`history-group-${routeKey(bank.slug)}`} hover onClick={() => toggleCollapse(bank.slug)} sx={{ cursor: "pointer", backgroundColor: `${primaryColor}10`, "&:hover": { backgroundColor: `${primaryColor}1d` } }}>
                     <TableCell sx={{ p: 0.5 }}>
                       <IconButton size="small" sx={{ color: textColor }}>
                         {isCollapsed ? <KeyboardArrowRight fontSize="small" /> : <KeyboardArrowDown fontSize="small" />}
@@ -175,9 +180,9 @@ const HistoryTabDesktop = ({
                         <Box sx={{ display: "flex", justifyContent: "center", gap: 0.5 }}>
                           <Tooltip title="View details" placement="left">
                             <IconButton size="small"
-                              data-walkthrough={`history-details-${bank.slug}`}
-                              onMouseEnter={() => prefetchRoute(`/bank/${bank.slug}`)}
-                              onClick={() => navigate(`/bank/${bank.slug}`)} sx={{ color: primaryColor }}>
+                              data-walkthrough={`history-details-${routeKey(bank.slug)}`}
+                              onMouseEnter={() => prefetchRoute(bank.path)}
+                              onClick={() => navigate(bank.path)} sx={{ color: primaryColor }}>
                               <OpenInNew fontSize="small" />
                             </IconButton>
                           </Tooltip>
@@ -210,7 +215,7 @@ const HistoryTabDesktop = ({
       <FormControl size="small" sx={{ minWidth: 200, flex: 1 }}>
         <Select data-walkthrough="history-bank-select" multiple value={selectedBanks} onChange={(e) => { const val = (e as { target: { value: string[] } }).target.value; if (val.length <= MAX_COMPARISON_BANKS) handleBankChange(val); }} input={<OutlinedInput />} renderValue={(selected) => (<Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>{selected.map((slug) => <Chip key={slug} label={displayNames[slug] ?? slug} size="small" />)}</Box>)} displayEmpty sx={{ color: textColor, backgroundColor: bgColor, "& .MuiOutlinedInput-notchedOutline": { borderColor: `${textColor}40` }, "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: primaryColor }, "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: primaryColor }, "& .MuiSvgIcon-root": { color: textColor } }}>
           <MenuItem disabled value=""><Typography variant="body2" sx={{ color: textColor, opacity: 0.6 }}>{selectedBanks.length === 0 ? "Select a bank to begin" : `Select banks (${selectedBanks.length}/${MAX_COMPARISON_BANKS})`}</Typography></MenuItem>
-          {sortedOptions.map((slug) => (<MenuItem key={slug} value={slug} data-walkthrough={`history-bank-option-${slug}`} disabled={!selectedBanks.includes(slug) && isMaxed} sx={{ color: textColor, "&.Mui-selected": { backgroundColor: `${primaryColor}30` }, "&:hover": { backgroundColor: `${primaryColor}20` }, "&.Mui-disabled": { opacity: 0.35 } }}><Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}><Typography component="span" sx={{ color: textColor }}>{displayNames[slug] ?? slug}</Typography><Typography component="span" sx={{ opacity: 0.65, fontSize: "0.85em" }}>{profile.Savings > 0 ? `${bankEirs[slug]}%` : ""}</Typography></Box></MenuItem>))}
+          {sortedOptions.map((slug) => (<MenuItem key={slug} value={slug} data-walkthrough={`history-bank-option-${routeKey(slug)}`} disabled={!selectedBanks.includes(slug) && isMaxed} sx={{ color: textColor, "&.Mui-selected": { backgroundColor: `${primaryColor}30` }, "&:hover": { backgroundColor: `${primaryColor}20` }, "&.Mui-disabled": { opacity: 0.35 } }}><Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}><Typography component="span" sx={{ color: textColor }}>{displayNames[slug] ?? slug}</Typography><Typography component="span" sx={{ opacity: 0.65, fontSize: "0.85em" }}>{profile.Savings > 0 ? `${bankEirs[slug]}%` : ""}</Typography></Box></MenuItem>))}
         </Select>
       </FormControl>
     </Box>
@@ -325,7 +330,7 @@ const HistoryTabMobile = ({
               <MenuItem
                 key={slug}
                 value={slug}
-                data-walkthrough={`history-bank-option-${slug}`}
+                data-walkthrough={`history-bank-option-${routeKey(slug)}`}
                 disabled={!selectedBanks.includes(slug) && isMaxed}
                 sx={{
                   color: textColor,
@@ -439,9 +444,9 @@ const MobileRowGroupedList = ({
                       <Box sx={{ display: "flex", justifyContent: "center", gap: 0 }}>
                         <Tooltip title="Details"><IconButton
                           size="small"
-                          data-walkthrough={`history-details-${bank.slug}`}
-                          onMouseEnter={() => prefetchRoute(`/bank/${bank.slug}`)}
-                          onClick={() => navigate(`/bank/${bank.slug}`)} sx={{ color: primaryColor, p: 0.25 }}><OpenInNew sx={{ fontSize: 14 }} /></IconButton></Tooltip>
+                          data-walkthrough={`history-details-${routeKey(bank.slug)}`}
+                          onMouseEnter={() => prefetchRoute(bank.path)}
+                          onClick={() => navigate(bank.path)} sx={{ color: primaryColor, p: 0.25 }}><OpenInNew sx={{ fontSize: 14 }} /></IconButton></Tooltip>
                         {row.sourceUrl && (
                           <Tooltip title="Source"><IconButton size="small" href={row.sourceUrl} target="_blank" rel="noopener noreferrer" sx={{ color: primaryColor, p: 0.25 }}><Language sx={{ fontSize: 14 }} /></IconButton></Tooltip>
                         )}

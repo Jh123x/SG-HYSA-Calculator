@@ -172,7 +172,15 @@ function checkSitemap(registry) {
 
   const expected = new Set([
     ...STATIC_ROUTES.map((route) => `${SITE}${route}`),
-    ...registry.accountSlugs.map((slug) => `${SITE}/bank/${slug}`),
+    ...registry.institutions.map(
+      (institution) => `${SITE}${registry.getInstitutionPath(institution)}`,
+    ),
+    ...registry.institutions.flatMap((institution) =>
+      institution.accounts.map((account) => {
+        const path = registry.getAccountPath(account.slug);
+        return path ? `${SITE}${path}` : "";
+      }),
+    ).filter(Boolean),
   ]);
   const actual = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => match[1],

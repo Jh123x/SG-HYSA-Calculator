@@ -94,6 +94,16 @@ describe("structured data", () => {
         }
     });
 
+    it("uses canonical bank/account paths", () => {
+        const accounts = schemaAccounts();
+        expect(accounts.find((account) => account.name === "UOB One")?.path).toBe(
+            "/bank/uob/one-account",
+        );
+        expect(
+            accounts.find((account) => account.name === "Chocolate Finance")?.path,
+        ).toBe("/bank/chocolate/savings");
+    });
+
     it("describes the homepage as a website, app and page", () => {
         const home = buildHomeStructuredData() as {
             "@graph": { "@type": string }[];
@@ -230,7 +240,7 @@ describe("applySeo", () => {
         applySeo({
             title: "Bank Not Found — SG HYSA Calculator",
             description: HOME_DESCRIPTION,
-            path: "/bank/nope",
+            path: "/bank/nope/account",
             noindex: true,
         });
         expect(

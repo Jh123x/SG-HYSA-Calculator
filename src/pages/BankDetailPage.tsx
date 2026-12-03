@@ -1,5 +1,5 @@
-import { useParams, useNavigate, useLocation, Link } from "react-router";
-import { useEffect, useState } from "react";
+import { useParams, useNavigate, useLocation, Link as RouterLink } from "react-router";
+import { useState } from "react";
 import {
   Box,
   Button,
@@ -25,23 +25,26 @@ import { ChartsReferenceLine } from "@mui/x-charts";
 import { textColor, bgColor, primaryColor, lineColors,  TOGGLE_SX, FACTOR_CHIP_SX } from "@/consts/theme";
 import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
 import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import type { Account, FinancialInstitution } from "@/banks";
 import { formatRemarks } from "@/logic/bankFormatter";
-import { slugToBankName, ERROR_SLUG } from "@/logic/slugs";
 import { resolveHistoryForChart } from "@/logic/history";
 import { formatDate, parseISODate, todayISO } from "@/logic/dates";
 import { dateFormatter } from "@/consts/formatter";
 import type { Profile } from "@/types/profile";
 import { useMobile } from "@/hooks/useMobile";
-import { jaroWinkler } from "@/logic/fuzzyMatch";
+import {
+  findClosestAccount,
+  findClosestInstitution,
+} from "@/logic/fuzzyMatch";
 import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
 import { BankTierBadge } from "@/Components/BankTierBadge";
 import { BankLogo } from "@/Components/BankLogo";
+import { BankRouteFallback } from "@/Components/BankRouteFallback";
 import { useSeo } from "@/seo/useSeo";
 import {
-  BANK_NOT_FOUND_TITLE,
   bankDescription,
   bankTitle,
-  buildBankStructuredData,
+  buildAccountStructuredData,
   latestHistoryDate,
 } from "@/seo/site";
 
@@ -49,44 +52,98 @@ interface BankDetailPageProps {
   profile: Profile;
 }
 
-const AUTO_REDIRECT_SECONDS = 5;
 type ChartMode = "yearly" | "eir";
 
 /**
- * Bank detail page at /bank/:slug.
- * Desktop side-by-side: chart (left) | history + description (right).
- * Chart supports Yearly Interest ($) or EIR (%) toggle.
+ * Account detail route at `/bank/:bankId/:accountSegment`.
+ *
+ * Resolves the institution and account, then renders the rate history. The
+ * legacy one-segment account URLs are handled by `BankRoutePage`.
  */
 export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
-  const { slug } = useParams<{ slug: string }>();
+  const { bankId = "", accountSegment = "" } = useParams<{
+    bankId: string;
+    accountSegment: string;
+  }>();
+
+  const institution = bankRegistry.getInstitutionByRouteSegment(bankId);
+  const account = institution
+    ? bankRegistry.getAccountByPath(institution.routeSegment, accountSegment)
+    : undefined;
+
+  if (institution && account) {
+    return (
+      <AccountDetail
+        account={account}
+        institution={institution}
+        profile={profile}
+      />
+    );
+  }
+
+  const bankMatch = findClosestInstitution(bankId);
+  const accountMatch = bankMatch
+    ? findClosestAccount(bankMatch.institution, accountSegment)
+    : null;
+  const suggestion = accountMatch
+    ? {
+        label: accountMatch.account.name,
+        path:
+          bankRegistry.getAccountPath(accountMatch.account.slug) ??
+          bankRegistry.getInstitutionPath(accountMatch.institution),
+      }
+    : bankMatch
+      ? {
+          label: bankMatch.institution.name,
+          path: bankRegistry.getInstitutionPath(bankMatch.institution),
+        }
+      : null;
+
+  const message = institution
+    ? `We couldn't find "${accountSegment}" at ${institution.name}.`
+    : bankId
+      ? `We couldn't find the bank "${bankId}".`
+      : "We couldn't find that page.";
+
+  return (
+    <BankRouteFallback
+      title="Account not found"
+      message={message}
+      suggestion={suggestion}
+    />
+  );
+};
+
+interface AccountDetailProps {
+  account: Account;
+  institution: FinancialInstitution;
+  profile: Profile;
+}
+
+const AccountDetail = ({
+  account,
+  institution,
+  profile,
+}: AccountDetailProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { isMobile } = useMobile();
-  const bankName = slug ? slugToBankName(slug) : ERROR_SLUG;
   const [chartMode, setChartMode] = useState<ChartMode>("eir");
 
-  // Closest-match suggestion when bank slug is unknown
-  const [suggestion, setSuggestion] = useState<{ bankName: string; slug: string } | null>(null);
-  const [countdown, setCountdown] = useState(AUTO_REDIRECT_SECONDS);
-
-  const knownBank = bankName !== ERROR_SLUG ? bankRegistry.getAccount(slug ?? "") : undefined;
-  const seoDescription = knownBank
-    ? bankDescription(knownBank.name)
-    : "View detailed interest rate history for a Singapore high yield savings account.";
+  const canonicalPath =
+    bankRegistry.getAccountPath(account.slug) ??
+    `/bank/${institution.routeSegment}/${account.routeSegment}`;
+  const seoDescription = bankDescription(account.name);
   useSeo({
-    title: knownBank ? bankTitle(knownBank.name) : BANK_NOT_FOUND_TITLE,
+    title: bankTitle(account.name),
     description: seoDescription,
-    path: knownBank && slug ? `/bank/${slug}` : location.pathname,
-    noindex: !knownBank,
-    structuredData:
-      knownBank && slug
-        ? buildBankStructuredData({
-            name: knownBank.name,
-            slug,
-            description: seoDescription,
-            dateModified: latestHistoryDate(knownBank.history),
-          })
-        : undefined,
+    path: canonicalPath,
+    structuredData: buildAccountStructuredData({
+      name: account.name,
+      path: canonicalPath,
+      description: seoDescription,
+      dateModified: latestHistoryDate(account.history),
+    }),
   });
 
   const handleBack = () => {
@@ -94,54 +151,8 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
     else navigate(-1);
   };
 
-  // Unknown bank — find closest match
-  useEffect(() => {
-    if (bankName === ERROR_SLUG || !bankRegistry.getAccount(slug ?? "")) {
-      if (!slug) { navigate("/", { replace: true }); return; }
-      let bestSlug = "/", bestName = "Home", bestSimilarity = jaroWinkler(slug, "/");
-      for (const account of bankRegistry.accounts) {
-        const sim = jaroWinkler(slug, account.slug);
-        if (sim > bestSimilarity) { bestSimilarity = sim; bestSlug = account.slug; bestName = account.name; }
-      }
-      setSuggestion({ bankName: bestName, slug: bestSlug });
-      setCountdown(AUTO_REDIRECT_SECONDS);
-    } else {
-      setSuggestion(null);
-    }
-  }, [bankName, slug, navigate]);
-
-  // Auto-redirect countdown
-  useEffect(() => {
-    if (!suggestion) return;
-    if (countdown <= 0) { navigate(suggestion.slug === "/" ? "/" : `/bank/${suggestion.slug}`, { replace: true }); return; }
-    const timer = setTimeout(() => setCountdown((c) => c - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [suggestion, countdown, navigate]);
-
-  if (suggestion) {
-    const isHome = suggestion.slug === "/";
-    return (
-      <>
-        <Box component="article" aria-label={isHome ? "Redirecting to home" : "Bank suggestion"} sx={{ mt: 3, textAlign: "center" }}>
-          <Paper sx={{ p: 4, backgroundColor: bgColor }}>
-            <Typography variant="h5" component="h1" sx={{ color: textColor, mb: 2, fontWeight: 600 }}>Bank not found</Typography>
-            {isHome ? (
-              <Typography variant="body1" sx={{ color: textColor, mb: 3 }}>The bank you&apos;re looking for could not be found. You will be redirected to the homepage.</Typography>
-            ) : (
-              <Typography variant="body1" sx={{ color: textColor, mb: 3 }}>
-                Did you mean <Link to={`/bank/${suggestion.slug}`} style={{ color: primaryColor, fontWeight: 600 }}>{suggestion.bankName}</Link>?
-              </Typography>
-            )}
-            <Typography variant="body2" sx={{ color: textColor, opacity: 0.7 }}>Redirecting in {countdown} second{countdown !== 1 ? "s" : ""}...</Typography>
-          </Paper>
-        </Box>
-      </>
-    );
-  }
-  if (bankName === ERROR_SLUG || !bankRegistry.getAccount(slug ?? "")) return null;
-
-  const info = bankRegistry.requireAccount(slug ?? "");
-  const mas = bankRegistry.getInstitutionForAccount(info.slug)?.mas;
+  const info = account;
+  const mas = institution.mas;
   const needsAge = profile.Age <= 0 && info.isAgeDependent;
   const resolved = resolveHistoryForChart(info.history, profile);
 
@@ -371,7 +382,16 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
           mb: 1.5,
         }}
       >
-        <Button startIcon={<ArrowBackIcon />} onClick={handleBack} sx={{ color: textColor, textTransform: "none", "&:hover": { color: primaryColor } }}>Back</Button>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+          <Button startIcon={<ArrowBackIcon />} onClick={handleBack} sx={{ color: textColor, textTransform: "none", "&:hover": { color: primaryColor } }}>Back</Button>
+          <Button
+            component={RouterLink}
+            to={bankRegistry.getInstitutionPath(institution)}
+            sx={{ color: primaryColor, textTransform: "none", fontSize: "0.8rem" }}
+          >
+            All {institution.name} accounts
+          </Button>
+        </Box>
         <WatchWalkthroughButton flowId="history" compact={isMobile} />
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 1 }}>

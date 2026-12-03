@@ -10,6 +10,7 @@ export interface BankHistoryRow {
 /** A bank with its resolved rate history rows. */
 export interface BankHistoryGroup {
   slug: string;
+  path: string;
   name: string;
   rows: BankHistoryRow[];
 }

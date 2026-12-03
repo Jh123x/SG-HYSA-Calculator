@@ -192,7 +192,7 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
               }}>
                 <CardActionArea
                   component={RouterLink}
-                  to={`/bank/${interest.slug}`}
+                  to={interest.path}
                   sx={{
                     p: 2,
                     pb: interest.remarks ? 1 : 2,
@@ -394,7 +394,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
             <Box sx={{ display: "flex", alignItems: "stretch", minWidth: 0 }}>
               <CardActionArea
                 component={RouterLink}
-                to={`/bank/${interest.slug}`}
+                to={interest.path}
                 sx={{ flex: 1, minWidth: 0, display: "block" }}
               >
                 <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 } }}>
@@ -624,6 +624,7 @@ function useResults(profile: Profile): Record<string, ResultProp> {
           remarks: formatRemarks(account.description),
           lastUpdated: node.effectiveDate,
           slug: account.slug,
+          path: bankRegistry.getAccountPath(account.slug) ?? "/",
           name: node.name,
           label: node.label,
           isFuture: node.isFuture,

@@ -8,7 +8,7 @@ export interface SeoConfig {
     title: string;
     /** Meta description (also used for `og:description` / `twitter:description`). */
     description: string;
-    /** Canonical in-site path, e.g. `/history` or `/bank/ocbc-360-account`. */
+    /** Canonical in-site path, e.g. `/history` or `/bank/ocbc/360-account`. */
     path: string;
     /** Open Graph type. Defaults to `website`. */
     ogType?: string;
