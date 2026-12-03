@@ -157,6 +157,7 @@ src/
 | 16  | **Citi Wealth First**             | Citigold+ only, bonus capped at $500k                                                    |
 | 17  | **Citi Interest Booster**         | Base 1.5% first $50k + six bonus missions                                                |
 | 18  | **HSBC Everyday Global**          | Rewards+ salary, spend, investment, insurance, mortgage; capped at $100k                 |
+| 19  | **CIMB FastSaver**                | Tiered 0.50%–1.58% + salary/GIRO and card bonuses on the first $25k                      |
 
 ---
 

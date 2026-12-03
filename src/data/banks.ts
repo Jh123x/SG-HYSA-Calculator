@@ -32,6 +32,7 @@ import { deriveCurrentFromHistory } from "../logic/history";
 import { bocSuperSaverHistory, bocSmartSaverHistory } from "../logic/bank_of_china";
 import { chocoFinanceHistory } from "../logic/choco_finance";
 import { hsbcEgaHistory } from "../logic/hsbc_ega";
+import { cimbFastSaverHistory } from "../logic/cimb_fastsaver";
 import type { BankData } from "../types/bank_data";
 import { FIELDS } from "../consts/fields";
 import type { InterestFn } from "../types/interest";
@@ -165,6 +166,13 @@ export const banks: Record<string, BankData> = {
     remarks:
       "HSBC Rewards+ (from 1 Nov 2026, sole-name SGD EGA): +1.50% salary ≥S$5K, +0.25% spend ≥S$1K, +1.50% invest ≥S$50K, +1.50% insurance ≥S$12K/yr, +1.25% new home loan ≥S$500K.\nBase 0.01% applies to the whole balance; boosted rates are capped at the first S$100K.\nMax 6.01% p.a.\nExcludes fresh-funds promotions (e.g. up to 2.10% p.a. for Dec 2026–Mar 2027), which require incremental ADB and registration.\nView [Rewards+ details](https://www.hsbc.com.sg/accounts/rewardsplus/)",
     history: hsbcEgaHistory,
+  },
+  "cimb-fastsaver": {
+    name: "CIMB FastSaver",
+    url: "https://www.cimb.com.sg/en/personal/banking-with-us/accounts/savings-accounts/cimb-fastsaver-account.html",
+    remarks:
+      "Prevailing tiers: 0.50% (first $25K), 1.08% (next $25K), 1.58% (next $25K), 0.50% (above $75K).\n+0.50% salary ≥S$1,000 (GIRO alternative not modelled) and +1.00% on CIMB Visa Signature spend ≥S$800, both on the first $25K (max 2.00% p.a.).\nExcludes the time-limited fresh-funds bonus (up to 1.30% p.a.; 3.30% headline).\nMinimum age 16 and S$1,000 initial deposit.",
+    history: cimbFastSaverHistory,
   },
 };
 
