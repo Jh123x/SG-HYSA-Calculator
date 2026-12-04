@@ -32,6 +32,7 @@ yarn-error.log*
 !/scripts/node-shims.d.ts
 !/scripts/check-docs.mjs
 !/scripts/generate-walkthrough-docs.mjs
+!/scripts/readme-screenshots.mjs
 !/scripts/walkthrough/
 !/scripts/walkthrough/**
 /.npm-cache
