@@ -11,6 +11,7 @@ import {
   mergeProfileSearch,
   searchToProfile,
 } from "./logic/profileUrl";
+import { replaceUrl } from "@/logic/browserHistory";
 import { primaryColor } from "./consts/theme";
 
 const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
@@ -64,7 +65,7 @@ export const App = () => {
   const onRejectShared = useCallback(() => {
     setPendingUrlProfile(null);
     // Clean URL params so the shared link doesn't re-trigger on refresh
-    window.history.replaceState(null, "", window.location.pathname);
+    replaceUrl(window.location.pathname);
   }, []);
 
   // Sync profile changes to localStorage + URL
@@ -72,7 +73,7 @@ export const App = () => {
     localStorage.setItem(STORE_KEY, JSON.stringify(currProfile));
     const search = mergeProfileSearch(currProfile, window.location.search);
     const newUrl = `${window.location.pathname}${search}`;
-    window.history.replaceState(null, "", newUrl);
+    replaceUrl(newUrl);
   }, [currProfile]);
 
   return (
