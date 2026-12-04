@@ -96,6 +96,24 @@ describe("ArticlePage", () => {
         expect(screen.getAllByRole("table").length).toBeGreaterThan(0);
     });
 
+    it("explains MAS licence tiers with links to MAS sources", () => {
+        renderArticle("mas-bank-licence-tiers-explained");
+
+        expect(
+            screen.getByRole("heading", {
+                level: 1,
+                name: "MAS Bank Licence Tiers Explained",
+            }),
+        ).toBeTruthy();
+        expect(screen.getAllByText(/Qualifying Full Bank/i).length).toBeGreaterThan(0);
+        expect(screen.getAllByText(/Wholesale Bank/i).length).toBeGreaterThan(0);
+
+        const masLinks = screen
+            .getAllByRole("link")
+            .filter((link) => link.getAttribute("href")?.includes("mas.gov.sg"));
+        expect(masLinks.length).toBeGreaterThan(3);
+    });
+
     it("renders a live account-rate table for the no-salary-credit article", () => {
         renderArticle("best-savings-account-without-salary-credit-singapore");
 

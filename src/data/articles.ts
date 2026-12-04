@@ -178,6 +178,291 @@ export const ARTICLES: Article[] = [
         ],
     },
     {
+        slug: "mas-bank-licence-tiers-explained",
+        title: "MAS Bank Licence Tiers Explained",
+        seoTitle: "MAS Bank Licence Tiers Explained — Full vs Wholesale",
+        description:
+            "What Full, Qualifying Full, Wholesale and Merchant Bank licences actually permit, plus finance companies, representative offices and SGS primary dealers — sourced from MAS.",
+        category: "explainer",
+        publishedAt: "2026-12-04",
+        updatedAt: "2026-12-04",
+        readingMinutes: 9,
+        summary:
+            "A bank badge tells you what a provider is licensed to do, not how safe it is. Here is every MAS banking licence type, what it permits, and what it means for your savings.",
+        keywords: [
+            "MAS bank licence tiers",
+            "full bank vs wholesale bank",
+            "qualifying full bank Singapore",
+            "merchant bank Singapore",
+            "finance company licence Singapore",
+        ],
+        blocks: [
+            {
+                kind: "p",
+                text: "Every bank account on this site carries a small badge: Local Bank, Qualifying Full Bank, Full Bank, Wholesale Bank, Merchant Bank, Finance Company, Representative Office, Financial Holding Company or SGS Primary Dealer. Those labels come from the MAS Financial Institutions Directory, but they are often read as a quality ranking. They are not. A tier describes the **type of licence or status** a provider holds and therefore what it is allowed to do in Singapore.",
+            },
+            {
+                kind: "callout",
+                title: "The one-line version",
+                text: "A MAS licence tier tells you what a provider may do — take retail deposits, lend, advise, hold a banking group, or merely act as a liaison office. It is not a safety score, a credit rating or a recommendation.",
+                tone: "info",
+            },
+            {
+                kind: "h2",
+                text: "Why MAS has different licence types",
+            },
+            {
+                kind: "p",
+                text: "MAS regulates different financial activities under different Acts. A bank taking Singapore-dollar retail deposits needs a banking licence under the [Banking Act](https://sso.agc.gov.sg/Act/BA1970). A finance company taking deposits and making loans is licensed under the [Finance Companies Act](https://sso.agc.gov.sg/Act/FCA1967). A group that owns a bank may be supervised as a financial holding company under the [Financial Holding Companies Act](https://sso.agc.gov.sg/Act/FHCA2013). The licence follows the activity, not the brand name.",
+            },
+            {
+                kind: "p",
+                text: "That is why a familiar logo can sit next to a different tier. A foreign bank may operate through a full bank branch, a Qualifying Full Bank, a wholesale bank or a representative office. An investment platform may be MAS-licensed without being a bank at all. The [MAS page on types of deposit-taking institutions](https://www.mas.gov.sg/regulation/banking/types-of-deposit-taking-institutions) is the primary reference for the banking categories.",
+            },
+            {
+                kind: "h2",
+                text: "The tiers at a glance",
+            },
+            {
+                kind: "table",
+                caption:
+                    "Retail deposit access is a simplification for savers; the exact permitted business is set by the licence and the Banking Act.",
+                headers: [
+                    "Tier",
+                    "Who it is",
+                    "Retail savings account?",
+                    "What it means for you",
+                ],
+                rows: [
+                    [
+                        "Local Bank",
+                        "Singapore-incorporated full bank",
+                        "Yes",
+                        "Universal banking: deposits, cheques, lending and other MAS-regulated services.",
+                    ],
+                    [
+                        "Qualifying Full Bank",
+                        "Foreign full bank with QFB privileges",
+                        "Yes",
+                        "Wider retail network — up to 25 locations, ATM sharing and CPF/SRS accounts.",
+                    ],
+                    [
+                        "Full Bank",
+                        "Foreign bank with a full banking licence",
+                        "Yes",
+                        "Broad banking business, but generally a smaller retail network than a QFB.",
+                    ],
+                    [
+                        "Wholesale Bank",
+                        "Bank serving corporates and institutions",
+                        "No SGD retail banking",
+                        "Same broad banking range as a full bank, except Singapore-dollar retail banking.",
+                    ],
+                    [
+                        "Merchant Bank",
+                        "Corporate-finance / wholesale bank",
+                        "Not an ordinary retail bank",
+                        "Underwriting, advisory, M&A and capital-markets work; not a consumer savings bank.",
+                    ],
+                    [
+                        "Finance Company",
+                        "Licensed under the Finance Companies Act",
+                        "Yes",
+                        "Deposits and loans, including SME lending; narrower services than a bank.",
+                    ],
+                    [
+                        "Representative Office (Banking)",
+                        "Foreign bank's liaison office",
+                        "No",
+                        "Liaison, research and feasibility studies only; cannot transact banking business.",
+                    ],
+                    [
+                        "Financial Holding Company (Banking)",
+                        "Holding company of a banking group",
+                        "No",
+                        "Owns the bank; it is not itself a bank and does not take retail deposits.",
+                    ],
+                    [
+                        "SGS Primary Dealer",
+                        "Market-maker appointed by MAS",
+                        "Not a licence tier",
+                        "A role in the SGS market; the institution's banking licence is listed separately.",
+                    ],
+                ],
+            },
+            {
+                kind: "h2",
+                text: "Full banks: local and foreign",
+            },
+            {
+                kind: "h3",
+                text: "Local full banks",
+            },
+            {
+                kind: "p",
+                text: "A local bank is incorporated in Singapore and licensed under the Banking Act. It may undertake universal banking: deposit taking, cheque services, lending, and other businesses regulated or authorised by MAS, including financial advisory, insurance broking and capital-market services. Full banks are prohibited from non-financial activities, and [section 30 of the Banking Act](https://sso.agc.gov.sg/Act/BA1970) defines the permissible activities.",
+            },
+            {
+                kind: "h3",
+                text: "Foreign full banks and Qualifying Full Banks",
+            },
+            {
+                kind: "p",
+                text: "A foreign bank can operate in Singapore through a full bank branch. A Qualifying Full Bank (QFB) is a foreign full bank with additional privileges, not a separate licence category. According to MAS, a QFB may operate up to 25 locations and may share ATMs with other QFBs, relocate sub-branches, offer debit services through an EFTPOS network, and offer Supplementary Retirement Scheme and CPF Investment Scheme accounts.",
+            },
+            {
+                kind: "ul",
+                items: [
+                    "**QFB is a privilege on top of a full bank licence.** The underlying licence is still a full bank licence.",
+                    "**The 25-location cap is a network rule,** not a deposit-insurance or product-quality rating.",
+                    "**Retail access is broader than a standard foreign full bank,** which is why QFBs appear in consumer comparisons more often.",
+                ],
+            },
+            {
+                kind: "h2",
+                text: "Wholesale banks",
+            },
+            {
+                kind: "p",
+                text: "Wholesale banks are licensed under the Banking Act and may engage in the same range of banking business as full banks — except that they do not carry out Singapore-dollar retail banking activities. They serve corporates and institutional clients, and operate within MAS's [Guidelines for Operations of Wholesale Banks](https://www.mas.gov.sg/regulation/guidelines/guidelines-for-operation-of-wholesale-banks). If you are a retail saver looking for a savings account, a wholesale bank is generally not the place to look.",
+            },
+            {
+                kind: "h2",
+                text: "Merchant banks",
+            },
+            {
+                kind: "p",
+                text: "Merchant banks are also licensed under the Banking Act, with their permitted business set out in section 55V. They are not ordinary retail commercial banks. Their focus is corporate finance and wholesale banking — underwriting, mergers and acquisitions, advisory and capital-markets services — rather than consumer savings accounts. MAS consulted on the merchant bank regime in 2019; the [consultation paper](https://www.mas.gov.sg/-/media/mas/news/media-releases/2019/consultation-paper-on-regulating-merchant-banks-under-the-banking-act.pdf) explains the policy background.",
+            },
+            {
+                kind: "h2",
+                text: "Finance companies",
+            },
+            {
+                kind: "p",
+                text: "Finance companies are licensed and governed by the Finance Companies Act, not the Banking Act. Their activities include deposit taking and lending to individuals and corporations, including SMEs. They can accept retail deposits, but they offer a narrower range of services than a full bank. MAS has also adjusted the finance-company rules to support SME lending; see its [2017 media release](https://www.mas.gov.sg/news/media-releases/2017/changes-to-finance-company-regulations-to-enhance-their-ability-to-finance-smes).",
+            },
+            {
+                kind: "h2",
+                text: "Representative offices",
+            },
+            {
+                kind: "p",
+                text: "A bank representative office is registered under section 13A of the Banking Act. It may carry out liaison work, market research or feasibility studies, but it is not allowed to transact banking, securities or any other business in Singapore. Registration does not imply that the parent will receive a banking licence later. The [MAS application notes](https://licensing.gobusiness.gov.sg/licence-directory/mas/application-for-bank-representative-office) spell out the permitted activities. For savers, a representative office is not a deposit-taking institution.",
+            },
+            {
+                kind: "h2",
+                text: "Financial holding companies",
+            },
+            {
+                kind: "p",
+                text: "A financial holding company (FHC) is a non-operating company that holds a bank or insurer as a subsidiary. A designated FHC with a bank subsidiary is supervised by MAS under the Financial Holding Companies Act 2013, but the holding company itself is not a bank and does not take retail deposits. The bank subsidiary holds the banking licence and appears separately in the MAS directory.",
+            },
+            {
+                kind: "h2",
+                text: "SGS Primary Dealer is a role, not a tier",
+            },
+            {
+                kind: "p",
+                text: "An SGS Primary Dealer is an institution appointed by MAS to make markets in Singapore Government Securities. It is a market-making role, not a separate retail banking licence. A primary dealer can also be a bank, which is why DBS, OCBC and UOB appear in both contexts. MAS lists the [primary dealers and retail access channels](https://www.mas.gov.sg/bonds-and-bills/investing-in-singapore-government-securities/find-a-primary-dealer) separately.",
+            },
+            {
+                kind: "h2",
+                text: "What “Not a bank” means",
+            },
+            {
+                kind: "p",
+                text: "Some products in this calculator are offered by MAS-licensed investment platforms rather than banks. They are not Singapore-dollar bank deposits. Customer money should be segregated from the platform's own assets under independent custody, but the product can still fall in value and is not covered by the Singapore Deposit Insurance Corporation (SDIC) deposit-insurance scheme. The [tier guide](/tiers) explains the non-bank group in more detail.",
+            },
+            {
+                kind: "callout",
+                title: "Licensing is not a guarantee",
+                text: "MAS licensing means the provider is subject to regulatory requirements. It is not a capital guarantee, a credit rating or a promise that a product will pay a particular return. Check the specific product terms and the [SDIC coverage rules](https://www.sdic.org.sg/di_scope_of_coverage/) before depositing.",
+                tone: "warning",
+            },
+            {
+                kind: "h2",
+                text: "What this means for your savings",
+            },
+            {
+                kind: "ul",
+                items: [
+                    "**Retail deposit access:** local banks, QFBs, foreign full banks, finance companies and some non-bank products are available to retail savers. Wholesale banks, merchant banks, representative offices and FHCs are not ordinary retail savings providers.",
+                    "**SDIC protection:** the Deposit Insurance Scheme covers SGD deposits up to S$100,000 per depositor per member. Full banks and finance companies are the relevant deposit-taking members; check the [SDIC member list](https://www.sdic.org.sg/di_scheme_members/) rather than assuming from the badge.",
+                    "**Product range:** a local full bank can offer deposits, cards, loans and investments; a finance company is narrower; a wholesale or merchant bank is built for corporate clients.",
+                    "**Rates are not ranked by tier:** a smaller finance company or digital bank can pay more than a large full bank. Compare the effective interest rate (EIR) for your balance, not the badge.",
+                ],
+            },
+            {
+                kind: "h2",
+                text: "How to verify a provider",
+            },
+            {
+                kind: "ol",
+                items: [
+                    "Search the [MAS Financial Institutions Directory](https://eservices.mas.gov.sg/fid) for the exact legal entity and its licence type or status.",
+                    "Check the [MAS Investor Alert List](https://www.mas.gov.sg/investor-alert-list) for entities that are not authorised to deal in regulated products.",
+                    "For deposit insurance, search the [SDIC DI Scheme member list](https://www.sdic.org.sg/di_scheme_members/) and read the [scope of coverage](https://www.sdic.org.sg/di_scope_of_coverage/).",
+                    "Read the product terms: a bank deposit is not the same as an investment product, even when both are offered inside a banking app.",
+                ],
+            },
+            {
+                kind: "h2",
+                text: "Common misconceptions",
+            },
+            {
+                kind: "ul",
+                items: [
+                    "**“Full Bank is safer than Wholesale Bank.”** The tiers describe permitted business, not financial strength. A wholesale bank may be a large global institution; it simply does not offer SGD retail banking.",
+                    "**“QFB is a different licence.”** It is a set of privileges for a foreign full bank, including a 25-location network.",
+                    "**“Every MAS-licensed provider is SDIC-insured.”** Deposit insurance depends on the product and scheme membership, not just the licence.",
+                    "**“SGS Primary Dealer is a banking tier.”** It is a market-making appointment and appears separately from the bank's licence.",
+                ],
+            },
+            {
+                kind: "h2",
+                text: "Primary sources",
+            },
+            {
+                kind: "ul",
+                items: [
+                    "[MAS — Types of Deposit-Taking Institutions](https://www.mas.gov.sg/regulation/banking/types-of-deposit-taking-institutions)",
+                    "[MAS — Licensing and Authorisation for Banking Business](https://www.mas.gov.sg/regulation/banking/licensing-and-authorisation-for-banking-business)",
+                    "[Banking Act 1970 (Singapore Statutes Online)](https://sso.agc.gov.sg/Act/BA1970)",
+                    "[Finance Companies Act 1967 (Singapore Statutes Online)](https://sso.agc.gov.sg/Act/FCA1967)",
+                    "[Financial Holding Companies Act 2013 (Singapore Statutes Online)](https://sso.agc.gov.sg/Act/FHCA2013)",
+                    "[MAS — Financial Institutions Directory](https://eservices.mas.gov.sg/fid)",
+                    "[MAS — Investor Alert List](https://www.mas.gov.sg/investor-alert-list)",
+                    "[SDIC — Deposit Insurance coverage](https://www.sdic.org.sg/di_scope_of_coverage/)",
+                ],
+            },
+            {
+                kind: "cta",
+                title: "See which tier each tracked account belongs to",
+                text: "The tier guide groups every tracked bank and provider by its MAS licence, with links to the official directory entry.",
+                label: "Open the tier guide",
+                to: "/tiers",
+            },
+        ],
+        faq: [
+            {
+                question: "Does a higher MAS tier mean a safer bank?",
+                answer:
+                    "No. A tier describes the type of licence or status and what the institution may do. It is not a safety, credit or product-quality ranking. Financial strength and deposit protection are separate questions; check the institution's disclosures and SDIC scheme membership.",
+            },
+            {
+                question: "Is every MAS-licensed institution covered by SDIC?",
+                answer:
+                    "No. SDIC deposit insurance covers eligible Singapore-dollar deposits at DI Scheme members, up to S$100,000 per depositor per member. Wholesale banks, merchant banks, representative offices and financial holding companies are not ordinary retail deposit-taking institutions, and investment products are not deposits. Check the SDIC member list and scope of coverage.",
+            },
+            {
+                question: "Can a wholesale or merchant bank open a savings account for me?",
+                answer:
+                    "Generally no. Wholesale banks do not carry out Singapore-dollar retail banking, and merchant banks are corporate-finance and wholesale institutions rather than consumer savings banks. For a retail savings account, look at local banks, Qualifying Full Banks, foreign full banks and finance companies.",
+            },
+        ],
+    },
+    {
         slug: "high-yield-savings-account-vs-fixed-deposit",
         title: "High Yield Savings Account vs Fixed Deposit in Singapore",
         seoTitle: "HYSA vs Fixed Deposit Singapore — Which Pays More?",
