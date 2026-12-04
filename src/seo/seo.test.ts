@@ -16,6 +16,8 @@ import {
     GUIDE_DESCRIPTION,
     GUIDE_TITLE,
     HISTORY_DESCRIPTION,
+    LOOKUP_DESCRIPTION,
+    LOOKUP_TITLE,
     HISTORY_TITLE,
     HOME_DESCRIPTION,
     HOME_TITLE,
@@ -62,6 +64,7 @@ describe("SEO copy", () => {
         { title: FAQ_TITLE, description: FAQ_DESCRIPTION },
         { title: GUIDE_TITLE, description: GUIDE_DESCRIPTION },
         { title: ARTICLES_TITLE, description: ARTICLES_DESCRIPTION },
+        { title: LOOKUP_TITLE, description: LOOKUP_DESCRIPTION },
         { title: OPTIMIZE_TITLE, description: OPTIMIZE_DESCRIPTION },
         { title: WALKTHROUGH_TITLE, description: WALKTHROUGH_DESCRIPTION },
     ];

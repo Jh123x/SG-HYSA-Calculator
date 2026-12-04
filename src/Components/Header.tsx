@@ -1,9 +1,10 @@
 import { Link as RouterLink } from "react-router";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Button, IconButton, Typography } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import QuestionMarkOutlinedIcon from "@mui/icons-material/QuestionMarkOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
+import SearchIcon from "@mui/icons-material/Search";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { primaryColor, borderColor, textColor, bgColor } from "@/consts/theme";
@@ -84,10 +85,31 @@ export const Header = () => {
         sx={{
           display: "flex",
           alignItems: "center",
-          gap: 0.5,
+          gap: { xs: 0.25, sm: 0.5 },
           flexShrink: 0,
         }}
       >
+        <IconButton
+          component={RouterLink}
+          to="/lookup"
+          onMouseEnter={() => prefetchRoute("/lookup")}
+          aria-label="Look up information"
+          size="small"
+          sx={{
+            width: 34,
+            height: 34,
+            color: textColor,
+            border: `1px solid ${borderColor}`,
+            borderRadius: "8px",
+            "&:hover": {
+              color: primaryColor,
+              borderColor: primaryColor,
+              backgroundColor: `${primaryColor}10`,
+            },
+          }}
+        >
+          <SearchIcon sx={{ fontSize: 18 }} />
+        </IconButton>
         <Button
           component={RouterLink}
           to="/optimize"
@@ -158,13 +180,14 @@ export const Header = () => {
           to="/faq"
           onMouseEnter={() => prefetchRoute("/faq")}
           size="small"
+          aria-label="FAQs"
           startIcon={<QuestionMarkOutlinedIcon />}
           sx={{
             ...headerOutlineButtonSx,
             "& .MuiButton-startIcon": { mr: { xs: 0.5, sm: 0.6 } },
           }}
         >
-          FAQs
+          {!isCompact && "FAQs"}
         </Button>
       </Box>
     </Box >

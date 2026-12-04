@@ -47,6 +47,11 @@ export const ARTICLES_TITLE =
 export const ARTICLES_DESCRIPTION =
     "Guides, comparisons and dated rate updates for Singapore high-yield savings accounts, from the team behind the live HYSA calculator.";
 
+export const LOOKUP_TITLE =
+    "Look Up Singapore Savings Account Rates & Answers — SG HYSA";
+export const LOOKUP_DESCRIPTION =
+    "Search Singapore savings accounts, banks, rate history, articles and FAQ answers in one place. Find the account, condition or explanation you need.";
+
 export const HISTORY_TITLE =
     "Singapore High Yield Savings Account Rate History";
 export const HISTORY_DESCRIPTION =

@@ -28,6 +28,8 @@
 
 **Articles & rate updates** (`/articles`) — an on-site content hub for evergreen explainers (HYSA vs fixed deposit, no-salary-credit accounts) and dated rate-watch posts. Articles use shared document-page styling, `BlogPosting`/`FAQPage` schema, visible dates and a generated sitemap entry; the rate-watch table is built from the same registry as the calculator.
 
+**Lookup** (`/lookup`) — one search box across accounts, banks, articles, FAQ answers and key pages. Results are grouped by type, ranked by match, and link straight to the relevant account, article or FAQ anchor.
+
 **Bank Detail Pages** (`/bank/<slug>`) — per-bank summary card with current EIR, rate snapshot count, and remarks, plus an EIR-over-time line chart with step-after interpolation and a full rate change log table sorted newest-first.
 
 ![Bank Details](./imgs/Bank%20Details.png "Bank Details")

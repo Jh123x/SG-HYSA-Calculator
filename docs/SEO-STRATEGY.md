@@ -251,6 +251,10 @@ Rendered checks on the production build:
   column. This replaces the old centred `Container` treatment that made document
   pages feel detached from the app.
 
+- `/lookup` adds a search workflow across accounts, banks, articles, FAQ
+  answers and key pages. It is linked from the header and included in the
+  sitemap and `llms.txt`.
+
 The cadence is deliberate: evergreen explainers are published when they are
 ready; rate-watch posts are published when rates change, not on a forced monthly
 schedule. The “best right now” intent stays on the guide/calculator.

@@ -7,17 +7,13 @@ import Socials from "./Socials";
 const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
 
 /**
- * Site-wide footer links. These are real anchors (not JS handlers) so search
- * and answer engines can discover every top-level page from any route.
+ * Footer links for pages that are not already in the header. Kept as real
+ * anchors (not JS handlers) so crawlers and no-JS readers can still reach
+ * the guide and rate history from any route.
  */
 const FOOTER_LINKS = [
   { to: "/high-yield-savings-account-singapore", label: "HYSA guide" },
-  { to: "/articles", label: "Articles" },
   { to: "/history", label: "Rate history" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/tiers", label: "Tier guide" },
-  { to: "/optimize", label: "Optimize" },
-  { to: "/walkthrough", label: "Walkthrough" },
 ] as const;
 
 export const Footer = () => {
@@ -44,7 +40,7 @@ export const Footer = () => {
         component="nav"
         aria-label="Site links"
         sx={{
-          display: { xs: "none", sm: "flex" },
+          display: "flex",
           alignItems: "center",
           gap: 1.25,
         }}

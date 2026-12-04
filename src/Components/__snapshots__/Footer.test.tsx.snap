@@ -12,7 +12,7 @@ exports[`Footer > should match snapshot 1`] = `
     </p>
     <nav
       aria-label="Site links"
-      class="MuiBox-root css-bj6no8"
+      class="MuiBox-root css-1h2sv0j"
     >
       <a
         class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
@@ -24,44 +24,9 @@ exports[`Footer > should match snapshot 1`] = `
       <a
         class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
         data-discover="true"
-        href="/articles"
-      >
-        Articles
-      </a>
-      <a
-        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
-        data-discover="true"
         href="/history"
       >
         Rate history
-      </a>
-      <a
-        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
-        data-discover="true"
-        href="/faq"
-      >
-        FAQ
-      </a>
-      <a
-        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
-        data-discover="true"
-        href="/tiers"
-      >
-        Tier guide
-      </a>
-      <a
-        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
-        data-discover="true"
-        href="/optimize"
-      >
-        Optimize
-      </a>
-      <a
-        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1u3vfbo-MuiTypography-root-MuiLink-root"
-        data-discover="true"
-        href="/walkthrough"
-      >
-        Walkthrough
       </a>
     </nav>
     <div

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Chip, Typography, Box, Link as MuiLink, Button, Paper } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -8,6 +8,7 @@ import { FULL_FAQ, FAQ_LAST_VERIFIED } from "@/data/faq";
 import { useMobile } from "@/hooks/useMobile";
 import { bgColor, borderColor, mutedColor, surfaceColor, textColor, primaryColor } from "@/consts/theme";
 import { FaqToc, questionId } from "@/Components/FaqToc";
+import { scrollToElement } from "@/Components/scrollToElement";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import { WALKTHROUGH_FLOWS } from "@/walkthrough/flows";
 import type { FaqEntry } from "@/data/faq";
@@ -246,6 +247,19 @@ export const FaqPage = () => {
     path: "/faq",
     structuredData,
   });
+
+  // Deep links from the lookup page and FAQ search results land on
+  // /faq#faq-…; scroll inside the app's scroll container after render.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const timer = window.setTimeout(() => {
+      const element = document.getElementById(id);
+      if (element) scrollToElement(element);
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const reviewed = new Date(`${FAQ_LAST_VERIFIED}T00:00:00`).toLocaleDateString(
     "en-SG",
