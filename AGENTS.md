@@ -448,6 +448,16 @@ npx vitest --update   # Update snapshots
     `/bank/uob/one-account`. Do not add new `/bank/<account-slug>` links; use
     `bankRegistry.getAccountPath()` and the bank overview at `/bank/uob`.
 
+19. **Analytics is GTM-managed; URL writes use `replaceUrl`** — `index.html`
+    loads container `GTM-NWMPBXKM`; its GA4 tag and enhanced measurement
+    (history events) track page views, including SPA route changes, so do not
+    add manual page-view events. `index.html` also captures the native
+    `history.replaceState` before GTM wraps it. Use `replaceUrl()` from
+    `src/logic/browserHistory.ts` for URL writes that must not emit a page view
+    (profile sharing, query cleanup); otherwise GA4 receives the profile
+    values because the calculator mirrors inputs into the URL. A shared
+    profile URL is still part of the initial page URL on load.
+
 ## Adding New Test Cases for an Account
 
 When adding a rate change (new `RateSnapshot`), add a test `describe` block to the account's `interest.test.ts` with:
