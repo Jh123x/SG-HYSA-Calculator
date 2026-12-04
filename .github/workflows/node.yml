@@ -45,5 +45,7 @@ jobs:
         run: npm ci
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+      - name: Install Arial-metric font
+        run: sudo apt-get update && sudo apt-get install -y fonts-liberation
       - name: Check README screenshots
         run: npm run readme:screenshots:check

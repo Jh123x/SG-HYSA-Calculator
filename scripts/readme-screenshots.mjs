@@ -72,6 +72,18 @@ const PROFILE = {
 
 const VIEWPORT = { width: 1440, height: 900 };
 
+/**
+ * The factor-chip row collapses based on measured text widths, so the same
+ * card can render `+1` on macOS and all chips on Linux. Pin a
+ * metric-compatible HTML font for screenshots (Arial locally, Liberation Sans
+ * on the CI runner); SVG is excluded so MUI X Charts still draws its native
+ * axis labels, and the fingerprint ignores SVG geometry anyway.
+ */
+const SCREENSHOT_FONT_CSS = `
+  html, body { font-family: Arial, "Liberation Sans", sans-serif !important; }
+  body *:not(svg):not(svg *) { font-family: Arial, "Liberation Sans", sans-serif !important; }
+`;
+
 const SHOTS = [
   {
     file: "HYSA Page.png",
@@ -115,6 +127,8 @@ const SHOTS = [
 
 const args = process.argv.slice(2);
 const check = args.includes("--check");
+/** Optional debug dump of the exact DOM/CSS fingerprint inputs. */
+const DUMP_DIR = process.env.README_SCREENSHOT_DUMP;
 const portArg = args.find((arg) => arg.startsWith("--port="));
 const PORT = Number(
   portArg?.slice("--port=".length) ??
@@ -279,11 +293,25 @@ async function captureShot(browser, base, shot, screenshotDate, { withImage }) {
   });
 
   await context.addInitScript(
-    ({ storeKey, prioritiesKey, profile }) => {
+    ({ storeKey, prioritiesKey, profile, fontCss }) => {
       localStorage.setItem(storeKey, JSON.stringify(profile));
       localStorage.removeItem(prioritiesKey);
+
+      const applyFont = () => {
+        const style = document.createElement("style");
+        style.setAttribute("data-readme-screenshot", "font");
+        style.textContent = fontCss;
+        document.head.appendChild(style);
+      };
+      if (document.head) applyFont();
+      else document.addEventListener("DOMContentLoaded", applyFont, { once: true });
     },
-    { storeKey: STORE_KEY, prioritiesKey: PRIORITIES_KEY, profile: PROFILE },
+    {
+      storeKey: STORE_KEY,
+      prioritiesKey: PRIORITIES_KEY,
+      profile: PROFILE,
+      fontCss: SCREENSHOT_FONT_CSS,
+    },
   );
 
   const page = await context.newPage();
@@ -295,6 +323,13 @@ async function captureShot(browser, base, shot, screenshotDate, { withImage }) {
     await waitForShot(page, shot);
 
     const fingerprint = await page.evaluate(pageFingerprint);
+    if (DUMP_DIR) {
+      const dir = resolve(DUMP_DIR);
+      mkdirSync(dir, { recursive: true });
+      const stem = shot.file.replace(/\.png$/, "");
+      writeFileSync(resolve(dir, `${stem}.html`), fingerprint.body, "utf8");
+      writeFileSync(resolve(dir, `${stem}.css`), fingerprint.styles, "utf8");
+    }
     // Checking only needs the DOM/CSS fingerprint; rendering the PNG is the
     // slow part and is only required when regenerating the images.
     const screenshot = withImage

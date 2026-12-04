@@ -27,9 +27,9 @@
         "width": 1440,
         "height": 900
       },
-      "contentHash": "9a41dbc7a4ec0f6ca9635bb03476bf2b406d9ad1246c4ff625056c3ba85ab549",
+      "contentHash": "e1bc782884373fc17587ef65677c53baf5c33298101d2a238e39dbeeea006df9",
       "styleHash": "2851e03e150a88851bc0123b592bb593bd715822ee37910ae37c0a009f3829e9",
-      "imageSha256": "0638f2ddb7911bba5a3fdb3ad216f51b21a1b19dd0cdd3acdf20f15c4612946e"
+      "imageSha256": "f8accdd8f71ae5d7274ef5da9323a15c22f32e8b860233fc1b21a5ac09412b7b"
     },
     {
       "file": "Graph Comparison.png",
@@ -39,9 +39,9 @@
         "width": 2560,
         "height": 1600
       },
-      "contentHash": "f83f76bb5fad7a2ece423991541eb15c1053a26c4ba717c22dee6ce95a74288e",
+      "contentHash": "2ef91ede4c0a21b71cb0e3d149a00b028e326f6be478a09b35d7f502e6e53c92",
       "styleHash": "2851e03e150a88851bc0123b592bb593bd715822ee37910ae37c0a009f3829e9",
-      "imageSha256": "571ca54aba355818e7cfd7f849554ab0b776f0ee129a7a0f21c0dcc8d1ad71c6"
+      "imageSha256": "fc7836630d7614e0c2631444a31947767279f10b2306b360d58af8423e09bd10"
     },
     {
       "file": "Bank Details.png",
@@ -53,7 +53,7 @@
       },
       "contentHash": "a6525947fa835d17e86f649e84100403152ad04a91832201df95e23e84d4bb7b",
       "styleHash": "ced60172b94c722a3025dafbc3d9ab5db954da3380477273251f69d987ac72ca",
-      "imageSha256": "39c37ecf9ccbec6ec32f231f0f8d06d5a03edf3e9d88292db9ba1c4485544e35"
+      "imageSha256": "32c4517fd9a1742b1dcaedae12bea74f0b4c8e16b312b0d240c99017053f14ca"
     }
   ]
 }
