@@ -95,7 +95,7 @@ scripts/walkthrough/         # Playwright capture + TTS helpers
 ### Import Aliases
 
 `@/` maps to `src/` (configured in both `tsconfig.json` `paths` and
-`vite.config.js` `resolve.alias`). Use `@/...` for cross-directory imports and
+`vite.config.mjs` `resolve.alias`). Use `@/...` for cross-directory imports and
 keep `./...` for files in the same directory. Do not reintroduce `../` chains
 for imports within `src/`.
 
