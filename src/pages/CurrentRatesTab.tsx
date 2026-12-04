@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useMemo, useRef, useEffect } from "react";
+import { lazy, Suspense, useDeferredValue, useState, useMemo, useRef, useEffect } from "react";
 import { Link as RouterLink } from "react-router";
 import {
   Box,
@@ -67,6 +67,9 @@ const SORT_OPTIONS: { value: SortableColumns; label: string }[] = [
  */
 export const CurrentRatesTab = ({ profile }: Props) => {
   const { isMobile } = useMobile();
+  // React 19: keep typing in the profile form immediate while the expensive
+  // rate table/chart recalculates in a background render.
+  const deferredProfile = useDeferredValue(profile);
   const structuredData = useMemo(() => buildHomeStructuredData(), []);
   useSeo({
     title: HOME_TITLE,
@@ -76,9 +79,9 @@ export const CurrentRatesTab = ({ profile }: Props) => {
   });
 
   return isMobile ? (
-    <CurrentRatesTabMobile profile={profile} />
+    <CurrentRatesTabMobile profile={deferredProfile} />
   ) : (
-    <CurrentRatesTabDesktop profile={profile} />
+    <CurrentRatesTabDesktop profile={deferredProfile} />
   );
 };
 

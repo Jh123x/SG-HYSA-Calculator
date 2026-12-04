@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useDeferredValue, useMemo, useState } from "react";
 import {
   Box,
   Typography,
@@ -83,6 +83,9 @@ const routeKey = (slug: string): string =>
  */
 export const HistoryTab = ({ profile }: Props) => {
   const { isMobile } = useMobile();
+  // Recomputing every snapshot for every account is the expensive part of this
+  // page; let the form's value update immediately and defer the history render.
+  const deferredProfile = useDeferredValue(profile);
   const [chartMode, setChartMode] = useState<ChartMode>("yearly");
   const structuredData = useMemo(
     () =>
@@ -119,9 +122,9 @@ export const HistoryTab = ({ profile }: Props) => {
         <WatchWalkthroughButton flowId="history" compact={isMobile} />
       </Box>
       {isMobile ? (
-        <HistoryTabMobile profile={profile} chartMode={chartMode} setChartMode={setChartMode} />
+        <HistoryTabMobile profile={deferredProfile} chartMode={chartMode} setChartMode={setChartMode} />
       ) : (
-        <HistoryTabDesktop profile={profile} chartMode={chartMode} setChartMode={setChartMode} />
+        <HistoryTabDesktop profile={deferredProfile} chartMode={chartMode} setChartMode={setChartMode} />
       )}
     </>
   );
