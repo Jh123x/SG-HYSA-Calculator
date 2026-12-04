@@ -612,8 +612,9 @@ const FULL: FaqEntry[] = [
     question: "Is my financial data stored or tracked?",
     answer:
       "No. All calculations run entirely in your browser using JavaScript. Your balance, monthly deposit, and bonus criteria selections are stored " +
-      "only in your browser's localStorage — they never leave your device. There is no backend server, no database, and no user accounts. " +
-      "We do not use analytics trackers, cookies, or third-party scripts that could capture your financial inputs. " +
+      "only in your browser's localStorage — there is no backend server, no database, and no user accounts. " +
+      "We use Google Analytics (through Google Tag Manager) to measure aggregate usage such as page views, approximate location and device type. " +
+      "Your inputs are not sent as analytics event parameters, and changes you make are written to the address bar without emitting analytics page views. Google Analytics still receives the page URL on load, so a URL containing a shared profile can be visible to it. " +
       "The source code is fully open source on GitHub, so you can verify this yourself. " +
       "When you clear your browser data or click 'Clear' in the app, all locally stored data is permanently removed.",
     sources: [
@@ -621,13 +622,19 @@ const FULL: FaqEntry[] = [
         label: "GitHub — SG HYSA Calculator Source Code",
         url: "https://github.com/jh123x/SG-HYSA-Calculator",
         confirms:
-          "The full source code is publicly available. No backend server, no API calls for user data, and no analytics integration. All logic is client-side React/TypeScript.",
+          "The full source code is publicly available. There is no backend server and no user-data API; all logic is client-side React/TypeScript. Analytics is Google Analytics loaded through Google Tag Manager.",
       },
       {
         label: "MDN — Web Storage API (localStorage)",
         url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
         confirms:
-          "localStorage is a browser-native key-value store scoped to the origin. Data never transmitted to a server unless explicitly sent via JavaScript — which this app does not do.",
+          "localStorage is a browser-native key-value store scoped to the origin. Values stay in the browser unless JavaScript explicitly reads and sends them; the calculator does not send profile values as analytics event parameters.",
+      },
+      {
+        label: "Google — How Google uses information from sites that use its services",
+        url: "https://policies.google.com/technologies/partner-sites",
+        confirms:
+          "Google Analytics collects usage information such as pages viewed, approximate location and device details, and may use cookies. Google explains how it uses data from partner sites here.",
       },
     ],
   },

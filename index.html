@@ -26,6 +26,37 @@
         <!-- Preconnect & DNS-Prefetch -->
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+        <!--
+            Keep a reference to the native History API before GTM wraps it.
+            The calculator mirrors profile inputs into the URL for shareable
+            links; using the native method keeps those writes out of GA4's
+            history-based page views. See src/logic/browserHistory.ts.
+        -->
+        <script>
+            window.__hysaNativeReplaceState =
+                window.history.replaceState.bind(window.history);
+        </script>
+
+        <!-- Google Tag Manager -->
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({
+                    "gtm.start": new Date().getTime(),
+                    event: "gtm.js",
+                });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l != "dataLayer" ? "&l=" + l : "";
+                j.async = true;
+                j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, "script", "dataLayer", "GTM-NWMPBXKM");
+        </script>
+        <!-- End Google Tag Manager -->
 
         <!-- Open Graph (page-independent defaults) -->
         <meta property="og:type" content="website" />
@@ -123,6 +154,17 @@
         <script type="module" src="/src/index.tsx"></script>
     </head>
     <body>
+        <!-- Google Tag Manager (noscript) -->
+        <noscript>
+            <iframe
+                src="https://www.googletagmanager.com/ns.html?id=GTM-NWMPBXKM"
+                height="0"
+                width="0"
+                style="display: none; visibility: hidden"
+                title="Google Tag Manager"
+            ></iframe>
+        </noscript>
+        <!-- End Google Tag Manager (noscript) -->
         <noscript>
             <header>
                 <p role="heading" aria-level="1" style="font-size: 1.5rem; font-weight: 700; margin: 0 0 1rem;">

@@ -3325,7 +3325,7 @@ exports[`FaqPage desktop > should match snapshot 1`] = `
             <p
               class="MuiTypography-root MuiTypography-body1 css-imj6nv-MuiTypography-root"
             >
-              No. All calculations run entirely in your browser using JavaScript. Your balance, monthly deposit, and bonus criteria selections are stored only in your browser's localStorage — they never leave your device. There is no backend server, no database, and no user accounts. We do not use analytics trackers, cookies, or third-party scripts that could capture your financial inputs. The source code is fully open source on GitHub, so you can verify this yourself. When you clear your browser data or click 'Clear' in the app, all locally stored data is permanently removed.
+              No. All calculations run entirely in your browser using JavaScript. Your balance, monthly deposit, and bonus criteria selections are stored only in your browser's localStorage — there is no backend server, no database, and no user accounts. We use Google Analytics (through Google Tag Manager) to measure aggregate usage such as page views, approximate location and device type. Your inputs are not sent as analytics event parameters, and changes you make are written to the address bar without emitting analytics page views. Google Analytics still receives the page URL on load, so a URL containing a shared profile can be visible to it. The source code is fully open source on GitHub, so you can verify this yourself. When you clear your browser data or click 'Clear' in the app, all locally stored data is permanently removed.
             </p>
             <div
               class="MuiBox-root css-dp6eqg"
@@ -3363,7 +3363,7 @@ exports[`FaqPage desktop > should match snapshot 1`] = `
                   <span
                     class="MuiTypography-root MuiTypography-caption css-1i2a26z-MuiTypography-root"
                   >
-                    — The full source code is publicly available. No backend server, no API calls for user data, and no analytics integration. All logic is client-side React/TypeScript.
+                    — The full source code is publicly available. There is no backend server and no user-data API; all logic is client-side React/TypeScript. Analytics is Google Analytics loaded through Google Tag Manager.
                   </span>
                 </li>
                 <li
@@ -3391,7 +3391,35 @@ exports[`FaqPage desktop > should match snapshot 1`] = `
                   <span
                     class="MuiTypography-root MuiTypography-caption css-1i2a26z-MuiTypography-root"
                   >
-                    — localStorage is a browser-native key-value store scoped to the origin. Data never transmitted to a server unless explicitly sent via JavaScript — which this app does not do.
+                    — localStorage is a browser-native key-value store scoped to the origin. Values stay in the browser unless JavaScript explicitly reads and sends them; the calculator does not send profile values as analytics event parameters.
+                  </span>
+                </li>
+                <li
+                  class="MuiBox-root css-1itv5e3"
+                >
+                  <a
+                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1ufg7rf-MuiTypography-root-MuiLink-root"
+                    href="https://policies.google.com/technologies/partner-sites"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Google — How Google uses information from sites that use its services
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-2e2mzl-MuiSvgIcon-root"
+                      data-testid="OpenInNewIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
+                      />
+                    </svg>
+                  </a>
+                  <span
+                    class="MuiTypography-root MuiTypography-caption css-1i2a26z-MuiTypography-root"
+                  >
+                    — Google Analytics collects usage information such as pages viewed, approximate location and device details, and may use cookies. Google explains how it uses data from partner sites here.
                   </span>
                 </li>
               </ul>
@@ -7076,7 +7104,7 @@ exports[`FaqPage mobile > should match snapshot 1`] = `
         <p
           class="MuiTypography-root MuiTypography-body1 css-imj6nv-MuiTypography-root"
         >
-          No. All calculations run entirely in your browser using JavaScript. Your balance, monthly deposit, and bonus criteria selections are stored only in your browser's localStorage — they never leave your device. There is no backend server, no database, and no user accounts. We do not use analytics trackers, cookies, or third-party scripts that could capture your financial inputs. The source code is fully open source on GitHub, so you can verify this yourself. When you clear your browser data or click 'Clear' in the app, all locally stored data is permanently removed.
+          No. All calculations run entirely in your browser using JavaScript. Your balance, monthly deposit, and bonus criteria selections are stored only in your browser's localStorage — there is no backend server, no database, and no user accounts. We use Google Analytics (through Google Tag Manager) to measure aggregate usage such as page views, approximate location and device type. Your inputs are not sent as analytics event parameters, and changes you make are written to the address bar without emitting analytics page views. Google Analytics still receives the page URL on load, so a URL containing a shared profile can be visible to it. The source code is fully open source on GitHub, so you can verify this yourself. When you clear your browser data or click 'Clear' in the app, all locally stored data is permanently removed.
         </p>
         <div
           class="MuiBox-root css-dp6eqg"
@@ -7114,7 +7142,7 @@ exports[`FaqPage mobile > should match snapshot 1`] = `
               <span
                 class="MuiTypography-root MuiTypography-caption css-1i2a26z-MuiTypography-root"
               >
-                — The full source code is publicly available. No backend server, no API calls for user data, and no analytics integration. All logic is client-side React/TypeScript.
+                — The full source code is publicly available. There is no backend server and no user-data API; all logic is client-side React/TypeScript. Analytics is Google Analytics loaded through Google Tag Manager.
               </span>
             </li>
             <li
@@ -7142,7 +7170,35 @@ exports[`FaqPage mobile > should match snapshot 1`] = `
               <span
                 class="MuiTypography-root MuiTypography-caption css-1i2a26z-MuiTypography-root"
               >
-                — localStorage is a browser-native key-value store scoped to the origin. Data never transmitted to a server unless explicitly sent via JavaScript — which this app does not do.
+                — localStorage is a browser-native key-value store scoped to the origin. Values stay in the browser unless JavaScript explicitly reads and sends them; the calculator does not send profile values as analytics event parameters.
+              </span>
+            </li>
+            <li
+              class="MuiBox-root css-1itv5e3"
+            >
+              <a
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1ufg7rf-MuiTypography-root-MuiLink-root"
+                href="https://policies.google.com/technologies/partner-sites"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Google — How Google uses information from sites that use its services
+                <svg
+                  aria-hidden="true"
+                  class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-2e2mzl-MuiSvgIcon-root"
+                  data-testid="OpenInNewIcon"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
+                  />
+                </svg>
+              </a>
+              <span
+                class="MuiTypography-root MuiTypography-caption css-1i2a26z-MuiTypography-root"
+              >
+                — Google Analytics collects usage information such as pages viewed, approximate location and device details, and may use cookies. Google explains how it uses data from partner sites here.
               </span>
             </li>
           </ul>
