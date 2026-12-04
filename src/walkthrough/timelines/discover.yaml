@@ -1,0 +1,116 @@
+flowId: discover
+device: desktop
+title: Find articles and check bank tiers
+viewport:
+  width: 1440
+  height: 900
+fps: 30
+capturedAt: 2026-12-04
+steps:
+  - id: open-lookup
+    caption: Need an answer? The search icon in the header opens lookup.
+    narration: Need to find something? The search icon in the header opens lookup from any page.
+    image: /walkthrough/discover/step-01-open-lookup.webp
+    audio: /walkthrough/discover/audio/open-lookup.mp3
+    audioDurationMs: 6720
+    durationMs: 7120
+    focus: null
+    cursor: null
+    actionDescription: Open the lookup page from the header → Wait for the lookup page
+  - id: search
+    caption: Type a topic, not just an exact title — “fixed deposit” works.
+    narration: Type a topic instead of an exact title. Try “fixed deposit”, “no salary credit” or a bank name.
+    image: /walkthrough/discover/step-02-search.webp
+    audio: /walkthrough/discover/audio/search.mp3
+    audioDurationMs: 8736
+    durationMs: 9136
+    focus:
+      x: 82
+      y: 340.296875
+      width: 858
+      height: 54.84375
+    cursor:
+      x: 958
+      y: 367.71875
+    actionDescription: Show the current screen
+  - id: query
+    caption: Results group articles, accounts, banks and FAQ answers together.
+    narration: Results group articles, accounts, banks and FAQ answers together, so you can pick the right kind of answer.
+    image: /walkthrough/discover/step-03-query.webp
+    audio: /walkthrough/discover/audio/query.mp3
+    audioDurationMs: 8040
+    durationMs: 8440
+    focus:
+      x: 40
+      y: 456.71875
+      width: 900
+      height: 102.09375
+    cursor:
+      x: 760
+      y: 507.765625
+    actionDescription: Search for fixed deposit articles
+  - id: open-article
+    caption: Articles appear with the other result types — open the explainer.
+    narration: Articles appear alongside accounts, banks and FAQ answers. Open the explainer to read the full comparison.
+    image: /walkthrough/discover/step-04-open-article.webp
+    audio: /walkthrough/discover/audio/open-article.mp3
+    audioDurationMs: 8952
+    durationMs: 9352
+    focus:
+      x: 40
+      y: 48.71875
+      width: 820
+      height: 851.28125
+    cursor:
+      x: 878
+      y: 474.359375
+    actionDescription: Open the matching article → Wait for the article page
+  - id: article-faq
+    caption: Use the article contents and FAQ to jump straight to the answer.
+    narration: Every article has a contents list and a FAQ at the end, so you can jump straight to the part you need.
+    image: /walkthrough/discover/step-05-article-faq.webp
+    audio: /walkthrough/discover/audio/article-faq.mp3
+    audioDurationMs: 6936
+    durationMs: 7336
+    focus:
+      x: 40
+      y: 267.15625
+      width: 820
+      height: 454.0625
+    cursor:
+      x: 878
+      y: 494.1875
+    actionDescription: Show the current screen
+  - id: tiers
+    caption: Need the licence badge? Open Tiers from the header.
+    narration: Need to understand the licence badge on an account? Open the tier guide from the header.
+    image: /walkthrough/discover/step-06-tiers.webp
+    audio: /walkthrough/discover/audio/tiers.mp3
+    audioDurationMs: 6576
+    durationMs: 6976
+    focus:
+      x: 170
+      y: 144.5625
+      width: 1100
+      height: 611.6875
+    cursor:
+      x: 1050
+      y: 450.40625
+    actionDescription: Open the MAS tier guide → Wait for the tier guide
+  - id: not-a-bank
+    caption: A tier is a licence type, not a safety score — check “Not a bank”.
+    narration: A tier badge describes the licence type, not the quality or safety of the product. Check the “Not a bank” explanation too, especially for non-bank providers.
+    image: /walkthrough/discover/step-07-not-a-bank.webp
+    audio: /walkthrough/discover/audio/not-a-bank.mp3
+    audioDurationMs: 11472
+    durationMs: 11872
+    focus:
+      x: 187
+      y: 438.28125
+      width: 1066
+      height: 24
+    cursor:
+      x: 1039.8000000000002
+      y: 450.28125
+    actionDescription: Show the current screen
+totalDurationMs: 60232

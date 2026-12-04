@@ -35,6 +35,7 @@ exports[`Header > should match snapshot 1`] = `
         aria-label="Look up information"
         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-tvi50z-MuiButtonBase-root-MuiIconButton-root"
         data-discover="true"
+        data-walkthrough="header-lookup"
         href="/lookup"
         tabindex="0"
       >
@@ -101,6 +102,7 @@ exports[`Header > should match snapshot 1`] = `
         aria-label="Tier guide"
         class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-skynjx-MuiButtonBase-root-MuiButton-root"
         data-discover="true"
+        data-walkthrough="header-tiers"
         href="/tiers"
         tabindex="0"
       >

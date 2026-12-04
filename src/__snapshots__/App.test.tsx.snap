@@ -38,6 +38,7 @@ exports[`App > should render correctly 1`] = `
           aria-label="Look up information"
           class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-1an44jf-MuiButtonBase-root-MuiIconButton-root"
           data-discover="true"
+          data-walkthrough="header-lookup"
           href="/lookup"
           tabindex="0"
         >
@@ -104,6 +105,7 @@ exports[`App > should render correctly 1`] = `
           aria-label="Tier guide"
           class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-pu2t1m-MuiButtonBase-root-MuiButton-root"
           data-discover="true"
+          data-walkthrough="header-tiers"
           href="/tiers"
           tabindex="0"
         >

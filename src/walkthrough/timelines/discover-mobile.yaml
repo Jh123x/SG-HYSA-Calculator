@@ -1,0 +1,116 @@
+flowId: discover
+device: mobile
+title: Find articles and check bank tiers
+viewport:
+  width: 390
+  height: 844
+fps: 30
+capturedAt: 2026-12-04
+steps:
+  - id: open-lookup
+    caption: Need an answer? The search icon in the header opens lookup.
+    narration: Need to find something? The search icon in the header opens lookup from any page.
+    image: /walkthrough/discover-mobile/step-01-open-lookup.webp
+    audio: /walkthrough/discover-mobile/audio/open-lookup.mp3
+    audioDurationMs: 6720
+    durationMs: 7120
+    focus: null
+    cursor: null
+    actionDescription: Open the lookup page from the header → Wait for the lookup page
+  - id: search
+    caption: Type a topic, not just an exact title — “fixed deposit” works.
+    narration: Type a topic instead of an exact title. Try “fixed deposit”, “no salary credit” or a bank name.
+    image: /walkthrough/discover-mobile/step-02-search.webp
+    audio: /walkthrough/discover-mobile/audio/search.mp3
+    audioDurationMs: 8736
+    durationMs: 9136
+    focus:
+      x: 54
+      y: 394.234375
+      width: 324
+      height: 54.84375
+    cursor:
+      x: 313.2
+      y: 421.65625
+    actionDescription: Show the current screen
+  - id: query
+    caption: Results group articles, accounts, banks and FAQ answers together.
+    narration: Results group articles, accounts, banks and FAQ answers together, so you can pick the right kind of answer.
+    image: /walkthrough/discover-mobile/step-03-query.webp
+    audio: /walkthrough/discover-mobile/audio/query.mp3
+    audioDurationMs: 8040
+    durationMs: 8440
+    focus:
+      x: 12
+      y: 510.65625
+      width: 366
+      height: 121.09375
+    cursor:
+      x: 304.8
+      y: 571.203125
+    actionDescription: Search for fixed deposit articles
+  - id: open-article
+    caption: Articles appear with the other result types — open the explainer.
+    narration: Articles appear alongside accounts, banks and FAQ answers. Open the explainer to read the full comparison.
+    image: /walkthrough/discover-mobile/step-04-open-article.webp
+    audio: /walkthrough/discover-mobile/audio/open-article.m4a
+    audioDurationMs: 6904
+    durationMs: 7304
+    focus:
+      x: 12
+      y: 0
+      width: 366
+      height: 844
+    cursor:
+      x: 195
+      y: 422
+    actionDescription: Open the matching article → Wait for the article page
+  - id: article-faq
+    caption: Use the article contents and FAQ to jump straight to the answer.
+    narration: Every article has a contents list and a FAQ at the end, so you can jump straight to the part you need.
+    image: /walkthrough/discover-mobile/step-05-article-faq.webp
+    audio: /walkthrough/discover-mobile/audio/article-faq.mp3
+    audioDurationMs: 6936
+    durationMs: 7336
+    focus:
+      x: 12
+      y: 114.25
+      width: 366
+      height: 703.28125
+    cursor:
+      x: 304.8
+      y: 465.890625
+    actionDescription: Show the current screen
+  - id: tiers
+    caption: Need the licence badge? Open Tiers from the header.
+    narration: Need to understand the licence badge on an account? Open the tier guide from the header.
+    image: /walkthrough/discover-mobile/step-06-tiers.webp
+    audio: /walkthrough/discover-mobile/audio/tiers.mp3
+    audioDurationMs: 6576
+    durationMs: 6976
+    focus:
+      x: 12
+      y: 0
+      width: 366
+      height: 844
+    cursor:
+      x: 195
+      y: 422
+    actionDescription: Open the MAS tier guide → Wait for the tier guide
+  - id: not-a-bank
+    caption: A tier is a licence type, not a safety score — check “Not a bank”.
+    narration: A tier badge describes the licence type, not the quality or safety of the product. Check the “Not a bank” explanation too, especially for non-bank providers.
+    image: /walkthrough/discover-mobile/step-07-not-a-bank.webp
+    audio: /walkthrough/discover-mobile/audio/not-a-bank.mp3
+    audioDurationMs: 11472
+    durationMs: 11872
+    focus:
+      x: 29
+      y: 409.71875
+      width: 332
+      height: 24
+    cursor:
+      x: 294.6
+      y: 421.71875
+    actionDescription: Show the current screen
+totalDurationMs: 58184

@@ -92,6 +92,7 @@ export const Header = () => {
         <IconButton
           component={RouterLink}
           to="/lookup"
+          data-walkthrough="header-lookup"
           onMouseEnter={() => prefetchRoute("/lookup")}
           aria-label="Look up information"
           size="small"
@@ -150,6 +151,7 @@ export const Header = () => {
         <Button
           component={RouterLink}
           to="/tiers"
+          data-walkthrough="header-tiers"
           onMouseEnter={() => prefetchRoute("/tiers")}
           size="small"
           aria-label="Tier guide"

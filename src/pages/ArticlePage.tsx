@@ -150,7 +150,10 @@ const ArticleView = ({ article }: { article: Article }) => {
                     alignItems: "start",
                 }}
             >
-                <Box sx={{ minWidth: 0, maxWidth: 820 }}>
+                <Box
+                    data-walkthrough="article-content"
+                    sx={{ minWidth: 0, maxWidth: 820 }}
+                >
                     <Box
                         component="nav"
                         aria-label="On this page"
@@ -198,6 +201,7 @@ const ArticleView = ({ article }: { article: Article }) => {
                         <Box
                             component="section"
                             id="faq"
+                            data-walkthrough="article-faq"
                             aria-label="Frequently asked questions"
                             sx={{ mt: 5, scrollMarginTop: "88px" }}
                         >

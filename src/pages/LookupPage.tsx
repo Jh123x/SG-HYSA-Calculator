@@ -136,6 +136,7 @@ export const LookupPage = () => {
         >
             <Box sx={{ maxWidth: 900 }}>
                 <TextField
+                    data-walkthrough="lookup-input"
                     inputRef={inputRef}
                     fullWidth
                     value={query}
@@ -361,7 +362,11 @@ export const LookupPage = () => {
 
                         {orderedGroups.map(({ category, label, icon: Icon, items }) => {
                             return (
-                                <Box key={category} sx={{ mb: 2.5 }}>
+                                <Box
+                                    key={category}
+                                    data-walkthrough={`lookup-group-${category}`}
+                                    sx={{ mb: 2.5 }}
+                                >
                                     <Typography
                                         sx={{
                                             color: mutedColor,
@@ -386,6 +391,7 @@ export const LookupPage = () => {
                                                 key={result.id}
                                                 component={RouterLink}
                                                 to={result.path}
+                                                data-walkthrough={`lookup-result-${result.category}`}
                                                 sx={{
                                                     display: "flex",
                                                     alignItems: "center",
