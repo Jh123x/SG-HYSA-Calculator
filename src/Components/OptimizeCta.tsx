@@ -1,5 +1,6 @@
 import { Box, Button, Paper, Typography } from "@mui/material";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import { startTransition } from "react";
 import { useNavigate } from "react-router";
 import { prefetchRoute } from "@/data/prefetch";
 import {
@@ -75,7 +76,7 @@ export const OptimizeCta = ({ bestBankName, bestEir }: OptimizeCtaProps) => {
         variant="contained"
         size="small"
         startIcon={<TrendingUpIcon />}
-        onClick={() => navigate("/optimize")}
+        onClick={() => startTransition(() => navigate("/optimize"))}
         onMouseEnter={() => prefetchRoute("/optimize")}
         sx={{
           bgcolor: primaryColor,
