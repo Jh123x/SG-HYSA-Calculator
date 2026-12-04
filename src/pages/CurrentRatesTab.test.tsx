@@ -31,6 +31,25 @@ function renderTab(p: Profile = profile) {
   );
 }
 
+/**
+ * The chart is lazy so the page can paint first. It only mounts after
+ * `useInView` fires and the dynamic import of the chart chunk resolves, which
+ * on a cold, contended CI runner can take several seconds — well past
+ * `waitFor`'s 1s default. Waiting on the default made the snapshot tests fail
+ * intermittently with "expected null not to be null".
+ */
+const CHART_MOUNT_TIMEOUT = 15_000;
+
+async function waitForChart(): Promise<void> {
+  await waitFor(
+    () =>
+      expect(
+        document.querySelector('[data-walkthrough="interest-graph"]'),
+      ).not.toBeNull(),
+    { timeout: CHART_MOUNT_TIMEOUT },
+  );
+}
+
 describe("CurrentRatesTab desktop", () => {
   beforeEach(() => {
     mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
@@ -38,15 +57,11 @@ describe("CurrentRatesTab desktop", () => {
 
   it("should match snapshot", async () => {
     const { asFragment } = renderTab();
-    // The chart is lazy so the page can paint first; wait for it so the
-    // snapshot still covers the rendered chart rather than the fallback.
-    await waitFor(() =>
-      expect(
-        document.querySelector('[data-walkthrough="interest-graph"]'),
-      ).not.toBeNull(),
-    );
+    // Wait for the chart so the snapshot covers the rendered chart rather
+    // than the fallback.
+    await waitForChart();
     expect(asFragment()).toMatchSnapshot();
-  });
+  }, CHART_MOUNT_TIMEOUT * 2);
 
   it("renders exactly one page heading", () => {
     const { container } = renderTab();
@@ -118,15 +133,11 @@ describe("CurrentRatesTab mobile", () => {
 
   it("should match snapshot", async () => {
     const { asFragment } = renderTab();
-    // The chart is lazy so the page can paint first; wait for it so the
-    // snapshot still covers the rendered chart rather than the fallback.
-    await waitFor(() =>
-      expect(
-        document.querySelector('[data-walkthrough="interest-graph"]'),
-      ).not.toBeNull(),
-    );
+    // Wait for the chart so the snapshot covers the rendered chart rather
+    // than the fallback.
+    await waitForChart();
     expect(asFragment()).toMatchSnapshot();
-  });
+  }, CHART_MOUNT_TIMEOUT * 2);
 
   it("renders exactly one page heading", () => {
     const { container } = renderTab();
