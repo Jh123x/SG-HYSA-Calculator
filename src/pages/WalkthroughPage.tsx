@@ -230,9 +230,10 @@ export const WalkthroughPage = () => {
           >
             {WALKTHROUGH_FLOWS.length} short, Singlish-narrated tours of the
             flows that matter most: finding the best EIR for your balance,
-            reading how rates changed over time, and using Optimize to find
-            one-step improvements. Every tour is generated from the same
-            encoded script that this page documents.
+            reading how rates changed over time, using Optimize to find
+            one-step improvements, and searching articles or checking a bank&apos;s
+            licence tier. Every tour is generated from the same encoded script
+            that this page documents.
           </Typography>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 2 }}>
             <Chip label={`${WALKTHROUGH_FLOWS.length} tours`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}25` }} />

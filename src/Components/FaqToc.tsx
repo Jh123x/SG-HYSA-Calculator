@@ -160,9 +160,9 @@ export const FaqToc = ({ entries }: FaqTocProps) => {
       aria-label="FAQ table of contents"
       sx={{
         position: "sticky",
-        top: 24,
+        top: 80,
         alignSelf: "flex-start",
-        width: 260,
+        width: 240,
         flexShrink: 0,
         maxHeight: "calc(100vh - 140px)",
         overflowY: "auto",

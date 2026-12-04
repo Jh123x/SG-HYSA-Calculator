@@ -33,3 +33,24 @@ export async function withBankRegistry(fn) {
     await server.close();
   }
 }
+
+/**
+ * Load both the bank registry and the article metadata in one Vite SSR
+ * session. Used by the sitemap, llms.txt and docs-check scripts.
+ */
+export async function withSiteModules(fn) {
+  const server = await createServer({
+    root: ROOT,
+    logLevel: "error",
+    appType: "custom",
+    server: { middlewareMode: true, hmr: false },
+  });
+
+  try {
+    const { bankRegistry } = await server.ssrLoadModule("/src/banks/index.ts");
+    const { ARTICLES } = await server.ssrLoadModule("/src/data/articles.ts");
+    return await fn({ bankRegistry, articles: ARTICLES });
+  } finally {
+    await server.close();
+  }
+}

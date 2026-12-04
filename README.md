@@ -24,6 +24,12 @@
 
 **Rate Change History** (`/history`) — compare multiple banks over time with a toggle between yearly interest ($) and EIR (%). Select banks via filter chips to plot rate changes forward-filled across the full timeline, with per-bank detail sections showing each rate snapshot and change summary.
 
+**High Yield Savings Account Singapore guide** (`/high-yield-savings-account-singapore`) — the editorial companion to the calculator: how HYSAs work, a live S$50,000 comparison table for every tracked account, which account fits which profile, the conditions that move your EIR, and answers to the most common questions. Written for the head search term and linked from the calculator, FAQ and history pages.
+
+**Articles & rate updates** (`/articles`) — an on-site content hub for evergreen explainers (HYSA vs fixed deposit, no-salary-credit accounts) and dated rate-watch posts. Articles use shared document-page styling, `BlogPosting`/`FAQPage` schema, visible dates and a generated sitemap entry; the rate-watch table is built from the same registry as the calculator.
+
+**Lookup** (`/lookup`) — one search box across accounts, banks, articles, FAQ answers and key pages. Results are grouped by type, ranked by match, and link straight to the relevant account, article or FAQ anchor.
+
 **Bank Detail Pages** (`/bank/<slug>`) — per-bank summary card with current EIR, rate snapshot count, and remarks, plus an EIR-over-time line chart with step-after interpolation and a full rate change log table sorted newest-first.
 
 ![Bank Details](./imgs/Bank%20Details.png "Bank Details")
@@ -43,6 +49,7 @@ and a Remotion player.
 | [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 10 chapters · 1:39 | 10 chapters · 1:39 |
 | [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 9 chapters · 1:16 | 9 chapters · 1:16 |
 | [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 12 chapters · 1:37 | 12 chapters · 1:37 |
+| [Articles & tiers](https://hysa.jh123x.com/walkthrough?flow=discover) | `/lookup` | 7 chapters · 1:00 | 7 chapters · 0:58 |
 
 See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full chapter list and the
 capture/regeneration workflow. Run `npm run docs:check` after changing a

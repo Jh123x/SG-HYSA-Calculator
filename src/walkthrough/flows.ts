@@ -441,6 +441,116 @@ const optimizeFlow: WalkthroughFlow = {
   ],
 };
 
+const discoverFlow: WalkthroughFlow = {
+  id: "discover",
+  title: "Find articles and check bank tiers",
+  shortTitle: "Articles & tiers",
+  tagline: "Search for an explainer, then check what a bank's licence badge means.",
+  summary:
+    "Use the header lookup to search for an article, open the result, and switch to the tier guide to understand the MAS licence badge on every account.",
+  route: "/lookup",
+  startRoute: "/",
+  demoProfile: WALKTHROUGH_DEMO_PROFILE,
+  learn: [
+    "How to open lookup from the header on any page.",
+    "How to search across articles, accounts, banks and FAQ answers at once.",
+    "How to open an article and jump to a section or its FAQ.",
+    "Where to check a bank's MAS licence tier and what “Not a bank” means.",
+  ],
+  tips: [
+    "Search with a topic like “fixed deposit”, “no salary credit” or a bank name — not only an exact article title.",
+    "Article results link straight to the relevant explainer, and the article contents list jumps to each section.",
+    "A tier badge describes the licence type, not the quality or safety of the product.",
+  ],
+  steps: [
+    {
+      id: "open-lookup",
+      caption: "Need an answer? The search icon in the header opens lookup.",
+      narration:
+        "Need to find something? The search icon in the header opens lookup from any page.",
+      actions: [
+        {
+          kind: "click",
+          selector: '[data-walkthrough="header-lookup"]',
+          description: "Open the lookup page from the header",
+        },
+        { kind: "wait", ms: 500, description: "Wait for the lookup page" },
+      ],
+    },
+    {
+      id: "search",
+      caption: "Type a topic, not just an exact title — “fixed deposit” works.",
+      narration:
+        "Type a topic instead of an exact title. Try “fixed deposit”, “no salary credit” or a bank name.",
+      highlight: '[data-walkthrough="lookup-input"] input',
+    },
+    {
+      id: "query",
+      caption: "Results group articles, accounts, banks and FAQ answers together.",
+      narration:
+        "Results group articles, accounts, banks and FAQ answers together, so you can pick the right kind of answer.",
+      actions: [
+        {
+          kind: "fill",
+          selector: '[data-walkthrough="lookup-input"] input',
+          value: "fixed deposit",
+          description: "Search for fixed deposit articles",
+        },
+      ],
+      highlight: '[data-walkthrough="lookup-group-article"]',
+      expectText: "ARTICLES",
+    },
+    {
+      id: "open-article",
+      caption: "Articles appear with the other result types — open the explainer.",
+      narration:
+        "Articles appear alongside accounts, banks and FAQ answers. Open the explainer to read the full comparison.",
+      actions: [
+        {
+          kind: "click",
+          selector: '[data-walkthrough="lookup-result-article"]',
+          description: "Open the matching article",
+        },
+        { kind: "wait", ms: 800, description: "Wait for the article page" },
+      ],
+      highlight: '[data-walkthrough="article-content"]',
+      expectText: "Both a high-yield savings account",
+    },
+    {
+      id: "article-faq",
+      caption: "Use the article contents and FAQ to jump straight to the answer.",
+      narration:
+        "Every article has a contents list and a FAQ at the end, so you can jump straight to the part you need.",
+      highlight: '[data-walkthrough="article-faq"]',
+      expectText: "Frequently asked questions",
+    },
+    {
+      id: "tiers",
+      caption: "Need the licence badge? Open Tiers from the header.",
+      narration:
+        "Need to understand the licence badge on an account? Open the tier guide from the header.",
+      actions: [
+        {
+          kind: "click",
+          selector: '[data-walkthrough="header-tiers"]',
+          description: "Open the MAS tier guide",
+        },
+        { kind: "wait", ms: 700, description: "Wait for the tier guide" },
+      ],
+      highlight: '[data-walkthrough="tiers-table"]',
+      expectText: "Full Bank",
+    },
+    {
+      id: "not-a-bank",
+      caption: "A tier is a licence type, not a safety score — check “Not a bank”.",
+      narration:
+        "A tier badge describes the licence type, not the quality or safety of the product. Check the “Not a bank” explanation too, especially for non-bank providers.",
+      highlight: '[data-walkthrough="tiers-not-a-bank"]',
+      expectText: "Not a bank",
+    },
+  ],
+};
+
 /** Steps to replay for a device, falling back to the shared desktop list. */
 export function getWalkthroughSteps(
   flow: WalkthroughFlow,
@@ -457,6 +567,7 @@ export const WALKTHROUGH_FLOWS: WalkthroughFlow[] = [
   eirFlow,
   historyFlow,
   optimizeFlow,
+  discoverFlow,
 ];
 
 export function getWalkthroughFlow(

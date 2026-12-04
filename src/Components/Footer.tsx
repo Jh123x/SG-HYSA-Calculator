@@ -1,22 +1,9 @@
-import { Link as RouterLink } from "react-router";
-import { Box, Button, Link as MuiLink, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
 import { mutedColor, borderColor, primaryColor } from "@/consts/theme";
 import Socials from "./Socials";
 
 const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
-
-/**
- * Site-wide footer links. These are real anchors (not JS handlers) so search
- * and answer engines can discover every top-level page from any route.
- */
-const FOOTER_LINKS = [
-  { to: "/history", label: "Rate history" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/tiers", label: "Tier guide" },
-  { to: "/optimize", label: "Optimize" },
-  { to: "/walkthrough", label: "Walkthrough" },
-] as const;
 
 export const Footer = () => {
   return (
@@ -38,31 +25,6 @@ export const Footer = () => {
       <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
         © Jh123x {new Date().getFullYear()}
       </Typography>
-      <Box
-        component="nav"
-        aria-label="Site links"
-        sx={{
-          display: { xs: "none", sm: "flex" },
-          alignItems: "center",
-          gap: 1.25,
-        }}
-      >
-        {FOOTER_LINKS.map((link) => (
-          <MuiLink
-            key={link.to}
-            component={RouterLink}
-            to={link.to}
-            sx={{
-              color: mutedColor,
-              fontSize: "0.7rem",
-              textDecoration: "none",
-              "&:hover": { color: primaryColor },
-            }}
-          >
-            {link.label}
-          </MuiLink>
-        ))}
-      </Box>
       <Socials />
       <Button
         component="a"

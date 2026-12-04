@@ -689,7 +689,7 @@ const OPTIMIZE_FAQ: FaqEntry[] = [
       "The best bank depends on your savings balance, salary, spending and existing insurance or investment commitments. " +
       "Use the calculator to compare all supported banks with your own inputs, then use the optimizer to see what could improve your rate. " +
       "Bank rates and terms can change, so verify the latest details with the bank.",
-    walkthroughs: ["eir", "optimize"],
+    walkthroughs: ["eir", "optimize", "discover"],
     sources: [],
   },
   {

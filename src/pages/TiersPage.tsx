@@ -295,6 +295,7 @@ export const TiersPage = () => {
       </Typography>
 
       <Paper
+        data-walkthrough="tiers-table"
         sx={{
           border: `1px solid ${borderColor}`,
           borderRadius: 2,
@@ -435,6 +436,7 @@ export const TiersPage = () => {
           }}
         >
           <Box
+            data-walkthrough="tiers-not-a-bank"
             sx={{
               display: "flex",
               alignItems: "center",

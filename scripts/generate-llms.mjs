@@ -13,11 +13,11 @@
 
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { ROOT, withBankRegistry } from "./bank-registry.mjs";
+import { ROOT, withSiteModules } from "./bank-registry.mjs";
 
 const SITE = "https://hysa.jh123x.com";
 
-function generate(registry) {
+function generate({ bankRegistry: registry, articles }) {
   const today = new Date().toISOString().slice(0, 10);
 
   const bankLines = registry.institutions.map(
@@ -51,11 +51,23 @@ comparison tool, not financial advice.
 ## Key pages
 
 - [Calculator](${SITE}/): current EIR and yearly interest for every account, sortable by rate or by dollars earned.
+- [High yield savings account Singapore guide](${SITE}/high-yield-savings-account-singapore): how HYSAs work, a live S$50,000 comparison table, which account fits which profile, and the conditions behind each rate.
+- [Articles and rate updates](${SITE}/articles): explainers, comparisons and dated rate updates for Singapore savings accounts.
+- [Lookup](${SITE}/lookup): search accounts, banks, rate history, articles and FAQ answers in one place.
 - [Rate history](${SITE}/history): dated rate changes per account, with charts.
 - [Optimize](${SITE}/optimize): the best account for a profile, plus one-step improvements and their yearly value.
 - [FAQ](${SITE}/faq): answered questions on EIR, bonus criteria, balance caps, fees and rate updates, with sources.
 - [Tier guide](${SITE}/tiers): what each MAS bank licence tier means, plus every tracked account grouped by tier.
 - [Walkthrough](${SITE}/walkthrough): narrated product tours and written guides.
+
+## Articles
+
+${articles
+  .map(
+    (article) =>
+      `- [${article.title}](${SITE}/articles/${article.slug}): ${article.summary}`,
+  )
+  .join("\n")}
 
 ## Banks tracked (${registry.institutions.length})
 
@@ -79,7 +91,9 @@ Cite as: SG HYSA Calculator — ${SITE}/
 
   const outPath = resolve(ROOT, "public", "llms.txt");
   writeFileSync(outPath, content, "utf8");
-  console.log(`llms.txt written (${registry.institutions.length} banks, ${registry.accounts.length} accounts)`);
+  console.log(
+    `llms.txt written (${registry.institutions.length} banks, ${registry.accounts.length} accounts, ${articles.length} articles)`,
+  );
 }
 
-await withBankRegistry(generate);
+await withSiteModules(generate);

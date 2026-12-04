@@ -1,4 +1,5 @@
 import { lazy, Suspense, useDeferredValue, useMemo, useState } from "react";
+import { Link as RouterLink } from "react-router";
 import {
   Box,
   Typography,
@@ -117,10 +118,23 @@ export const HistoryTab = ({ profile }: Props) => {
         }}
       >
         <Typography component="h1" variant="h4" sx={{ color: textColor, fontWeight: 700, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>
-          Singapore Savings Account Rate History
+          Singapore High Yield Savings Account Rate History
         </Typography>
         <WatchWalkthroughButton flowId="history" compact={isMobile} />
       </Box>
+      <Typography
+        variant="body2"
+        sx={{ color: textColor, opacity: 0.72, mb: 2, maxWidth: 900, lineHeight: 1.6 }}
+      >
+        Every dated interest-rate change tracked for Singapore high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS and more. Select up to five accounts to compare how their EIR has moved over time. For the current comparison, see the{" "}
+        <RouterLink
+          to="/high-yield-savings-account-singapore"
+          style={{ color: primaryColor, fontWeight: 600, textDecoration: "none" }}
+        >
+          high yield savings account Singapore guide
+        </RouterLink>
+        .
+      </Typography>
       {isMobile ? (
         <HistoryTabMobile profile={deferredProfile} chartMode={chartMode} setChartMode={setChartMode} />
       ) : (
