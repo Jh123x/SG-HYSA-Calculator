@@ -7,7 +7,7 @@ import {
   Tooltip,
   Chip,
 } from "@mui/material";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
@@ -15,12 +15,22 @@ import { type Profile, NewProfile } from "@/types/profile";
 import { STORE_KEY } from "@/consts/keys";
 import { primaryColor, textColor, mutedColor, dangerColor, borderColor } from "@/consts/theme";
 import type { Field } from "@/types/input";
-import { WebAlert } from "./Alert";
 import { booleanInputs, numericalInputs } from "@/consts/InputValues";
 import { ShareButton } from "./ShareButton";
-import { SharedProfileDialog } from "./SharedProfileDialog";
 import { NotificationStack } from "./NotificationStack";
 import type { AlertColor } from "@mui/material";
+
+// Dialogs and toasts are only needed after a user action (or an incoming
+// shared profile). Keeping them out of the entry chunk removes their MUI
+// Dialog/Snackbar code and styles from the first render.
+const SharedProfileDialog = lazy(() =>
+  import("./SharedProfileDialog").then((mod) => ({
+    default: mod.SharedProfileDialog,
+  })),
+);
+const WebAlert = lazy(() =>
+  import("./Alert").then((mod) => ({ default: mod.WebAlert })),
+);
 
 interface Notification {
   id: number;
@@ -91,13 +101,17 @@ export const FormInputs = ({
 
   return (
     <>
-      <SharedProfileDialog
-        open={pendingUrlProfile !== null}
-        currProfile={currProfile}
-        pendingProfile={pendingUrlProfile ?? currProfile}
-        onAccept={onAcceptShared}
-        onReject={onRejectShared}
-      />
+      {pendingUrlProfile !== null && (
+        <Suspense fallback={null}>
+          <SharedProfileDialog
+            open
+            currProfile={currProfile}
+            pendingProfile={pendingUrlProfile}
+            onAccept={onAcceptShared}
+            onReject={onRejectShared}
+          />
+        </Suspense>
+      )}
 
       {/* Compact inline row: 3 core inputs + More button */}
       <Box
@@ -284,18 +298,22 @@ export const FormInputs = ({
         </Box>
       </Box>
 
-      <NotificationStack>
-        {notifications.map((n) => (
-          <WebAlert
-            key={n.id}
-            hideModel={false}
-            severity={n.severity}
-            onClose={() => dismissNotification(n.id)}
-          >
-            {n.message}
-          </WebAlert>
-        ))}
-      </NotificationStack>
+      {notifications.length > 0 && (
+        <Suspense fallback={null}>
+          <NotificationStack>
+            {notifications.map((n) => (
+              <WebAlert
+                key={n.id}
+                hideModel={false}
+                severity={n.severity}
+                onClose={() => dismissNotification(n.id)}
+              >
+                {n.message}
+              </WebAlert>
+            ))}
+          </NotificationStack>
+        </Suspense>
+      )}
     </>
   );
 };

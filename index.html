@@ -226,30 +226,50 @@
 
         <!--
             AdSense is third-party JavaScript that is not needed for the first
-            paint. Load it after the page's load event (and while the browser is
-            idle) so it does not compete with the calculator for main-thread
-            time during the Core Web Vitals window.
+            paint or for any Core Web Vital. It is requested on the first sign
+            of engagement (scroll, tap, key press), with a long fallback for
+            readers who never interact. This keeps the ad bundle, its main
+            thread work and its uncacheable requests out of the initial load.
         -->
         <script>
-            window.addEventListener(
-                "load",
-                function () {
-                    var loadAds = function () {
-                        var script = document.createElement("script");
-                        script.async = true;
-                        script.crossOrigin = "anonymous";
-                        script.src =
-                            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1199924535485592";
-                        document.head.appendChild(script);
+            (function () {
+                var loaded = false;
+
+                function loadAds() {
+                    if (loaded) return;
+                    loaded = true;
+                    var script = document.createElement("script");
+                    script.async = true;
+                    script.crossOrigin = "anonymous";
+                    script.src =
+                        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1199924535485592";
+                    document.head.appendChild(script);
+                }
+
+                function arm() {
+                    var events = ["pointerdown", "keydown", "wheel", "touchmove"];
+                    var onFirstInteraction = function () {
+                        events.forEach(function (event) {
+                            window.removeEventListener(event, onFirstInteraction);
+                        });
+                        // Let the interaction's own paint finish first.
+                        window.setTimeout(loadAds, 0);
                     };
-                    if ("requestIdleCallback" in window) {
-                        window.requestIdleCallback(loadAds, { timeout: 3000 });
-                    } else {
-                        window.setTimeout(loadAds, 1500);
-                    }
-                },
-                { once: true },
-            );
+                    events.forEach(function (event) {
+                        window.addEventListener(event, onFirstInteraction, {
+                            passive: true,
+                        });
+                    });
+                    // Readers who stay without interacting still get ads.
+                    window.setTimeout(loadAds, 15000);
+                }
+
+                if (document.readyState === "complete") {
+                    arm();
+                } else {
+                    window.addEventListener("load", arm, { once: true });
+                }
+            })();
         </script>
     </body>
 </html>

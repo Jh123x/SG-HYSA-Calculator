@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useDeferredValue, useMemo, useState } from "react";
 import { Link as RouterLink } from "react-router";
 import {
   Box,
@@ -26,11 +26,10 @@ import {
   OpenInNew,
   Language,
 } from "@mui/icons-material";
-import { ComparisonChart } from "@/Components/ComparisonChart";
 import { BankLogo } from "@/Components/BankLogo";
 import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
 import type {Profile} from "@/types/profile";
-import { textColor, bgColor, primaryColor, TOGGLE_SX } from "@/consts/theme";
+import { textColor, bgColor, primaryColor, surfaceColor, TOGGLE_SX } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
 import { MAX_COMPARISON_BANKS } from "@/consts/keys";
 import { useHistoryState, type BankHistoryGroup } from "@/hooks/useHistoryState";
@@ -51,6 +50,31 @@ interface Props {
 
 type ChartMode = "yearly" | "eir";
 
+/**
+ * MUI X Charts is a large dependency. Load it as its own chunk so the bank
+ * list and controls render before the chart arrives; navigating from the
+ * calculator reuses the already-loaded chunk.
+ */
+const ComparisonChart = lazy(() =>
+  import("@/Components/ComparisonChart").then((mod) => ({
+    default: mod.ComparisonChart,
+  })),
+);
+
+/** Layout-stable placeholder while the chart chunk loads. */
+const ChartFallback = () => (
+  <Box
+    aria-hidden="true"
+    sx={{
+      height: "100%",
+      width: "100%",
+      borderRadius: 2,
+      backgroundColor: surfaceColor,
+      border: `1px solid ${textColor}10`,
+    }}
+  />
+);
+
 /** Stable walkthrough key for an account, derived from its public route. */
 const routeKey = (slug: string): string =>
   bankRegistry.getAccountPath(slug)?.replace(/^\/bank\//, "") ?? slug;
@@ -60,6 +84,9 @@ const routeKey = (slug: string): string =>
  */
 export const HistoryTab = ({ profile }: Props) => {
   const { isMobile } = useMobile();
+  // Recomputing every snapshot for every account is the expensive part of this
+  // page; let the form's value update immediately and defer the history render.
+  const deferredProfile = useDeferredValue(profile);
   const [chartMode, setChartMode] = useState<ChartMode>("yearly");
   const structuredData = useMemo(
     () =>
@@ -109,9 +136,9 @@ export const HistoryTab = ({ profile }: Props) => {
         .
       </Typography>
       {isMobile ? (
-        <HistoryTabMobile profile={profile} chartMode={chartMode} setChartMode={setChartMode} />
+        <HistoryTabMobile profile={deferredProfile} chartMode={chartMode} setChartMode={setChartMode} />
       ) : (
-        <HistoryTabDesktop profile={profile} chartMode={chartMode} setChartMode={setChartMode} />
+        <HistoryTabDesktop profile={deferredProfile} chartMode={chartMode} setChartMode={setChartMode} />
       )}
     </>
   );
@@ -265,7 +292,9 @@ const HistoryTabDesktop = ({
             {renderControls()}
             {selectedBanks.length > 0 && (
               <Box data-walkthrough="history-chart" sx={{ height: "48vh" }}>
-                <ComparisonChart selectedBanks={selectedBanks} profile={profile} chartMode={chartMode} />
+                <Suspense fallback={<ChartFallback />}>
+                  <ComparisonChart selectedBanks={selectedBanks} profile={profile} chartMode={chartMode} />
+                </Suspense>
               </Box>
             )}
           </>
@@ -374,7 +403,9 @@ const HistoryTabMobile = ({
       {selectedBanks.length > 0 && bankHistories.length > 0 && (
         <>
           <Box data-walkthrough="history-chart" sx={{ height: "60vh", minHeight: 300 }}>
-            <ComparisonChart selectedBanks={selectedBanks} profile={profile} chartMode={chartMode} />
+            <Suspense fallback={<ChartFallback />}>
+              <ComparisonChart selectedBanks={selectedBanks} profile={profile} chartMode={chartMode} />
+            </Suspense>
           </Box>
           <Box sx={{ mt: 2 }}>
             <MobileRowGroupedList

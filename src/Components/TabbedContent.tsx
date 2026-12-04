@@ -1,3 +1,4 @@
+import { startTransition } from "react";
 import { Outlet, useNavigate, useLocation, useOutletContext } from "react-router";
 import { Box, ToggleButton, ToggleButtonGroup } from "@mui/material";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -66,7 +67,8 @@ const TabbedContentDesktop = ({ ctx }: { ctx: LayoutContext }) => {
       value={activeTab}
       exclusive
       onChange={(_, v) => {
-        if (v) navigate(v === "history" ? "/history" : "/");
+        if (!v) return;
+        startTransition(() => navigate(v === "history" ? "/history" : "/"));
       }}
       size="small"
     >
@@ -153,7 +155,11 @@ const TabbedContentMobile = ({ ctx }: { ctx: LayoutContext }) => {
           value={activeTab}
           exclusive
           onChange={(_, v) => {
-            if (v) navigate(v === "history" ? "/history" : "/");
+            if (!v) return;
+            // React 19 transition-aware Suspense: keep the current page
+            // visible while the lazy route chunk loads instead of flashing
+            // the fallback spinner.
+            startTransition(() => navigate(v === "history" ? "/history" : "/"));
           }}
           size="small"
         >

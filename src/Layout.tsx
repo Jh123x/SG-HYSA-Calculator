@@ -53,9 +53,9 @@ export const Layout = ({
   // cannot scroll it back. Keep the locked document pinned to the top.
   useEffect(() => {
     if (isMobile) return;
-    const pinDocument = () => {
-      if (window.scrollY !== 0) window.scrollTo(0, 0);
-    };
+    // Reset without reading `window.scrollY`: a layout read at this point
+    // forces a synchronous reflow right after React's initial DOM mutation.
+    const pinDocument = () => window.scrollTo(0, 0);
     window.addEventListener("scroll", pinDocument, { passive: true });
     pinDocument();
     return () => window.removeEventListener("scroll", pinDocument);

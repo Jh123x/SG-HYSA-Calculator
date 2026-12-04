@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useOutletContext } from "react-router";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -661,9 +661,13 @@ export const OptimizePage = () => {
     onRejectShared,
   } = useOutletContext<LayoutContext>();
 
+  // Building the candidate graph is the most expensive derivation in the app;
+  // defer it so profile edits stay responsive.
+  const deferredProfile = useDeferredValue(currProfile);
+
   return (
     <>
-      <OptimizePageView profile={currProfile} />
+      <OptimizePageView profile={deferredProfile} />
       <SharedProfileDialog
         open={pendingUrlProfile !== null}
         currProfile={currProfile}
