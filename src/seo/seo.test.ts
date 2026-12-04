@@ -3,10 +3,13 @@ import {
     absoluteUrl,
     buildAccountItemList,
     buildFaqStructuredData,
+    buildGuideStructuredData,
     buildPageStructuredData,
     bankTitle,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
+    GUIDE_DESCRIPTION,
+    GUIDE_TITLE,
     HISTORY_DESCRIPTION,
     HISTORY_TITLE,
     HOME_DESCRIPTION,
@@ -52,6 +55,7 @@ describe("SEO copy", () => {
         { title: HOME_TITLE, description: HOME_DESCRIPTION },
         { title: HISTORY_TITLE, description: HISTORY_DESCRIPTION },
         { title: FAQ_TITLE, description: FAQ_DESCRIPTION },
+        { title: GUIDE_TITLE, description: GUIDE_DESCRIPTION },
         { title: OPTIMIZE_TITLE, description: OPTIMIZE_DESCRIPTION },
         { title: WALKTHROUGH_TITLE, description: WALKTHROUGH_DESCRIPTION },
     ];
@@ -133,6 +137,37 @@ describe("structured data", () => {
         const faqNode = faq["@graph"].find((node) => node["@type"] === "FAQPage");
         expect(faqNode).toBeDefined();
         expect(faqNode!.mainEntity).toHaveLength(FULL_FAQ.length);
+    });
+
+    it("builds an Article and visible FAQPage for the HYSA guide", () => {
+        const faq = [{ question: "Q1?", answer: "A1." }];
+        const guide = buildGuideStructuredData({
+            title: GUIDE_TITLE,
+            description: GUIDE_DESCRIPTION,
+            path: "/high-yield-savings-account-singapore",
+            datePublished: "2026-12-04",
+            dateModified: "2026-12-04",
+            faqEntries: faq,
+            accounts: schemaAccounts(),
+        }) as { "@graph": { "@type": string; mainEntity?: unknown[] }[] };
+
+        const types = guide["@graph"].map((node) => node["@type"]);
+        expect(types).toEqual(
+            expect.arrayContaining([
+                "Organization",
+                "Person",
+                "Article",
+                "FAQPage",
+                "WebPage",
+                "BreadcrumbList",
+                "ItemList",
+            ]),
+        );
+
+        const faqNode = guide["@graph"].find(
+            (node) => node["@type"] === "FAQPage",
+        );
+        expect(faqNode?.mainEntity).toHaveLength(1);
     });
 
     it("builds breadcrumbs back to the homepage", () => {

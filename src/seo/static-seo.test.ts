@@ -18,6 +18,9 @@ describe("static SEO files", () => {
     expect(redirects).toMatch(/^\/\*\s+\/404\.html\s+404\s*$/m);
     expect(redirects).toMatch(/^\/bank\/\*\s+\/index\.html\s+200\s*$/m);
     expect(redirects).toMatch(/^\/history\s+\/index\.html\s+200\s*$/m);
+    expect(redirects).toMatch(
+      /^\/high-yield-savings-account-singapore\s+\/index\.html\s+200\s*$/m,
+    );
   });
 
   it("keeps the custom 404 page out of the index", () => {

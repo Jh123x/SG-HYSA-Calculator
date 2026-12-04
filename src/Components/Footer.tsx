@@ -11,6 +11,7 @@ const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
  * and answer engines can discover every top-level page from any route.
  */
 const FOOTER_LINKS = [
+  { to: "/high-yield-savings-account-singapore", label: "HYSA guide" },
   { to: "/history", label: "Rate history" },
   { to: "/faq", label: "FAQ" },
   { to: "/tiers", label: "Tier guide" },

@@ -8,7 +8,7 @@ exports[`HistoryTab desktop > should match snapshot 1`] = `
     <h1
       class="MuiTypography-root MuiTypography-h4 css-2nuj9n-MuiTypography-root"
     >
-      Singapore Savings Account Rate History
+      Singapore High Yield Savings Account Rate History
     </h1>
     <a
       aria-label="Watch the Historical rates walkthrough"
@@ -35,6 +35,19 @@ exports[`HistoryTab desktop > should match snapshot 1`] = `
       Stuck? Watch walkthrough
     </a>
   </div>
+  <p
+    class="MuiTypography-root MuiTypography-body2 css-1f9tntp-MuiTypography-root"
+  >
+    Every dated interest-rate change tracked for Singapore high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS and more. Select up to five accounts to compare how their EIR has moved over time. For the current comparison, see the 
+    <a
+      data-discover="true"
+      href="/high-yield-savings-account-singapore"
+      style="color: rgb(91, 91, 214); font-weight: 600; text-decoration: none;"
+    >
+      high yield savings account Singapore guide
+    </a>
+    .
+  </p>
   <section
     aria-label="Interest rate change history"
     class="MuiBox-root css-ijtv1l"
@@ -160,7 +173,7 @@ exports[`HistoryTab mobile > should match snapshot 1`] = `
     <h1
       class="MuiTypography-root MuiTypography-h4 css-2nuj9n-MuiTypography-root"
     >
-      Singapore Savings Account Rate History
+      Singapore High Yield Savings Account Rate History
     </h1>
     <a
       aria-label="Watch the Historical rates walkthrough"
@@ -187,6 +200,19 @@ exports[`HistoryTab mobile > should match snapshot 1`] = `
       Watch
     </a>
   </div>
+  <p
+    class="MuiTypography-root MuiTypography-body2 css-1f9tntp-MuiTypography-root"
+  >
+    Every dated interest-rate change tracked for Singapore high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank, GXS and more. Select up to five accounts to compare how their EIR has moved over time. For the current comparison, see the 
+    <a
+      data-discover="true"
+      href="/high-yield-savings-account-singapore"
+      style="color: rgb(91, 91, 214); font-weight: 600; text-decoration: none;"
+    >
+      high yield savings account Singapore guide
+    </a>
+    .
+  </p>
   <section
     aria-label="Interest rate change history"
     class="MuiBox-root css-164r41r"

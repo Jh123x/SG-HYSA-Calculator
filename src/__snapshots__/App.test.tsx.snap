@@ -485,6 +485,13 @@ exports[`App > should render correctly 1`] = `
         <a
           class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
           data-discover="true"
+          href="/high-yield-savings-account-singapore"
+        >
+          HYSA guide
+        </a>
+        <a
+          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
+          data-discover="true"
           href="/history"
         >
           Rate history

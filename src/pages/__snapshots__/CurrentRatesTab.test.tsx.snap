@@ -5,11 +5,27 @@ exports[`CurrentRatesTab desktop > should match snapshot 1`] = `
   <div
     class="MuiBox-root css-bl380x"
   >
-    <h1
-      class="MuiTypography-root MuiTypography-h5 css-k7ol5c-MuiTypography-root"
+    <div
+      class="MuiBox-root css-31l7gp"
     >
-      Best Savings Account Rates in Singapore
-    </h1>
+      <h1
+        class="MuiTypography-root MuiTypography-h5 css-k7ol5c-MuiTypography-root"
+      >
+        Best High Yield Savings Account Singapore
+      </h1>
+      <span
+        class="MuiTypography-root MuiTypography-caption css-1vsuxee-MuiTypography-root"
+      >
+        Compare 19 accounts by EIR · 
+        <a
+          class="MuiBox-root css-hlxs4y"
+          data-discover="true"
+          href="/high-yield-savings-account-singapore"
+        >
+          Read the HYSA guide
+        </a>
+      </span>
+    </div>
     <a
       aria-label="Watch the EIR & yearly interest walkthrough"
       class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-8inswb-MuiButtonBase-root-MuiButton-root"
@@ -3954,11 +3970,27 @@ exports[`CurrentRatesTab mobile > should match snapshot 1`] = `
     <div
       class="MuiBox-root css-1d2eyj4"
     >
-      <h1
-        class="MuiTypography-root MuiTypography-h5 css-k7ol5c-MuiTypography-root"
+      <div
+        class="MuiBox-root css-31l7gp"
       >
-        Best Savings Account Rates in Singapore
-      </h1>
+        <h1
+          class="MuiTypography-root MuiTypography-h5 css-k7ol5c-MuiTypography-root"
+        >
+          Best High Yield Savings Account Singapore
+        </h1>
+        <span
+          class="MuiTypography-root MuiTypography-caption css-1vsuxee-MuiTypography-root"
+        >
+          Compare 19 accounts · 
+          <a
+            class="MuiBox-root css-hlxs4y"
+            data-discover="true"
+            href="/high-yield-savings-account-singapore"
+          >
+            HYSA guide
+          </a>
+        </span>
+      </div>
       <a
         aria-label="Watch the EIR & yearly interest walkthrough"
         class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-2cj0jd-MuiButtonBase-root-MuiButton-root"

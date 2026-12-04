@@ -22,7 +22,15 @@ import {
 import { withBankRegistry } from "./bank-registry.mjs";
 
 const SITE = "https://hysa.jh123x.com";
-const STATIC_ROUTES = ["/", "/history", "/faq", "/tiers", "/optimize", "/walkthrough"];
+const STATIC_ROUTES = [
+  "/",
+  "/high-yield-savings-account-singapore",
+  "/history",
+  "/faq",
+  "/tiers",
+  "/optimize",
+  "/walkthrough",
+];
 const errors = [];
 
 function fail(message) {

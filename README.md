@@ -24,6 +24,8 @@
 
 **Rate Change History** (`/history`) — compare multiple banks over time with a toggle between yearly interest ($) and EIR (%). Select banks via filter chips to plot rate changes forward-filled across the full timeline, with per-bank detail sections showing each rate snapshot and change summary.
 
+**High Yield Savings Account Singapore guide** (`/high-yield-savings-account-singapore`) — the editorial companion to the calculator: how HYSAs work, a live S$50,000 comparison table for every tracked account, which account fits which profile, the conditions that move your EIR, and answers to the most common questions. Written for the head search term and linked from the calculator, FAQ and history pages.
+
 **Bank Detail Pages** (`/bank/<slug>`) — per-bank summary card with current EIR, rate snapshot count, and remarks, plus an EIR-over-time line chart with step-after interpolation and a full rate change log table sorted newest-first.
 
 ![Bank Details](./imgs/Bank%20Details.png "Bank Details")

@@ -28,16 +28,24 @@ export const SITE_DESCRIPTION =
     "Compare Singapore high-yield savings account rates and calculate your effective interest rate (EIR) and yearly interest across every major bank.";
 
 export const HOME_TITLE =
-    "Best High Yield Savings Account Singapore — HYSA Calculator";
+    "Best High Yield Savings Account Singapore 2026 — HYSA Calculator";
 export const HOME_DESCRIPTION =
-    "Compare Singapore's best high-yield savings accounts — UOB One, OCBC 360, DBS Multiplier, Maribank and more — and see your EIR and yearly interest instantly.";
+    "Compare high-yield savings account rates in Singapore for 2026: see the EIR you actually earn after bonus conditions, balance caps and salary requirements.";
+
+/** Informational landing page that targets the head term directly. */
+export const GUIDE_PATH = "/high-yield-savings-account-singapore";
+export const GUIDE_TITLE =
+    "High Yield Savings Account Singapore 2026 — Compare EIR";
+export const GUIDE_DESCRIPTION =
+    "Compare Singapore high-yield savings accounts on the EIR you actually earn at S$50,000, plus the salary, spend and balance conditions behind each rate.";
 
 export const HISTORY_TITLE =
-    "Singapore Savings Account Rate History — HYSA Rates";
+    "Singapore High Yield Savings Account Rate History";
 export const HISTORY_DESCRIPTION =
     "See dated rate changes for Singapore high-yield savings accounts. Track EIR history for UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank and GXS.";
 
-export const FAQ_TITLE = "Singapore Savings Account FAQ — HYSA Calculator";
+export const FAQ_TITLE =
+    "High Yield Savings Account Singapore FAQ — HYSA Calculator";
 export const FAQ_DESCRIPTION =
     "How Singapore high-yield savings accounts work: EIR vs advertised rate, bonus interest criteria, balance caps, minimum balances, fees and rate updates.";
 
@@ -69,6 +77,7 @@ export interface Breadcrumb {
 const WEB_APP_ID = `${SITE_URL}/#webapp`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const AUTHOR_ID = `${SITE_URL}/#author`;
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 /** Absolute, canonical URL for an in-site path. */
 export function absoluteUrl(path: string): string {
@@ -121,6 +130,25 @@ const personNode = () => ({
     "@id": AUTHOR_ID,
     name: AUTHOR_NAME,
     url: AUTHOR_URL,
+    sameAs: [AUTHOR_URL],
+});
+
+/**
+ * Publisher entity for Article rich results. Google expects an Organization
+ * (with a logo) rather than a Person as the publisher of editorial content.
+ */
+const organizationNode = () => ({
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: SITE_LONG_NAME,
+    alternateName: SITE_NAME,
+    url: `${SITE_URL}/`,
+    logo: {
+        "@type": "ImageObject",
+        url: OG_IMAGE_URL,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+    },
 });
 
 const websiteNode = () => ({
@@ -131,7 +159,7 @@ const websiteNode = () => ({
     alternateName: SITE_NAME,
     description: SITE_DESCRIPTION,
     inLanguage: "en-SG",
-    publisher: { "@id": AUTHOR_ID },
+    publisher: { "@id": ORGANIZATION_ID },
 });
 
 const webApplicationNode = () => ({
@@ -150,7 +178,7 @@ const webApplicationNode = () => ({
         priceCurrency: "SGD",
     },
     author: { "@id": AUTHOR_ID },
-    publisher: { "@id": AUTHOR_ID },
+    publisher: { "@id": ORGANIZATION_ID },
     featureList: [
         "Compare effective interest rate (EIR) and yearly interest across Singapore savings accounts",
         "Rank accounts by EIR or yearly interest for your own balance and profile",
@@ -181,6 +209,7 @@ export interface SchemaAccount {
 export function buildAccountItemList(
     accounts: SchemaAccount[],
     today: string = todayISO(),
+    id: string = `${SITE_URL}/#accounts`,
 ): object {
     const items = accounts.map((account, index) => ({
         "@type": "ListItem",
@@ -194,7 +223,7 @@ export function buildAccountItemList(
 
     return {
         "@type": "ItemList",
-        "@id": `${SITE_URL}/#accounts`,
+        "@id": id,
         name: "Singapore high-yield savings accounts compared",
         description:
             "Every savings account the calculator compares, with a link to its rate history.",
@@ -214,6 +243,7 @@ export function buildHomeStructuredData(
 ): object {
     return graph([
         websiteNode(),
+        organizationNode(),
         personNode(),
         webApplicationNode(),
         {
@@ -306,6 +336,109 @@ export function buildFaqStructuredData(
             { name: "Home", path: "/" },
             { name: "FAQ", path: "/faq" },
         ]),
+    ]);
+}
+
+/** Minimal Q&A shape shared by the guide and the FAQ page. */
+export interface FaqSchemaEntry {
+    question: string;
+    answer: string;
+}
+
+function faqNode(
+    entries: readonly FaqSchemaEntry[],
+    url: string,
+    title: string,
+    description: string,
+    dateModified: string,
+): object {
+    return {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url,
+        name: title,
+        description,
+        inLanguage: "en-SG",
+        dateModified,
+        mainEntity: entries.map((entry) => ({
+            "@type": "Question",
+            name: entry.question,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: entry.answer,
+            },
+        })),
+    };
+}
+
+/**
+ * Structured data for the keyword-targeted guide: an Article (editorial
+ * content), a visible FAQPage, the WebPage wrapper, breadcrumbs and the
+ * account ItemList. Every Q&A in the FAQPage is rendered on the page.
+ */
+export function buildGuideStructuredData({
+    title,
+    description,
+    path,
+    datePublished,
+    dateModified,
+    faqEntries,
+    accounts,
+}: {
+    title: string;
+    description: string;
+    path: string;
+    datePublished: string;
+    dateModified: string;
+    faqEntries: readonly FaqSchemaEntry[];
+    accounts: readonly SchemaAccount[];
+}): object {
+    const url = absoluteUrl(path);
+    const articleId = `${url}#article`;
+
+    return graph([
+        organizationNode(),
+        personNode(),
+        {
+            "@type": "Article",
+            "@id": articleId,
+            headline: title,
+            description,
+            url,
+            mainEntityOfPage: { "@id": `${url}#webpage` },
+            datePublished,
+            dateModified,
+            inLanguage: "en-SG",
+            author: { "@id": AUTHOR_ID },
+            publisher: { "@id": ORGANIZATION_ID },
+            about: {
+                "@type": "Thing",
+                name: "High-yield savings accounts in Singapore",
+            },
+            keywords: [
+                "high yield savings account singapore",
+                "best savings account singapore",
+                "effective interest rate",
+                "HYSA Singapore",
+            ],
+        },
+        faqNode(faqEntries, url, title, description, dateModified),
+        {
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: title,
+            description,
+            isPartOf: { "@id": WEBSITE_ID },
+            inLanguage: "en-SG",
+            dateModified,
+            mainEntity: [{ "@id": articleId }, { "@id": `${url}#faq` }],
+        },
+        breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "High Yield Savings Account Singapore", path },
+        ]),
+        buildAccountItemList([...accounts], dateModified, `${url}#accounts`),
     ]);
 }
 

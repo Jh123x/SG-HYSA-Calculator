@@ -51,6 +51,7 @@ comparison tool, not financial advice.
 ## Key pages
 
 - [Calculator](${SITE}/): current EIR and yearly interest for every account, sortable by rate or by dollars earned.
+- [High yield savings account Singapore guide](${SITE}/high-yield-savings-account-singapore): how HYSAs work, a live S$50,000 comparison table, which account fits which profile, and the conditions behind each rate.
 - [Rate history](${SITE}/history): dated rate changes per account, with charts.
 - [Optimize](${SITE}/optimize): the best account for a profile, plus one-step improvements and their yearly value.
 - [FAQ](${SITE}/faq): answered questions on EIR, bonus criteria, balance caps, fees and rate updates, with sources.

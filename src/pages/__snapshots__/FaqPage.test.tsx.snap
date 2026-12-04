@@ -11,7 +11,7 @@ exports[`FaqPage desktop > should match snapshot 1`] = `
       <h1
         class="MuiTypography-root MuiTypography-h4 css-f9runv-MuiTypography-root"
       >
-        High Yield Savings Account FAQ
+        High Yield Savings Account Singapore FAQ
       </h1>
       <span
         class="MuiTypography-root MuiTypography-caption css-1btje5m-MuiTypography-root"
@@ -21,7 +21,15 @@ exports[`FaqPage desktop > should match snapshot 1`] = `
       <p
         class="MuiTypography-root MuiTypography-body1 css-16ypnqk-MuiTypography-root"
       >
-        Everything you need to know about high yield and high interest savings accounts in Singapore — how they work, how to compare rates, and how to earn more from your savings. 
+        Everything you need to know about high yield and high interest savings accounts in Singapore — how they work, how to compare rates, and how to earn more from your savings. For a side-by-side comparison, read the 
+        <a
+          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1t84se1-MuiTypography-root-MuiLink-root"
+          data-discover="true"
+          href="/high-yield-savings-account-singapore"
+        >
+          high yield savings account Singapore guide
+        </a>
+        . 
         <button
           class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-yc5h7k-MuiButtonBase-root-MuiButton-root"
           tabindex="0"
@@ -3851,7 +3859,7 @@ exports[`FaqPage mobile > should match snapshot 1`] = `
       <h1
         class="MuiTypography-root MuiTypography-h4 css-f9runv-MuiTypography-root"
       >
-        High Yield Savings Account FAQ
+        High Yield Savings Account Singapore FAQ
       </h1>
       <span
         class="MuiTypography-root MuiTypography-caption css-1btje5m-MuiTypography-root"
@@ -3861,7 +3869,15 @@ exports[`FaqPage mobile > should match snapshot 1`] = `
       <p
         class="MuiTypography-root MuiTypography-body1 css-16ypnqk-MuiTypography-root"
       >
-        Everything you need to know about high yield and high interest savings accounts in Singapore — how they work, how to compare rates, and how to earn more from your savings. 
+        Everything you need to know about high yield and high interest savings accounts in Singapore — how they work, how to compare rates, and how to earn more from your savings. For a side-by-side comparison, read the 
+        <a
+          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1t84se1-MuiTypography-root-MuiLink-root"
+          data-discover="true"
+          href="/high-yield-savings-account-singapore"
+        >
+          high yield savings account Singapore guide
+        </a>
+        . 
         <button
           class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-yc5h7k-MuiButtonBase-root-MuiButton-root"
           tabindex="0"

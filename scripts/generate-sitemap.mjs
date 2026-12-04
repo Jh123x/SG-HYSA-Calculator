@@ -13,6 +13,7 @@ import { ROOT, withBankRegistry } from "./bank-registry.mjs";
 
 const STATIC_PATHS = [
   { path: "/", priority: "1.0" },
+  { path: "/high-yield-savings-account-singapore", priority: "0.9" },
   { path: "/history", priority: "0.9" },
   { path: "/faq", priority: "0.8" },
   { path: "/tiers", priority: "0.7" },

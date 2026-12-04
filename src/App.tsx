@@ -19,6 +19,7 @@ const HistoryTab = lazy(() => import("./pages/HistoryTab"));
 const BankDetailPage = lazy(() => import("./pages/BankDetailPage"));
 const BankRoutePage = lazy(() => import("./pages/BankRoutePage"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
+const HysaGuidePage = lazy(() => import("./pages/HysaGuidePage"));
 const TiersPage = lazy(() => import("./pages/TiersPage"));
 const OptimizePage = lazy(() => import("./pages/OptimizePage"));
 const WalkthroughPage = lazy(() => import("./pages/WalkthroughPage"));
@@ -144,6 +145,15 @@ export const App = () => {
               </Box>
             }>
               <FaqPage />
+            </Suspense>
+          } />
+          <Route path="/high-yield-savings-account-singapore" element={
+            <Suspense fallback={
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                <CircularProgress sx={{ color: primaryColor }} />
+              </Box>
+            }>
+              <HysaGuidePage />
             </Suspense>
           } />
           <Route path="/tiers" element={

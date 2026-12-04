@@ -248,7 +248,7 @@ export const FaqPage = () => {
         {/* Page header */}
         <Box sx={{ mb: 3 }}>
           <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 1 }}>
-            High Yield Savings Account FAQ
+            High Yield Savings Account Singapore FAQ
           </Typography>
           <Typography
             variant="caption"
@@ -263,8 +263,15 @@ export const FaqPage = () => {
             · {FULL_FAQ.length} answered questions, each with its sources
           </Typography>
           <Typography variant="body1" sx={{ color: textColor, opacity: 0.7 }}>
-            Everything you need to know about high yield and high interest savings accounts in Singapore — how they work, how to compare rates, and how to earn more from your savings.
-            {" "}
+            Everything you need to know about high yield and high interest savings accounts in Singapore — how they work, how to compare rates, and how to earn more from your savings. For a side-by-side comparison, read the{" "}
+            <MuiLink
+              component={RouterLink}
+              to="/high-yield-savings-account-singapore"
+              sx={{ color: primaryColor, fontWeight: 600 }}
+            >
+              high yield savings account Singapore guide
+            </MuiLink>
+            .{" "}
             <Button
               onClick={() => navigate("/")}
               startIcon={<ArrowBackIcon />}

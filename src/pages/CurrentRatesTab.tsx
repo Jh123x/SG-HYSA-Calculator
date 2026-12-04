@@ -95,13 +95,28 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
           mb: 1,
         }}
       >
-        <Typography
-          component="h1"
-          variant="h5"
-          sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" }, minWidth: 0 }}
-        >
-          Best Savings Account Rates in Singapore
-        </Typography>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography
+            component="h1"
+            variant="h5"
+            sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" }, minWidth: 0 }}
+          >
+            Best High Yield Savings Account Singapore
+          </Typography>
+          <Typography
+            variant="caption"
+            sx={{ color: mutedColor, display: "block", mt: 0.25, fontSize: "0.7rem" }}
+          >
+            Compare {bankRegistry.accounts.length} accounts by EIR ·{" "}
+            <Box
+              component={RouterLink}
+              to="/high-yield-savings-account-singapore"
+              sx={{ color: primaryColor, textDecoration: "none", fontWeight: 600, display: "inline", "&:hover": { textDecoration: "underline" } }}
+            >
+              Read the HYSA guide
+            </Box>
+          </Typography>
+        </Box>
         <WatchWalkthroughButton flowId="eir" />
       </Box>
       <ThreePanelLayout
@@ -310,13 +325,28 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
           mb: 2,
         }}
       >
-        <Typography
-          component="h1"
-          variant="h5"
-          sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" }, minWidth: 0 }}
-        >
-          Best Savings Account Rates in Singapore
-        </Typography>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography
+            component="h1"
+            variant="h5"
+            sx={{ color: textColor, fontWeight: 600, fontSize: { xs: "1rem", sm: "1.1rem" }, minWidth: 0 }}
+          >
+            Best High Yield Savings Account Singapore
+          </Typography>
+          <Typography
+            variant="caption"
+            sx={{ color: mutedColor, display: "block", mt: 0.25, fontSize: "0.7rem" }}
+          >
+            Compare {bankRegistry.accounts.length} accounts ·{" "}
+            <Box
+              component={RouterLink}
+              to="/high-yield-savings-account-singapore"
+              sx={{ color: primaryColor, textDecoration: "none", fontWeight: 600, display: "inline", "&:hover": { textDecoration: "underline" } }}
+            >
+              HYSA guide
+            </Box>
+          </Typography>
+        </Box>
         <WatchWalkthroughButton flowId="eir" compact />
       </Box>
 
