@@ -6,6 +6,7 @@ import {
     buildGuideStructuredData,
     buildPageStructuredData,
     bankTitle,
+    CURRENT_YEAR,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
     GUIDE_DESCRIPTION,
@@ -64,6 +65,12 @@ describe("SEO copy", () => {
         for (const page of pages) {
             expect(page.title.length).toBeLessThanOrEqual(65);
         }
+    });
+
+    it("derives year-sensitive titles from the current year", () => {
+        expect(HOME_TITLE).toContain(String(CURRENT_YEAR));
+        expect(HOME_DESCRIPTION).toContain(String(CURRENT_YEAR));
+        expect(GUIDE_TITLE).toContain(String(CURRENT_YEAR));
     });
 
     it("keeps descriptions in the useful 110-165 character range", () => {

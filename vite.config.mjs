@@ -24,6 +24,21 @@ const walkthroughYamlPlugin = () => ({
 });
 
 /**
+ * Keep the static HTML shell's year-sensitive SEO copy in sync with the year
+ * the app runs in. `index.html` uses `%CURRENT_YEAR%`; React rewrites the same
+ * tags with `CURRENT_YEAR` from `src/seo/site.ts` after hydration.
+ */
+const injectCurrentYear = () => {
+  const year = String(new Date().getFullYear());
+  return {
+    name: "inject-current-year",
+    transformIndexHtml(html) {
+      return html.replaceAll("%CURRENT_YEAR%", year);
+    },
+  };
+};
+
+/**
  * Vite injects the entry module into <head>. Module scripts are deferred, but
  * some SEO/performance audits still classify a head script as render-blocking.
  * Move it to the end of <body> so the HTML parser can paint the static shell
@@ -52,6 +67,7 @@ const moveEntryScriptToBody = () => ({
 
 export default defineConfig({
   plugins: [
+    injectCurrentYear(),
     walkthroughYamlPlugin(),
     react(),
     moveEntryScriptToBody(),

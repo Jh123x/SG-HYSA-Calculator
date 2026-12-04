@@ -15,6 +15,8 @@ import type { FaqEntry } from "@/data/faq";
 import type { RateSnapshot } from "@/banks/core/rate_snapshot";
 
 export const SITE_URL = "https://hysa.jh123x.com";
+/** Evaluated at module load so year-sensitive titles roll over automatically. */
+export const CURRENT_YEAR = new Date().getFullYear();
 export const SITE_NAME = "SG HYSA Calculator";
 export const SITE_LONG_NAME = "SG High Yield Savings Account Calculator";
 export const AUTHOR_NAME = "Jh123x";
@@ -28,14 +30,15 @@ export const SITE_DESCRIPTION =
     "Compare Singapore high-yield savings account rates and calculate your effective interest rate (EIR) and yearly interest across every major bank.";
 
 export const HOME_TITLE =
-    "Best High Yield Savings Account Singapore 2026 — HYSA Calculator";
+    `Best High Yield Savings Account Singapore ${CURRENT_YEAR} — HYSA Calculator`;
 export const HOME_DESCRIPTION =
-    "Compare high-yield savings account rates in Singapore for 2026: see the EIR you actually earn after bonus conditions, balance caps and salary requirements.";
+    `Compare high-yield savings account rates in Singapore for ${CURRENT_YEAR}: ` +
+    "see the EIR you actually earn after bonus conditions, balance caps and salary requirements.";
 
 /** Informational landing page that targets the head term directly. */
 export const GUIDE_PATH = "/high-yield-savings-account-singapore";
 export const GUIDE_TITLE =
-    "High Yield Savings Account Singapore 2026 — Compare EIR";
+    `High Yield Savings Account Singapore ${CURRENT_YEAR} — Compare EIR`;
 export const GUIDE_DESCRIPTION =
     "Compare Singapore high-yield savings accounts on the EIR you actually earn at S$50,000, plus the salary, spend and balance conditions behind each rate.";
 
