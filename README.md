@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/hysa_logo.webp" alt="SG HYSA Calculator" width="200">
+  <img src="public/hysa_logo.webp" alt="SG HYSA Calculator logo" width="200">
 </p>
 
 # [SG] High Yield Savings Account Calculator
@@ -16,7 +16,9 @@
 
 ## Features
 
-**Current Rates table** — sortable comparison of every supported account with yearly interest, effective interest rate (EIR), remarks, and last-updated date. An Actions column links directly to each bank's official website and a detailed rate history page.
+**Current Rates cards** — sortable comparison of every supported account with yearly interest, effective interest rate (EIR), qualifying-factor chips, remarks, and last-updated date. Each card links to the account detail page, with the official bank website one click away.
+
+**Optimize** (`/optimize`) — turns your profile into a one-step plan: it shows the salary credit, card spend, GIRO, balance or insurance change that would raise your effective rate, together with the yearly interest gained and any extra cost.
 
 **Interest vs Savings chart** — interactive line chart plotting projected yearly interest from $0 to $200,000 across all accounts, with a reference line at your current savings amount.
 
@@ -30,9 +32,9 @@
 
 **Lookup** (`/lookup`) — one search box across accounts, banks, articles, FAQ answers and key pages. Results are grouped by type, ranked by match, and link straight to the relevant account, article or FAQ anchor.
 
-**Bank Detail Pages** (`/bank/<slug>`) — per-bank summary card with current EIR, rate snapshot count, and remarks, plus an EIR-over-time line chart with step-after interpolation and a full rate change log table sorted newest-first.
+**Account Detail Pages** (`/bank/<bank>/<account>`) — per-account summary card with current EIR, rate snapshot count, qualifying factors, and remarks, plus an EIR-over-time line chart with step-after interpolation and a full rate change log table sorted newest-first.
 
-![Bank Details](./imgs/Bank%20Details.png "Bank Details")
+![Account Detail Page](./imgs/Bank%20Details.png "Account Detail Page")
 
 **Personalised Profile Inputs** — Savings, Salary, Age, Spending, Investment, Insurance, GIRO transactions, Account Increment, Loan Installment, and NTUC membership. Interest is calculated per-bank based on the criteria you meet. Profile persists via `localStorage`.
 
@@ -104,6 +106,22 @@ npm run docs:check            # what CI runs
 ```
 
 See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full guide.
+
+### README screenshots
+
+The three screenshots in `imgs/` are generated from the running app with a
+seeded demo profile and a frozen clock:
+
+```bash
+npm run readme:screenshots
+```
+
+Commit the regenerated `imgs/*.png` files together with
+`imgs/readme-screenshots.json`. CI runs `npm run readme:screenshots:check` and
+fails when the rendered page content/styles or a committed image no longer
+matches the manifest. If Playwright's bundled Chromium is not installed, the
+script falls back to a local Google Chrome; run
+`npx playwright install chromium` to install the CI browser locally.
 
 ### Tech Stack
 

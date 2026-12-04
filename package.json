@@ -39,7 +39,9 @@
     "generate-optimize-tables": "node scripts/run-generate-optimize-tables.mjs",
     "walkthrough:capture": "node scripts/walkthrough/capture.mjs",
     "walkthrough:docs": "node scripts/generate-walkthrough-docs.mjs",
-    "docs:check": "node scripts/check-docs.mjs"
+    "docs:check": "node scripts/check-docs.mjs",
+    "readme:screenshots": "node scripts/readme-screenshots.mjs",
+    "readme:screenshots:check": "node scripts/readme-screenshots.mjs --check"
   },
   "browserslist": {
     "production": [

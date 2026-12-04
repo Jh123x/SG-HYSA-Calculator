@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "screenshotDate": "2026-12-04T12:00:00+08:00",
+  "profile": {
+    "Savings": 150000,
+    "Age": 30,
+    "Salary": 5000,
+    "Spending": 1000,
+    "Investment": 0,
+    "Insurance": 0,
+    "GiroTransactions": 0,
+    "MonthlyAccIncrease": 0,
+    "LoanInstallment": 0,
+    "OneTimeLoan": 0,
+    "IsNTUCMember": true,
+    "ReferredCustomer": false,
+    "IsShopeeVip": false,
+    "PayNowReceived": 0,
+    "FXSpend": 0
+  },
+  "shots": [
+    {
+      "file": "HYSA Page.png",
+      "route": "/",
+      "selector": null,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "contentHash": "e1bc782884373fc17587ef65677c53baf5c33298101d2a238e39dbeeea006df9",
+      "styleHash": "2851e03e150a88851bc0123b592bb593bd715822ee37910ae37c0a009f3829e9",
+      "imageSha256": "f8accdd8f71ae5d7274ef5da9323a15c22f32e8b860233fc1b21a5ac09412b7b"
+    },
+    {
+      "file": "Graph Comparison.png",
+      "route": "/",
+      "selector": "[data-walkthrough=\"interest-graph\"]",
+      "viewport": {
+        "width": 2560,
+        "height": 1600
+      },
+      "contentHash": "2ef91ede4c0a21b71cb0e3d149a00b028e326f6be478a09b35d7f502e6e53c92",
+      "styleHash": "2851e03e150a88851bc0123b592bb593bd715822ee37910ae37c0a009f3829e9",
+      "imageSha256": "fc7836630d7614e0c2631444a31947767279f10b2306b360d58af8423e09bd10"
+    },
+    {
+      "file": "Bank Details.png",
+      "route": "/bank/uob/one-account",
+      "selector": null,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentHash": "a6525947fa835d17e86f649e84100403152ad04a91832201df95e23e84d4bb7b",
+      "styleHash": "ced60172b94c722a3025dafbc3d9ab5db954da3380477273251f69d987ac72ca",
+      "imageSha256": "32c4517fd9a1742b1dcaedae12bea74f0b4c8e16b312b0d240c99017053f14ca"
+    }
+  ]
+}
