@@ -25,25 +25,21 @@ describe("Footer", () => {
     expect(link.getAttribute("href")).toBe(ISSUES_URL);
   });
 
-  it("only repeats navigation that is not already in the header", () => {
+  it("does not duplicate site navigation in the footer", () => {
     const { getAllByRole } = renderFooter();
     const hrefs = getAllByRole("link").map((link) =>
       link.getAttribute("href"),
     );
-    expect(hrefs).toEqual(
-      expect.arrayContaining([
-        "/high-yield-savings-account-singapore",
-        "/history",
-      ]),
-    );
-    for (const headerPath of [
+    for (const path of [
+      "/high-yield-savings-account-singapore",
+      "/history",
       "/articles",
       "/faq",
       "/tiers",
       "/optimize",
       "/walkthrough",
     ]) {
-      expect(hrefs).not.toContain(headerPath);
+      expect(hrefs).not.toContain(path);
     }
   });
 });

@@ -522,25 +522,6 @@ exports[`App > should render correctly 1`] = `
       >
         © Jh123x 2026
       </p>
-      <nav
-        aria-label="Site links"
-        class="MuiBox-root css-1h2sv0j"
-      >
-        <a
-          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
-          data-discover="true"
-          href="/high-yield-savings-account-singapore"
-        >
-          HYSA guide
-        </a>
-        <a
-          class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-10rod5r-MuiTypography-root-MuiLink-root"
-          data-discover="true"
-          href="/history"
-        >
-          Rate history
-        </a>
-      </nav>
       <div
         class="MuiBox-root css-171onha"
       >

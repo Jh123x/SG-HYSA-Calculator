@@ -1,20 +1,9 @@
-import { Link as RouterLink } from "react-router";
-import { Box, Button, Link as MuiLink, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
 import { mutedColor, borderColor, primaryColor } from "@/consts/theme";
 import Socials from "./Socials";
 
 const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
-
-/**
- * Footer links for pages that are not already in the header. Kept as real
- * anchors (not JS handlers) so crawlers and no-JS readers can still reach
- * the guide and rate history from any route.
- */
-const FOOTER_LINKS = [
-  { to: "/high-yield-savings-account-singapore", label: "HYSA guide" },
-  { to: "/history", label: "Rate history" },
-] as const;
 
 export const Footer = () => {
   return (
@@ -36,31 +25,6 @@ export const Footer = () => {
       <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
         © Jh123x {new Date().getFullYear()}
       </Typography>
-      <Box
-        component="nav"
-        aria-label="Site links"
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1.25,
-        }}
-      >
-        {FOOTER_LINKS.map((link) => (
-          <MuiLink
-            key={link.to}
-            component={RouterLink}
-            to={link.to}
-            sx={{
-              color: mutedColor,
-              fontSize: "0.7rem",
-              textDecoration: "none",
-              "&:hover": { color: primaryColor },
-            }}
-          >
-            {link.label}
-          </MuiLink>
-        ))}
-      </Box>
       <Socials />
       <Button
         component="a"
