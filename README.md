@@ -26,6 +26,8 @@
 
 **High Yield Savings Account Singapore guide** (`/high-yield-savings-account-singapore`) — the editorial companion to the calculator: how HYSAs work, a live S$50,000 comparison table for every tracked account, which account fits which profile, the conditions that move your EIR, and answers to the most common questions. Written for the head search term and linked from the calculator, FAQ and history pages.
 
+**Articles & rate updates** (`/articles`) — an on-site content hub for evergreen explainers (HYSA vs fixed deposit, no-salary-credit accounts) and dated rate-watch posts. Articles use shared document-page styling, `BlogPosting`/`FAQPage` schema, visible dates and a generated sitemap entry; the rate-watch table is built from the same registry as the calculator.
+
 **Bank Detail Pages** (`/bank/<slug>`) — per-bank summary card with current EIR, rate snapshot count, and remarks, plus an EIR-over-time line chart with step-after interpolation and a full rate change log table sorted newest-first.
 
 ![Bank Details](./imgs/Bank%20Details.png "Bank Details")

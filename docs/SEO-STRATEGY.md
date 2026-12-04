@@ -237,6 +237,24 @@ Rendered checks on the production build:
 
 ---
 
+### Articles hub and document-page refresh (shipped 4 Dec 2026)
+
+- `/articles` is a filtered hub for explainers, rate-watch posts and data pieces.
+- Seed articles: HYSA vs fixed deposit, no-salary-credit accounts, and a
+  data-driven “Singapore savings account rate changes in 2026” post.
+- Each article has `BlogPosting` + `WebPage` + breadcrumb schema, an optional
+  visible `FAQPage`, visible dates, a table of contents and live registry-backed
+  tables where relevant.
+- `/articles` and every article are added to the sitemap and `llms.txt`.
+- The FAQ, guide and articles now share a `PageShell` with the same gutter as the
+  calculator, a compact hero card, consistent meta rows and a narrower reading
+  column. This replaces the old centred `Container` treatment that made document
+  pages feel detached from the app.
+
+The cadence is deliberate: evergreen explainers are published when they are
+ready; rate-watch posts are published when rates change, not on a forced monthly
+schedule. The “best right now” intent stays on the guide/calculator.
+
 ## 6. Content briefs for the next pages
 
 Do not publish all three at once. Publish one, interlink it, measure for 4–6 weeks,

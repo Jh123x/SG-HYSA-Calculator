@@ -42,6 +42,11 @@ export const GUIDE_TITLE =
 export const GUIDE_DESCRIPTION =
     "Compare Singapore high-yield savings accounts on the EIR you actually earn at S$50,000, plus the salary, spend and balance conditions behind each rate.";
 
+export const ARTICLES_TITLE =
+    "Savings Articles & Rate Updates — SG HYSA Calculator";
+export const ARTICLES_DESCRIPTION =
+    "Guides, comparisons and dated rate updates for Singapore high-yield savings accounts, from the team behind the live HYSA calculator.";
+
 export const HISTORY_TITLE =
     "Singapore High Yield Savings Account Rate History";
 export const HISTORY_DESCRIPTION =
@@ -442,6 +447,138 @@ export function buildGuideStructuredData({
             { name: "High Yield Savings Account Singapore", path },
         ]),
         buildAccountItemList([...accounts], dateModified, `${url}#accounts`),
+    ]);
+}
+
+/** Schema input for one article detail page. */
+export interface ArticleSchemaInput {
+    title: string;
+    description: string;
+    path: string;
+    datePublished: string;
+    dateModified: string;
+    section: string;
+    keywords?: readonly string[];
+    faqEntries?: readonly FaqSchemaEntry[];
+}
+
+/**
+ * BlogPosting + WebPage + breadcrumb for an article, with an optional visible
+ * FAQPage. Used by `/articles/:slug`.
+ */
+export function buildArticleStructuredData({
+    title,
+    description,
+    path,
+    datePublished,
+    dateModified,
+    section,
+    keywords,
+    faqEntries,
+}: ArticleSchemaInput): object {
+    const url = absoluteUrl(path);
+    const articleId = `${url}#article`;
+
+    return graph([
+        organizationNode(),
+        personNode(),
+        {
+            "@type": "BlogPosting",
+            "@id": articleId,
+            headline: title,
+            description,
+            url,
+            mainEntityOfPage: { "@id": `${url}#webpage` },
+            datePublished,
+            dateModified,
+            inLanguage: "en-SG",
+            author: { "@id": AUTHOR_ID },
+            publisher: { "@id": ORGANIZATION_ID },
+            articleSection: section,
+            ...(keywords?.length ? { keywords: [...keywords] } : {}),
+        },
+        ...(faqEntries?.length
+            ? [faqNode(faqEntries, url, title, description, dateModified)]
+            : []),
+        {
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: title,
+            description,
+            isPartOf: { "@id": WEBSITE_ID },
+            inLanguage: "en-SG",
+            dateModified,
+            mainEntity: [
+                { "@id": articleId },
+                ...(faqEntries?.length ? [{ "@id": `${url}#faq` }] : []),
+            ],
+        },
+        breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "Articles", path: "/articles" },
+            { name: title, path },
+        ]),
+    ]);
+}
+
+export interface ArticleListItem {
+    title: string;
+    path: string;
+    summary: string;
+    datePublished: string;
+    section: string;
+}
+
+/** CollectionPage + ItemList + breadcrumb for `/articles`. */
+export function buildArticleListStructuredData({
+    title,
+    description,
+    path,
+    articles,
+    dateModified,
+}: {
+    title: string;
+    description: string;
+    path: string;
+    articles: readonly ArticleListItem[];
+    dateModified: string;
+}): object {
+    const url = absoluteUrl(path);
+    return graph([
+        organizationNode(),
+        personNode(),
+        {
+            "@type": "CollectionPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: title,
+            description,
+            isPartOf: { "@id": WEBSITE_ID },
+            inLanguage: "en-SG",
+            dateModified,
+            mainEntity: { "@id": `${url}#articles` },
+        },
+        {
+            "@type": "ItemList",
+            "@id": `${url}#articles`,
+            name: "Savings articles and rate updates",
+            numberOfItems: articles.length,
+            itemListElement: articles.map((article, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: article.title,
+                url: absoluteUrl(article.path),
+                description: article.summary,
+                ...(article.datePublished
+                    ? { datePublished: article.datePublished }
+                    : {}),
+            })),
+        },
+        breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "Articles", path },
+        ]),
     ]);
 }
 

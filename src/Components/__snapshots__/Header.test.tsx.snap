@@ -106,6 +106,33 @@ exports[`Header > should match snapshot 1`] = `
         Tiers
       </a>
       <a
+        aria-label="Articles"
+        class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-skynjx-MuiButtonBase-root-MuiButton-root"
+        data-discover="true"
+        href="/articles"
+        tabindex="0"
+      >
+        <span
+          class="MuiButton-icon MuiButton-startIcon css-t70kls-MuiButton-startIcon"
+        >
+          <svg
+            aria-hidden="true"
+            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+            data-testid="ArticleOutlinedIcon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 5v14H5V5zm0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2"
+            />
+            <path
+              d="M14 17H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z"
+            />
+          </svg>
+        </span>
+        Articles
+      </a>
+      <a
         class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-86sp4u-MuiButtonBase-root-MuiButton-root"
         data-discover="true"
         href="/faq"

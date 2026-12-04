@@ -3,6 +3,7 @@ import { Box, Button, Typography } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import QuestionMarkOutlinedIcon from "@mui/icons-material/QuestionMarkOutlined";
+import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { primaryColor, borderColor, textColor, bgColor } from "@/consts/theme";
@@ -137,6 +138,20 @@ export const Header = () => {
           }}
         >
           {!isCompact && "Tiers"}
+        </Button>
+        <Button
+          component={RouterLink}
+          to="/articles"
+          onMouseEnter={() => prefetchRoute("/articles")}
+          size="small"
+          aria-label="Articles"
+          startIcon={<ArticleOutlinedIcon />}
+          sx={{
+            ...headerOutlineButtonSx,
+            "& .MuiButton-startIcon": { mr: { xs: 0, sm: 0.6 } },
+          }}
+        >
+          {!isCompact && "Articles"}
         </Button>
         <Button
           component={RouterLink}

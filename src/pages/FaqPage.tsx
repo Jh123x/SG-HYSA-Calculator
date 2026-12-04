@@ -1,13 +1,14 @@
 import { useMemo } from "react";
-import { Chip, Container, Typography, Box, Link as MuiLink, Button } from "@mui/material";
+import { Chip, Typography, Box, Link as MuiLink, Button, Paper } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import PlayCircleOutlineOutlinedIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
-import { Link as RouterLink, useNavigate } from "react-router";
+import { Link as RouterLink } from "react-router";
 import { FULL_FAQ, FAQ_LAST_VERIFIED } from "@/data/faq";
 import { useMobile } from "@/hooks/useMobile";
-import { bgColor, textColor, primaryColor } from "@/consts/theme";
+import { bgColor, borderColor, mutedColor, surfaceColor, textColor, primaryColor } from "@/consts/theme";
 import { FaqToc, questionId } from "@/Components/FaqToc";
+import { PageMeta, PageShell } from "@/Components/PageShell";
 import { WALKTHROUGH_FLOWS } from "@/walkthrough/flows";
 import type { FaqEntry } from "@/data/faq";
 import { useSeo } from "@/seo/useSeo";
@@ -23,17 +24,19 @@ const WALKTHROUGH_BY_ID = new Map(
 
 const questionSx = {
   color: textColor,
-  fontWeight: 600,
-  mb: 0.5,
-  pt: 3,
+  fontWeight: 650,
+  fontSize: { xs: "1rem", sm: "1.05rem" },
+  mb: 0.75,
+  pt: 0,
   pb: 0,
 };
 
 const answerSx = {
   color: textColor,
-  opacity: 0.85,
+  opacity: 0.82,
+  fontSize: { xs: "0.9rem", sm: "0.94rem" },
   mb: 1,
-  lineHeight: 1.7,
+  lineHeight: 1.75,
 };
 
 const sourceLinkSx = {
@@ -45,9 +48,19 @@ const sourceLinkSx = {
 
 /** Shared display for a single FAQ entry with scroll anchor. */
 const FaqEntrySection = ({ entry }: { entry: FaqEntry }) => (
-  <Box
+  <Paper
+    component="section"
     id={questionId(entry.question)}
-    sx={{ scrollMarginTop: { xs: 16, sm: 24 } }}
+    sx={{
+      p: { xs: 2, sm: 2.5 },
+      mb: 1.5,
+      backgroundColor: surfaceColor,
+      border: `1px solid ${borderColor}`,
+      borderRadius: 3,
+      scrollMarginTop: { xs: "72px", sm: "80px" },
+      transition: "border-color 0.18s ease",
+      "&:hover": { borderColor: `${primaryColor}30` },
+    }}
   >
     <Typography variant="h6" component="h2" sx={questionSx}>
       {entry.question}
@@ -111,11 +124,11 @@ const FaqEntrySection = ({ entry }: { entry: FaqEntry }) => (
     {entry.sources.length > 0 && (
       <Box
         sx={{
-          borderLeft: "2px solid",
-          borderColor: primaryColor,
-          pl: 2,
+          borderLeft: `2px solid ${primaryColor}`,
+          backgroundColor: bgColor,
+          borderRadius: "0 8px 8px 0",
+          p: 1.5,
           mb: 1.5,
-          opacity: 0.85,
         }}
       >
         <Typography
@@ -163,10 +176,11 @@ const FaqEntrySection = ({ entry }: { entry: FaqEntry }) => (
       <Box
         sx={{
           borderLeft: "2px solid",
-          borderColor: "rgba(255,255,255,0.15)",
-          pl: 2,
-          mb: 2,
-          opacity: 0.8,
+          borderColor: `${textColor}20`,
+          backgroundColor: bgColor,
+          borderRadius: "0 8px 8px 0",
+          p: 1.5,
+          mb: 1.5,
         }}
       >
         <Typography
@@ -208,7 +222,7 @@ const FaqEntrySection = ({ entry }: { entry: FaqEntry }) => (
         </Box>
       </Box>
     )}
-  </Box>
+  </Paper>
 );
 
 /** Renders the full list of FAQ entries with scroll anchors. */
@@ -221,7 +235,6 @@ const FaqContent = ({ entries }: { entries: FaqEntry[] }) => (
 );
 
 export const FaqPage = () => {
-  const navigate = useNavigate();
   const { isMobile } = useMobile();
   const structuredData = useMemo(
     () => buildFaqStructuredData(FULL_FAQ, FAQ_LAST_VERIFIED),
@@ -234,105 +247,157 @@ export const FaqPage = () => {
     structuredData,
   });
 
+  const reviewed = new Date(`${FAQ_LAST_VERIFIED}T00:00:00`).toLocaleDateString(
+    "en-SG",
+    { day: "numeric", month: "long", year: "numeric" },
+  );
+
   return (
-    <>
-
-      <Container
-        sx={{
-          color: textColor,
-          backgroundColor: bgColor,
-          maxWidth: "1100px !important",
-          py: 3,
-        }}
-      >
-        {/* Page header */}
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 1 }}>
-            High Yield Savings Account Singapore FAQ
-          </Typography>
-          <Typography
-            variant="caption"
-            sx={{ color: textColor, opacity: 0.6, display: "block", mb: 1 }}
+    <PageShell
+      eyebrow="FAQ"
+      title="High Yield Savings Account Singapore FAQ"
+      description={
+        <>
+          Everything you need to know about high-yield and high-interest
+          savings accounts in Singapore — how they work, how to compare rates,
+          and how to earn more from your savings. Prefer a side-by-side
+          comparison? Start with the{" "}
+          <MuiLink
+            component={RouterLink}
+            to="/high-yield-savings-account-singapore"
+            sx={{ color: primaryColor, fontWeight: 600 }}
           >
-            Last reviewed{" "}
-            {new Date(`${FAQ_LAST_VERIFIED}T00:00:00`).toLocaleDateString("en-SG", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })}{" "}
-            · {FULL_FAQ.length} answered questions, each with its sources
-          </Typography>
-          <Typography variant="body1" sx={{ color: textColor, opacity: 0.7 }}>
-            Everything you need to know about high yield and high interest savings accounts in Singapore — how they work, how to compare rates, and how to earn more from your savings. For a side-by-side comparison, read the{" "}
-            <MuiLink
-              component={RouterLink}
-              to="/high-yield-savings-account-singapore"
-              sx={{ color: primaryColor, fontWeight: 600 }}
-            >
-              high yield savings account Singapore guide
-            </MuiLink>
-            .{" "}
-            <Button
-              onClick={() => navigate("/")}
-              startIcon={<ArrowBackIcon />}
-              size="small"
-              sx={{
-                color: primaryColor,
-                textTransform: "none",
-                fontWeight: 600,
-                "&:hover": { backgroundColor: `${primaryColor}18` },
-              }}
-            >
-              Back to calculator
-            </Button>
-          </Typography>
-        </Box>
-
-        {/* Two-column layout: TOC sidebar + content */}
-        {isMobile ? (
-          <>
-            <FaqToc entries={FULL_FAQ} />
-            <FaqContent entries={FULL_FAQ} />
-          </>
-        ) : (
-          <Box
-            sx={{
-              display: "flex",
-              gap: 4,
-              alignItems: "flex-start",
-            }}
+            high yield savings account Singapore guide
+          </MuiLink>
+          , or browse the{" "}
+          <MuiLink
+            component={RouterLink}
+            to="/articles"
+            sx={{ color: primaryColor, fontWeight: 600 }}
           >
-            <FaqToc entries={FULL_FAQ} />
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <FaqContent entries={FULL_FAQ} />
-            </Box>
-          </Box>
-        )}
-
-        {/* Bottom CTA back to calculator */}
-        <Box sx={{ textAlign: "center", mt: 4, mb: 2 }}>
+            articles and rate updates
+          </MuiLink>
+          .
+        </>
+      }
+      meta={
+        <>
+          <PageMeta>Last reviewed {reviewed}</PageMeta>
+          <PageMeta>{FULL_FAQ.length} answered questions</PageMeta>
+          <PageMeta>Every answer has a source</PageMeta>
+        </>
+      }
+      actions={
+        <>
           <Button
-            onClick={() => navigate("/")}
+            component={RouterLink}
+            to="/"
+            variant="contained"
             startIcon={<ArrowBackIcon />}
-            variant="outlined"
-            size="large"
             sx={{
-              color: primaryColor,
-              borderColor: primaryColor,
+              backgroundColor: primaryColor,
+              color: "#fff",
               textTransform: "none",
               fontWeight: 600,
-              fontSize: "1rem",
               "&:hover": {
-                backgroundColor: `${primaryColor}18`,
-                borderColor: primaryColor,
+                backgroundColor: primaryColor,
+                opacity: 0.9,
               },
             }}
           >
             Back to calculator
           </Button>
+          <Button
+            component={RouterLink}
+            to="/high-yield-savings-account-singapore"
+            variant="outlined"
+            sx={{
+              color: textColor,
+              borderColor: `${textColor}30`,
+              textTransform: "none",
+              fontWeight: 600,
+              "&:hover": {
+                borderColor: primaryColor,
+                backgroundColor: `${primaryColor}10`,
+              },
+            }}
+          >
+            Read the guide
+          </Button>
+        </>
+      }
+      breadcrumbs={[
+        { label: "Calculator", to: "/" },
+        { label: "FAQ" },
+      ]}
+    >
+      {isMobile ? (
+        <>
+          <FaqToc entries={FULL_FAQ} />
+          <FaqContent entries={FULL_FAQ} />
+        </>
+      ) : (
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: "240px minmax(0, 1fr)",
+            gap: 3,
+            alignItems: "flex-start",
+          }}
+        >
+          <FaqToc entries={FULL_FAQ} />
+          <Box sx={{ minWidth: 0, maxWidth: 800 }}>
+            <FaqContent entries={FULL_FAQ} />
+          </Box>
         </Box>
-      </Container>
-    </>
+      )}
+
+      <Paper
+        sx={{
+          mt: 3,
+          p: { xs: 2, sm: 2.5 },
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 2,
+          flexWrap: "wrap",
+          backgroundColor: surfaceColor,
+          border: `1px solid ${borderColor}`,
+        }}
+      >
+        <Box>
+          <Typography
+            sx={{ color: textColor, fontWeight: 700, fontSize: "1rem" }}
+          >
+            Still deciding between accounts?
+          </Typography>
+          <Typography
+            sx={{ color: mutedColor, fontSize: "0.82rem", mt: 0.25 }}
+          >
+            The calculator ranks every account by the EIR you would actually
+            earn, not the advertised maximum.
+          </Typography>
+        </Box>
+        <Button
+          component={RouterLink}
+          to="/"
+          variant="outlined"
+          sx={{
+            color: primaryColor,
+            borderColor: `${primaryColor}70`,
+            textTransform: "none",
+            fontWeight: 600,
+            flexShrink: 0,
+            "&:hover": {
+              borderColor: primaryColor,
+              backgroundColor: `${primaryColor}12`,
+            },
+          }}
+        >
+          Open the calculator
+        </Button>
+      </Paper>
+    </PageShell>
   );
 };
 

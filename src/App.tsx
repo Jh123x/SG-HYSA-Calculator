@@ -20,6 +20,8 @@ const BankDetailPage = lazy(() => import("./pages/BankDetailPage"));
 const BankRoutePage = lazy(() => import("./pages/BankRoutePage"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
 const HysaGuidePage = lazy(() => import("./pages/HysaGuidePage"));
+const ArticlesPage = lazy(() => import("./pages/ArticlesPage"));
+const ArticlePage = lazy(() => import("./pages/ArticlePage"));
 const TiersPage = lazy(() => import("./pages/TiersPage"));
 const OptimizePage = lazy(() => import("./pages/OptimizePage"));
 const WalkthroughPage = lazy(() => import("./pages/WalkthroughPage"));
@@ -154,6 +156,24 @@ export const App = () => {
               </Box>
             }>
               <HysaGuidePage />
+            </Suspense>
+          } />
+          <Route path="/articles" element={
+            <Suspense fallback={
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                <CircularProgress sx={{ color: primaryColor }} />
+              </Box>
+            }>
+              <ArticlesPage />
+            </Suspense>
+          } />
+          <Route path="/articles/:slug" element={
+            <Suspense fallback={
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                <CircularProgress sx={{ color: primaryColor }} />
+              </Box>
+            }>
+              <ArticlePage />
             </Suspense>
           } />
           <Route path="/tiers" element={

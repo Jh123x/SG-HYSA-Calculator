@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
     absoluteUrl,
+    ARTICLES_DESCRIPTION,
+    ARTICLES_TITLE,
     buildAccountItemList,
+    buildArticleListStructuredData,
+    buildArticleStructuredData,
     buildFaqStructuredData,
     buildGuideStructuredData,
     buildPageStructuredData,
@@ -57,6 +61,7 @@ describe("SEO copy", () => {
         { title: HISTORY_TITLE, description: HISTORY_DESCRIPTION },
         { title: FAQ_TITLE, description: FAQ_DESCRIPTION },
         { title: GUIDE_TITLE, description: GUIDE_DESCRIPTION },
+        { title: ARTICLES_TITLE, description: ARTICLES_DESCRIPTION },
         { title: OPTIMIZE_TITLE, description: OPTIMIZE_DESCRIPTION },
         { title: WALKTHROUGH_TITLE, description: WALKTHROUGH_DESCRIPTION },
     ];
@@ -175,6 +180,50 @@ describe("structured data", () => {
             (node) => node["@type"] === "FAQPage",
         );
         expect(faqNode?.mainEntity).toHaveLength(1);
+    });
+
+    it("builds a BlogPosting and FAQPage for an article", () => {
+        const article = buildArticleStructuredData({
+            title: "Test article",
+            description: "Test description",
+            path: "/articles/test",
+            datePublished: "2026-12-04",
+            dateModified: "2026-12-04",
+            section: "Explainer",
+            faqEntries: [{ question: "Q?", answer: "A." }],
+        }) as { "@graph": { "@type": string; mainEntity?: unknown[] }[] };
+
+        const types = article["@graph"].map((node) => node["@type"]);
+        expect(types).toEqual(
+            expect.arrayContaining([
+                "BlogPosting",
+                "FAQPage",
+                "WebPage",
+                "BreadcrumbList",
+            ]),
+        );
+    });
+
+    it("builds a CollectionPage for the articles index", () => {
+        const index = buildArticleListStructuredData({
+            title: ARTICLES_TITLE,
+            description: ARTICLES_DESCRIPTION,
+            path: "/articles",
+            dateModified: "2026-12-04",
+            articles: [
+                {
+                    title: "Test article",
+                    path: "/articles/test",
+                    summary: "Summary",
+                    datePublished: "2026-12-04",
+                    section: "Explainer",
+                },
+            ],
+        }) as { "@graph": { "@type": string }[] };
+
+        expect(index["@graph"].map((node) => node["@type"])).toEqual(
+            expect.arrayContaining(["CollectionPage", "ItemList", "BreadcrumbList"]),
+        );
     });
 
     it("builds breadcrumbs back to the homepage", () => {

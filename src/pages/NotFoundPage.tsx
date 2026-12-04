@@ -18,6 +18,7 @@ const POPULAR_LINKS = [
   { to: "/history", label: "Singapore savings account rate history" },
   { to: "/optimize", label: "Optimize your savings rate" },
   { to: "/faq", label: "Singapore savings account FAQ" },
+  { to: "/articles", label: "Articles and rate updates" },
   { to: "/tiers", label: "MAS bank licence tiers" },
   { to: "/walkthrough", label: "Narrated calculator walkthroughs" },
 ];

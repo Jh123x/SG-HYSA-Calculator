@@ -3,7 +3,6 @@ import { Link as RouterLink } from "react-router";
 import {
     Box,
     Button,
-    Container,
     Link as MuiLink,
     Paper,
     Table,
@@ -18,6 +17,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
 import { NewProfile } from "@/types/profile";
 import { useSeo } from "@/seo/useSeo";
+import { PageMeta, PageShell } from "@/Components/PageShell";
 import {
     GUIDE_DESCRIPTION,
     GUIDE_PATH,
@@ -201,55 +201,81 @@ export const HysaGuidePage = () => {
     });
 
     return (
-        <Container
-            sx={{ color: textColor, py: { xs: 2, sm: 3 }, maxWidth: "1100px !important" }}
-        >
-            <Box component="nav" aria-label="Breadcrumb" sx={{ mb: 2 }}>
-                <Typography variant="caption" sx={{ color: mutedColor }}>
-                    <MuiLink component={RouterLink} to="/" sx={linkSx}>
-                        Calculator
-                    </MuiLink>
-                    {" › "}
-                    High Yield Savings Account Singapore
-                </Typography>
-            </Box>
-
-            <Box component="article">
-                <Typography
-                    component="h1"
-                    variant="h3"
-                    sx={{
-                        color: textColor,
-                        fontWeight: 700,
-                        fontSize: { xs: "1.6rem", sm: "2.2rem" },
-                        lineHeight: 1.2,
-                        mb: 1,
-                    }}
-                >
-                    High Yield Savings Account Singapore
-                </Typography>
-                <Typography
-                    variant="body2"
-                    sx={{ color: mutedColor, mb: 2.5 }}
-                >
-                    By{" "}
-                    <MuiLink
-                        href="https://jh123x.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        sx={linkSx}
+        <PageShell
+            eyebrow="Guide"
+            title="High Yield Savings Account Singapore"
+            description={GUIDE_DESCRIPTION}
+            meta={
+                <>
+                    <PageMeta>
+                        By{" "}
+                        <MuiLink
+                            href="https://jh123x.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            sx={linkSx}
+                        >
+                            Jh123x
+                        </MuiLink>
+                    </PageMeta>
+                    <PageMeta>
+                        Updated{" "}
+                        {new Date(`${dateModified}T00:00:00`).toLocaleDateString(
+                            "en-SG",
+                            { day: "numeric", month: "long", year: "numeric" },
+                        )}
+                    </PageMeta>
+                    <PageMeta>
+                        {bankRegistry.accounts.length} accounts across{" "}
+                        {bankRegistry.institutions.length} providers
+                    </PageMeta>
+                </>
+            }
+            actions={
+                <>
+                    <Button
+                        component={RouterLink}
+                        to="/"
+                        variant="contained"
+                        endIcon={<ArrowForwardIcon />}
+                        sx={{
+                            backgroundColor: primaryColor,
+                            color: "#fff",
+                            textTransform: "none",
+                            fontWeight: 600,
+                            "&:hover": {
+                                backgroundColor: primaryColor,
+                                opacity: 0.9,
+                            },
+                        }}
                     >
-                        Jh123x
-                    </MuiLink>{" "}
-                    · Rates and comparison last updated{" "}
-                    {new Date(`${dateModified}T00:00:00`).toLocaleDateString(
-                        "en-SG",
-                        { day: "numeric", month: "long", year: "numeric" },
-                    )}{" "}
-                    · {bankRegistry.accounts.length} accounts across{" "}
-                    {bankRegistry.institutions.length} providers
-                </Typography>
-
+                        Open calculator
+                    </Button>
+                    <Button
+                        component={RouterLink}
+                        to="/articles"
+                        variant="outlined"
+                        sx={{
+                            color: textColor,
+                            borderColor: `${textColor}30`,
+                            textTransform: "none",
+                            fontWeight: 600,
+                            "&:hover": {
+                                borderColor: primaryColor,
+                                backgroundColor: `${primaryColor}10`,
+                            },
+                        }}
+                    >
+                        Articles
+                    </Button>
+                </>
+            }
+            breadcrumbs={[
+                { label: "Calculator", to: "/" },
+                { label: "High Yield Savings Account Singapore" },
+            ]}
+        >
+            <Box component="article" sx={{ maxWidth: 900 }}>
                 <Typography variant="body1" sx={bodySx}>
                     A high-yield savings account (HYSA) in Singapore is a
                     savings account that pays bonus interest when you meet the
@@ -817,7 +843,7 @@ export const HysaGuidePage = () => {
                     </Typography>
                 </Box>
             </Box>
-        </Container>
+        </PageShell>
     );
 };
 

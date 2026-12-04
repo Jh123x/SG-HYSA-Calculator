@@ -19,12 +19,13 @@ import {
   extractReadmeBlock,
   withWalkthroughModules,
 } from "./walkthrough/harness.mjs";
-import { withBankRegistry } from "./bank-registry.mjs";
+import { withSiteModules } from "./bank-registry.mjs";
 
 const SITE = "https://hysa.jh123x.com";
 const STATIC_ROUTES = [
   "/",
   "/high-yield-savings-account-singapore",
+  "/articles",
   "/history",
   "/faq",
   "/tiers",
@@ -174,7 +175,7 @@ function checkTimeline(flow, steps, device, timeline, key) {
 
 }
 
-function checkSitemap(registry) {
+function checkSitemap(registry, articles) {
   const sitemap = readText("public/sitemap.xml");
   if (!sitemap) return;
 
@@ -189,6 +190,7 @@ function checkSitemap(registry) {
         return path ? `${SITE}${path}` : "";
       }),
     ).filter(Boolean),
+    ...articles.map((article) => `${SITE}/articles/${article.slug}`),
   ]);
   const actual = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => match[1],
@@ -215,7 +217,7 @@ function checkSitemap(registry) {
   }
 }
 
-const registry = await withBankRegistry((loaded) => loaded);
+const { bankRegistry: registry, articles } = await withSiteModules((loaded) => loaded);
 
 await withWalkthroughModules(async ({ flows, devices, docs, timelines }) => {
   const docsPath = docs.DOCS_PATH;
@@ -344,7 +346,7 @@ await withWalkthroughModules(async ({ flows, devices, docs, timelines }) => {
     }
   }
 
-  checkSitemap(registry);
+  checkSitemap(registry, articles);
 });
 
 if (errors.length > 0) {

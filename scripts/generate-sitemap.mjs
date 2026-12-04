@@ -9,11 +9,12 @@
 
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { ROOT, withBankRegistry } from "./bank-registry.mjs";
+import { ROOT, withSiteModules } from "./bank-registry.mjs";
 
 const STATIC_PATHS = [
   { path: "/", priority: "1.0" },
   { path: "/high-yield-savings-account-singapore", priority: "0.9" },
+  { path: "/articles", priority: "0.8" },
   { path: "/history", priority: "0.9" },
   { path: "/faq", priority: "0.8" },
   { path: "/tiers", priority: "0.7" },
@@ -21,7 +22,7 @@ const STATIC_PATHS = [
   { path: "/walkthrough", priority: "0.7" },
 ];
 
-function generate(registry) {
+function generate({ bankRegistry: registry, articles }) {
   const today = new Date().toISOString().slice(0, 10);
   const base = "https://hysa.jh123x.com";
 
@@ -40,6 +41,17 @@ function generate(registry) {
       `        <lastmod>${today}</lastmod>`,
       "        <changefreq>weekly</changefreq>",
       `        <priority>${priority}</priority>`,
+      "    </url>",
+    );
+  }
+
+  for (const article of articles) {
+    lines.push(
+      "    <url>",
+      `        <loc>${base}/articles/${article.slug}</loc>`,
+      `        <lastmod>${article.updatedAt}</lastmod>`,
+      "        <changefreq>monthly</changefreq>",
+      "        <priority>0.7</priority>",
       "    </url>",
     );
   }
@@ -75,8 +87,8 @@ function generate(registry) {
   const outPath = resolve(ROOT, "public", "sitemap.xml");
   writeFileSync(outPath, lines.join("\n"), "utf8");
   console.log(
-    `sitemap.xml written (${registry.institutions.length} banks, ${registry.accounts.length} accounts)`,
+    `sitemap.xml written (${registry.institutions.length} banks, ${registry.accounts.length} accounts, ${articles.length} articles)`,
   );
 }
 
-await withBankRegistry(generate);
+await withSiteModules(generate);
