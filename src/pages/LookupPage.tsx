@@ -29,11 +29,7 @@ import {
     type LookupResult,
 } from "@/logic/lookup";
 import { useSeo } from "@/seo/useSeo";
-import {
-    LOOKUP_DESCRIPTION,
-    LOOKUP_TITLE,
-    buildPageStructuredData,
-} from "@/seo/site";
+import { lookupSeo } from "@/seo/routes";
 import {
     borderColor,
     mutedColor,
@@ -58,22 +54,8 @@ export const LookupPage = () => {
     const [query, setQuery] = useState("");
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const structuredData = useMemo(
-        () =>
-            buildPageStructuredData({
-                title: LOOKUP_TITLE,
-                description: LOOKUP_DESCRIPTION,
-                path: "/lookup",
-            }),
-        [],
-    );
-
-    useSeo({
-        title: LOOKUP_TITLE,
-        description: LOOKUP_DESCRIPTION,
-        path: "/lookup",
-        structuredData,
-    });
+    const seo = useMemo(lookupSeo, []);
+    useSeo(seo);
 
     const results = useMemo(() => lookup(query), [query]);
     const byCategory = useMemo(() => {

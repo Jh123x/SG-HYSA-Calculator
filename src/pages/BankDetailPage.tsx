@@ -1,5 +1,5 @@
 import { useParams, useNavigate, useLocation, Link as RouterLink } from "react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Box,
   Button,
@@ -41,12 +41,7 @@ import { BankTierBadge } from "@/Components/BankTierBadge";
 import { BankLogo } from "@/Components/BankLogo";
 import { BankRouteFallback } from "@/Components/BankRouteFallback";
 import { useSeo } from "@/seo/useSeo";
-import {
-  bankDescription,
-  bankTitle,
-  buildAccountStructuredData,
-  latestHistoryDate,
-} from "@/seo/site";
+import { accountSeo } from "@/seo/routes";
 
 interface BankDetailPageProps {
   profile: Profile;
@@ -133,18 +128,11 @@ const AccountDetail = ({
   const canonicalPath =
     bankRegistry.getAccountPath(account.slug) ??
     `/bank/${institution.routeSegment}/${account.routeSegment}`;
-  const seoDescription = bankDescription(account.name);
-  useSeo({
-    title: bankTitle(account.name),
-    description: seoDescription,
-    path: canonicalPath,
-    structuredData: buildAccountStructuredData({
-      name: account.name,
-      path: canonicalPath,
-      description: seoDescription,
-      dateModified: latestHistoryDate(account.history),
-    }),
-  });
+  const seo = useMemo(
+    () => accountSeo(account, canonicalPath),
+    [account, canonicalPath],
+  );
+  useSeo(seo);
 
   const handleBack = () => {
     if (location.key === "default") navigate("/", { replace: true });

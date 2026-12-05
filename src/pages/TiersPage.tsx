@@ -37,11 +37,7 @@ import {
 } from "@/data/masTiers";
 import { bankRegistry } from "@/banks";
 import { useSeo } from "@/seo/useSeo";
-import {
-  TIERS_DESCRIPTION,
-  TIERS_TITLE,
-  buildPageStructuredData,
-} from "@/seo/site";
+import { tiersSeo } from "@/seo/routes";
 
 const headCellSx = {
   color: mutedColor,
@@ -223,16 +219,7 @@ const NonBankLinks = () => (
  * licence tier, so it gets its own table and explanation.
  */
 export const TiersPage = () => {
-  useSeo({
-    title: TIERS_TITLE,
-    description: TIERS_DESCRIPTION,
-    path: "/tiers",
-    structuredData: buildPageStructuredData({
-      title: "Bank Licence Tiers",
-      description: TIERS_DESCRIPTION,
-      path: "/tiers",
-    }),
-  });
+  useSeo(tiersSeo());
 
   return (
     <Box

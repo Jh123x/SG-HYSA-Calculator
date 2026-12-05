@@ -18,13 +18,12 @@ import { CATEGORY_STYLE, formatArticleDate } from "@/Components/ArticleCard";
 import { NotFoundPage } from "./NotFoundPage";
 import {
     ARTICLE_CATEGORY_LABELS,
-    articlePath,
     getArticle,
     type Article,
 } from "@/data/articles";
 import { scrollToElement } from "@/Components/scrollToElement";
 import { useSeo } from "@/seo/useSeo";
-import { buildArticleStructuredData } from "@/seo/site";
+import { articleSeo } from "@/seo/routes";
 import {
     borderColor,
     mutedColor,
@@ -37,28 +36,8 @@ const ArticleView = ({ article }: { article: Article }) => {
     const sections = useMemo(() => articleSections(article), [article]);
     const style = CATEGORY_STYLE[article.category];
 
-    const structuredData = useMemo(
-        () =>
-            buildArticleStructuredData({
-                title: article.title,
-                description: article.description,
-                path: articlePath(article.slug),
-                datePublished: article.publishedAt,
-                dateModified: article.updatedAt,
-                section: ARTICLE_CATEGORY_LABELS[article.category],
-                keywords: article.keywords,
-                faqEntries: article.faq,
-            }),
-        [article],
-    );
-
-    useSeo({
-        title: article.seoTitle,
-        description: article.description,
-        path: articlePath(article.slug),
-        ogType: "article",
-        structuredData,
-    });
+    const seo = useMemo(() => articleSeo(article), [article]);
+    useSeo(seo);
 
     return (
         <PageShell

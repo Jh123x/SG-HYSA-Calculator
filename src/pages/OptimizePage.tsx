@@ -15,11 +15,7 @@ import { ShareButton } from "@/Components/ShareButton";
 import { SharedProfileDialog } from "@/Components/SharedProfileDialog";
 import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
 import { useSeo } from "@/seo/useSeo";
-import {
-  OPTIMIZE_TITLE,
-  OPTIMIZE_DESCRIPTION,
-  buildPageStructuredData,
-} from "@/seo/site";
+import { optimizeSeo } from "@/seo/routes";
 import { latestRateDate } from "@/seo/accounts";
 import { bankRegistry } from "@/banks";
 import {
@@ -406,22 +402,8 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
   }, []);
 
   const empty = displayGraph.candidates.length === 0;
-  const structuredData = useMemo(
-    () =>
-      buildPageStructuredData({
-        title: OPTIMIZE_TITLE,
-        description: OPTIMIZE_DESCRIPTION,
-        path: "/optimize",
-        dateModified: latestRateDate(),
-      }),
-    [],
-  );
-  useSeo({
-    title: OPTIMIZE_TITLE,
-    description: OPTIMIZE_DESCRIPTION,
-    path: "/optimize",
-    structuredData,
-  });
+  const seo = useMemo(() => optimizeSeo(latestRateDate()), []);
+  useSeo(seo);
 
   return (
     <>
