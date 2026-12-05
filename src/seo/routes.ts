@@ -1,0 +1,248 @@
+/**
+ * Route metadata builders.
+ *
+ * Each canonical route has exactly one builder here. Pages call it with their
+ * own data, and {@link prerenderRoutes} (in `./route-manifest`) calls the same
+ * builder with the registry data at build time — so the HTML served to a
+ * crawler and the tags React applies after hydration cannot drift apart.
+ *
+ * This module deliberately imports no content: `ARTICLES`, `FULL_FAQ` and the
+ * bank registry stay in the page chunks that render them instead of being
+ * pulled into a shared chunk by every route.
+ */
+
+import type { Account } from "@/banks/core/account";
+import type { Article } from "@/data/articles";
+import { ARTICLE_CATEGORY_LABELS, articlePath } from "@/data/articleMeta";
+import type { FaqEntry } from "@/data/faq";
+import {
+    ARTICLES_DESCRIPTION,
+    ARTICLES_TITLE,
+    bankDescription,
+    bankInfoDescription,
+    bankInfoTitle,
+    bankTitle,
+    buildAccountStructuredData,
+    buildArticleListStructuredData,
+    buildArticleStructuredData,
+    buildFaqStructuredData,
+    buildGuideStructuredData,
+    buildHomeStructuredData,
+    buildPageStructuredData,
+    FAQ_DESCRIPTION,
+    FAQ_TITLE,
+    GUIDE_DESCRIPTION,
+    GUIDE_PATH,
+    GUIDE_PUBLISHED,
+    GUIDE_TITLE,
+    HISTORY_DESCRIPTION,
+    HISTORY_TITLE,
+    HOME_DESCRIPTION,
+    HOME_TITLE,
+    latestHistoryDate,
+    LOOKUP_DESCRIPTION,
+    LOOKUP_TITLE,
+    OPTIMIZE_DESCRIPTION,
+    OPTIMIZE_TITLE,
+    TIERS_DESCRIPTION,
+    TIERS_TITLE,
+    WALKTHROUGH_DESCRIPTION,
+    WALKTHROUGH_TITLE,
+    type FaqSchemaEntry,
+    type SchemaAccount,
+} from "./site";
+import type { SeoConfig } from "./useSeo";
+
+export function homeSeo(accounts: readonly SchemaAccount[]): SeoConfig {
+    return {
+        title: HOME_TITLE,
+        description: HOME_DESCRIPTION,
+        path: "/",
+        structuredData: buildHomeStructuredData([...accounts]),
+    };
+}
+
+export function historySeo(dateModified?: string): SeoConfig {
+    return {
+        title: HISTORY_TITLE,
+        description: HISTORY_DESCRIPTION,
+        path: "/history",
+        structuredData: buildPageStructuredData({
+            title: HISTORY_TITLE,
+            description: HISTORY_DESCRIPTION,
+            path: "/history",
+            dateModified,
+        }),
+    };
+}
+
+export function faqSeo(
+    entries: readonly FaqEntry[],
+    lastVerified: string,
+): SeoConfig {
+    return {
+        title: FAQ_TITLE,
+        description: FAQ_DESCRIPTION,
+        path: "/faq",
+        structuredData: buildFaqStructuredData([...entries], lastVerified),
+    };
+}
+
+/**
+ * Freshness date shown on the guide and used as its `dateModified`. The guide
+ * is newer than most rate changes, so this must not precede `datePublished`.
+ */
+export function guideDateModified(latestRate: string): string {
+    return latestRate > GUIDE_PUBLISHED ? latestRate : GUIDE_PUBLISHED;
+}
+
+export function guideSeo(
+    faqEntries: readonly FaqSchemaEntry[],
+    accounts: readonly SchemaAccount[],
+    dateModified: string,
+): SeoConfig {
+    return {
+        title: GUIDE_TITLE,
+        description: GUIDE_DESCRIPTION,
+        path: GUIDE_PATH,
+        ogType: "article",
+        structuredData: buildGuideStructuredData({
+            title: GUIDE_TITLE,
+            description: GUIDE_DESCRIPTION,
+            path: GUIDE_PATH,
+            datePublished: GUIDE_PUBLISHED,
+            dateModified,
+            faqEntries,
+            accounts: [...accounts],
+        }),
+    };
+}
+
+/** Articles newest-first, matching the order `/articles` renders. */
+function newestFirst(articles: readonly Article[]): Article[] {
+    return [...articles].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export function articlesSeo(articles: readonly Article[]): SeoConfig {
+    const sorted = newestFirst(articles);
+    return {
+        title: ARTICLES_TITLE,
+        description: ARTICLES_DESCRIPTION,
+        path: "/articles",
+        structuredData: buildArticleListStructuredData({
+            title: ARTICLES_TITLE,
+            description: ARTICLES_DESCRIPTION,
+            path: "/articles",
+            dateModified: sorted[0]?.updatedAt ?? "2026-01-01",
+            articles: sorted.map((article) => ({
+                title: article.title,
+                path: articlePath(article.slug),
+                summary: article.summary,
+                datePublished: article.publishedAt,
+                section: ARTICLE_CATEGORY_LABELS[article.category],
+            })),
+        }),
+    };
+}
+
+export function articleSeo(article: Article): SeoConfig {
+    const path = articlePath(article.slug);
+    return {
+        title: article.seoTitle,
+        description: article.description,
+        path,
+        ogType: "article",
+        structuredData: buildArticleStructuredData({
+            title: article.title,
+            description: article.description,
+            path,
+            datePublished: article.publishedAt,
+            dateModified: article.updatedAt,
+            section: ARTICLE_CATEGORY_LABELS[article.category],
+            keywords: article.keywords,
+            faqEntries: article.faq,
+        }),
+    };
+}
+
+export function lookupSeo(): SeoConfig {
+    return {
+        title: LOOKUP_TITLE,
+        description: LOOKUP_DESCRIPTION,
+        path: "/lookup",
+        structuredData: buildPageStructuredData({
+            title: LOOKUP_TITLE,
+            description: LOOKUP_DESCRIPTION,
+            path: "/lookup",
+        }),
+    };
+}
+
+export function tiersSeo(): SeoConfig {
+    return {
+        title: TIERS_TITLE,
+        description: TIERS_DESCRIPTION,
+        path: "/tiers",
+        structuredData: buildPageStructuredData({
+            title: "Bank Licence Tiers",
+            description: TIERS_DESCRIPTION,
+            path: "/tiers",
+        }),
+    };
+}
+
+export function optimizeSeo(dateModified?: string): SeoConfig {
+    return {
+        title: OPTIMIZE_TITLE,
+        description: OPTIMIZE_DESCRIPTION,
+        path: "/optimize",
+        structuredData: buildPageStructuredData({
+            title: OPTIMIZE_TITLE,
+            description: OPTIMIZE_DESCRIPTION,
+            path: "/optimize",
+            dateModified,
+        }),
+    };
+}
+
+export function walkthroughSeo(): SeoConfig {
+    return {
+        title: WALKTHROUGH_TITLE,
+        description: WALKTHROUGH_DESCRIPTION,
+        path: "/walkthrough",
+        structuredData: buildPageStructuredData({
+            title: WALKTHROUGH_TITLE,
+            description: WALKTHROUGH_DESCRIPTION,
+            path: "/walkthrough",
+            pageType: "CollectionPage",
+        }),
+    };
+}
+
+/** Bank overview, e.g. `/bank/ocbc`. */
+export function bankSeo(name: string, path: string): SeoConfig {
+    const title = bankInfoTitle(name);
+    const description = bankInfoDescription(name);
+    return {
+        title,
+        description,
+        path,
+        structuredData: buildPageStructuredData({ title, description, path }),
+    };
+}
+
+/** Account detail, e.g. `/bank/ocbc/360-account`. */
+export function accountSeo(account: Account, path: string): SeoConfig {
+    const description = bankDescription(account.name);
+    return {
+        title: bankTitle(account.name),
+        description,
+        path,
+        structuredData: buildAccountStructuredData({
+            name: account.name,
+            path,
+            description,
+            dateModified: latestHistoryDate(account.history),
+        }),
+    };
+}

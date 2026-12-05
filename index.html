@@ -5,66 +5,26 @@
         <link rel="icon" href="logo.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#9550ff" />
+        <meta name="author" content="Jh123x" />
 
         <!--
-            Static defaults for the homepage. The app's per-route SEO hook
-            (src/seo/useSeo.ts) adopts and rewrites these tags in place, so
-            there is always exactly one title, description and canonical.
+            Route-specific metadata. `scripts/prerender-seo.mjs` replaces this
+            marked block at build time, so every URL is served with its own
+            canonical link, title and structured data before JavaScript runs.
+            `src/seo/useSeo.ts` adopts the same tags in place on client-side
+            navigation, so there is always exactly one of each.
         -->
+        <!-- seo:head:start -->
         <title>Best High Yield Savings Account Singapore %CURRENT_YEAR% — HYSA Calculator</title>
         <meta
             name="description"
             content="Compare high-yield savings account rates in Singapore for %CURRENT_YEAR%: see the EIR you actually earn after bonus conditions, balance caps and salary requirements."
         />
-        <meta name="author" content="Jh123x" />
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
         />
-        <link rel="canonical" href="https://hysa.jh123x.com/" />
-
-        <!-- Preconnect & DNS-Prefetch -->
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-
-        <!--
-            Keep a reference to the native History API before GTM wraps it.
-            The calculator mirrors profile inputs into the URL for shareable
-            links; using the native method keeps those writes out of GA4's
-            history-based page views. See src/logic/browserHistory.ts.
-        -->
-        <script>
-            window.__hysaNativeReplaceState =
-                window.history.replaceState.bind(window.history);
-        </script>
-
-        <!-- Google Tag Manager -->
-        <script>
-            (function (w, d, s, l, i) {
-                w[l] = w[l] || [];
-                w[l].push({
-                    "gtm.start": new Date().getTime(),
-                    event: "gtm.js",
-                });
-                var f = d.getElementsByTagName(s)[0],
-                    j = d.createElement(s),
-                    dl = l != "dataLayer" ? "&l=" + l : "";
-                j.async = true;
-                j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-                f.parentNode.insertBefore(j, f);
-            })(window, document, "script", "dataLayer", "GTM-NWMPBXKM");
-        </script>
-        <!-- End Google Tag Manager -->
-
-        <!-- Open Graph (page-independent defaults) -->
         <meta property="og:type" content="website" />
-        <meta
-            property="og:site_name"
-            content="SG High Yield Savings Account Calculator"
-        />
-        <meta property="og:locale" content="en_SG" />
         <meta
             property="og:title"
             content="Best High Yield Savings Account Singapore %CURRENT_YEAR% — HYSA Calculator"
@@ -74,13 +34,7 @@
             content="Compare high-yield savings account rates in Singapore for %CURRENT_YEAR%: see the EIR you actually earn after bonus conditions, balance caps and salary requirements."
         />
         <meta property="og:url" content="https://hysa.jh123x.com/" />
-        <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
-        <meta property="og:image:alt" content="SG HYSA Calculator logo" />
-
-        <!-- Twitter Card (page-independent) -->
-        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href="https://hysa.jh123x.com/" />
         <meta
             name="twitter:title"
             content="Best High Yield Savings Account Singapore %CURRENT_YEAR% — HYSA Calculator"
@@ -89,15 +43,10 @@
             name="twitter:description"
             content="Compare high-yield savings account rates in Singapore for %CURRENT_YEAR%: see the EIR you actually earn after bonus conditions, balance caps and salary requirements."
         />
-        <meta name="twitter:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
-        <meta name="twitter:image:alt" content="High Yield Savings Account Singapore logo" />
-
-        <link rel="apple-touch-icon" href="/logo.svg" />
-
         <!--
-            JSON-LD fallback for crawlers that do not execute JavaScript.
-            src/seo/site.ts replaces this with the full @graph (including the
-            ItemList of accounts) once the app boots.
+            Static homepage fallback for crawlers that do not execute
+            JavaScript. The build replaces this with the full per-route @graph
+            (WebPage, ItemList, FAQPage, …).
         -->
         <script type="application/ld+json" data-seo="structured-data">
             {
@@ -150,6 +99,60 @@
                 ]
             }
         </script>
+        <!-- seo:head:end -->
+
+        <!-- Preconnect & DNS-Prefetch -->
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+        <!--
+            Keep a reference to the native History API before GTM wraps it.
+            The calculator mirrors profile inputs into the URL for shareable
+            links; using the native method keeps those writes out of GA4's
+            history-based page views. See src/logic/browserHistory.ts.
+        -->
+        <script>
+            window.__hysaNativeReplaceState =
+                window.history.replaceState.bind(window.history);
+        </script>
+
+        <!-- Google Tag Manager -->
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({
+                    "gtm.start": new Date().getTime(),
+                    event: "gtm.js",
+                });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l != "dataLayer" ? "&l=" + l : "";
+                j.async = true;
+                j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, "script", "dataLayer", "GTM-NWMPBXKM");
+        </script>
+        <!-- End Google Tag Manager -->
+
+        <!-- Open Graph (page-independent tags) -->
+        <meta
+            property="og:site_name"
+            content="SG High Yield Savings Account Calculator"
+        />
+        <meta property="og:locale" content="en_SG" />
+        <meta property="og:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
+        <meta property="og:image:width" content="512" />
+        <meta property="og:image:height" content="512" />
+        <meta property="og:image:alt" content="SG HYSA Calculator logo" />
+
+        <!-- Twitter Card (page-independent tags) -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://hysa.jh123x.com/hysa_logo.webp" />
+        <meta name="twitter:image:alt" content="High Yield Savings Account Singapore logo" />
+
+        <link rel="apple-touch-icon" href="/logo.svg" />
 
         <script type="module" src="/src/index.tsx"></script>
     </head>

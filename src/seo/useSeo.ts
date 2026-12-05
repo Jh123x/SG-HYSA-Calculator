@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { robotsContent } from "./prerender";
 import { absoluteUrl } from "./site";
 
 const SEO_ATTR = "data-seo";
@@ -64,9 +65,7 @@ export function applySeo(config: SeoConfig): void {
 
     document.title = config.title;
 
-    const robots = config.noindex
-        ? "noindex, follow"
-        : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
+    const robots = robotsContent(config.noindex);
     upsertMeta("name", "description", config.description);
     upsertMeta("name", "robots", robots);
     upsertMeta("property", "og:title", config.title);
