@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { renderRedirects } from "./prerender";
+import { prerenderRoutes } from "./route-manifest";
 
 const read = (path: string): string => readFileSync(path, "utf8");
 
@@ -13,17 +15,25 @@ describe("static SEO files", () => {
     expect(html.match(/<h1\b/g) ?? []).toHaveLength(0);
   });
 
-  it("returns a real 404 for unknown paths and keeps SPA routes at 200", () => {
-    const redirects = read("public/_redirects");
+  it("keeps a fallback redirect file for builds without the prerender step", () => {
+    const fallback = read("public/_redirects");
+    expect(fallback).toMatch(/^\/\*\s+\/index\.html\s+200\s*$/m);
+    expect(fallback).toContain("scripts/prerender-seo.mjs");
+  });
+
+  it("returns a real 404 for unknown paths and serves prerendered routes", () => {
+    const redirects = renderRedirects(
+      prerenderRoutes().map((route) => route.path),
+    );
     expect(redirects).toMatch(/^\/\*\s+\/404\.html\s+404\s*$/m);
     expect(redirects).toMatch(/^\/bank\/\*\s+\/index\.html\s+200\s*$/m);
-    expect(redirects).toMatch(/^\/history\s+\/index\.html\s+200\s*$/m);
+    expect(redirects).toMatch(/^\/history\s+\/history\.html\s+200\s*$/m);
     expect(redirects).toMatch(
-      /^\/high-yield-savings-account-singapore\s+\/index\.html\s+200\s*$/m,
+      /^\/high-yield-savings-account-singapore\s+\/high-yield-savings-account-singapore\.html\s+200\s*$/m,
     );
-    expect(redirects).toMatch(/^\/articles\s+\/index\.html\s+200\s*$/m);
+    expect(redirects).toMatch(/^\/articles\s+\/articles\.html\s+200\s*$/m);
     expect(redirects).toMatch(/^\/articles\/\*\s+\/index\.html\s+200\s*$/m);
-    expect(redirects).toMatch(/^\/lookup\s+\/index\.html\s+200\s*$/m);
+    expect(redirects).toMatch(/^\/lookup\s+\/lookup\.html\s+200\s*$/m);
   });
 
   it("keeps the custom 404 page out of the index", () => {

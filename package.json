@@ -29,8 +29,9 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-seo.mjs",
     "serve": "vite preview",
+    "prerender": "node scripts/prerender-seo.mjs",
     "test": "vitest",
     "test:dev": "vitest --standalone",
     "generate-sitemap": "node scripts/generate-sitemap.mjs",
