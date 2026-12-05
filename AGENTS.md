@@ -44,6 +44,9 @@ src/
 │   └── props.ts         # ResultProp interface
 ├── data/            # Static non-bank content
 │   ├── faq.ts           # FaqEntry[], ACCORDION_FAQ, FULL_FAQ
+│   ├── articles.ts      # Article bodies + metadata
+│   ├── articleMeta.ts   # Lightweight articlePath()/category labels (no bodies)
+│   ├── guide.ts         # Guide FAQ copy
 │   ├── masTiers.ts      # Tier guide derived from bankRegistry
 │   └── optimizeTables.json  # GENERATED breakpoint cache
 ├── logic/           # Shared utilities (no bank-specific files)
@@ -80,6 +83,9 @@ src/
 ├── seo/             # Per-route metadata + JSON-LD
 │   ├── site.ts          # Titles, descriptions, schema builders, absolute URLs
 │   ├── accounts.ts      # Registry-derived ItemList + latest rate date
+│   ├── routes.ts        # One SeoConfig builder per canonical route
+│   ├── route-manifest.ts # Build-only: walks registry + content -> prerenderRoutes()
+│   ├── prerender.ts     # Static <head> renderer + generated Netlify `_redirects`
 │   └── useSeo.ts        # Adopts/injects head tags; one canonical per route
 └── consts/
     ├── colors.ts       # Theme, lineColors[], primaryColor, bgColor, textColor
@@ -88,6 +94,7 @@ src/
 public/walkthrough/<flow>/   # GENERATED screenshots + TTS audio (committed)
 docs/WALKTHROUGH.md          # GENERATED walkthrough documentation
 scripts/walkthrough/         # Playwright capture + TTS helpers
+scripts/prerender-seo.mjs    # Post-build: one HTML file per route + _redirects
 imgs/                        # GENERATED README screenshots + manifest (committed)
 scripts/readme-screenshots.mjs # Playwright capture + CI verification
 ```
@@ -312,7 +319,11 @@ export const FULL_FAQ: FaqEntry[] = FULL;
      faq: { path: "/faq", label: "FAQ" },
    } as const;
    ```
-4. If the page should be indexed, add a `<url>` entry to `public/sitemap.xml`
+4. Add a builder to `src/seo/routes.ts` (e.g. `historySeo()`), call it from the page
+   with `useSeo(...)`, and list it in `prerenderRoutes()` in
+   `src/seo/route-manifest.ts` so the build writes a page with that route's
+   canonical. Add a `<url>` entry to `public/sitemap.xml` too if the page should be
+   indexed.
 
 **FaqPage specifics**: Uses `FAQPage` JSON-LD structured data built by `buildFaqStructuredData()` and applied through `useSeo()` (one `<script type="application/ld+json">` in `<head>`, replaced per route). Questions and answers are visible by default (not collapsed) to qualify for Google's FAQ rich results. The page includes back-links to the calculator at both top and bottom.
 
@@ -442,9 +453,9 @@ npx vitest --update   # Update snapshots
 
 15. **Remotion is lazy-loaded** — `/walkthrough` is a separate route and the Remotion player chunk loads only on that page. Keep Remotion imports inside `src/walkthrough/` (and the page) so the calculator bundle stays unaffected.
 
-16. **SEO tags are owned by `useSeo`** — do not add `<title>`, description, canonical or JSON-LD tags directly in a page. Call `useSeo({ title, description, path, structuredData })` once per page (before any conditional return); `index.html` only holds the static homepage defaults that it adopts. Titles/descriptions live in `src/seo/site.ts`.
+16. **SEO tags are owned by `useSeo`** — do not add `<title>`, description, canonical or JSON-LD tags directly in a page. Call `useSeo(...)` once per page (before any conditional return) with a config from `src/seo/routes.ts` (e.g. `useSeo(homeSeo(schemaAccounts()))`, `useSeo(accountSeo(account, path))`); `src/seo/route-manifest.ts` feeds the same builders at build time, so the two can never disagree. Titles/descriptions live in `src/seo/site.ts`. `index.html` only carries the homepage defaults inside `<!-- seo:head:start -->` / `<!-- seo:head:end -->`; `scripts/prerender-seo.mjs` swaps that block for each route at build time.
 
-17. **SEO files are generated** — run `npm run generate-seo` after changing the bank registry. It regenerates `public/sitemap.xml` and `public/llms.txt` (the Markdown index for answer engines). `public/robots.txt` explicitly allows AI crawlers and must keep the sitemap URL.
+17. **SEO files are generated** — run `npm run generate-seo` after changing the bank registry. It regenerates `public/sitemap.xml` and `public/llms.txt` (the Markdown index for answer engines). `npm run build` also runs `scripts/prerender-seo.mjs`, which writes one HTML file per canonical route into `build/` and replaces `build/_redirects` with per-route rewrites (the committed `public/_redirects` is only a catch-all fallback for builds that skip the prerender step — never add routes there). `public/robots.txt` explicitly allows AI crawlers and must keep the sitemap URL.
 
 18. **Legacy bank URLs redirect** — `/bank/uob-one-account` redirects to
     `/bank/uob/one-account`. Do not add new `/bank/<account-slug>` links; use
@@ -481,8 +492,13 @@ When adding a rate change (new `RateSnapshot`), add a test `describe` block to t
 
 ```bash
 npm start        # Dev server (Vite)
-npm run build    # Production build → build/
+npm run build    # Production build (vite build + prerender-seo) → build/
+npm run prerender # Re-run only the prerender step (after a build)
 npm run serve    # Preview production build
 ```
 
 Deployment is handled externally. The build output goes to `build/` (CRA-compatible path).
+`build/` contains one HTML file per canonical route (`history.html`,
+`bank/ocbc/360-account.html`, …) and a generated `_redirects` that maps each clean URL
+to its file. If canonical links look wrong on a deploy, check that the host runs
+`npm run build` (not `vite build`) and that Netlify picked up `build/_redirects`.
