@@ -61,11 +61,7 @@ export interface Article {
     faq?: ArticleFaqEntry[];
 }
 
-export const ARTICLE_CATEGORY_LABELS: Record<ArticleCategory, string> = {
-    explainer: "Explainer",
-    "rate-watch": "Rate watch",
-    data: "Data",
-};
+export { ARTICLE_CATEGORY_LABELS, articlePath } from "./articleMeta";
 
 export const ARTICLES: Article[] = [
     {
@@ -798,8 +794,4 @@ export const ARTICLES: Article[] = [
 
 export function getArticle(slug: string): Article | undefined {
     return ARTICLES.find((article) => article.slug === slug);
-}
-
-export function articlePath(slug: string): string {
-    return `/articles/${slug}`;
 }
