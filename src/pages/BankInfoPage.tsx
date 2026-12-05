@@ -18,11 +18,7 @@ import { BankLogo } from "@/Components/BankLogo";
 import { BankTierBadge } from "@/Components/BankTierBadge";
 import { useMobile } from "@/hooks/useMobile";
 import { useSeo } from "@/seo/useSeo";
-import {
-  bankInfoDescription,
-  bankInfoTitle,
-  buildPageStructuredData,
-} from "@/seo/site";
+import { bankSeo } from "@/seo/routes";
 import {
   bgColor,
   borderColor,
@@ -46,19 +42,8 @@ export const BankInfoPage = ({ institution }: BankInfoPageProps) => {
   const navigate = useNavigate();
   const { isMobile } = useMobile();
   const path = bankRegistry.getInstitutionPath(institution);
-  const title = bankInfoTitle(institution.name);
-  const description = bankInfoDescription(institution.name);
 
-  useSeo({
-    title,
-    description,
-    path,
-    structuredData: buildPageStructuredData({
-      title,
-      description,
-      path,
-    }),
-  });
+  useSeo(bankSeo(institution.name, path));
 
   const handleBack = () => {
     if (window.history.length > 1) navigate(-1);

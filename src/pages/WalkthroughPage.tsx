@@ -47,11 +47,7 @@ import {
 import { useMobile } from "@/hooks/useMobile";
 import { scrollToElement } from "@/Components/scrollToElement";
 import { useSeo } from "@/seo/useSeo";
-import {
-  WALKTHROUGH_TITLE,
-  WALKTHROUGH_DESCRIPTION,
-  buildPageStructuredData,
-} from "@/seo/site";
+import { walkthroughSeo } from "@/seo/routes";
 import type { WalkthroughTimeline } from "@/walkthrough/types";
 
 const WalkthroughPlayerCard = lazy(
@@ -169,17 +165,7 @@ export const WalkthroughPage = () => {
     [timeline],
   );
 
-  useSeo({
-    title: WALKTHROUGH_TITLE,
-    description: WALKTHROUGH_DESCRIPTION,
-    path: "/walkthrough",
-    structuredData: buildPageStructuredData({
-      title: WALKTHROUGH_TITLE,
-      description: WALKTHROUGH_DESCRIPTION,
-      path: "/walkthrough",
-      pageType: "CollectionPage",
-    }),
-  });
+  useSeo(walkthroughSeo());
 
   return (
     <>

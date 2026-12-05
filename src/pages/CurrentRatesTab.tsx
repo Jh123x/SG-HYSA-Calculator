@@ -33,8 +33,8 @@ import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
 import { OptimizeCta } from "@/Components/OptimizeCta";
 import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
 import { useSeo } from "@/seo/useSeo";
-import { HOME_TITLE, HOME_DESCRIPTION } from "@/seo/site";
-import { buildHomeStructuredData } from "@/seo/accounts";
+import { homeSeo } from "@/seo/routes";
+import { schemaAccounts } from "@/seo/accounts";
 
 /**
  * The chart pulls in the whole MUI X Charts stack (~90 kB gzipped). Keeping it
@@ -70,13 +70,8 @@ export const CurrentRatesTab = ({ profile }: Props) => {
   // React 19: keep typing in the profile form immediate while the expensive
   // rate table/chart recalculates in a background render.
   const deferredProfile = useDeferredValue(profile);
-  const structuredData = useMemo(() => buildHomeStructuredData(), []);
-  useSeo({
-    title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    path: "/",
-    structuredData,
-  });
+  const seo = useMemo(() => homeSeo(schemaAccounts()), []);
+  useSeo(seo);
 
   return isMobile ? (
     <CurrentRatesTabMobile profile={deferredProfile} />

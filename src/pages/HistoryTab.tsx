@@ -36,11 +36,7 @@ import { useHistoryState, type BankHistoryGroup } from "@/hooks/useHistoryState"
 import { prefetchRoute } from "@/data/prefetch";
 import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
 import { useSeo } from "@/seo/useSeo";
-import {
-  HISTORY_TITLE,
-  HISTORY_DESCRIPTION,
-  buildPageStructuredData,
-} from "@/seo/site";
+import { historySeo } from "@/seo/routes";
 import { latestRateDate } from "@/seo/accounts";
 import { bankRegistry } from "@/banks";
 
@@ -88,22 +84,8 @@ export const HistoryTab = ({ profile }: Props) => {
   // page; let the form's value update immediately and defer the history render.
   const deferredProfile = useDeferredValue(profile);
   const [chartMode, setChartMode] = useState<ChartMode>("yearly");
-  const structuredData = useMemo(
-    () =>
-      buildPageStructuredData({
-        title: HISTORY_TITLE,
-        description: HISTORY_DESCRIPTION,
-        path: "/history",
-        dateModified: latestRateDate(),
-      }),
-    [],
-  );
-  useSeo({
-    title: HISTORY_TITLE,
-    description: HISTORY_DESCRIPTION,
-    path: "/history",
-    structuredData,
-  });
+  const seo = useMemo(() => historySeo(latestRateDate()), []);
+  useSeo(seo);
 
   return (
     <>

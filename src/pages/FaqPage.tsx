@@ -13,11 +13,7 @@ import { PageMeta, PageShell } from "@/Components/PageShell";
 import { WALKTHROUGH_FLOWS } from "@/walkthrough/flows";
 import type { FaqEntry } from "@/data/faq";
 import { useSeo } from "@/seo/useSeo";
-import {
-  FAQ_TITLE,
-  FAQ_DESCRIPTION,
-  buildFaqStructuredData,
-} from "@/seo/site";
+import { faqSeo } from "@/seo/routes";
 
 const WALKTHROUGH_BY_ID = new Map(
   WALKTHROUGH_FLOWS.map((flow) => [flow.id, flow]),
@@ -237,16 +233,8 @@ const FaqContent = ({ entries }: { entries: FaqEntry[] }) => (
 
 export const FaqPage = () => {
   const { isMobile } = useMobile();
-  const structuredData = useMemo(
-    () => buildFaqStructuredData(FULL_FAQ, FAQ_LAST_VERIFIED),
-    [],
-  );
-  useSeo({
-    title: FAQ_TITLE,
-    description: FAQ_DESCRIPTION,
-    path: "/faq",
-    structuredData,
-  });
+  const seo = useMemo(() => faqSeo(FULL_FAQ, FAQ_LAST_VERIFIED), []);
+  useSeo(seo);
 
   // Deep links from the lookup page and FAQ search results land on
   // /faq#faq-…; scroll inside the app's scroll container after render.

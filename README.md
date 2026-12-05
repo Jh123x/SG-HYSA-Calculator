@@ -89,9 +89,14 @@ bun test:dev      # watch mode
 ### Build for Production
 
 ```bash
-bun run build     # outputs to build/
+bun run build     # vite build + prerender → build/
 bun run serve     # preview production build locally
 ```
+
+The build prerenders one HTML file per canonical route
+(`src/seo/routes.ts` + `src/seo/route-manifest.ts`), so each URL ships its own
+canonical link, title and JSON-LD before JavaScript runs, and regenerates the
+Netlify `_redirects` rules that serve them at clean URLs.
 
 ### Walkthrough demos
 

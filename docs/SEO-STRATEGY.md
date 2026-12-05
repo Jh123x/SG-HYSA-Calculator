@@ -34,10 +34,15 @@ This work closes the most important on-page gap:
    visible “last updated” date, methodology and source links on the guide.
 5. Guide added to the sitemap, `llms.txt`, Netlify redirects and footer.
 
-The remaining high-impact work is **prerendering** (the site is client-rendered, so the
-initial HTML still contains only a 192-word fallback), **fixing thin pages** (bank
+The remaining high-impact work is **server-rendering the body copy** (the initial HTML
+still contains only a 192-word `<noscript>` fallback), **fixing thin pages** (bank
 overviews are 85 words; account pages 230–270), **Google Search Console setup** and
 **backlinks**. Those are the focus of the 90-day roadmap in section 8.
+
+Since this analysis, every canonical route is also **prerendered at build time**: the
+initial HTML now carries that route's own canonical, title, description, Open Graph
+tags and JSON-LD (`scripts/prerender-seo.mjs`), so crawlers and social scrapers no
+longer receive the homepage canonical on every subpage.
 
 ---
 
@@ -114,14 +119,17 @@ not another affiliate listicle.
 
 ### Strengths (keep these)
 
-- One canonical per route, rewritten by `useSeo` (`src/seo/useSeo.ts`).
+- One canonical per route, rewritten by `useSeo` (`src/seo/useSeo.ts`) and baked into
+  the served HTML by the build-time prerender (`src/seo/routes.ts` builders,
+  fed by `src/seo/route-manifest.ts`).
 - Titles and descriptions are constrained by tests (≤65 / 110–165 chars).
 - Per-route JSON-LD: `WebSite`, `Person`, `WebApplication`, `WebPage`, `ItemList`,
   `FAQPage`, `FinancialProduct`, `BreadcrumbList`.
 - Generated `sitemap.xml` and `llms.txt` from the bank registry.
 - `robots.txt` explicitly allows GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot,
   Google-Extended, Applebot, Bingbot, CCBot and others.
-- Netlify `_redirects` returns real 404s for unknown paths and 200s for SPA routes.
+- Netlify `_redirects` is generated from the same route manifest, returns real 404s
+  for unknown paths and serves each prerendered page at its clean URL.
 - Lazy-loaded charts, deferred ads and a deliberate LCP strategy.
 - 25 sourced FAQ answers (~3,800 words) and dated rate history per account.
 
@@ -136,7 +144,8 @@ not another affiliate listicle.
 | Rate-history H1/intro | 44 rendered words; generic H1 | High | **Improved** — keyword H1 + intro |
 | Bank overview pages | 85 words | High | Open — roadmap |
 | Account detail pages | 230–270 words | High | Open — roadmap |
-| Server-rendered content | 192 words in initial HTML; app is CSR | High | Open — prerender |
+| Server-rendered content | 192 words in initial HTML; app is CSR | High | Open — body content; head is prerendered |
+| Per-route canonical in raw HTML | Every URL served the homepage canonical until JS ran | High | **Fixed** — build-time head prerender |
 | Author/E-E-A-T | Schema only; no on-site author/methodology page | Medium | Partly fixed — byline + methodology on guide |
 | Visible freshness | Schema/llms only | Medium | **Fixed on guide**; add to homepage |
 | Internal links to a hub | None | High | **Fixed** — homepage, FAQ, history, footer |
@@ -147,26 +156,35 @@ not another affiliate listicle.
 
 ### The client-rendering problem
 
-The initial HTML for any route is the same shell plus a 192-word `<noscript>` block.
-Google can render JavaScript, but rendering is deferred, and many AI/answer crawlers
-and social previewers do not execute the app. The guide is 2,000 words in the DOM after
-hydration and roughly 200 words in the raw HTML.
+The initial HTML for any route started as the same shell plus a 192-word `<noscript>`
+block, including the homepage `<link rel="canonical">`. Google can render JavaScript,
+but rendering is deferred, and many AI/answer crawlers and social previewers do not
+execute the app at all — so they saw the homepage canonical for every subpage.
 
-This is the single biggest technical SEO limitation. Two practical fixes:
+The **head** half of this is fixed: `scripts/prerender-seo.mjs` writes one HTML file per
+canonical route at build time, with that route's canonical, title, description, Open
+Graph/Twitter tags and JSON-LD. `src/seo/routes.ts` holds one metadata builder per
+route and `src/seo/route-manifest.ts` feeds those same builders with registry data at
+build time, so the pre-JS and post-hydration metadata agree.
+Netlify serves each file at its clean URL through generated `_redirects` rules.
+
+Still open: the **body** is client-rendered. The guide is 2,000 words in the DOM after
+hydration and roughly 200 words in the raw HTML. Two practical fixes:
 
 1. **Enable Netlify Prerendering** for crawlers (no code change; configure in the
    Netlify UI). This is the fastest route.
-2. **Build-time prerender** (Playwright or `react-dom/server` + Vite SSR) for the
+2. **Full build-time render** (Playwright or `react-dom/server` + Vite SSR) for the
    homepage, guide, FAQ, history and every bank/account page. More work, but gives
    every crawler the full HTML and removes the JS-rendering dependency.
 
 Verify with:
 
 ```bash
-curl -s https://hysa.jh123x.com/high-yield-savings-account-singapore | grep -o '<h1[^>]*>[^<]*'
+curl -s https://hysa.jh123x.com/bank/ocbc/360-account | grep -o '<link rel="canonical"[^>]*>'
 ```
 
-If the H1 is missing from `curl`, the page is still client-rendered for that bot.
+If the canonical names the homepage instead of the account URL, the prerender step did
+not run (or Netlify did not pick up the generated `_redirects`).
 
 ---
 
@@ -213,7 +231,7 @@ links rather than adding a third page.
 | `src/pages/FaqPage.tsx` | H1 includes “Singapore”; link to the guide |
 | `src/pages/HistoryTab.tsx` | Keyword H1 + introductory copy + guide link |
 | `src/App.tsx` | New `/high-yield-savings-account-singapore` route |
-| `public/_redirects` | SPA 200 rule for the new route |
+| `public/_redirects` | SPA 200 rule for the new route (now generated at build time by `scripts/prerender-seo.mjs`) |
 | `scripts/generate-sitemap.mjs` / `generate-llms.mjs` | Guide added to sitemap + AI index |
 | `src/Components/Footer.tsx` | Site-wide “HYSA guide” link |
 | `index.html` | Updated static title/description/OG/Twitter + no-script link |
@@ -254,6 +272,26 @@ Rendered checks on the production build:
 - `/lookup` adds a search workflow across accounts, banks, articles, FAQ
   answers and key pages. It is linked from the header and included in the
   sitemap and `llms.txt`.
+
+### Prerendered per-route canonicals (shipped 5 Dec 2026)
+
+- **Before:** `build/index.html` was served for every route, so every subpage
+  shipped the homepage `<link rel="canonical" href="https://hysa.jh123x.com/">`,
+  title and OG tags in its raw HTML. The correct values only appeared after React
+  hydrated, which non-JS crawlers and social scrapers never see.
+- `src/seo/routes.ts` holds one builder per route (`homeSeo()`, `accountSeo()`, …)
+  and `src/seo/route-manifest.ts` walks the registry and articles to feed them, so
+  the prerenderer and the pages compose the same `SeoConfig`.
+- `scripts/prerender-seo.mjs` (run by `npm run build`) writes one HTML file per
+  route with that route's canonical, title, description, OG/Twitter tags and
+  JSON-LD, then regenerates `build/_redirects` so Netlify serves each file at its
+  clean URL (including the trailing-slash form).
+- `index.html` holds the homepage head inside `<!-- seo:head:start -->` /
+  `<!-- seo:head:end -->` markers; the builder replaces that block.
+- Pages call the shared builders (`homeSeo()`, `accountSeo(account)`, …) so the
+  prerendered and hydrated metadata cannot drift.
+- Guarded by `src/seo/prerender.test.ts`, which also proves every sitemap URL has
+  a prerendered route and that the per-route rewrites precede the SPA fallbacks.
 
 The cadence is deliberate: evergreen explainers are published when they are
 ready; rate-watch posts are published when rates change, not on a forced monthly
@@ -302,8 +340,9 @@ then add the next.
 - [ ] 2–5 outbound citations to MAS, SDIC, IRAS or the bank’s official page.
 - [ ] FAQ answers visible on page load, then `FAQPage` JSON-LD.
 - [ ] Canonical, description, OG tags via `useSeo` — never hard-coded in the page.
-- [ ] Add the route to `src/App.tsx`, `public/_redirects`, `generate-sitemap.mjs`,
-  `generate-llms.mjs` and `scripts/check-docs.mjs`.
+- [ ] Add the route to `src/App.tsx`, `src/seo/routes.ts` + `src/seo/route-manifest.ts`
+  (prerendered canonical), `generate-sitemap.mjs`, `generate-llms.mjs` and
+  `scripts/check-docs.mjs`.
 - [ ] Run `npm run generate-seo`, `npm test -- --run`, `npm run build`, `npm run docs:check`.
 
 ---
@@ -322,7 +361,7 @@ then add the next.
 
 | Action | Why | Effort | Impact |
 |---|---|---|---|
-| Enable Netlify Prerendering (or build-time prerender) | Raw HTML currently has ~200 words; bots that do not run JS miss the content | Medium | Very high |
+| Full build-time render (Playwright or `react-dom/server`) | Raw HTML still has ~200 words of body copy; the head/canonical is already prerendered, so this is about visible content for non-JS crawlers | Medium | High |
 | Verify Google Search Console + Bing Webmaster Tools; submit sitemap; request indexing for the guide | Without GSC you are guessing; indexing is the gate for everything else | Low | Very high |
 | Fix bank overview pages (85 words) | 13 near-empty pages waste internal-link equity | Medium | High |
 | Fix account pages (230–270 words) | 19 pages are the natural landing pages for product queries | Medium | High |

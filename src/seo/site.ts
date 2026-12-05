@@ -37,6 +37,7 @@ export const HOME_DESCRIPTION =
 
 /** Informational landing page that targets the head term directly. */
 export const GUIDE_PATH = "/high-yield-savings-account-singapore";
+export const GUIDE_PUBLISHED = "2026-12-04";
 export const GUIDE_TITLE =
     `High Yield Savings Account Singapore ${CURRENT_YEAR} — Compare EIR`;
 export const GUIDE_DESCRIPTION =

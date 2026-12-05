@@ -7,15 +7,10 @@ import { PageMeta, PageShell } from "@/Components/PageShell";
 import {
     ARTICLES,
     ARTICLE_CATEGORY_LABELS,
-    articlePath,
     type ArticleCategory,
 } from "@/data/articles";
 import { useSeo } from "@/seo/useSeo";
-import {
-    ARTICLES_DESCRIPTION,
-    ARTICLES_TITLE,
-    buildArticleListStructuredData,
-} from "@/seo/site";
+import { articlesSeo } from "@/seo/routes";
 import {
     borderColor,
     mutedColor,
@@ -45,30 +40,8 @@ const sortedArticles = [...ARTICLES].sort((a, b) =>
 export const ArticlesPage = () => {
     const [filter, setFilter] = useState<Filter>("all");
 
-    const structuredData = useMemo(
-        () =>
-            buildArticleListStructuredData({
-                title: ARTICLES_TITLE,
-                description: ARTICLES_DESCRIPTION,
-                path: "/articles",
-                dateModified: sortedArticles[0]?.updatedAt ?? "2026-01-01",
-                articles: sortedArticles.map((article) => ({
-                    title: article.title,
-                    path: articlePath(article.slug),
-                    summary: article.summary,
-                    datePublished: article.publishedAt,
-                    section: ARTICLE_CATEGORY_LABELS[article.category],
-                })),
-            }),
-        [],
-    );
-
-    useSeo({
-        title: ARTICLES_TITLE,
-        description: ARTICLES_DESCRIPTION,
-        path: "/articles",
-        structuredData,
-    });
+    const seo = useMemo(() => articlesSeo(ARTICLES), []);
+    useSeo(seo);
 
     const visible =
         filter === "all"

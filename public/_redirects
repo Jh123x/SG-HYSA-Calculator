@@ -1,25 +1,11 @@
-# SPA routes that must serve the React shell with a 200 status.
-# Keep this list in sync with the <Route> definitions in src/App.tsx.
-/               /index.html   200
-/history        /index.html   200
-/history/       /index.html   200
-/faq            /index.html   200
-/faq/           /index.html   200
-/high-yield-savings-account-singapore    /index.html   200
-/high-yield-savings-account-singapore/   /index.html   200
-/articles       /index.html   200
-/articles/      /index.html   200
-/articles/*     /index.html   200
-/lookup         /index.html   200
-/lookup/        /index.html   200
-/tiers          /index.html   200
-/tiers/         /index.html   200
-/optimize       /index.html   200
-/optimize/      /index.html   200
-/walkthrough    /index.html   200
-/walkthrough/   /index.html   200
-/bank/*         /index.html   200
-
-# Anything else is a missing page: serve the custom 404 page with a real
-# 404 status so search engines never index it as content.
-/*              /404.html     404
+# Fallback SPA routing only.
+#
+# `npm run build` runs scripts/prerender-seo.mjs after `vite build`, which
+# REPLACES this file in build/ with one rewrite per canonical route plus a real
+# 404 rule (see src/seo/route-manifest.ts). This version exists so a deploy that runs
+# `vite build` without the prerender step still serves the app instead of
+# 404ing on every route — it does not fix per-route canonicals on its own.
+#
+# Do not add per-route rules here; add the route to src/seo/routes.ts and
+# src/seo/route-manifest.ts instead.
+/*  /index.html  200

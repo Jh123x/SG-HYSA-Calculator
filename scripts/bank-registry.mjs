@@ -54,3 +54,24 @@ export async function withSiteModules(fn) {
     await server.close();
   }
 }
+
+/**
+ * Load the SEO route manifest and the prerender helpers in one Vite SSR
+ * session. Used by `scripts/prerender-seo.mjs` after `vite build`.
+ */
+export async function withSeoModules(fn) {
+  const server = await createServer({
+    root: ROOT,
+    logLevel: "error",
+    appType: "custom",
+    server: { middlewareMode: true, hmr: false },
+  });
+
+  try {
+    const routes = await server.ssrLoadModule("/src/seo/route-manifest.ts");
+    const prerender = await server.ssrLoadModule("/src/seo/prerender.ts");
+    return await fn({ ...routes, ...prerender });
+  } finally {
+    await server.close();
+  }
+}
