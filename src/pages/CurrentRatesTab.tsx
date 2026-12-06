@@ -1,4 +1,4 @@
-import { lazy, Suspense, useDeferredValue, useState, useMemo, useRef, useEffect } from "react";
+import { lazy, memo, startTransition, Suspense, useDeferredValue, useState, useMemo, useRef, useEffect } from "react";
 import { Link as RouterLink } from "react-router";
 import {
   Box,
@@ -82,7 +82,12 @@ export const CurrentRatesTab = ({ profile }: Props) => {
 
 // ── Desktop ───────────────────────────────────────────────────────
 
-const CurrentRatesTabDesktop = ({ profile }: Props) => {
+/**
+ * Memoised so the urgent (keystroke) render of this page can reuse the previous
+ * deferred profile and skip the whole table instead of rendering it twice:
+ * once with the stale deferred value, once with the new one.
+ */
+const CurrentRatesTabDesktop = memo(function CurrentRatesTabDesktop({ profile }: Props) {
   const [orderBy, setOrderBy] = useState<SortableColumns>("effectiveInterest");
   const [order, setOrder] = useState<"asc" | "desc">("desc");
 
@@ -306,11 +311,11 @@ const CurrentRatesTabDesktop = ({ profile }: Props) => {
     />
     </>
   );
-};
+});
 
 // ── Mobile ────────────────────────────────────────────────────────
 
-const CurrentRatesTabMobile = ({ profile }: Props) => {
+const CurrentRatesTabMobile = memo(function CurrentRatesTabMobile({ profile }: Props) {
   const [mobileSort, setMobileSort] = useState<SortableColumns>("effectiveInterest");
   const [mobileOrder, setMobileOrder] = useState<"asc" | "desc">("desc");
 
@@ -523,7 +528,7 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
       </Box>
     </Box>
   );
-};
+});
 
 export default CurrentRatesTab;
 
@@ -564,8 +569,11 @@ const DeferredInterestGraph = ({
   useEffect(() => {
     if (!inView) return;
     // Let the interaction/scroll paint finish before the chart chunk and its
-    // main-thread work begin.
-    const id = window.setTimeout(() => setReady(true), 0);
+    // main-thread work begin. The mount is a transition so a keystroke can
+    // interrupt the chart's first render instead of waiting behind it.
+    const id = window.setTimeout(() => {
+      startTransition(() => setReady(true));
+    }, 0);
     return () => window.clearTimeout(id);
   }, [inView]);
 

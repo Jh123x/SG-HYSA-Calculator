@@ -1,5 +1,5 @@
 import { useParams, useNavigate, useLocation, Link as RouterLink } from "react-router";
-import { useMemo, useState } from "react";
+import { memo, useDeferredValue, useMemo, useState } from "react";
 import {
   Box,
   Button,
@@ -56,6 +56,9 @@ type ChartMode = "yearly" | "eir";
  * legacy one-segment account URLs are handled by `BankRoutePage`.
  */
 export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
+  // Rate history recomputation is the expensive part of this page; let the
+  // input render immediately and recompute in the background.
+  const deferredProfile = useDeferredValue(profile);
   const { bankId = "", accountSegment = "" } = useParams<{
     bankId: string;
     accountSegment: string;
@@ -71,7 +74,7 @@ export const BankDetailPage = ({ profile }: BankDetailPageProps) => {
       <AccountDetail
         account={account}
         institution={institution}
-        profile={profile}
+        profile={deferredProfile}
       />
     );
   }
@@ -115,11 +118,11 @@ interface AccountDetailProps {
   profile: Profile;
 }
 
-const AccountDetail = ({
+const AccountDetail = memo(function AccountDetail({
   account,
   institution,
   profile,
-}: AccountDetailProps) => {
+}: AccountDetailProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const { isMobile } = useMobile();
@@ -476,6 +479,6 @@ const AccountDetail = ({
       </Box>
     </>
   );
-};
+});
 
 export default BankDetailPage;
