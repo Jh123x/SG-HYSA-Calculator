@@ -23,9 +23,7 @@ const ASTERISKS_SX = {
 
 const BUILT_IN_NOTES = [
   "This graph shows interest rates for savings from S$0 to S$200,000, covering the typical savings account balance range.",
-  "Interest rates on the respective bank websites are subject to change without notice.",
-  "Please do your own research before making any decisions.",
-  "Ask for referrals to get additional bonuses.",
+  "Interest rates on the respective bank websites are subject to change without notice. Please do your own research before making any decisions.",
 ];
 
 interface InterestGraphProps {
