@@ -29,7 +29,7 @@ jobs:
       - name: Regenerate docs
         run: npm run walkthrough:docs
       - name: Verify generated artefacts
-        run: npm run docs:check
+        run: npm run docs:check && npm run walkthrough:check
       - name: Upload capture artefacts
         uses: actions/upload-artifact@v4
         with:

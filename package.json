@@ -39,6 +39,7 @@
     "generate-seo": "node scripts/generate-sitemap.mjs && node scripts/generate-llms.mjs",
     "generate-optimize-tables": "node scripts/run-generate-optimize-tables.mjs",
     "walkthrough:capture": "node scripts/walkthrough/capture.mjs",
+    "walkthrough:check": "node scripts/walkthrough/capture.mjs --check",
     "walkthrough:docs": "node scripts/generate-walkthrough-docs.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "readme:screenshots": "node scripts/readme-screenshots.mjs",
