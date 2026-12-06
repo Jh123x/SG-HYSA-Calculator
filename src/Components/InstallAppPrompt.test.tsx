@@ -14,6 +14,8 @@ vi.mock("@/hooks/useMobile", () => ({
 
 const IPHONE_UA =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
+const IPHONE_CHROME_UA =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/120.0.6099.119 Mobile/15E148 Safari/604.1";
 const ANDROID_UA =
   "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36";
 
@@ -52,6 +54,18 @@ describe("InstallAppPrompt", () => {
     expect(
       screen.queryByRole("button", { name: "Install" }),
     ).toBeNull();
+  });
+
+  it("points iPhone browsers other than Safari to Safari", () => {
+    vi.useFakeTimers();
+    setUserAgent(IPHONE_CHROME_UA);
+    render(<InstallAppPrompt />);
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+
+    expect(screen.getByText(/Open this page in Safari/)).toBeTruthy();
+    expect(screen.queryByText(/Tap Share/)).toBeNull();
   });
 
   it("remembers an iPhone dismissal", () => {

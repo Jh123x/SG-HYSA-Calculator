@@ -59,6 +59,12 @@ function isIOSDevice(): boolean {
   );
 }
 
+/** Only Safari on iOS can add a website to the home screen. */
+function isIOSSafari(): boolean {
+  if (!isIOSDevice()) return false;
+  return !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(navigator.userAgent);
+}
+
 /**
  * Mobile-only install affordance.
  *
@@ -70,6 +76,7 @@ function isIOSDevice(): boolean {
 export const InstallAppPrompt = () => {
   const { isMobile } = useMobile();
   const ios = useMemo(isIOSDevice, []);
+  const iosSafari = useMemo(isIOSSafari, []);
   const [promptEvent, setPromptEvent] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
@@ -170,16 +177,18 @@ export const InstallAppPrompt = () => {
           sx={{ color: mutedColor, fontSize: "0.68rem", lineHeight: 1.35 }}
         >
           {ios
-            ? "Tap Share, then Add to Home Screen."
+            ? iosSafari
+              ? "Tap Share, then Add to Home Screen."
+              : "Open this page in Safari to add it to your home screen."
             : "Add it to your home screen for one-tap access."}
         </Typography>
       </Box>
-      {ios ? (
+      {iosSafari ? (
         <IosShareIcon
           aria-hidden="true"
           sx={{ color: primaryColor, fontSize: 20, flexShrink: 0 }}
         />
-      ) : (
+      ) : !ios ? (
         <Button
           size="small"
           variant="contained"
@@ -199,7 +208,7 @@ export const InstallAppPrompt = () => {
         >
           Install
         </Button>
-      )}
+      ) : null}
       <IconButton
         aria-label="Dismiss install prompt"
         onClick={dismiss}
