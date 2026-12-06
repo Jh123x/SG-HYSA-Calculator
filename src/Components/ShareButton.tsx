@@ -21,6 +21,25 @@ export const ShareButton = ({
 
   const handleShare = useCallback(async () => {
     const url = profileToUrl(profile);
+
+    // Installed apps (and modern mobile browsers) have a native share sheet,
+    // which is far more useful on a phone than copying a URL.
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: "SG HYSA Calculator",
+          text: "My savings profile on the SG HYSA Calculator",
+          url,
+        });
+        return;
+      } catch (error) {
+        // A cancelled share sheet is a decision, not a failure.
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
+      }
+    }
+
     await navigator.clipboard.writeText(url);
     setCopied(true);
     onCopied?.();

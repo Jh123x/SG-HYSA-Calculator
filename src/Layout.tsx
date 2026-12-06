@@ -5,9 +5,15 @@ import { ThemeProvider } from "@mui/material/styles";
 import { Header } from "./Components/Header";
 import { Footer } from "./Components/Footer";
 import { InstallAppPrompt } from "./Components/InstallAppPrompt";
+import {
+  InstalledAppNav,
+  INSTALLED_NAV_HEIGHT,
+} from "./Components/InstalledAppNav";
+import { PwaStatusBanner } from "./Components/PwaStatusBanner";
 import { ErrorBoundary } from "./Components/ErrorBoundary";
 import { bgColor, theme } from "./consts/theme";
 import { useMobile } from "./hooks/useMobile";
+import { useInstalledApp } from "./hooks/useInstalledApp";
 import type {Profile} from "./types/profile";
 
 export interface LayoutContext {
@@ -33,6 +39,15 @@ export const Layout = ({
   onRejectShared,
 }: LayoutProps) => {
   const { isMobile } = useMobile();
+  const installed = useInstalledApp();
+  // Installed phones get a fixed bottom tab bar; reserve its height (plus the
+  // iOS home-indicator inset) so the footer and last cards stay reachable.
+  // The same value is exported as a CSS variable so full-viewport panels
+  // (the landscape chart) can stop above the bar too.
+  const appNavVisible = isMobile && installed;
+  const appBottomInset = appNavVisible
+    ? `calc(${INSTALLED_NAV_HEIGHT}px + env(safe-area-inset-bottom))`
+    : "0px";
 
   // Desktop: strict viewport lock — no scrollbars at body or Box level.
   // Tabbed pages fill exactly 100dvh (internal scrollbars in BottomPanels);
@@ -92,6 +107,12 @@ export const Layout = ({
           flexDirection: "column",
           height: boxHeight,
           overflow: boxOverflow,
+          ...(appNavVisible
+            ? {
+                "--app-bottom-inset": appBottomInset,
+                pb: "var(--app-bottom-inset)",
+              }
+            : {}),
         }}
       >
         <Header />
@@ -129,6 +150,8 @@ export const Layout = ({
           </Container>
         </Box>
         <Footer />
+        <PwaStatusBanner />
+        <InstalledAppNav />
         <InstallAppPrompt />
       </Box>
     </ThemeProvider>

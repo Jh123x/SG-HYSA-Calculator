@@ -111,4 +111,30 @@ describe("InstallAppPrompt", () => {
     await waitFor(() => expect(prompt).toHaveBeenCalledTimes(1));
     expect(screen.queryByRole("button", { name: "Install" })).toBeNull();
   });
+
+  it("hides the banner once the app is installed", () => {
+    setUserAgent(ANDROID_UA);
+    render(<InstallAppPrompt />);
+
+    const event = Object.assign(
+      new Event("beforeinstallprompt", { cancelable: true }),
+      {
+        prompt: vi.fn().mockResolvedValue(undefined),
+        userChoice: Promise.resolve({
+          outcome: "accepted" as const,
+          platform: "web",
+        }),
+      },
+    );
+
+    act(() => {
+      window.dispatchEvent(event);
+    });
+    expect(screen.getByText("Install HYSA Calculator")).toBeTruthy();
+
+    act(() => {
+      window.dispatchEvent(new Event("appinstalled"));
+    });
+    expect(screen.queryByText("Install HYSA Calculator")).toBeNull();
+  });
 });

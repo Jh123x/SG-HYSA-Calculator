@@ -4,6 +4,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import InstallMobileIcon from "@mui/icons-material/InstallMobile";
 import IosShareIcon from "@mui/icons-material/IosShare";
 import { useMobile } from "@/hooks/useMobile";
+import { useInstalledApp } from "@/hooks/useInstalledApp";
 import { INSTALL_DISMISSED_KEY } from "@/consts/keys";
 import {
   borderColor,
@@ -38,19 +39,6 @@ function rememberDismissal(): void {
   }
 }
 
-function isStandaloneApp(): boolean {
-  if (typeof window === "undefined") return false;
-  if (
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(display-mode: standalone)").matches
-  ) {
-    return true;
-  }
-  return (
-    (navigator as Navigator & { standalone?: boolean }).standalone === true
-  );
-}
-
 function isIOSDevice(): boolean {
   if (typeof navigator === "undefined") return false;
   return (
@@ -75,12 +63,13 @@ function isIOSSafari(): boolean {
  */
 export const InstallAppPrompt = () => {
   const { isMobile } = useMobile();
+  const installed = useInstalledApp();
   const ios = useMemo(isIOSDevice, []);
   const iosSafari = useMemo(isIOSSafari, []);
   const [promptEvent, setPromptEvent] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
-  const canShow = isMobile && !isStandaloneApp();
+  const canShow = isMobile && !installed;
 
   useEffect(() => {
     if (!canShow || wasDismissed()) return;
@@ -91,8 +80,15 @@ export const InstallAppPrompt = () => {
       setPromptEvent(event as BeforeInstallPromptEvent);
       setVisible(true);
     };
+    // The app may be installed from here or from the browser menu; either
+    // way the banner should disappear immediately.
+    const onInstalled = () => {
+      setPromptEvent(null);
+      setVisible(false);
+    };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onInstalled);
     // iOS never fires the event, so offer the manual instructions after the
     // page has settled rather than interrupting the first paint.
     const timer = ios
@@ -103,6 +99,7 @@ export const InstallAppPrompt = () => {
 
     return () => {
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onInstalled);
       if (timer !== undefined) window.clearTimeout(timer);
     };
   }, [canShow, ios]);
