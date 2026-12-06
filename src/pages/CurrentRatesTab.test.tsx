@@ -176,3 +176,47 @@ describe("CurrentRatesTab rate transition", () => {
     expect(screen.getAllByText("OCBC 360").length).toBeGreaterThan(0);
   });
 });
+
+// Kept after the snapshot describes: every extra render shifts the React
+// useId counters that MUI X Charts bakes into those snapshots.
+describe("CurrentRatesTab chart frame", () => {
+  /**
+   * Computed style of the box that wraps the chart card, after the chart has
+   * mounted. The chart Paper is the frame's only child; locating it through
+   * the existing walkthrough hook avoids a test-only attribute, which would
+   * change the markup fingerprint used by the README screenshot check.
+   */
+  async function frameStyle(): Promise<CSSStyleDeclaration> {
+    await waitForChart();
+    const graph = document.querySelector('[data-walkthrough="interest-graph"]');
+    expect(graph).not.toBeNull();
+    return getComputedStyle(graph!.parentElement!);
+  }
+
+  it("keeps the desktop chart frame filling its panel", async () => {
+    mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
+    // The chart fills the desktop column; only phones may let the frame
+    // size itself to the chart card.
+    renderTab();
+    expect((await frameStyle()).height).toBe("100%");
+  }, CHART_MOUNT_TIMEOUT * 2);
+
+  /**
+   * The mobile chart card is taller than its plot: a 460px chart plus the
+   * legend row and four footnotes is naturally ~730px. The frame around it
+   * used to be a fixed 460px box, so the card overflowed and its notes were
+   * painted on top of the sort bar and the first rate cards.
+   *
+   * jsdom does not lay pages out, so this asserts the frame property that
+   * caused the overlap: the frame must not fix its height. It also has to
+   * reserve the plot height while the chart chunk loads, or the controls
+   * jump when it arrives.
+   */
+  it("lets the mobile chart frame grow with the card", async () => {
+    mockUseMobile.mockReturnValue({ isMobile: true, isCompact: true });
+    renderTab();
+    const style = await frameStyle();
+    expect(style.height).toBe("auto");
+    expect(parseFloat(style.minHeight)).toBeGreaterThanOrEqual(460);
+  }, CHART_MOUNT_TIMEOUT * 2);
+});

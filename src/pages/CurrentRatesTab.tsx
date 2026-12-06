@@ -364,9 +364,11 @@ const CurrentRatesTabMobile = ({ profile }: Props) => {
       />
 
       {/* Graph + asterisks together. Edge-to-edge on phones so the plot keeps
-          the full viewport width; overlay notes keep their own padding. */}
+          the full viewport width; the card reserves room for its legend and
+          notes and grows if they wrap, so they never spill over the sort
+          controls below. */}
       <Box sx={{ mb: 2.5, mx: { xs: -1.5, sm: 0 } }}>
-        <DeferredInterestGraph profile={profile} height={460} />
+        <DeferredInterestGraph profile={profile} height="auto" />
       </Box>
 
       {/* Sort bar: dropdown + asc/desc toggle */}
@@ -556,7 +558,7 @@ const DeferredInterestGraph = ({
   height,
 }: {
   profile: Profile;
-  height: number | "fill";
+  height: number | "fill" | "auto";
 }) => {
   const [ready, setReady] = useState(false);
   const [containerRef, inView] = useInView<HTMLDivElement>({ threshold: 0.5 });
@@ -569,16 +571,28 @@ const DeferredInterestGraph = ({
     return () => window.clearTimeout(id);
   }, [inView]);
 
-  const fallbackHeight = height === "fill" ? "100%" : height;
+  // "auto" keeps the chart at its intended 460px plot height while letting
+  // the legend/notes grow the card naturally, so nothing overlaps the
+  // controls below. Reserve the full card height while the chunk loads.
+  const isAuto = height === "auto";
+  const chartHeight = isAuto ? 460 : height;
+  const fallbackHeight = isAuto ? 730 : height === "fill" ? "100%" : height;
 
   return (
-    <Box ref={containerRef} sx={{ height: fallbackHeight, width: "100%" }}>
+    <Box
+      ref={containerRef}
+      sx={
+        isAuto
+          ? { width: "100%", minHeight: fallbackHeight }
+          : { height: fallbackHeight, width: "100%" }
+      }
+    >
       {ready ? (
-        <Suspense fallback={<ChartFallback height="100%" />}>
-          <InterestGraph profile={profile} height={height} />
+        <Suspense fallback={<ChartFallback height={fallbackHeight} />}>
+          <InterestGraph profile={profile} height={chartHeight} />
         </Suspense>
       ) : (
-        <ChartFallback height="100%" />
+        <ChartFallback height={fallbackHeight} />
       )}
     </Box>
   );
