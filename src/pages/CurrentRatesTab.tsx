@@ -632,19 +632,17 @@ const DeferredInterestGraph = ({
 
   // "auto" keeps the chart at its intended 460px plot height while letting
   // the legend/notes grow the card naturally, so nothing overlaps the
-  // controls below. Reserve the full card height while the chunk loads.
+  // controls below. The wrapper has no height of its own: the card defines
+  // the frame once mounted, and the loading placeholder only reserves the
+  // plot while the chunk downloads.
   const isAuto = height === "auto";
   const chartHeight = isAuto ? 460 : height;
-  const fallbackHeight = isAuto ? 730 : height === "fill" ? "100%" : height;
+  const fallbackHeight = isAuto ? chartHeight : height === "fill" ? "100%" : height;
 
   return (
     <Box
       ref={containerRef}
-      sx={
-        isAuto
-          ? { width: "100%", minHeight: fallbackHeight }
-          : { height: fallbackHeight, width: "100%" }
-      }
+      sx={isAuto ? { width: "100%" } : { height: fallbackHeight, width: "100%" }}
     >
       {ready ? (
         <Suspense fallback={<ChartFallback height={fallbackHeight} />}>
