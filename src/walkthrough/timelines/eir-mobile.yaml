@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-03
+capturedAt: 2026-12-07
 steps:
   - id: open
     caption: Open the calculator. This one ah, all the numbers follow your profile one.
@@ -43,10 +43,10 @@ steps:
     focus:
       x: 12
       y: 359.375
-      width: 71.140625
+      width: 69.171875
       height: 30.390625
     cursor:
-      x: 101.140625
+      x: 99.171875
       y: 374.5703125
     actionDescription: Show the current screen
   - id: more
@@ -74,12 +74,12 @@ steps:
     durationMs: 10048
     focus:
       x: 40
-      y: 403.390625
+      y: 703.453125
       width: 140
       height: 36.546875
     cursor:
       x: 198
-      y: 421.6640625
+      y: 721.7265625
     actionDescription: Open the sort menu → Choose the EIR sort option
   - id: best
     caption: Top card = highest EIR for your profile. That one best already.
@@ -90,12 +90,12 @@ steps:
     durationMs: 9616
     focus:
       x: 12
-      y: 464.859375
+      y: 718.921875
       width: 366
-      height: 125.953125
+      height: 125.078125
     cursor:
       x: 304.8
-      y: 527.8359375
+      y: 781.4609375
     actionDescription: Show the current screen
   - id: yearly
     caption: Yearly interest show the actual dollars you earn in one year.
@@ -106,12 +106,12 @@ steps:
     durationMs: 9448
     focus:
       x: 25
-      y: 552.65625
-      width: 76.40625
+      y: 806.71875
+      width: 71.1875
       height: 22.875
     cursor:
-      x: 119.40625
-      y: 564.09375
+      x: 114.1875
+      y: 818.15625
     actionDescription: Show the current screen
   - id: graph
     caption: See how the interest compare from $0 all the way to $200,000.
@@ -122,12 +122,12 @@ steps:
     durationMs: 10480
     focus:
       x: 0
-      y: 0.125
+      y: 0
       width: 390
-      height: 533
+      height: 650
     cursor:
       x: 312
-      y: 266.625
+      y: 325
     actionDescription: Show the current screen
   - id: inspect
     caption: Hover or swipe the chart to check any balance.
@@ -138,12 +138,12 @@ steps:
     durationMs: 9232
     focus:
       x: 0
-      y: 0.125
+      y: 0
       width: 390
-      height: 533
+      height: 650
     cursor:
       x: 241.8
-      y: 245.305
+      y: 299
     actionDescription: Hover the middle of the comparison chart
   - id: next
     caption: Want better? Optimize will show you the next step one.
@@ -154,11 +154,11 @@ steps:
     durationMs: 9496
     focus:
       x: 16
-      y: 411.140625
+      y: 411.53125
       width: 358
-      height: 432.8125
+      height: 432.46875
     cursor:
       x: 302.40000000000003
-      y: 627.546875
+      y: 627.765625
     actionDescription: Open the Optimize page from the CTA
 totalDurationMs: 98728

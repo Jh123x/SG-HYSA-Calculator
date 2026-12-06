@@ -9,7 +9,7 @@
 - **Stack**: React 19, MUI 9, TypeScript, Vite, Vitest
 - **Theme**: Dark mode (`bgColor: #282828`, `textColor: #FFFFFF`, `primaryColor: #9550ff`)
 - **Tests**: 500+ test cases across all bank files + components
-- **CI**: GitHub Actions (`node.yml`) — runs `tsc`, `docs:check`, `readme:screenshots:check`, `npm test` + `npm run build` on push/PR to `main`
+- **CI**: GitHub Actions (`node.yml`) — runs `tsc`, `docs:check`, `walkthrough:check`, `readme:screenshots:check`, `npm test` + `npm run build` on push/PR to `main`
 
 ## Directory Structure
 
@@ -78,6 +78,7 @@ src/
 │   ├── WalkthroughPlayerCard.tsx # Remotion <Player>, chapters and transcript UI
 │   ├── timeline.ts      # Frame maths + localised timeline lookup
 │   ├── timelines/       # GENERATED timelines (one YAML per flow)
+│   ├── fingerprints.json # GENERATED DOM/CSS hashes for walkthrough:check
 │   └── docs.ts          # Markdown generators for docs + README block
 ├── hooks/           # Custom React hooks (useMobile, useHistoryState, …)
 ├── seo/             # Per-route metadata + JSON-LD
@@ -254,7 +255,7 @@ return calculate_ir(s, { cutoffs: [], baseRatePercent: rate });
 
 **Dark theme styling**: Use `textColor`, `bgColor`, `primaryColor` from `src/consts/colors.ts`. Import `theme` from colors for shadows/elevation.
 
-**Small screen handling**: Use `useMobile()` (`isMobile` ≤900px, `isCompact` ≤600px). Charts are **not** desktop-only: on phones the comparison graph goes edge-to-edge, the legend becomes a horizontally scrollable row, and touch drag shows the axis tooltip. Never reintroduce a fixed horizontal padding around the graph or a vertical legend on compact screens.
+**Small screen handling**: Use `useMobile()` (`isMobile` ≤900px, `isCompact` ≤600px). Charts are **not** desktop-only: on phones the comparison graph goes edge-to-edge, the legend wraps under the plot, and touch drag shows the axis tooltip. Never reintroduce a fixed horizontal padding around the graph or a vertical legend on compact screens.
 
 **Row hover effects**: Use `alpha(primaryColor, 0.1)` for hover backgrounds, NOT opacity (opacity fades child text).
 
@@ -352,14 +353,19 @@ To add a flow:
    `cursorSelector` when the spotlight should cover a larger area but the
    cursor should point at a specific control inside it, or `position` on a
    `hover` action to aim at a chart point.
-3. Run `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS).
-   It captures both the 1440×900 desktop and 390×844 touch viewports by
-   default; use `--device=desktop` or `--device=mobile` for one. Commit
+3. Run `npx playwright install chromium` once, then
+   `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS).
+   Capture pins the Playwright-managed Chromium, not a system Chrome, so
+   fingerprints do not depend on the maintainer's browser version. It captures
+   both the 1440×900 desktop and 390×844 touch viewports by default; use
+   `--device=desktop` or `--device=mobile` for one. Commit
    `public/walkthrough/<id>/`, `public/walkthrough/<id>-mobile/`,
-   `src/walkthrough/timelines/<id>.yaml` and `<id>-mobile.yaml`.
+   `src/walkthrough/timelines/<id>.yaml`, `<id>-mobile.yaml` and the refreshed
+   `src/walkthrough/fingerprints.json`.
 4. Run `npm run walkthrough:docs` to regenerate `docs/WALKTHROUGH.md` and the
    README block.
-5. Run `npm run docs:check` and `npx vitest run`.
+5. Run `npm run docs:check`, `npm run walkthrough:check` and
+   `npx vitest run`.
 
 Mobile capture doubles as the e2e test for the phone workflow: every action is
 replayed against the mobile layout, so a missing mobile control fails the run.
@@ -447,9 +453,9 @@ npx vitest --update   # Update snapshots
 
 12. **Header snapshots break on nav changes** — adding or removing a button/route link in `Header.tsx` changes the header snapshot. Run `npx vitest --update` afterwards.
 
-13. **Walkthrough docs are enforced** — CI runs `npm run docs:check`, which fails when `docs/WALKTHROUGH.md`, the README block, a timeline or a captured asset no longer matches `src/walkthrough/flows.ts`. Regenerate with `npm run walkthrough:docs` / `npm run walkthrough:capture` rather than editing generated files.
+13. **Walkthrough docs and media are enforced** — CI runs `npm run docs:check`, which fails when `docs/WALKTHROUGH.md`, the README block, a timeline or a captured asset no longer matches `src/walkthrough/flows.ts`. CI also runs `npm run walkthrough:check`, which replays every step and fails when the rendered DOM/CSS fingerprint no longer matches `src/walkthrough/fingerprints.json` (a UI change that makes the video stale). Regenerate with `npm run walkthrough:capture` / `npm run walkthrough:docs` rather than editing generated files. Changing `WALKTHROUGH_CAPTURE_DATE`, the demo profile, a caption, narration or a step requires a re-capture for both devices.
 
-14. **Walkthrough screenshots are viewport-sized** — every flow is captured at 1440×900 (desktop) and 390×844 with touch (mobile), using a seeded demo profile. Changing the demo profile, a caption, narration or a step requires re-capturing that flow for both devices; the timeline stores per-step audio durations, so stale audio changes the video timing. The player toggle and deep links use `?flow=<id>&device=<desktop|mobile>`.
+14. **Walkthrough screenshots are viewport-sized** — every flow is captured at 1440×900 (desktop) and 390×844 with touch (mobile), using a seeded demo profile, a frozen clock, a pinned Arial/Liberation Sans font and third-party requests blocked. The capture also dismisses the PWA install banner so it stays out of the video. The timeline stores per-step audio durations, so stale audio changes the video timing. The player toggle and deep links use `?flow=<id>&device=<desktop|mobile>`.
 
 15. **Remotion is lazy-loaded** — `/walkthrough` is a separate route and the Remotion player chunk loads only on that page. Keep Remotion imports inside `src/walkthrough/` (and the page) so the calculator bundle stays unaffected.
 

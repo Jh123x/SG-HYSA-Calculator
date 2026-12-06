@@ -61,8 +61,10 @@ const SERIES_CONTROL_SX = {
 interface Props {
   lines: ChartLine[];
   profile: Profile;
-  /** Pixel height; when undefined the chart fills its container via flex */
+  /** Pixel height; ignored when `fill` is set. */
   height?: number;
+  /** Fill the parent container instead of using a pixel height. */
+  fill?: boolean;
   /** Enable click-to-toggle behaviour on legend items (default true). */
   enableLegendToggle?: boolean;
   /** Optional children (e.g. ChartsReferenceLine) */
@@ -85,11 +87,15 @@ export const InterestVsSavingsChart = ({
   lines,
   profile,
   height = 300,
+  fill = false,
   enableLegendToggle = true,
   children,
   containerSx,
 }: Props) => {
   const { isCompact } = useMobile();
+  // MUI X needs `undefined` to let the chart fill its flex parent; the prop
+  // default above would otherwise pin every chart to 300px.
+  const chartHeight = fill ? undefined : height;
 
   // Recomputing 21 × every series on each chart render (tooltip, legend
   // toggle, resize) is pure work; only profile or line changes can alter it.
@@ -139,6 +145,20 @@ export const InterestVsSavingsChart = ({
     };
   });
 
+  // Round the y-axis up to the next thousand. MUI's default "nice" domain can
+  // jump a whole extra $1k step (0 → $2k → $4k) on short charts, which squashes
+  // the plotted lines into the bottom of the plot.
+  const yMax = useMemo(() => {
+    let maxValue = 0;
+    for (const point of data) {
+      for (const line of lines) {
+        const value = point[line.dataKey];
+        if (typeof value === "number" && value > maxValue) maxValue = value;
+      }
+    }
+    return Math.max(1000, Math.ceil(maxValue / 1000) * 1000);
+  }, [data, lines]);
+
   // Keep visibility controlled so the tooltip can follow legend toggles.
   // Every series starts visible; the Select all / Deselect all controls and
   // the legend let the reader thin out a dense chart without hiding anything
@@ -149,19 +169,15 @@ export const InterestVsSavingsChart = ({
   const showAllSeries = () => setHiddenSeriesIds([]);
   const hideAllSeries = () => setHiddenSeriesIds(allSeriesIds);
 
-  // Phones need every horizontal pixel for the plot itself. Put the legend in
-  // a single scrollable row underneath instead of a tall column beside it.
-  const legendSlotProps: LegendSlotProps = isCompact
-    ? {
-        direction: "horizontal",
-        position: { vertical: "bottom", horizontal: "center" },
-        ...(enableLegendToggle ? { toggleVisibilityOnClick: true } : {}),
-      }
-    : {
-        direction: "vertical",
-        position: { vertical: "middle", horizontal: "end" },
-        ...(enableLegendToggle ? { toggleVisibilityOnClick: true } : {}),
-      };
+  // A tall column beside the plot steals width from the chart, and with one
+  // line per account it overflows the panel. Put the legend underneath
+  // instead and let it wrap across the full width of the plot at every
+  // breakpoint.
+  const legendSlotProps: LegendSlotProps = {
+    direction: "horizontal",
+    position: { vertical: "bottom", horizontal: "center" },
+    ...(enableLegendToggle ? { toggleVisibilityOnClick: true } : {}),
+  };
 
   // The built-in axis tooltip lists every series, including the ones hidden
   // behind the legend. On a phone that becomes a full-screen wall of numbers,
@@ -179,44 +195,47 @@ export const InterestVsSavingsChart = ({
     };
   }, [visibleSeriesKey]);
 
+  const seriesControls =
+    enableLegendToggle && series.length > 1 ? (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: isCompact ? "center" : "flex-end",
+          alignItems: "center",
+          gap: 0.5,
+          flexShrink: 0,
+          width: "100%",
+          px: isCompact ? 1.5 : 0,
+          pt: 0.5,
+        }}
+      >
+        <Button
+          data-walkthrough="graph-select-all"
+          size="small"
+          onClick={showAllSeries}
+          disabled={hiddenSeriesIds.length === 0}
+          sx={SERIES_CONTROL_SX}
+        >
+          Select all
+        </Button>
+        <Button
+          data-walkthrough="graph-deselect-all"
+          size="small"
+          onClick={hideAllSeries}
+          disabled={hiddenSeriesIds.length === allSeriesIds.length}
+          sx={SERIES_CONTROL_SX}
+        >
+          Deselect all
+        </Button>
+      </Box>
+    ) : null;
+
   return (
     <>
-      {enableLegendToggle && series.length > 1 && (
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "flex-end",
-            alignItems: "center",
-            gap: 0.5,
-            flexShrink: 0,
-            px: isCompact ? 1.5 : 0,
-            pt: isCompact ? 0.5 : 0,
-          }}
-        >
-          <Button
-            data-walkthrough="graph-select-all"
-            size="small"
-            onClick={showAllSeries}
-            disabled={hiddenSeriesIds.length === 0}
-            sx={SERIES_CONTROL_SX}
-          >
-            Select all
-          </Button>
-          <Button
-            data-walkthrough="graph-deselect-all"
-            size="small"
-            onClick={hideAllSeries}
-            disabled={hiddenSeriesIds.length === allSeriesIds.length}
-            sx={SERIES_CONTROL_SX}
-          >
-            Deselect all
-          </Button>
-        </Box>
-      )}
       <Box sx={containerSx}>
         <LineChart
           dataset={data}
-          margin={{ right: isCompact ? 30 : 40 }}
+          margin={{ right: isCompact ? 30 : 24 }}
           axisHighlight={{ x: "line", y: "none" }}
           hiddenItems={hiddenSeriesIds.map((seriesId) => ({
             type: "line" as const,
@@ -245,11 +264,15 @@ export const InterestVsSavingsChart = ({
               label: "Yearly Interest ($)",
               scaleType: "linear",
               min: 0,
+              max: yMax,
+              // Four labels read well on the shorter desktop plot; phones
+              // keep MUI's denser default for the tall 460px chart.
+              ...(isCompact ? {} : { tickNumber: 4 }),
               valueFormatter: (v) => `$${v / 1000}k`,
               tickLabelStyle: { fill: mutedColor, fontSize: 12, fontWeight: 400 },
             },
           ]}
-          height={height}
+          height={chartHeight}
           skipAnimation
           grid={{ vertical: true, horizontal: true }}
           sx={{
@@ -264,41 +287,37 @@ export const InterestVsSavingsChart = ({
               strokeLinecap: "round",
             },
             "& .MuiChartsSurface-root": { background: "transparent" },
-            ...(isCompact
-              ? {
-                  // One scrollable row of legend items, so the plot keeps the
-                  // full width of the phone. The legend itself can still toggle
-                  // series visibility.
-                  ".MuiChartsLegend-root": {
-                    flexWrap: "nowrap",
-                    justifyContent: "flex-start",
-                    boxSizing: "border-box",
-                    width: "100%",
-                    minWidth: 0,
-                    maxWidth: "100%",
-                    overflowX: "auto",
-                    overflowY: "hidden",
-                    mx: 0,
-                    px: 1.5,
-                    py: 0.5,
-                    scrollbarWidth: "thin",
-                    WebkitOverflowScrolling: "touch",
-                    touchAction: "pan-x",
-                  },
-                  ".MuiChartsLegend-item": { flexShrink: 0 },
-                  ".MuiChartsLegend-series": {
-                    flexShrink: 0,
-                    whiteSpace: "nowrap",
-                  },
-                  ".MuiChartsAxis-tickLabel": { fontSize: 11 },
-                }
+            // The legend wraps under the plot at every breakpoint so no series
+            // is hidden behind a horizontal scroll. Phones get slightly
+            // tighter padding and smaller axis labels.
+            ".MuiChartsLegend-root": {
+              flexWrap: "wrap",
+              justifyContent: "center",
+              boxSizing: "border-box",
+              width: "100%",
+              maxWidth: "100%",
+              mx: 0,
+              px: isCompact ? 1.5 : 1,
+              py: 0.5,
+              marginBlock: 0.5,
+              columnGap: 1.5,
+              rowGap: 0.5,
+              fontSize: "0.72rem",
+            },
+            ".MuiChartsLegend-item": { minWidth: 0 },
+            ".MuiChartsLegend-series": { whiteSpace: "nowrap" },
+            ...(isCompact ? { ".MuiChartsAxis-tickLabel": { fontSize: 11 } } : {}),
+            // Keep a usable plot even on short desktop viewports; the panel
+            // scrolls rather than squeezing the chart down to a sliver.
+            ...(fill
+              ? { height: "100%", width: "100%", minHeight: 320 }
               : {}),
-            ...(height === undefined ? { height: "100%", width: "100%" } : {}),
           }}
         >
           {children}
         </LineChart>
       </Box>
+      {seriesControls}
     </>
   );
 };

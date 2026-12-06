@@ -5,7 +5,7 @@ viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-04
+capturedAt: 2026-12-07
 steps:
   - id: open-lookup
     caption: Need an answer? The search icon in the header opens lookup.
@@ -44,10 +44,10 @@ steps:
       x: 40
       y: 456.71875
       width: 900
-      height: 102.09375
+      height: 84.46875
     cursor:
       x: 760
-      y: 507.765625
+      y: 498.953125
     actionDescription: Search for fixed deposit articles
   - id: open-article
     caption: Articles appear with the other result types — open the explainer.
@@ -74,12 +74,12 @@ steps:
     durationMs: 7336
     focus:
       x: 40
-      y: 267.15625
+      y: 266.484375
       width: 820
       height: 454.0625
     cursor:
       x: 878
-      y: 494.1875
+      y: 493.515625
     actionDescription: Show the current screen
   - id: tiers
     caption: Need the licence badge? Open Tiers from the header.
@@ -90,12 +90,12 @@ steps:
     durationMs: 6976
     focus:
       x: 170
-      y: 144.5625
+      y: 144.09375
       width: 1100
       height: 611.6875
     cursor:
       x: 1050
-      y: 450.40625
+      y: 449.9375
     actionDescription: Open the MAS tier guide → Wait for the tier guide
   - id: not-a-bank
     caption: A tier is a licence type, not a safety score — check “Not a bank”.
@@ -106,11 +106,11 @@ steps:
     durationMs: 11872
     focus:
       x: 187
-      y: 438.28125
+      y: 437.8125
       width: 1066
       height: 24
     cursor:
       x: 1039.8000000000002
-      y: 450.28125
+      y: 449.8125
     actionDescription: Show the current screen
 totalDurationMs: 60232

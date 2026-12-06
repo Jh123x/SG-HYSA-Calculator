@@ -5,7 +5,7 @@ viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-03
+capturedAt: 2026-12-07
 steps:
   - id: open
     caption: Optimize starts from your current best account one.
@@ -107,10 +107,10 @@ steps:
     focus:
       x: 48
       y: 97.75
-      width: 121.453125
+      width: 116.390625
       height: 30.75
     cursor:
-      x: 187.453125
+      x: 182.390625
       y: 113.125
     actionDescription: Show the current screen
   - id: back
@@ -137,9 +137,9 @@ steps:
     audioDurationMs: 6384
     durationMs: 6784
     focus:
-      x: 1292.515625
+      x: 1297.421875
       y: 54.8125
-      width: 99.484375
+      width: 94.578125
       height: 30.75
     cursor:
       x: 1410

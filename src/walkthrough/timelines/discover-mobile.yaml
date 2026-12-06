@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-04
+capturedAt: 2026-12-07
 steps:
   - id: open-lookup
     caption: Need an answer? The search icon in the header opens lookup.
@@ -26,12 +26,12 @@ steps:
     durationMs: 9136
     focus:
       x: 54
-      y: 394.234375
+      y: 422.984375
       width: 324
       height: 54.84375
     cursor:
       x: 313.2
-      y: 421.65625
+      y: 450.40625
     actionDescription: Show the current screen
   - id: query
     caption: Results group articles, accounts, banks and FAQ answers together.
@@ -42,25 +42,25 @@ steps:
     durationMs: 8440
     focus:
       x: 12
-      y: 510.65625
+      y: 539.40625
       width: 366
       height: 121.09375
     cursor:
       x: 304.8
-      y: 571.203125
+      y: 599.953125
     actionDescription: Search for fixed deposit articles
   - id: open-article
     caption: Articles appear with the other result types — open the explainer.
     narration: Articles appear alongside accounts, banks and FAQ answers. Open the explainer to read the full comparison.
     image: /walkthrough/discover-mobile/step-04-open-article.webp
-    audio: /walkthrough/discover-mobile/audio/open-article.m4a
-    audioDurationMs: 6904
-    durationMs: 7304
+    audio: /walkthrough/discover-mobile/audio/open-article.mp3
+    audioDurationMs: 8952
+    durationMs: 9352
     focus:
       x: 12
-      y: 0
+      y: 0.203125
       width: 366
-      height: 844
+      height: 843.796875
     cursor:
       x: 195
       y: 422
@@ -74,12 +74,12 @@ steps:
     durationMs: 7336
     focus:
       x: 12
-      y: 114.25
+      y: 113.9375
       width: 366
       height: 703.28125
     cursor:
       x: 304.8
-      y: 465.890625
+      y: 465.578125
     actionDescription: Show the current screen
   - id: tiers
     caption: Need the licence badge? Open Tiers from the header.
@@ -106,11 +106,11 @@ steps:
     durationMs: 11872
     focus:
       x: 29
-      y: 409.71875
+      y: 410.28125
       width: 332
       height: 24
     cursor:
       x: 294.6
-      y: 421.71875
+      y: 422.28125
     actionDescription: Show the current screen
-totalDurationMs: 58184
+totalDurationMs: 60232

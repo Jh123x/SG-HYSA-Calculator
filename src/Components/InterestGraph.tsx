@@ -22,10 +22,8 @@ const ASTERISKS_SX = {
 };
 
 const BUILT_IN_NOTES = [
-  "This graph shows interest rates for savings from S$0 to S$200,000, covering the typical savings account balance range.",
-  "Interest rates on the respective bank websites are subject to change without notice.",
-  "Please do your own research before making any decisions.",
-  "Ask for referrals to get additional bonuses.",
+  "Interest for savings from S$0 to S$200,000.",
+  "Bank rates may change without notice. Do your own research.",
 ];
 
 interface InterestGraphProps {
@@ -94,6 +92,7 @@ const InterestGraphView = memo(function InterestGraphView({
         borderRadius: isCompact ? 0 : undefined,
         borderLeft: isCompact ? 0 : undefined,
         borderRight: isCompact ? 0 : undefined,
+        boxSizing: "border-box",
         minHeight: height === "fill" ? "100%" : undefined,
         display: "flex",
         flexDirection: "column",
@@ -135,10 +134,16 @@ const InterestGraphView = memo(function InterestGraphView({
           <InterestVsSavingsChart
             lines={lines}
             profile={profile}
+            fill={height === "fill"}
             height={height === "fill" ? undefined : height}
             containerSx={
               height === "fill"
-                ? { flex: 1, minHeight: 0 }
+                ? {
+                    flex: 1,
+                    minHeight: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                  }
                 : undefined
             }
           >

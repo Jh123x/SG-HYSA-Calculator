@@ -18,29 +18,65 @@
  *   npm run walkthrough:capture
  *   npm run walkthrough:capture -- --only=eir
  *   npm run walkthrough:capture -- --only=eir --device=mobile
+ *   npm run walkthrough:check
  *
  * The generated files are committed:
  *   public/walkthrough/<flow>/step-XX-<id>.webp          (desktop)
  *   public/walkthrough/<flow>-mobile/step-XX-<id>.webp   (mobile)
  *   public/walkthrough/<flow>[-mobile]/audio/<step>.<ext>
  *   src/walkthrough/timelines/<flow>[-mobile].yaml
+ *   src/walkthrough/fingerprints.json
+ *
+ * `--check` replays the same flows without writing media and compares each
+ * step's DOM/CSS fingerprint with the committed manifest. This catches a UI
+ * change that makes the recorded walkthroughs stale; CI runs it on every PR.
  */
 
 import { chromium } from "playwright";
 import { createServer } from "vite";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stringify as stringifyYaml } from "yaml";
+import { pageFingerprint } from "./fingerprint.mjs";
 import { synthesize, ttsEngine } from "./tts.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const PUBLIC_ROOT = resolve(ROOT, "public/walkthrough");
 const TIMELINE_ROOT = resolve(ROOT, "src/walkthrough/timelines");
+const FINGERPRINT_PATH = resolve(ROOT, "src/walkthrough/fingerprints.json");
+const FINGERPRINT_VERSION = 1;
 const STORE_KEY = "current_profile";
 const PRIORITIES_KEY = "optimize_action_priorities";
+const INSTALL_DISMISSED_KEY = "pwa_install_dismissed";
+
+/**
+ * Freeze the app clock so "Today", future-rate splits and generated ids are
+ * stable between the capture and the CI check. Bump this when the tours should
+ * move to a different date (for example after a future-dated rate change).
+ */
+const CAPTURE_DATE =
+  process.env.WALKTHROUGH_CAPTURE_DATE ?? "2026-12-04T12:00:00+08:00";
+
+const FONT_CSS = `
+  html, body { font-family: Arial, "Liberation Sans", sans-serif !important; }
+  body *:not(svg):not(svg *) { font-family: Arial, "Liberation Sans", sans-serif !important; }
+`;
 
 const args = process.argv.slice(2);
+const check = args.includes("--check");
+/** Optional debug dump of the DOM/CSS fingerprint inputs. */
+const dumpArg = args.find((arg) => arg.startsWith("--dump-fingerprints="));
+const DUMP_DIR = dumpArg
+  ? dumpArg.slice("--dump-fingerprints=".length)
+  : undefined;
 const onlyArg = args.find((arg) => arg.startsWith("--only="));
 const only = onlyArg
   ? onlyArg
@@ -87,18 +123,23 @@ function assertInside(parent, child) {
   }
 }
 
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function fail(errors, message) {
+  errors.push(message);
+}
+
 async function launchBrowser() {
   const channel = process.env.WALKTHROUGH_BROWSER;
   if (channel) {
     return chromium.launch({ channel, headless: true });
   }
-  try {
-    // CI installs the bundled Chromium.
-    return await chromium.launch({ headless: true });
-  } catch {
-    // Local dev usually has Google Chrome but no Playwright browser.
-    return chromium.launch({ channel: "chrome", headless: true });
-  }
+  // Pin to the Playwright-managed Chromium that CI installs. A system Chrome
+  // fallback would make fingerprints depend on the maintainer's browser
+  // version, so fail with Playwright's install hint instead.
+  return chromium.launch({ headless: true });
 }
 
 async function settle(page, ms = 500) {
@@ -221,7 +262,14 @@ function clampBox(box, viewport) {
   };
 }
 
-async function captureFlow(browser, base, flow, device, flowSteps) {
+async function captureFlow(
+  browser,
+  base,
+  flow,
+  device,
+  flowSteps,
+  { fingerprints, seen, errors },
+) {
   const slug =
     device.id === "desktop" ? flow.id : `${flow.id}-${device.id}`;
   const flowPublic = resolve(PUBLIC_ROOT, slug);
@@ -231,9 +279,11 @@ async function captureFlow(browser, base, flow, device, flowSteps) {
   assertInside(PUBLIC_ROOT, flowPublic);
   assertInside(TIMELINE_ROOT, timelinePath);
 
-  rmSync(flowPublic, { recursive: true, force: true });
-  mkdirSync(audioDir, { recursive: true });
-  rmSync(timelinePath, { force: true });
+  if (!check) {
+    rmSync(flowPublic, { recursive: true, force: true });
+    mkdirSync(audioDir, { recursive: true });
+    rmSync(timelinePath, { force: true });
+  }
 
   const context = await browser.newContext({
     viewport: device.viewport,
@@ -246,15 +296,34 @@ async function captureFlow(browser, base, flow, device, flowSteps) {
     timezoneId: "Asia/Singapore",
   });
 
+  const origin = new URL(base).origin;
+  await context.route("**/*", (route) => {
+    const url = route.request().url();
+    if (
+      url.startsWith("data:") ||
+      url.startsWith("blob:") ||
+      url.startsWith(origin)
+    ) {
+      return route.continue();
+    }
+    // GTM, ads and other third-party requests are not part of the UI.
+    return route.abort();
+  });
+
   await context.addInitScript(
-    ({ storeKey, prioritiesKey, profile }) => {
+    ({ storeKey, prioritiesKey, installDismissedKey, profile, fontCss }) => {
       localStorage.setItem(storeKey, JSON.stringify(profile));
       localStorage.removeItem(prioritiesKey);
+      // Keep the PWA install banner out of the recorded UI.
+      localStorage.setItem(installDismissedKey, "1");
 
-      // Disable decorative motion and caret flicker so screenshots are stable.
+      // Disable decorative motion, pin a metric-compatible font and hide the
+      // caret so screenshots and fingerprints are stable across platforms.
       const apply = () => {
         const style = document.createElement("style");
+        style.setAttribute("data-walkthrough-capture", "style");
         style.textContent = `
+          ${fontCss}
           *, *::before, *::after {
             animation-duration: 0s !important;
             animation-delay: 0s !important;
@@ -268,16 +337,42 @@ async function captureFlow(browser, base, flow, device, flowSteps) {
       if (document.head) apply();
       else document.addEventListener("DOMContentLoaded", apply, { once: true });
     },
-    { storeKey: STORE_KEY, prioritiesKey: PRIORITIES_KEY, profile: flow.demoProfile },
+    {
+      storeKey: STORE_KEY,
+      prioritiesKey: PRIORITIES_KEY,
+      installDismissedKey: INSTALL_DISMISSED_KEY,
+      profile: flow.demoProfile,
+      fontCss: FONT_CSS,
+    },
   );
 
   const page = await context.newPage();
+  await page.clock.setFixedTime(new Date(CAPTURE_DATE));
 
   await page.goto(new URL(flow.startRoute ?? flow.route, base).href, {
     waitUntil: "domcontentloaded",
   });
   await page.waitForSelector("header", { timeout: 20_000 });
   await settle(page, 1_200);
+  await page
+    .waitForLoadState("networkidle", { timeout: 10_000 })
+    .catch(() => {});
+  await page.evaluate(() => document.fonts.ready);
+
+  // The calculator's chart and cards are lazy-mounted when they enter the
+  // viewport. On the desktop home view they are visible, so wait for them
+  // before the first fingerprint: a cold Vite compile can otherwise finish
+  // after `networkidle` and change the first step's DOM after capture.
+  const startPath = new URL(flow.startRoute ?? flow.route, base).pathname;
+  if (device.id === "desktop" && startPath === "/") {
+    await page.waitForSelector('[data-walkthrough="rate-card-best"]', {
+      timeout: 15_000,
+    });
+    await page.waitForSelector('[data-walkthrough="interest-graph-chart"] svg', {
+      timeout: 15_000,
+    });
+    await settle(page, 300);
+  }
 
   const steps = [];
   let previousCursor = null;
@@ -320,9 +415,49 @@ async function captureFlow(browser, base, flow, device, flowSteps) {
       await runAction(page, base, action, flow.id, step.id);
     }
 
-    if (highlightLocator) {
+    if (!check && highlightLocator) {
       focus = clampBox(await highlightLocator.boundingBox(), device.viewport);
     }
+
+    await page.evaluate(() => document.fonts.ready);
+    const fingerprint = await page.evaluate(pageFingerprint);
+    const stepKey = `${flow.id}:${device.id}:${step.id}`;
+    seen.add(stepKey);
+    const currentFingerprint = {
+      title: fingerprint.title,
+      contentHash: sha256(fingerprint.body),
+      styleHash: sha256(fingerprint.styles),
+    };
+
+    if (DUMP_DIR) {
+      const dir = resolve(DUMP_DIR);
+      mkdirSync(dir, { recursive: true });
+      const prefix = `${check ? "check" : "capture"}-${slug}-${step.id}`;
+      writeFileSync(resolve(dir, `${prefix}.html`), fingerprint.body, "utf8");
+      writeFileSync(resolve(dir, `${prefix}.css`), fingerprint.styles, "utf8");
+    }
+
+    if (check) {
+      const recorded = fingerprints.steps[stepKey];
+      if (!recorded) {
+        fail(
+          errors,
+          `${stepKey}: no recorded fingerprint. Run \`npm run walkthrough:capture\` and commit src/walkthrough/fingerprints.json.`,
+        );
+      } else {
+        for (const field of ["title", "contentHash", "styleHash"]) {
+          if (recorded[field] !== currentFingerprint[field]) {
+            fail(
+              errors,
+              `${stepKey}: ${field} changed — the recorded walkthrough is stale. Run \`npm run walkthrough:capture\` and commit the refreshed media.`,
+            );
+          }
+        }
+      }
+      continue;
+    }
+
+    fingerprints.steps[stepKey] = currentFingerprint;
 
     const imageName = `step-${stepNumber}-${step.id}.webp`;
     const imagePath = resolve(flowPublic, imageName);
@@ -393,6 +528,8 @@ async function captureFlow(browser, base, flow, device, flowSteps) {
   await page.close();
   await context.close();
 
+  if (check) return;
+
   const totalDurationMs = steps.reduce((sum, step) => sum + step.durationMs, 0);
   const timeline = {
     flowId: flow.id,
@@ -443,12 +580,56 @@ async function main() {
     );
   }
 
+  const partial = Boolean(only || onlyDevices);
+  const existing = existsSync(FINGERPRINT_PATH)
+    ? JSON.parse(readFileSync(FINGERPRINT_PATH, "utf8"))
+    : null;
+
+  if (check) {
+    if (!existing) {
+      throw new Error(
+        "Missing src/walkthrough/fingerprints.json. Run `npm run walkthrough:capture`.",
+      );
+    }
+    if (existing.version !== FINGERPRINT_VERSION) {
+      throw new Error(
+        `Walkthrough fingerprints use version ${existing.version}, expected ${FINGERPRINT_VERSION}. Re-run the capture.`,
+      );
+    }
+    if (existing.screenshotDate !== CAPTURE_DATE) {
+      throw new Error(
+        `Walkthrough fingerprints were captured for ${existing.screenshotDate}, expected ${CAPTURE_DATE}. Re-run the capture.`,
+      );
+    }
+    if (!existing.steps || typeof existing.steps !== "object") {
+      throw new Error("Walkthrough fingerprints are missing their steps map.");
+    }
+  } else if (
+    partial &&
+    existing?.screenshotDate &&
+    existing.screenshotDate !== CAPTURE_DATE
+  ) {
+    throw new Error(
+      `A partial capture cannot merge fingerprints from ${existing.screenshotDate} into ${CAPTURE_DATE}. Run the full capture.`,
+    );
+  }
+
+  const fingerprints = {
+    version: FINGERPRINT_VERSION,
+    screenshotDate: CAPTURE_DATE,
+    steps:
+      check || partial ? { ...(existing?.steps ?? {}) } : {},
+  };
+  const seen = new Set();
+  const errors = [];
+
   const base =
     server.resolvedUrls?.local?.[0] ??
     `http://localhost:${PORT}/`;
 
-  console.log(`Walkthrough capture → ${base}`);
-  console.log(`TTS engine: ${ttsEngine()}`);
+  console.log(`${check ? "Walkthrough check" : "Walkthrough capture"} → ${base}`);
+  if (!check) console.log(`TTS engine: ${ttsEngine()}`);
+  console.log(`Frozen clock: ${CAPTURE_DATE}`);
   console.log(
     `Devices: ${devices.map((device) => `${device.label} (${device.viewport.width}×${device.viewport.height})`).join(", ")}`,
   );
@@ -463,6 +644,7 @@ async function main() {
           flow,
           device,
           getWalkthroughSteps(flow, device.id),
+          { fingerprints, seen, errors },
         );
       }
     }
@@ -471,6 +653,43 @@ async function main() {
     await server.close();
   }
 
+  if (check) {
+    if (!partial) {
+      for (const key of Object.keys(existing.steps)) {
+        if (!seen.has(key)) {
+          fail(
+            errors,
+            `${key}: fingerprint has no matching step — delete the stale entry or re-run the capture.`,
+          );
+        }
+      }
+    }
+    if (errors.length > 0) {
+      throw new Error(
+        `Walkthrough check failed with ${errors.length} issue(s):\n${errors
+          .map((error) => `- ${error}`)
+          .join("\n")}`,
+      );
+    }
+    console.log(`✓ Walkthrough media fingerprints match (${seen.size} steps).`);
+    return;
+  }
+
+  const sortedSteps = Object.fromEntries(
+    Object.entries(fingerprints.steps).sort(([a], [b]) => a.localeCompare(b)),
+  );
+  writeFileSync(
+    FINGERPRINT_PATH,
+    `${JSON.stringify(
+      { ...fingerprints, steps: sortedSteps },
+      null,
+      2,
+    )}\n`,
+    "utf8",
+  );
+  console.log(
+    `  wrote ${Object.keys(sortedSteps).length} step fingerprints → src/walkthrough/fingerprints.json`,
+  );
   console.log("Done. Run `npm run walkthrough:docs` to refresh generated docs.");
 }
 

@@ -203,20 +203,20 @@ describe("CurrentRatesTab chart frame", () => {
 
   /**
    * The mobile chart card is taller than its plot: a 460px chart plus the
-   * legend row and four footnotes is naturally ~730px. The frame around it
-   * used to be a fixed 460px box, so the card overflowed and its notes were
-   * painted on top of the sort bar and the first rate cards.
+   * legend row and footnotes. The frame around it used to be a fixed 460px
+   * box, so the card overflowed and its notes were painted on top of the sort
+   * bar and the first rate cards.
    *
    * jsdom does not lay pages out, so this asserts the frame property that
-   * caused the overlap: the frame must not fix its height. It also has to
-   * reserve the plot height while the chart chunk loads, or the controls
-   * jump when it arrives.
+   * caused the overlap: the frame must not fix its height or reserve a
+   * hardcoded card height. The card's own content defines the frame, so a
+   * shorter footnote block cannot leave a blank gap above the sort controls.
    */
   it("lets the mobile chart frame grow with the card", async () => {
     mockUseMobile.mockReturnValue({ isMobile: true, isCompact: true });
     renderTab();
     const style = await frameStyle();
     expect(style.height).toBe("auto");
-    expect(parseFloat(style.minHeight)).toBeGreaterThanOrEqual(460);
+    expect(parseFloat(style.minHeight) || 0).toBe(0);
   }, CHART_MOUNT_TIMEOUT * 2);
 });

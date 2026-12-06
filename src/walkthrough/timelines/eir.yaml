@@ -5,7 +5,7 @@ viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-03
+capturedAt: 2026-12-07
 steps:
   - id: open
     caption: Open the calculator. This one ah, all the numbers follow your profile one.
@@ -43,10 +43,10 @@ steps:
     focus:
       x: 808
       y: 92.09375
-      width: 71.140625
+      width: 69.171875
       height: 30.390625
     cursor:
-      x: 897.140625
+      x: 895.171875
       y: 107.2890625
     actionDescription: Show the current screen
   - id: more
@@ -60,10 +60,10 @@ steps:
       x: 40
       y: 149.59375
       width: 1360
-      height: 203.375
+      height: 184.78125
     cursor:
       x: 1128
-      y: 251.28125
+      y: 241.984375
     actionDescription: Expand the additional profile fields
   - id: sort
     caption: Sort by EIR — best rate sure go to the top one.
@@ -74,12 +74,12 @@ steps:
     durationMs: 10048
     focus:
       x: 754.75
-      y: 556.671875
+      y: 552.765625
       width: 140
       height: 36.546875
     cursor:
       x: 912.75
-      y: 574.9453125
+      y: 571.0390625
     actionDescription: Open the sort menu → Choose the EIR sort option
   - id: best
     caption: Top card = highest EIR for your profile. That one best already.
@@ -90,12 +90,12 @@ steps:
     durationMs: 9616
     focus:
       x: 726.75
-      y: 610.140625
+      y: 606.234375
       width: 328.625
       height: 215.609375
     cursor:
       x: 1073.375
-      y: 717.9453125
+      y: 714.0390625
     actionDescription: Show the current screen
   - id: yearly
     caption: Yearly interest show the actual dollars you earn in one year.
@@ -106,12 +106,12 @@ steps:
     durationMs: 9448
     focus:
       x: 743.75
-      y: 761.140625
+      y: 757.234375
       width: 294.625
       height: 24
     cursor:
       x: 1056.375
-      y: 773.140625
+      y: 769.234375
     actionDescription: Show the current screen
   - id: graph
     caption: See how the interest compare from $0 all the way to $200,000.
@@ -122,12 +122,12 @@ steps:
     durationMs: 10480
     focus:
       x: 57
-      y: 555.75
+      y: 551.84375
       width: 639.25
-      height: 344.25
+      height: 348.15625
     cursor:
       x: 714.25
-      y: 727.875
+      y: 725.921875
     actionDescription: Show the current screen
   - id: inspect
     caption: Hover or swipe the chart to check any balance.
@@ -138,12 +138,12 @@ steps:
     durationMs: 9232
     focus:
       x: 57
-      y: 380.75
+      y: 551.84375
       width: 639.25
-      height: 519.25
+      height: 348.15625
     cursor:
       x: 453.335
-      y: 619.605
+      y: 711.995625
     actionDescription: Hover the middle of the comparison chart
   - id: next
     caption: Want better? Optimize will show you the next step one.
