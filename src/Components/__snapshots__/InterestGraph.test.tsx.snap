@@ -1522,11 +1522,11 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
       class="MuiTypography-root MuiTypography-caption css-p6mgmw-MuiTypography-root"
     >
       <span>
-        * This graph shows interest rates for savings from S$0 to S$200,000, covering the typical savings account balance range.
+        * Interest for savings from S$0 to S$200,000.
         <br />
       </span>
       <span>
-        ** Interest rates on the respective bank websites are subject to change without notice. Please do your own research before making any decisions.
+        ** Bank rates may change without notice. Do your own research.
         <br />
       </span>
       <span>
@@ -3059,11 +3059,11 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
       class="MuiTypography-root MuiTypography-caption css-p6mgmw-MuiTypography-root"
     >
       <span>
-        * This graph shows interest rates for savings from S$0 to S$200,000, covering the typical savings account balance range.
+        * Interest for savings from S$0 to S$200,000.
         <br />
       </span>
       <span>
-        ** Interest rates on the respective bank websites are subject to change without notice. Please do your own research before making any decisions.
+        ** Bank rates may change without notice. Do your own research.
         <br />
       </span>
       <span>
