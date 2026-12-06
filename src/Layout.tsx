@@ -4,6 +4,7 @@ import { Container, GlobalStyles, Box } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import { Header } from "./Components/Header";
 import { Footer } from "./Components/Footer";
+import { InstallAppPrompt } from "./Components/InstallAppPrompt";
 import { ErrorBoundary } from "./Components/ErrorBoundary";
 import { bgColor, theme } from "./consts/theme";
 import { useMobile } from "./hooks/useMobile";
@@ -128,6 +129,7 @@ export const Layout = ({
           </Container>
         </Box>
         <Footer />
+        <InstallAppPrompt />
       </Box>
     </ThemeProvider>
   );
