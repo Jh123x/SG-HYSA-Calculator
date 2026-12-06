@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-03
+capturedAt: 2026-12-07
 steps:
   - id: open
     caption: Optimize starts from your current best account one.
@@ -26,7 +26,7 @@ steps:
     durationMs: 8320
     focus:
       x: 16
-      y: 35.953125
+      y: 36.34375
       width: 358
       height: 771.609375
     cursor:
@@ -42,12 +42,12 @@ steps:
     durationMs: 9256
     focus:
       x: 16
-      y: 162.765625
+      y: 163.15625
       width: 358
       height: 213.171875
     cursor:
       x: 302.40000000000003
-      y: 269.3515625
+      y: 269.7421875
     actionDescription: Show the current screen
   - id: explore-cta
     caption: See something good? Press Explore to try it out.
@@ -58,12 +58,12 @@ steps:
     durationMs: 8200
     focus:
       x: 29
-      y: 335.34375
+      y: 335.734375
       width: 64
       height: 27.59375
     cursor:
       x: 111
-      y: 349.140625
+      y: 349.53125
     actionDescription: Show the current screen
   - id: explore
     caption: Explore apply the change and recalculate from there.
@@ -74,12 +74,12 @@ steps:
     durationMs: 8656
     focus:
       x: 16
-      y: 35.296875
+      y: 36.6875
       width: 358
       height: 133.125
     cursor:
       x: 302.40000000000003
-      y: 101.859375
+      y: 103.25
     actionDescription: Explore the first candidate
   - id: keep-exploring
     caption: New profile become the starting point for the next step.
@@ -90,9 +90,9 @@ steps:
     durationMs: 9688
     focus:
       x: 16
-      y: 0.296875
+      y: 0
       width: 358
-      height: 843.703125
+      height: 844
     cursor:
       x: 195
       y: 422
@@ -106,12 +106,12 @@ steps:
     durationMs: 8224
     focus:
       x: 16
-      y: 141.421875
-      width: 121.453125
+      y: 140.8125
+      width: 116.390625
       height: 30.75
     cursor:
-      x: 155.453125
-      y: 156.796875
+      x: 150.390625
+      y: 156.1875
     actionDescription: Show the current screen
   - id: back
     caption: Back one step bring you back to the comparison.
@@ -122,12 +122,12 @@ steps:
     durationMs: 5320
     focus:
       x: 16
-      y: 6.953125
+      y: 7.34375
       width: 358
       height: 771.609375
     cursor:
       x: 61
-      y: 320.140625
+      y: 320.53125
     actionDescription: Go back one optimization step
   - id: priorities-cta
     caption: Want to change what Optimize tries first? Press Priorities.
@@ -137,13 +137,13 @@ steps:
     audioDurationMs: 6384
     durationMs: 6784
     focus:
-      x: 185.21875
-      y: 406.625
-      width: 99.484375
+      x: 181.0625
+      y: 396.015625
+      width: 94.578125
       height: 30.75
     cursor:
-      x: 302.703125
-      y: 422
+      x: 293.640625
+      y: 411.390625
     actionDescription: Show the current screen
   - id: priorities
     caption: Priorities decide which levers the optimizer try first.
@@ -170,7 +170,7 @@ steps:
     durationMs: 8824
     focus:
       x: 16
-      y: 35.953125
+      y: 36.34375
       width: 358
       height: 771.609375
     cursor:
@@ -186,11 +186,11 @@ steps:
     durationMs: 9640
     focus:
       x: 16
-      y: 374.203125
+      y: 374.59375
       width: 358
       height: 94.9375
     cursor:
       x: 302.40000000000003
-      y: 421.671875
+      y: 422.0625
     actionDescription: Show the current screen
 totalDurationMs: 96984

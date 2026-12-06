@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-03
+capturedAt: 2026-12-07
 steps:
   - id: open
     caption: Start on Current Rates — hover over the History tab.
@@ -15,12 +15,12 @@ steps:
     audioDurationMs: 6288
     durationMs: 6688
     focus:
-      x: 123.640625
+      x: 121.65625
       y: 504.265625
-      width: 70.265625
+      width: 65.828125
       height: 38.390625
     cursor:
-      x: 211.90625
+      x: 205.484375
       y: 523.4609375
     actionDescription: Hover the History tab
   - id: open-history
@@ -32,12 +32,12 @@ steps:
     durationMs: 4408
     focus:
       x: 12
-      y: 710.390625
+      y: 624.734375
       width: 366
       height: 40
     cursor:
       x: 304.8
-      y: 730.390625
+      y: 644.734375
     actionDescription: Open the History tab
   - id: mode
     caption: Can switch between EIR and yearly interest, whichever you prefer one.
@@ -47,13 +47,13 @@ steps:
     audioDurationMs: 9336
     durationMs: 9736
     focus:
-      x: 76.125
-      y: 660
-      width: 61.5
+      x: 72.78125
+      y: 574.34375
+      width: 60.8125
       height: 38.390625
     cursor:
-      x: 155.625
-      y: 679.1953125
+      x: 151.59375
+      y: 593.5390625
     actionDescription: Switch the chart to EIR
   - id: select
     caption: Pick up to five accounts to compare together.
@@ -64,12 +64,12 @@ steps:
     durationMs: 9352
     focus:
       x: 12
-      y: 337.390625
+      y: 337.734375
       width: 366
-      height: 506.390625
+      height: 506.265625
     cursor:
       x: 304.8
-      y: 590.5859375
+      y: 590.8671875
     actionDescription: Open the bank picker → Select UOB One → Close the bank picker
   - id: chart
     caption: Timeline is forward-filled, so no gaps one.
@@ -80,12 +80,12 @@ steps:
     durationMs: 8416
     focus:
       x: 12
-      y: 337.390625
+      y: 337.734375
       width: 366
-      height: 506.390625
+      height: 506.265625
     cursor:
       x: 304.8
-      y: 590.5859375
+      y: 590.8671875
     actionDescription: Show the current screen
   - id: logs
     caption: Every change got its date and explanation inside the table.
@@ -96,12 +96,12 @@ steps:
     durationMs: 9592
     focus:
       x: 12
-      y: 601.78125
+      y: 601.125
       width: 366
-      height: 193.5625
+      height: 193.625
     cursor:
       x: 304.8
-      y: 698.5625
+      y: 697.9375
     actionDescription: Show the current screen
   - id: details
     caption: Click a bank to see its full history.

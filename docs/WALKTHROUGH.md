@@ -19,14 +19,14 @@ cannot drift apart.
 | [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 10 chapters · 1:39 | 10 chapters · 1:39 |
 | [Track historical rates](#track-historical-rates) | `/history` | 9 chapters · 1:16 | 9 chapters · 1:16 |
 | [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 12 chapters · 1:37 | 12 chapters · 1:37 |
-| [Find articles and check bank tiers](#find-articles-and-check-bank-tiers) | `/lookup` | 7 chapters · 1:00 | 7 chapters · 0:58 |
+| [Find articles and check bank tiers](#find-articles-and-check-bank-tiers) | `/lookup` | 7 chapters · 1:00 | 7 chapters · 1:00 |
 
 ## Compare EIR and yearly interest
 
 **Route:** [`/`](https://hysa.jh123x.com)
 
-**Desktop:** 10 chapters · 1:39 · captured 2026-12-03
-**Mobile:** 10 chapters · 1:39 · captured 2026-12-03
+**Desktop:** 10 chapters · 1:39 · captured 2026-12-07
+**Mobile:** 10 chapters · 1:39 · captured 2026-12-07
 
 Start from your profile, rank every supported account by effective interest rate (EIR) or by the dollars you would earn this year, and read the comparison chart.
 
@@ -77,8 +77,8 @@ Start from your profile, rank every supported account by effective interest rate
 
 **Route:** [`/history`](https://hysa.jh123x.com/history)
 
-**Desktop:** 9 chapters · 1:16 · captured 2026-12-03
-**Mobile:** 9 chapters · 1:16 · captured 2026-12-03
+**Desktop:** 9 chapters · 1:16 · captured 2026-12-07
+**Mobile:** 9 chapters · 1:16 · captured 2026-12-07
 
 Compare up to five accounts on one timeline, switch between EIR and yearly interest, then open a bank to read every rate snapshot and its change summary.
 
@@ -127,8 +127,8 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 
 **Route:** [`/optimize`](https://hysa.jh123x.com/optimize)
 
-**Desktop:** 12 chapters · 1:37 · captured 2026-12-03
-**Mobile:** 12 chapters · 1:37 · captured 2026-12-03
+**Desktop:** 12 chapters · 1:37 · captured 2026-12-07
+**Mobile:** 12 chapters · 1:37 · captured 2026-12-07
 
 Start from your current best account, read the conditions and net cost of each candidate, explore a change, and set which levers the optimizer should prefer.
 
@@ -184,8 +184,8 @@ Start from your current best account, read the conditions and net cost of each c
 
 **Route:** [`/lookup`](https://hysa.jh123x.com/lookup)
 
-**Desktop:** 7 chapters · 1:00 · captured 2026-12-04
-**Mobile:** 7 chapters · 0:58 · captured 2026-12-04
+**Desktop:** 7 chapters · 1:00 · captured 2026-12-07
+**Mobile:** 7 chapters · 1:00 · captured 2026-12-07
 
 Use the header lookup to search for an article, open the result, and switch to the tier guide to understand the MAS licence badge on every account.
 
@@ -216,9 +216,9 @@ Use the header lookup to search for an article, open the result, and switch to t
 | 2 | `0:07` | Type a topic, not just an exact title — “fixed deposit” works. |
 | 3 | `0:16` | Results group articles, accounts, banks and FAQ answers together. |
 | 4 | `0:25` | Articles appear with the other result types — open the explainer. |
-| 5 | `0:32` | Use the article contents and FAQ to jump straight to the answer. |
-| 6 | `0:39` | Need the licence badge? Open Tiers from the header. |
-| 7 | `0:46` | A tier is a licence type, not a safety score — check “Not a bank”. |
+| 5 | `0:34` | Use the article contents and FAQ to jump straight to the answer. |
+| 6 | `0:41` | Need the licence badge? Open Tiers from the header. |
+| 7 | `0:48` | A tier is a licence type, not a safety score — check “Not a bank”. |
 
 **Good to know**
 

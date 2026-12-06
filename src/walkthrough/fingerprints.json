@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "screenshotDate": "2026-12-04T12:00:00+08:00",
+  "steps": {
+    "discover:desktop:article-faq": {
+      "title": "HYSA vs Fixed Deposit Singapore — Which Pays More?",
+      "contentHash": "c6b1a0d00968b9d7d0ba299020a209f681c2900667f41279caa1184cc3a52a96",
+      "styleHash": "a4fe7f98747aa4a80d5d0359a1f154a040956d4bf4861569ea6d826ee01e2b41"
+    },
+    "discover:desktop:not-a-bank": {
+      "title": "MAS Bank Licence Tiers — What the Badges Mean",
+      "contentHash": "e995d1101364465775e343a191b4011173c791d29f34bebbccf2b999ac48f3ee",
+      "styleHash": "151977a3429ef87a36fbb45505336797e0b00cdb503f16a4f0cd2a47dd6537bf"
+    },
+    "discover:desktop:open-article": {
+      "title": "HYSA vs Fixed Deposit Singapore — Which Pays More?",
+      "contentHash": "c6b1a0d00968b9d7d0ba299020a209f681c2900667f41279caa1184cc3a52a96",
+      "styleHash": "a4fe7f98747aa4a80d5d0359a1f154a040956d4bf4861569ea6d826ee01e2b41"
+    },
+    "discover:desktop:open-lookup": {
+      "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
+      "contentHash": "76f714ed1966c427b895710a67b8cd8e492b2355804e8e570ee938b756b3a875",
+      "styleHash": "d22fee146f4c07cac41c5737a48e24a1aa595dd20da94b703ed20ed49ad0985c"
+    },
+    "discover:desktop:query": {
+      "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
+      "contentHash": "91ee56b47b581a69ea52b2d35bcbbb12eaa19768a68d927167ae74249905eae1",
+      "styleHash": "045f092f0e8a232f721b801072e2ab45de1ca5e0e3b15a5278a7920abcd2f55a"
+    },
+    "discover:desktop:search": {
+      "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
+      "contentHash": "76f714ed1966c427b895710a67b8cd8e492b2355804e8e570ee938b756b3a875",
+      "styleHash": "d22fee146f4c07cac41c5737a48e24a1aa595dd20da94b703ed20ed49ad0985c"
+    },
+    "discover:desktop:tiers": {
+      "title": "MAS Bank Licence Tiers — What the Badges Mean",
+      "contentHash": "e995d1101364465775e343a191b4011173c791d29f34bebbccf2b999ac48f3ee",
+      "styleHash": "151977a3429ef87a36fbb45505336797e0b00cdb503f16a4f0cd2a47dd6537bf"
+    },
+    "discover:mobile:article-faq": {
+      "title": "HYSA vs Fixed Deposit Singapore — Which Pays More?",
+      "contentHash": "69a36770b7a1ec778383331f752a14834e06918d59eede1b60c21669f7e130df",
+      "styleHash": "7926e4450649e90116c2d8f284a264f259e153aecea2d4a22fce32638f3cd1ab"
+    },
+    "discover:mobile:not-a-bank": {
+      "title": "MAS Bank Licence Tiers — What the Badges Mean",
+      "contentHash": "fe33d5bfcbc7712c91ead92de2c2e4b2d799e8fb37d8df0d8eca3cd24c90eca6",
+      "styleHash": "6c6770e1e2ca791a4d95956a3be405ff507ac164fe511d80e7b1112da295d549"
+    },
+    "discover:mobile:open-article": {
+      "title": "HYSA vs Fixed Deposit Singapore — Which Pays More?",
+      "contentHash": "69a36770b7a1ec778383331f752a14834e06918d59eede1b60c21669f7e130df",
+      "styleHash": "7926e4450649e90116c2d8f284a264f259e153aecea2d4a22fce32638f3cd1ab"
+    },
+    "discover:mobile:open-lookup": {
+      "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
+      "contentHash": "e6ad88e9f1ef8e883a2fba9c0ebb0a32f3e08ce6e94bb5023f41d2dc22ea49d9",
+      "styleHash": "254b20280f26a3a815f6d6b23266d435518c625e6d3c04a16cfe9e9100fbf6c7"
+    },
+    "discover:mobile:query": {
+      "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
+      "contentHash": "49488c3ae801a58471386b79795c739f99d43d11081fe20a1ba1d69c5308c2be",
+      "styleHash": "9e2f17605e5de745ddd75e382bb7786be27ab2db9c5ae8a88afc76a5b8971e7e"
+    },
+    "discover:mobile:search": {
+      "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
+      "contentHash": "e6ad88e9f1ef8e883a2fba9c0ebb0a32f3e08ce6e94bb5023f41d2dc22ea49d9",
+      "styleHash": "254b20280f26a3a815f6d6b23266d435518c625e6d3c04a16cfe9e9100fbf6c7"
+    },
+    "discover:mobile:tiers": {
+      "title": "MAS Bank Licence Tiers — What the Badges Mean",
+      "contentHash": "fe33d5bfcbc7712c91ead92de2c2e4b2d799e8fb37d8df0d8eca3cd24c90eca6",
+      "styleHash": "6c6770e1e2ca791a4d95956a3be405ff507ac164fe511d80e7b1112da295d549"
+    },
+    "eir:desktop:best": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "1628408c863acd22050bd51e6d72c3311cb02338374ee9fb4d7a6c1d5faaa053",
+      "styleHash": "b010c6bb6bb4cbc55ae4187ed5f4e474c58db6790408ab08e938707418e348df"
+    },
+    "eir:desktop:graph": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "1628408c863acd22050bd51e6d72c3311cb02338374ee9fb4d7a6c1d5faaa053",
+      "styleHash": "b010c6bb6bb4cbc55ae4187ed5f4e474c58db6790408ab08e938707418e348df"
+    },
+    "eir:desktop:inspect": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "6cc398b0eeb04600b776a4f608d6a31eb17ece32412977b7587e52ecceda79a2",
+      "styleHash": "aef35f83d77a14e80226faa34d363181bd4776a8862f43bc441d2608313e716f"
+    },
+    "eir:desktop:more": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "399a13572fa35e18357e8583a2aa8f85453e94d7cba4463bcbabdf7f6322a0a3",
+      "styleHash": "1ec871a3ffa577ddfe43bf7b76c3fed03f56559b6aef8b733ccb96544c2cb057"
+    },
+    "eir:desktop:more-cta": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "9667aeb2f34e62532b38327970396f1fdda868badbeef94438184cb322e698c2",
+      "styleHash": "d4eeca3f66f3b42baaab6a2a173a408f1ce5036a1e08d2ae72b109e225c54961"
+    },
+    "eir:desktop:next": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "7d9e817352681b807819c9125bd9ffc38dd986e7a3db4a864a13e39877d7f7a0",
+      "styleHash": "803b7cb98fa81c7155f840eabd70322b8c66f3a00e93841ac1547ec62d894504"
+    },
+    "eir:desktop:open": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "36e233c6e803fa7a648b38a9e798d75cdd314c2df338d40c66b44e87a08c16a2",
+      "styleHash": "d4eeca3f66f3b42baaab6a2a173a408f1ce5036a1e08d2ae72b109e225c54961"
+    },
+    "eir:desktop:profile": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "9667aeb2f34e62532b38327970396f1fdda868badbeef94438184cb322e698c2",
+      "styleHash": "d4eeca3f66f3b42baaab6a2a173a408f1ce5036a1e08d2ae72b109e225c54961"
+    },
+    "eir:desktop:sort": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "1628408c863acd22050bd51e6d72c3311cb02338374ee9fb4d7a6c1d5faaa053",
+      "styleHash": "b010c6bb6bb4cbc55ae4187ed5f4e474c58db6790408ab08e938707418e348df"
+    },
+    "eir:desktop:yearly": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "1628408c863acd22050bd51e6d72c3311cb02338374ee9fb4d7a6c1d5faaa053",
+      "styleHash": "b010c6bb6bb4cbc55ae4187ed5f4e474c58db6790408ab08e938707418e348df"
+    },
+    "eir:mobile:best": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "698b0c50edec4125949e91c9118877daac47d5ed983a25eb8e7e1a71fad3c5ca",
+      "styleHash": "b2f46a9550322daea1e34684bf5168e34e85c53b994d764595266fc3f9af60a9"
+    },
+    "eir:mobile:graph": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "698b0c50edec4125949e91c9118877daac47d5ed983a25eb8e7e1a71fad3c5ca",
+      "styleHash": "b2f46a9550322daea1e34684bf5168e34e85c53b994d764595266fc3f9af60a9"
+    },
+    "eir:mobile:inspect": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "742d99384e280c0d1d855888287fc98c5c3bce63a07ab7a0f9c04c068b2eea05",
+      "styleHash": "f4e4f9f6138fc4df06cb0a46e04149d8c33f638197565537475819046ddb3423"
+    },
+    "eir:mobile:more": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "0e24b3faf0872059c52aa2660286d8026c78e26e49a8aa2b5c54f08d25b4a238",
+      "styleHash": "8b8847143bead030a5b0baf5234092da10d49447d2f6ece3a849a75de623842c"
+    },
+    "eir:mobile:more-cta": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "b2aaec99e14d46b5796af6530827f490756a731c66a67294fa520c1335c563f8",
+      "styleHash": "073a22d92ddfd6608d2b1ea23bca29f7d491ccf2759d11e7c4676a76aced44ab"
+    },
+    "eir:mobile:next": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "08e2cf91d836970845bcff45640bf996aaf5a9620e05e346133274f518be542b",
+      "styleHash": "1ca6fa06d24dc6193085629a441def2680869a59c2dee482395d8a5d8ac05536"
+    },
+    "eir:mobile:open": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "b70cc08cb2697f505e4d833d96513d6da4d383d3656191d1116ceace0e35eee1",
+      "styleHash": "073a22d92ddfd6608d2b1ea23bca29f7d491ccf2759d11e7c4676a76aced44ab"
+    },
+    "eir:mobile:profile": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "b2aaec99e14d46b5796af6530827f490756a731c66a67294fa520c1335c563f8",
+      "styleHash": "073a22d92ddfd6608d2b1ea23bca29f7d491ccf2759d11e7c4676a76aced44ab"
+    },
+    "eir:mobile:sort": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "698b0c50edec4125949e91c9118877daac47d5ed983a25eb8e7e1a71fad3c5ca",
+      "styleHash": "b2f46a9550322daea1e34684bf5168e34e85c53b994d764595266fc3f9af60a9"
+    },
+    "eir:mobile:yearly": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "698b0c50edec4125949e91c9118877daac47d5ed983a25eb8e7e1a71fad3c5ca",
+      "styleHash": "b2f46a9550322daea1e34684bf5168e34e85c53b994d764595266fc3f9af60a9"
+    },
+    "history:desktop:bank-chart": {
+      "title": "UOB One Interest Rate & EIR — HYSA Calculator",
+      "contentHash": "08e666094ccb1582430d59f41c14e18358ee09c808bc4ab9648a95d3d2d08283",
+      "styleHash": "4a2976e194236cc86f5f58daa9bb8e86653f7a0234f01a61e09b24aa6a5b6224"
+    },
+    "history:desktop:bank-log": {
+      "title": "UOB One Interest Rate & EIR — HYSA Calculator",
+      "contentHash": "08e666094ccb1582430d59f41c14e18358ee09c808bc4ab9648a95d3d2d08283",
+      "styleHash": "4a2976e194236cc86f5f58daa9bb8e86653f7a0234f01a61e09b24aa6a5b6224"
+    },
+    "history:desktop:chart": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "46a1e2aa160e9e8bdedff4a8b4da9af83c3ed50c94af9ad2b8fcdecdb9627311",
+      "styleHash": "60c3f5c865f70e6aa30ab4e569d50431d40ae6e28defcd8de93aa47d734766b0"
+    },
+    "history:desktop:details": {
+      "title": "UOB One Interest Rate & EIR — HYSA Calculator",
+      "contentHash": "08e666094ccb1582430d59f41c14e18358ee09c808bc4ab9648a95d3d2d08283",
+      "styleHash": "4a2976e194236cc86f5f58daa9bb8e86653f7a0234f01a61e09b24aa6a5b6224"
+    },
+    "history:desktop:logs": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "46a1e2aa160e9e8bdedff4a8b4da9af83c3ed50c94af9ad2b8fcdecdb9627311",
+      "styleHash": "60c3f5c865f70e6aa30ab4e569d50431d40ae6e28defcd8de93aa47d734766b0"
+    },
+    "history:desktop:mode": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "aa21765a6ec95aa45e6f11dec3d60bdd596561c95fac9e61199db3f990db7291",
+      "styleHash": "1e3593d860be25dc6e7e738f0e111c90d615a69578d8c52d32bbe2fe1f325575"
+    },
+    "history:desktop:open": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "36e233c6e803fa7a648b38a9e798d75cdd314c2df338d40c66b44e87a08c16a2",
+      "styleHash": "d4eeca3f66f3b42baaab6a2a173a408f1ce5036a1e08d2ae72b109e225c54961"
+    },
+    "history:desktop:open-history": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "6fb2caf9164a62f52d1ed7cde4c245b64514522eb0d6785f7f70365ac1233deb",
+      "styleHash": "1e3593d860be25dc6e7e738f0e111c90d615a69578d8c52d32bbe2fe1f325575"
+    },
+    "history:desktop:select": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "46a1e2aa160e9e8bdedff4a8b4da9af83c3ed50c94af9ad2b8fcdecdb9627311",
+      "styleHash": "60c3f5c865f70e6aa30ab4e569d50431d40ae6e28defcd8de93aa47d734766b0"
+    },
+    "history:mobile:bank-chart": {
+      "title": "UOB One Interest Rate & EIR — HYSA Calculator",
+      "contentHash": "b8f73a5d982f21d5c3c829b9a89d9a3bedbab8703be99a0314673439aeb6e853",
+      "styleHash": "748ec80049e105f7400b28fd23e880fc6d24c5e58480bf41b28fd7ed7b9e358c"
+    },
+    "history:mobile:bank-log": {
+      "title": "UOB One Interest Rate & EIR — HYSA Calculator",
+      "contentHash": "b8f73a5d982f21d5c3c829b9a89d9a3bedbab8703be99a0314673439aeb6e853",
+      "styleHash": "748ec80049e105f7400b28fd23e880fc6d24c5e58480bf41b28fd7ed7b9e358c"
+    },
+    "history:mobile:chart": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "baf99d0c69887135524cecf11d134ef4ea057f58195a0dd40af2a2f8ac05ec2f",
+      "styleHash": "b50a2baa2aa825993e2a3c19f38c8ea97d3918c25779cf1ba363b1271a80b0c9"
+    },
+    "history:mobile:details": {
+      "title": "UOB One Interest Rate & EIR — HYSA Calculator",
+      "contentHash": "b8f73a5d982f21d5c3c829b9a89d9a3bedbab8703be99a0314673439aeb6e853",
+      "styleHash": "748ec80049e105f7400b28fd23e880fc6d24c5e58480bf41b28fd7ed7b9e358c"
+    },
+    "history:mobile:logs": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "baf99d0c69887135524cecf11d134ef4ea057f58195a0dd40af2a2f8ac05ec2f",
+      "styleHash": "b50a2baa2aa825993e2a3c19f38c8ea97d3918c25779cf1ba363b1271a80b0c9"
+    },
+    "history:mobile:mode": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "f82d95797ce3652fa50180b857a05ddb41f260e2979b2249b2bc86504cf0f71b",
+      "styleHash": "90b7af0eb80b4e695febef228dbeb87c7da257d508e0b5aed80d0eb044c59867"
+    },
+    "history:mobile:open": {
+      "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",
+      "contentHash": "b70cc08cb2697f505e4d833d96513d6da4d383d3656191d1116ceace0e35eee1",
+      "styleHash": "073a22d92ddfd6608d2b1ea23bca29f7d491ccf2759d11e7c4676a76aced44ab"
+    },
+    "history:mobile:open-history": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "f156188e2a731cc8825e050e3ed058b0ed7cb13ba709a02d9349cea87990fd2b",
+      "styleHash": "90b7af0eb80b4e695febef228dbeb87c7da257d508e0b5aed80d0eb044c59867"
+    },
+    "history:mobile:select": {
+      "title": "Singapore High Yield Savings Account Rate History",
+      "contentHash": "baf99d0c69887135524cecf11d134ef4ea057f58195a0dd40af2a2f8ac05ec2f",
+      "styleHash": "b50a2baa2aa825993e2a3c19f38c8ea97d3918c25779cf1ba363b1271a80b0c9"
+    },
+    "optimize:desktop:back": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "3aebd29b46d405e9baf006eb758db59d52768fb6ed0430b7d80983235b8e6626",
+      "styleHash": "eabac11dbf0406c0daf6c14f45747244fdcc52d557e6c50fc65d054506a1aed3"
+    },
+    "optimize:desktop:back-cta": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "fc337ecaaf8c182947bf42e6a1bb015418010ab3ebabf2cc58eddb5d53d5ea0f",
+      "styleHash": "eabac11dbf0406c0daf6c14f45747244fdcc52d557e6c50fc65d054506a1aed3"
+    },
+    "optimize:desktop:candidates": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "3aebd29b46d405e9baf006eb758db59d52768fb6ed0430b7d80983235b8e6626",
+      "styleHash": "14ae9677109b03fbd292f92e6113dc74b92a88a640ca91f1477ef0b503764448"
+    },
+    "optimize:desktop:cost": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "3aebd29b46d405e9baf006eb758db59d52768fb6ed0430b7d80983235b8e6626",
+      "styleHash": "14ae9677109b03fbd292f92e6113dc74b92a88a640ca91f1477ef0b503764448"
+    },
+    "optimize:desktop:disclaimer": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "49fb61e5b2b53822c2299eb3811514b6b2ba42c983370076d93af539b704ce34",
+      "styleHash": "465e1061d1ae5ea4a621d06852fe05257e3972f5d26906b3ef0b6e1c7755a26d"
+    },
+    "optimize:desktop:explore": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "fc337ecaaf8c182947bf42e6a1bb015418010ab3ebabf2cc58eddb5d53d5ea0f",
+      "styleHash": "eabac11dbf0406c0daf6c14f45747244fdcc52d557e6c50fc65d054506a1aed3"
+    },
+    "optimize:desktop:explore-cta": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "3aebd29b46d405e9baf006eb758db59d52768fb6ed0430b7d80983235b8e6626",
+      "styleHash": "14ae9677109b03fbd292f92e6113dc74b92a88a640ca91f1477ef0b503764448"
+    },
+    "optimize:desktop:keep-exploring": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "fc337ecaaf8c182947bf42e6a1bb015418010ab3ebabf2cc58eddb5d53d5ea0f",
+      "styleHash": "eabac11dbf0406c0daf6c14f45747244fdcc52d557e6c50fc65d054506a1aed3"
+    },
+    "optimize:desktop:open": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "3aebd29b46d405e9baf006eb758db59d52768fb6ed0430b7d80983235b8e6626",
+      "styleHash": "14ae9677109b03fbd292f92e6113dc74b92a88a640ca91f1477ef0b503764448"
+    },
+    "optimize:desktop:priorities": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "5c6f0fbc86bd415372cc2ffd27fa1f85e3bf961f53752f8f2755ee1ca65255b7",
+      "styleHash": "2f6e30928f41199efad2eee43e15a9566dd31c8c4836da817ec0bba077212aa1"
+    },
+    "optimize:desktop:priorities-cta": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "3aebd29b46d405e9baf006eb758db59d52768fb6ed0430b7d80983235b8e6626",
+      "styleHash": "eabac11dbf0406c0daf6c14f45747244fdcc52d557e6c50fc65d054506a1aed3"
+    },
+    "optimize:desktop:save": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "49fb61e5b2b53822c2299eb3811514b6b2ba42c983370076d93af539b704ce34",
+      "styleHash": "465e1061d1ae5ea4a621d06852fe05257e3972f5d26906b3ef0b6e1c7755a26d"
+    },
+    "optimize:mobile:back": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "a37347c48200fcf0aea24d9b9682be906ae5ee36581d61fe49e2efc84e3b0bf0",
+      "styleHash": "ada518f0c157fefa9196f928381e7d1d219591b66e3983e299b074ac2f111c77"
+    },
+    "optimize:mobile:back-cta": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "2397d47b851a8bfad17e9d0a36f80d535e10e6154d3bb0317acbea30bb118f57",
+      "styleHash": "ada518f0c157fefa9196f928381e7d1d219591b66e3983e299b074ac2f111c77"
+    },
+    "optimize:mobile:candidates": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "a37347c48200fcf0aea24d9b9682be906ae5ee36581d61fe49e2efc84e3b0bf0",
+      "styleHash": "fced517bfcf16bc169c7b0c07722469a9f34aa8f9559df38a046d6dce4e70903"
+    },
+    "optimize:mobile:cost": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "a37347c48200fcf0aea24d9b9682be906ae5ee36581d61fe49e2efc84e3b0bf0",
+      "styleHash": "fced517bfcf16bc169c7b0c07722469a9f34aa8f9559df38a046d6dce4e70903"
+    },
+    "optimize:mobile:disclaimer": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "98168207bfc26deb953eb099fecb34925c0aa64386167d219193f75c423ccc0c",
+      "styleHash": "dda8ea63c87f1517ba675abebd2bcf54614a3b72c27a93692bf8f8f1593a97a7"
+    },
+    "optimize:mobile:explore": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "2397d47b851a8bfad17e9d0a36f80d535e10e6154d3bb0317acbea30bb118f57",
+      "styleHash": "ada518f0c157fefa9196f928381e7d1d219591b66e3983e299b074ac2f111c77"
+    },
+    "optimize:mobile:explore-cta": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "a37347c48200fcf0aea24d9b9682be906ae5ee36581d61fe49e2efc84e3b0bf0",
+      "styleHash": "fced517bfcf16bc169c7b0c07722469a9f34aa8f9559df38a046d6dce4e70903"
+    },
+    "optimize:mobile:keep-exploring": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "2397d47b851a8bfad17e9d0a36f80d535e10e6154d3bb0317acbea30bb118f57",
+      "styleHash": "ada518f0c157fefa9196f928381e7d1d219591b66e3983e299b074ac2f111c77"
+    },
+    "optimize:mobile:open": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "a37347c48200fcf0aea24d9b9682be906ae5ee36581d61fe49e2efc84e3b0bf0",
+      "styleHash": "fced517bfcf16bc169c7b0c07722469a9f34aa8f9559df38a046d6dce4e70903"
+    },
+    "optimize:mobile:priorities": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "15e72e7a7ea3d6e36a1c277b6efa125c263c96e8a47bd36e5f4f584a0bbf2a1b",
+      "styleHash": "f4ae7d661ad27c87bc0f5210aeb17456cb8c7ebcdf812ce04ef18d873b54253d"
+    },
+    "optimize:mobile:priorities-cta": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "a37347c48200fcf0aea24d9b9682be906ae5ee36581d61fe49e2efc84e3b0bf0",
+      "styleHash": "ada518f0c157fefa9196f928381e7d1d219591b66e3983e299b074ac2f111c77"
+    },
+    "optimize:mobile:save": {
+      "title": "Optimize Your HYSA Rate — Singapore Savings Calculator",
+      "contentHash": "98168207bfc26deb953eb099fecb34925c0aa64386167d219193f75c423ccc0c",
+      "styleHash": "dda8ea63c87f1517ba675abebd2bcf54614a3b72c27a93692bf8f8f1593a97a7"
+    }
+  }
+}
