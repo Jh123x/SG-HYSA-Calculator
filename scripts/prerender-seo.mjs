@@ -22,6 +22,80 @@ import { ROOT, withSeoModules } from "./bank-registry.mjs";
 
 const BUILD_DIR = join(ROOT, "build");
 
+/**
+ * Lazy page chunk that renders each route. Preloading it from the prerendered
+ * HTML lets the browser fetch the page code while the entry bundle is still
+ * downloading, instead of waiting for React to boot and *then* discovering the
+ * dynamic import (one extra round trip on every first visit).
+ */
+function sourceForPath(path) {
+  if (path === "/") return "src/pages/CurrentRatesTab.tsx";
+  if (path === "/history") return "src/pages/HistoryTab.tsx";
+  if (path === "/faq") return "src/pages/FaqPage.tsx";
+  if (path === "/optimize") return "src/pages/OptimizePage.tsx";
+  if (path === "/tiers") return "src/pages/TiersPage.tsx";
+  if (path === "/lookup") return "src/pages/LookupPage.tsx";
+  if (path === "/articles") return "src/pages/ArticlesPage.tsx";
+  if (path.startsWith("/articles/")) return "src/pages/ArticlePage.tsx";
+  if (path === "/high-yield-savings-account-singapore")
+    return "src/pages/HysaGuidePage.tsx";
+  // The walkthrough page pulls the Remotion player (~370 kB); prefetching it
+  // for everyone would cost more than it saves.
+  if (path === "/walkthrough") return null;
+  if (path.startsWith("/bank/")) {
+    return path.split("/").filter(Boolean).length >= 3
+      ? "src/pages/BankDetailPage.tsx"
+      : "src/pages/BankRoutePage.tsx";
+  }
+  return null;
+}
+
+function buildPreloadMap(manifest, template) {
+  if (!manifest) return () => [];
+
+  const alreadyPreloaded = new Set(
+    [...template.matchAll(/rel="modulepreload"[^>]*href="([^"]+)"/g)].map(
+      (match) => match[1],
+    ),
+  );
+
+  const collect = (source, out, seen) => {
+    if (!source || seen.has(source)) return;
+    seen.add(source);
+
+    const record = manifest[source];
+    if (!record) return;
+
+    if (record.file) {
+      const href = `/${record.file}`;
+      if (!alreadyPreloaded.has(href)) out.add(href);
+    }
+    for (const imported of record.imports ?? []) {
+      if (imported === "index.html") continue;
+      collect(imported, out, seen);
+    }
+  };
+
+  return (path) => {
+    const source = sourceForPath(path);
+    if (!source) return [];
+    const out = new Set();
+    collect(source, out, new Set());
+    return [...out];
+  };
+}
+
+function injectPreloads(html, hrefs) {
+  if (hrefs.length === 0) return html;
+  const links = hrefs
+    .map(
+      (href) =>
+        `<link rel="modulepreload" crossorigin href="${href}" />`,
+    )
+    .join("\n        ");
+  return html.replace("</head>", `        ${links}\n    </head>`);
+}
+
 async function main() {
   const entry = join(BUILD_DIR, "index.html");
   if (!existsSync(entry)) {
@@ -32,6 +106,12 @@ async function main() {
 
   const template = readFileSync(entry, "utf8");
 
+  const manifestPath = join(BUILD_DIR, ".vite", "manifest.json");
+  const manifest = existsSync(manifestPath)
+    ? JSON.parse(readFileSync(manifestPath, "utf8"))
+    : null;
+  const preloadsFor = buildPreloadMap(manifest, template);
+
   const routes = await withSeoModules(
     async ({ prerenderRoutes, applySeoHead, htmlFileForPath, renderRedirects }) => {
       const all = prerenderRoutes();
@@ -39,7 +119,11 @@ async function main() {
       for (const route of all) {
         const file = join(BUILD_DIR, htmlFileForPath(route.path));
         mkdirSync(dirname(file), { recursive: true });
-        writeFileSync(file, applySeoHead(template, route), "utf8");
+        writeFileSync(
+          file,
+          injectPreloads(applySeoHead(template, route), preloadsFor(route.path)),
+          "utf8",
+        );
       }
 
       writeFileSync(
