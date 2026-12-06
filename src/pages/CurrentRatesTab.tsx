@@ -35,6 +35,7 @@ import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
 import { useSeo } from "@/seo/useSeo";
 import { homeSeo } from "@/seo/routes";
 import { schemaAccounts } from "@/seo/accounts";
+import { prefetchRoute } from "@/data/prefetch";
 
 /**
  * The chart pulls in the whole MUI X Charts stack (~90 kB gzipped). Keeping it
@@ -221,6 +222,8 @@ const CurrentRatesTabDesktop = memo(function CurrentRatesTabDesktop({ profile }:
                 <CardActionArea
                   component={RouterLink}
                   to={interest.path}
+                  onMouseEnter={() => prefetchRoute(interest.path)}
+                  onPointerDown={() => prefetchRoute(interest.path)}
                   sx={{
                     p: 2,
                     pb: interest.remarks ? 1 : 2,
@@ -450,6 +453,8 @@ const CurrentRatesTabMobile = memo(function CurrentRatesTabMobile({ profile }: P
               <CardActionArea
                 component={RouterLink}
                 to={interest.path}
+                onMouseEnter={() => prefetchRoute(interest.path)}
+                onPointerDown={() => prefetchRoute(interest.path)}
                 sx={{ flex: 1, minWidth: 0, display: "block" }}
               >
                 <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 } }}>

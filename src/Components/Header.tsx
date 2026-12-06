@@ -1,3 +1,4 @@
+import { memo, useEffect } from "react";
 import { Link as RouterLink } from "react-router";
 import { Box, Button, IconButton, Typography } from "@mui/material";
 import SavingsOutlinedIcon from "@mui/icons-material/SavingsOutlined";
@@ -9,7 +10,7 @@ import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { primaryColor, borderColor, textColor, bgColor } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
-import { prefetchRoute } from "@/data/prefetch";
+import { prefetchLikelyRoutes, prefetchRoute } from "@/data/prefetch";
 
 /** Outline treatment shared by the secondary header actions, matching Share. */
 const headerOutlineButtonSx = {
@@ -32,8 +33,14 @@ const headerOutlineButtonSx = {
  * - Left: diamond icon + "HYSA Calculator" text (icon only on mobile)
  * - Right: primary "Optimize" CTA + "FAQs" text button
  */
-export const Header = () => {
+export const Header = memo(function Header() {
   const { isCompact } = useMobile();
+
+  // Touch devices never fire mouseenter, so warm the header routes during
+  // idle time instead of making the first tap wait for a chunk.
+  useEffect(() => {
+    prefetchLikelyRoutes();
+  }, []);
 
   return (
     <Box
@@ -54,6 +61,7 @@ export const Header = () => {
         to="/"
         aria-label="SG HYSA Calculator home"
         onMouseEnter={() => prefetchRoute("/")}
+        onPointerDown={() => prefetchRoute("/")}
         sx={{
           display: "flex",
           alignItems: "center",
@@ -94,6 +102,7 @@ export const Header = () => {
           to="/lookup"
           data-walkthrough="header-lookup"
           onMouseEnter={() => prefetchRoute("/lookup")}
+          onPointerDown={() => prefetchRoute("/lookup")}
           aria-label="Look up information"
           size="small"
           sx={{
@@ -115,6 +124,7 @@ export const Header = () => {
           component={RouterLink}
           to="/optimize"
           onMouseEnter={() => prefetchRoute("/optimize")}
+          onPointerDown={() => prefetchRoute("/optimize")}
           size="small"
           variant="contained"
           startIcon={<TrendingUpIcon />}
@@ -138,6 +148,7 @@ export const Header = () => {
           component={RouterLink}
           to="/walkthrough"
           onMouseEnter={() => prefetchRoute("/walkthrough")}
+          onPointerDown={() => prefetchRoute("/walkthrough")}
           size="small"
           aria-label="Walkthrough"
           startIcon={<PlayCircleOutlineIcon />}
@@ -153,6 +164,7 @@ export const Header = () => {
           to="/tiers"
           data-walkthrough="header-tiers"
           onMouseEnter={() => prefetchRoute("/tiers")}
+          onPointerDown={() => prefetchRoute("/tiers")}
           size="small"
           aria-label="Tier guide"
           startIcon={<VerifiedOutlinedIcon />}
@@ -167,6 +179,7 @@ export const Header = () => {
           component={RouterLink}
           to="/articles"
           onMouseEnter={() => prefetchRoute("/articles")}
+          onPointerDown={() => prefetchRoute("/articles")}
           size="small"
           aria-label="Articles"
           startIcon={<ArticleOutlinedIcon />}
@@ -181,6 +194,7 @@ export const Header = () => {
           component={RouterLink}
           to="/faq"
           onMouseEnter={() => prefetchRoute("/faq")}
+          onPointerDown={() => prefetchRoute("/faq")}
           size="small"
           aria-label="FAQs"
           startIcon={<QuestionMarkOutlinedIcon />}
@@ -194,4 +208,4 @@ export const Header = () => {
       </Box>
     </Box >
   );
-};
+});

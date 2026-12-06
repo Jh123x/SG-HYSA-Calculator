@@ -1,4 +1,4 @@
-import { startTransition } from "react";
+import { startTransition, useEffect } from "react";
 import { Outlet, useNavigate, useLocation, useOutletContext } from "react-router";
 import { Box, ToggleButton, ToggleButtonGroup } from "@mui/material";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -48,6 +48,14 @@ export const TabbedContent = () => {
   const ctx = useOutletContext<LayoutContext>();
   const { isMobile } = useMobile();
 
+  // The two calculator tabs are the most likely next navigation. Warm both
+  // chunks as soon as the shell mounts so a tap on the inactive tab does not
+  // have to wait for a cold download (touch devices never hover).
+  useEffect(() => {
+    prefetchRoute("/");
+    prefetchRoute("/history");
+  }, []);
+
   if (isMobile) {
     return <TabbedContentMobile ctx={ctx} />;
   }
@@ -74,11 +82,13 @@ const TabbedContentDesktop = ({ ctx }: { ctx: LayoutContext }) => {
     >
       <ToggleButton value="current" sx={TAB_TOGGLE_SX}
         onMouseEnter={() => prefetchRoute("/")}
+        onPointerDown={() => prefetchRoute("/")}
       >
         {TAB_LABELS.current}
       </ToggleButton>
       <ToggleButton value="history" data-walkthrough="nav-history" sx={TAB_TOGGLE_SX}
         onMouseEnter={() => prefetchRoute("/history")}
+        onPointerDown={() => prefetchRoute("/history")}
       >
         {TAB_LABELS.history}
       </ToggleButton>
@@ -165,11 +175,13 @@ const TabbedContentMobile = ({ ctx }: { ctx: LayoutContext }) => {
         >
           <ToggleButton value="current" sx={TAB_TOGGLE_SX}
             onMouseEnter={() => prefetchRoute("/")}
+            onPointerDown={() => prefetchRoute("/")}
           >
             {TAB_LABELS.current}
           </ToggleButton>
           <ToggleButton value="history" data-walkthrough="nav-history" sx={TAB_TOGGLE_SX}
             onMouseEnter={() => prefetchRoute("/history")}
+            onPointerDown={() => prefetchRoute("/history")}
           >
             {TAB_LABELS.history}
           </ToggleButton>
