@@ -15,27 +15,6 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
         style="display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0px; width: 100%;"
       >
         <div
-          class="MuiBox-root css-w9w45m"
-        >
-          <button
-            class="MuiButtonBase-root Mui-disabled MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-4lnjqq-MuiButtonBase-root-MuiButton-root"
-            data-walkthrough="graph-select-all"
-            disabled=""
-            tabindex="-1"
-            type="button"
-          >
-            Select all
-          </button>
-          <button
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-4lnjqq-MuiButtonBase-root-MuiButton-root"
-            data-walkthrough="graph-deselect-all"
-            tabindex="0"
-            type="button"
-          >
-            Deselect all
-          </button>
-        </div>
-        <div
           class="MuiBox-root css-0"
         >
           <div
@@ -722,20 +701,20 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                 tabindex="0"
               >
                 <div
-                  id="voiceover-_r_3_-1"
+                  id="voiceover-_r_1_-1"
                   style="display: none;"
                 />
                 <div
-                  id="voiceover-_r_3_-2"
+                  id="voiceover-_r_1_-2"
                   style="display: none;"
                 />
                 <div
-                  aria-labelledby="voiceover-_r_3_-1"
+                  aria-labelledby="voiceover-_r_1_-1"
                   role="img"
                   style="width: 100%; height: 100%; outline: none;"
                 />
                 <div
-                  aria-labelledby="voiceover-_r_3_-2"
+                  aria-labelledby="voiceover-_r_1_-2"
                   role="img"
                   style="width: 100%; height: 100%; outline: none;"
                 />
@@ -778,7 +757,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                   />
                 </g>
                 <g
-                  clip-path="url(#_r_2_-clip-path)"
+                  clip-path="url(#_r_0_-clip-path)"
                 >
                   <g
                     class="MuiLineChart-areaPlot css-94vonx-MuiAreaPlot-root"
@@ -787,7 +766,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                   >
                     <clippath
-                      id="_r_3_-uob-one-account::current-line-clip"
+                      id="_r_1_-uob-one-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -798,7 +777,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-uob-one-account::current-line-clip)"
+                      clip-path="url(#_r_1_-uob-one-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -814,7 +793,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-ocbc-360-account::current-line-clip"
+                      id="_r_1_-ocbc-360-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -825,7 +804,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-ocbc-360-account::current-line-clip)"
+                      clip-path="url(#_r_1_-ocbc-360-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -841,7 +820,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-ocbc-360-account::future::2026-12-01__future-line-clip"
+                      id="_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -852,7 +831,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                      clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -868,7 +847,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-mari-savings-account::current-line-clip"
+                      id="_r_1_-mari-savings-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -879,7 +858,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-mari-savings-account::current-line-clip)"
+                      clip-path="url(#_r_1_-mari-savings-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -895,7 +874,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-standard-chartered-bonus-saver::current-line-clip"
+                      id="_r_1_-standard-chartered-bonus-saver::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -906,7 +885,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-standard-chartered-bonus-saver::current-line-clip)"
+                      clip-path="url(#_r_1_-standard-chartered-bonus-saver::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -922,7 +901,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-trust-bank-signature::current-line-clip"
+                      id="_r_1_-trust-bank-signature::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -933,7 +912,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-trust-bank-signature::current-line-clip)"
+                      clip-path="url(#_r_1_-trust-bank-signature::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -949,7 +928,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-trust-bank-zen::current-line-clip"
+                      id="_r_1_-trust-bank-zen::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -960,7 +939,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-trust-bank-zen::current-line-clip)"
+                      clip-path="url(#_r_1_-trust-bank-zen::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -976,7 +955,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-trust-bank-flex::current-line-clip"
+                      id="_r_1_-trust-bank-flex::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -987,7 +966,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-trust-bank-flex::current-line-clip)"
+                      clip-path="url(#_r_1_-trust-bank-flex::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1003,7 +982,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-dbs-multiplier-account::current-line-clip"
+                      id="_r_1_-dbs-multiplier-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1014,7 +993,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-dbs-multiplier-account::current-line-clip)"
+                      clip-path="url(#_r_1_-dbs-multiplier-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1030,7 +1009,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-gxs-savings-account::current-line-clip"
+                      id="_r_1_-gxs-savings-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1041,7 +1020,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-gxs-savings-account::current-line-clip)"
+                      clip-path="url(#_r_1_-gxs-savings-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1057,7 +1036,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-chocolate-finance::current-line-clip"
+                      id="_r_1_-chocolate-finance::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1068,7 +1047,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-chocolate-finance::current-line-clip)"
+                      clip-path="url(#_r_1_-chocolate-finance::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1084,7 +1063,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-boc-supersaver::current-line-clip"
+                      id="_r_1_-boc-supersaver::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1095,7 +1074,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-boc-supersaver::current-line-clip)"
+                      clip-path="url(#_r_1_-boc-supersaver::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1111,7 +1090,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-boc-smartsaver::current-line-clip"
+                      id="_r_1_-boc-smartsaver::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1122,7 +1101,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-boc-smartsaver::current-line-clip)"
+                      clip-path="url(#_r_1_-boc-smartsaver::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1138,7 +1117,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-maybank-saveup::current-line-clip"
+                      id="_r_1_-maybank-saveup::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1149,7 +1128,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-maybank-saveup::current-line-clip)"
+                      clip-path="url(#_r_1_-maybank-saveup::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1165,7 +1144,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-maybank-isavvy::current-line-clip"
+                      id="_r_1_-maybank-isavvy::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1176,7 +1155,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-maybank-isavvy::current-line-clip)"
+                      clip-path="url(#_r_1_-maybank-isavvy::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1192,7 +1171,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-maybank-isavvy-plus::current-line-clip"
+                      id="_r_1_-maybank-isavvy-plus::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1203,7 +1182,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-maybank-isavvy-plus::current-line-clip)"
+                      clip-path="url(#_r_1_-maybank-isavvy-plus::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1219,7 +1198,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-citi-wealth-first-account::current-line-clip"
+                      id="_r_1_-citi-wealth-first-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1230,7 +1209,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-citi-wealth-first-account::current-line-clip)"
+                      clip-path="url(#_r_1_-citi-wealth-first-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1246,7 +1225,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-citi-interest-booster-account::current-line-clip"
+                      id="_r_1_-citi-interest-booster-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1257,7 +1236,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-citi-interest-booster-account::current-line-clip)"
+                      clip-path="url(#_r_1_-citi-interest-booster-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1273,7 +1252,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-hsbc-everyday-global::current-line-clip"
+                      id="_r_1_-hsbc-everyday-global::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1284,7 +1263,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-hsbc-everyday-global::current-line-clip)"
+                      clip-path="url(#_r_1_-hsbc-everyday-global::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1300,7 +1279,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_3_-cimb-fastsaver::current-line-clip"
+                      id="_r_1_-cimb-fastsaver::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -1311,7 +1290,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_3_-cimb-fastsaver::current-line-clip)"
+                      clip-path="url(#_r_1_-cimb-fastsaver::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -1497,13 +1476,13 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
                   >
                     <g
-                      clip-path="url(#_r_3_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                      clip-path="url(#_r_1_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                       data-series="ocbc-360-account::future::2026-12-01__future"
                     />
                   </g>
                 </g>
                 <clippath
-                  id="_r_2_-clip-path"
+                  id="_r_0_-clip-path"
                 >
                   <rect
                     height="415"
@@ -1515,6 +1494,27 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
               </svg>
             </div>
           </div>
+        </div>
+        <div
+          class="MuiBox-root css-13p41f8"
+        >
+          <button
+            class="MuiButtonBase-root Mui-disabled MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-4lnjqq-MuiButtonBase-root-MuiButton-root"
+            data-walkthrough="graph-select-all"
+            disabled=""
+            tabindex="-1"
+            type="button"
+          >
+            Select all
+          </button>
+          <button
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-4lnjqq-MuiButtonBase-root-MuiButton-root"
+            data-walkthrough="graph-deselect-all"
+            tabindex="0"
+            type="button"
+          >
+            Deselect all
+          </button>
         </div>
       </div>
     </div>
@@ -1552,27 +1552,6 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
         style="display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0px; width: 100%;"
       >
         <div
-          class="MuiBox-root css-w9w45m"
-        >
-          <button
-            class="MuiButtonBase-root Mui-disabled MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-4lnjqq-MuiButtonBase-root-MuiButton-root"
-            data-walkthrough="graph-select-all"
-            disabled=""
-            tabindex="-1"
-            type="button"
-          >
-            Select all
-          </button>
-          <button
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-4lnjqq-MuiButtonBase-root-MuiButton-root"
-            data-walkthrough="graph-deselect-all"
-            tabindex="0"
-            type="button"
-          >
-            Deselect all
-          </button>
-        </div>
-        <div
           class="MuiBox-root css-0"
         >
           <div
@@ -2259,20 +2238,20 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                 tabindex="0"
               >
                 <div
-                  id="voiceover-_r_d_-1"
+                  id="voiceover-_r_b_-1"
                   style="display: none;"
                 />
                 <div
-                  id="voiceover-_r_d_-2"
+                  id="voiceover-_r_b_-2"
                   style="display: none;"
                 />
                 <div
-                  aria-labelledby="voiceover-_r_d_-1"
+                  aria-labelledby="voiceover-_r_b_-1"
                   role="img"
                   style="width: 100%; height: 100%; outline: none;"
                 />
                 <div
-                  aria-labelledby="voiceover-_r_d_-2"
+                  aria-labelledby="voiceover-_r_b_-2"
                   role="img"
                   style="width: 100%; height: 100%; outline: none;"
                 />
@@ -2315,7 +2294,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                   />
                 </g>
                 <g
-                  clip-path="url(#_r_c_-clip-path)"
+                  clip-path="url(#_r_a_-clip-path)"
                 >
                   <g
                     class="MuiLineChart-areaPlot css-94vonx-MuiAreaPlot-root"
@@ -2324,7 +2303,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     class="MuiLineChart-linePlot css-1ygpbzp-MuiLinePlot-root"
                   >
                     <clippath
-                      id="_r_d_-uob-one-account::current-line-clip"
+                      id="_r_b_-uob-one-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2335,7 +2314,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-uob-one-account::current-line-clip)"
+                      clip-path="url(#_r_b_-uob-one-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2351,7 +2330,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-ocbc-360-account::current-line-clip"
+                      id="_r_b_-ocbc-360-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2362,7 +2341,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-ocbc-360-account::current-line-clip)"
+                      clip-path="url(#_r_b_-ocbc-360-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2378,7 +2357,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-ocbc-360-account::future::2026-12-01__future-line-clip"
+                      id="_r_b_-ocbc-360-account::future::2026-12-01__future-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2389,7 +2368,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                      clip-path="url(#_r_b_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2405,7 +2384,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-mari-savings-account::current-line-clip"
+                      id="_r_b_-mari-savings-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2416,7 +2395,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-mari-savings-account::current-line-clip)"
+                      clip-path="url(#_r_b_-mari-savings-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2432,7 +2411,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-standard-chartered-bonus-saver::current-line-clip"
+                      id="_r_b_-standard-chartered-bonus-saver::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2443,7 +2422,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-standard-chartered-bonus-saver::current-line-clip)"
+                      clip-path="url(#_r_b_-standard-chartered-bonus-saver::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2459,7 +2438,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-trust-bank-signature::current-line-clip"
+                      id="_r_b_-trust-bank-signature::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2470,7 +2449,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-trust-bank-signature::current-line-clip)"
+                      clip-path="url(#_r_b_-trust-bank-signature::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2486,7 +2465,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-trust-bank-zen::current-line-clip"
+                      id="_r_b_-trust-bank-zen::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2497,7 +2476,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-trust-bank-zen::current-line-clip)"
+                      clip-path="url(#_r_b_-trust-bank-zen::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2513,7 +2492,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-trust-bank-flex::current-line-clip"
+                      id="_r_b_-trust-bank-flex::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2524,7 +2503,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-trust-bank-flex::current-line-clip)"
+                      clip-path="url(#_r_b_-trust-bank-flex::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2540,7 +2519,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-dbs-multiplier-account::current-line-clip"
+                      id="_r_b_-dbs-multiplier-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2551,7 +2530,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-dbs-multiplier-account::current-line-clip)"
+                      clip-path="url(#_r_b_-dbs-multiplier-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2567,7 +2546,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-gxs-savings-account::current-line-clip"
+                      id="_r_b_-gxs-savings-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2578,7 +2557,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-gxs-savings-account::current-line-clip)"
+                      clip-path="url(#_r_b_-gxs-savings-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2594,7 +2573,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-chocolate-finance::current-line-clip"
+                      id="_r_b_-chocolate-finance::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2605,7 +2584,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-chocolate-finance::current-line-clip)"
+                      clip-path="url(#_r_b_-chocolate-finance::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2621,7 +2600,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-boc-supersaver::current-line-clip"
+                      id="_r_b_-boc-supersaver::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2632,7 +2611,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-boc-supersaver::current-line-clip)"
+                      clip-path="url(#_r_b_-boc-supersaver::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2648,7 +2627,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-boc-smartsaver::current-line-clip"
+                      id="_r_b_-boc-smartsaver::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2659,7 +2638,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-boc-smartsaver::current-line-clip)"
+                      clip-path="url(#_r_b_-boc-smartsaver::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2675,7 +2654,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-maybank-saveup::current-line-clip"
+                      id="_r_b_-maybank-saveup::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2686,7 +2665,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-maybank-saveup::current-line-clip)"
+                      clip-path="url(#_r_b_-maybank-saveup::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2702,7 +2681,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-maybank-isavvy::current-line-clip"
+                      id="_r_b_-maybank-isavvy::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2713,7 +2692,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-maybank-isavvy::current-line-clip)"
+                      clip-path="url(#_r_b_-maybank-isavvy::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2729,7 +2708,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-maybank-isavvy-plus::current-line-clip"
+                      id="_r_b_-maybank-isavvy-plus::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2740,7 +2719,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-maybank-isavvy-plus::current-line-clip)"
+                      clip-path="url(#_r_b_-maybank-isavvy-plus::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2756,7 +2735,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-citi-wealth-first-account::current-line-clip"
+                      id="_r_b_-citi-wealth-first-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2767,7 +2746,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-citi-wealth-first-account::current-line-clip)"
+                      clip-path="url(#_r_b_-citi-wealth-first-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2783,7 +2762,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-citi-interest-booster-account::current-line-clip"
+                      id="_r_b_-citi-interest-booster-account::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2794,7 +2773,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-citi-interest-booster-account::current-line-clip)"
+                      clip-path="url(#_r_b_-citi-interest-booster-account::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2810,7 +2789,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-hsbc-everyday-global::current-line-clip"
+                      id="_r_b_-hsbc-everyday-global::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2821,7 +2800,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-hsbc-everyday-global::current-line-clip)"
+                      clip-path="url(#_r_b_-hsbc-everyday-global::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -2837,7 +2816,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
-                      id="_r_d_-cimb-fastsaver::current-line-clip"
+                      id="_r_b_-cimb-fastsaver::current-line-clip"
                     >
                       <rect
                         class="css-dbuw8t"
@@ -2848,7 +2827,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </clippath>
                     <g
-                      clip-path="url(#_r_d_-cimb-fastsaver::current-line-clip)"
+                      clip-path="url(#_r_b_-cimb-fastsaver::current-line-clip)"
                     >
                       <path
                         class="MuiLineChart-line"
@@ -3034,13 +3013,13 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     class="MuiLineChart-markPlot css-1xks5uz-MuiMarkPlot-root"
                   >
                     <g
-                      clip-path="url(#_r_d_-ocbc-360-account::future::2026-12-01__future-line-clip)"
+                      clip-path="url(#_r_b_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                       data-series="ocbc-360-account::future::2026-12-01__future"
                     />
                   </g>
                 </g>
                 <clippath
-                  id="_r_c_-clip-path"
+                  id="_r_a_-clip-path"
                 >
                   <rect
                     height="415"
@@ -3052,6 +3031,27 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
               </svg>
             </div>
           </div>
+        </div>
+        <div
+          class="MuiBox-root css-13p41f8"
+        >
+          <button
+            class="MuiButtonBase-root Mui-disabled MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-4lnjqq-MuiButtonBase-root-MuiButton-root"
+            data-walkthrough="graph-select-all"
+            disabled=""
+            tabindex="-1"
+            type="button"
+          >
+            Select all
+          </button>
+          <button
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-4lnjqq-MuiButtonBase-root-MuiButton-root"
+            data-walkthrough="graph-deselect-all"
+            tabindex="0"
+            type="button"
+          >
+            Deselect all
+          </button>
         </div>
       </div>
     </div>

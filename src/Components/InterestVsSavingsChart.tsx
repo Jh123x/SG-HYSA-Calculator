@@ -171,8 +171,8 @@ export const InterestVsSavingsChart = ({
 
   // A tall column beside the plot steals width from the chart, and with one
   // line per account it overflows the panel. Put the legend underneath
-  // instead: phones scroll it in a single row, desktop wraps it across the
-  // full width of the plot.
+  // instead and let it wrap across the full width of the plot at every
+  // breakpoint.
   const legendSlotProps: LegendSlotProps = {
     direction: "horizontal",
     position: { vertical: "bottom", horizontal: "center" },
@@ -195,40 +195,43 @@ export const InterestVsSavingsChart = ({
     };
   }, [visibleSeriesKey]);
 
+  const seriesControls =
+    enableLegendToggle && series.length > 1 ? (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: isCompact ? "center" : "flex-end",
+          alignItems: "center",
+          gap: 0.5,
+          flexShrink: 0,
+          width: "100%",
+          px: isCompact ? 1.5 : 0,
+          pt: 0.5,
+        }}
+      >
+        <Button
+          data-walkthrough="graph-select-all"
+          size="small"
+          onClick={showAllSeries}
+          disabled={hiddenSeriesIds.length === 0}
+          sx={SERIES_CONTROL_SX}
+        >
+          Select all
+        </Button>
+        <Button
+          data-walkthrough="graph-deselect-all"
+          size="small"
+          onClick={hideAllSeries}
+          disabled={hiddenSeriesIds.length === allSeriesIds.length}
+          sx={SERIES_CONTROL_SX}
+        >
+          Deselect all
+        </Button>
+      </Box>
+    ) : null;
+
   return (
     <>
-      {enableLegendToggle && series.length > 1 && (
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "flex-end",
-            alignItems: "center",
-            gap: 0.5,
-            flexShrink: 0,
-            px: isCompact ? 1.5 : 0,
-            pt: isCompact ? 0.5 : 0,
-          }}
-        >
-          <Button
-            data-walkthrough="graph-select-all"
-            size="small"
-            onClick={showAllSeries}
-            disabled={hiddenSeriesIds.length === 0}
-            sx={SERIES_CONTROL_SX}
-          >
-            Select all
-          </Button>
-          <Button
-            data-walkthrough="graph-deselect-all"
-            size="small"
-            onClick={hideAllSeries}
-            disabled={hiddenSeriesIds.length === allSeriesIds.length}
-            sx={SERIES_CONTROL_SX}
-          >
-            Deselect all
-          </Button>
-        </Box>
-      )}
       <Box sx={containerSx}>
         <LineChart
           dataset={data}
@@ -284,55 +287,26 @@ export const InterestVsSavingsChart = ({
               strokeLinecap: "round",
             },
             "& .MuiChartsSurface-root": { background: "transparent" },
-            ...(isCompact
-              ? {
-                  // One scrollable row of legend items, so the plot keeps the
-                  // full width of the phone. The legend itself can still toggle
-                  // series visibility.
-                  ".MuiChartsLegend-root": {
-                    flexWrap: "nowrap",
-                    justifyContent: "flex-start",
-                    boxSizing: "border-box",
-                    width: "100%",
-                    minWidth: 0,
-                    maxWidth: "100%",
-                    overflowX: "auto",
-                    overflowY: "hidden",
-                    mx: 0,
-                    px: 1.5,
-                    py: 0.5,
-                    scrollbarWidth: "thin",
-                    WebkitOverflowScrolling: "touch",
-                    touchAction: "pan-x",
-                  },
-                  ".MuiChartsLegend-item": { flexShrink: 0 },
-                  ".MuiChartsLegend-series": {
-                    flexShrink: 0,
-                    whiteSpace: "nowrap",
-                  },
-                  ".MuiChartsAxis-tickLabel": { fontSize: 11 },
-                }
-              : {
-                  // Desktop wraps the legend under the plot. Keep it compact so
-                  // the wrapped rows leave as much height as possible for the
-                  // chart itself.
-                  ".MuiChartsLegend-root": {
-                    flexWrap: "wrap",
-                    justifyContent: "center",
-                    boxSizing: "border-box",
-                    width: "100%",
-                    maxWidth: "100%",
-                    mx: 0,
-                    px: 1,
-                    py: 0.5,
-                    marginBlock: 0.5,
-                    columnGap: 1.5,
-                    rowGap: 0.5,
-                    fontSize: "0.72rem",
-                  },
-                  ".MuiChartsLegend-item": { minWidth: 0 },
-                  ".MuiChartsLegend-series": { whiteSpace: "nowrap" },
-                }),
+            // The legend wraps under the plot at every breakpoint so no series
+            // is hidden behind a horizontal scroll. Phones get slightly
+            // tighter padding and smaller axis labels.
+            ".MuiChartsLegend-root": {
+              flexWrap: "wrap",
+              justifyContent: "center",
+              boxSizing: "border-box",
+              width: "100%",
+              maxWidth: "100%",
+              mx: 0,
+              px: isCompact ? 1.5 : 1,
+              py: 0.5,
+              marginBlock: 0.5,
+              columnGap: 1.5,
+              rowGap: 0.5,
+              fontSize: "0.72rem",
+            },
+            ".MuiChartsLegend-item": { minWidth: 0 },
+            ".MuiChartsLegend-series": { whiteSpace: "nowrap" },
+            ...(isCompact ? { ".MuiChartsAxis-tickLabel": { fontSize: 11 } } : {}),
             // Keep a usable plot even on short desktop viewports; the panel
             // scrolls rather than squeezing the chart down to a sliver.
             ...(fill
@@ -343,6 +317,7 @@ export const InterestVsSavingsChart = ({
           {children}
         </LineChart>
       </Box>
+      {seriesControls}
     </>
   );
 };
