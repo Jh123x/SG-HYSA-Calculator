@@ -25,8 +25,8 @@ import { useMobile } from "@/hooks/useMobile";
 import { useInView } from "@/hooks/useInView";
 import type {Profile} from "@/types/profile";
 import { bankRegistry } from "@/banks";
-import { formatRemarks } from "@/logic/bankFormatter";
 import { deriveRateNodes } from "@/logic/rateNodes";
+import { getRateResult } from "@/logic/rateResults";
 import { BankTierBadge } from "@/Components/BankTierBadge";
 import { BankLogo } from "@/Components/BankLogo";
 import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
@@ -208,105 +208,11 @@ const CurrentRatesTabDesktop = memo(function CurrentRatesTabDesktop({ profile }:
             pb: 1,
           }}>
             {cardsInView && sortedResults.map(([key, interest]) => (
-              <Card key={key} data-walkthrough={interest === best ? "rate-card-best" : undefined} sx={{
-                backgroundColor: bgColor,
-                border: `1px solid ${textColor}10`,
-                borderRadius: 2,
-                overflow: "hidden",
-                display: "flex",
-                flexDirection: "column",
-                transform: "scale(0.99)",
-                transition: "transform 0.15s ease",
-                "&:hover": { transform: "scale(1)", boxShadow: `0 4px 20px ${primaryColor}20` },
-              }}>
-                <CardActionArea
-                  component={RouterLink}
-                  to={interest.path}
-                  onMouseEnter={() => prefetchRoute(interest.path)}
-                  onPointerDown={() => prefetchRoute(interest.path)}
-                  sx={{
-                    p: 2,
-                    pb: interest.remarks ? 1 : 2,
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                  }}
-                >
-                  {/* Bank name + current/future label */}
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.5 }}>
-                    <BankLogo bankSlug={interest.slug} size={26} />
-                    <Typography component="h2" sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
-                      {interest.label}
-                    </Typography>
-                    <BankTierBadge mas={bankRegistry.getInstitutionForAccount(interest.slug)?.mas} nested />
-                    {interest.isFuture && (
-                      <Chip
-                        label="Future"
-                        size="small"
-                        variant="outlined"
-                        sx={{ height: 18, fontSize: "0.6rem", color: primaryColor, borderColor: `${primaryColor}60`, "& .MuiChip-label": { px: 0.75 } }}
-                      />
-                    )}
-                  </Box>
-
-                  {/* Factor chips — single row with dynamic overflow */}
-                  {(bankRegistry.getAccount(interest.slug)?.factors ?? []).length > 0 && (
-                    <ChipRow factors={bankRegistry.getAccount(interest.slug)?.factors ?? []} />
-                  )}
-
-                  {/* EIR large, or the age prompt when the profile has no age */}
-                  <Box sx={{ mt: "auto", textAlign: "center", width: "100%" }}>
-                    {interest.needsAge ? (
-                      <>
-                        <Typography
-                          data-walkthrough={interest === best ? "rate-eir-best" : undefined}
-                          sx={{ color: primaryColor, fontSize: "1.4rem", fontWeight: 700, lineHeight: 1.2 }}
-                        >
-                          Set age
-                        </Typography>
-                        <Typography sx={{ color: mutedColor, fontSize: "0.75rem" }}>
-                          to compare
-                        </Typography>
-                      </>
-                    ) : (
-                      <>
-                        <Typography
-                          data-walkthrough={interest === best ? "rate-eir-best" : undefined}
-                          sx={{ color: primaryColor, fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}
-                        >
-                          {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
-                        </Typography>
-                        <Typography sx={{ color: mutedColor, fontSize: "0.75rem" }}>
-                          EIR
-                        </Typography>
-                      </>
-                    )}
-                  </Box>
-
-                  {/* Yearly interest */}
-                  {!interest.needsAge && (
-                    <Typography
-                      data-walkthrough={interest === best ? "rate-yearly-best" : undefined}
-                      sx={{ color: textColor, fontSize: "1rem", fontWeight: 600, mt: 0.5, textAlign: "center", width: "100%" }}
-                    >
-                      ${(interest.interest.toYearly() ?? 0).toFixed(2)}/yr
-                    </Typography>
-                  )}
-
-                </CardActionArea>
-
-                {/* Remarks live outside the card link: they may contain their own links. */}
-                {interest.remarks && (
-                  <Box sx={{ px: 2, pb: 2 }}>
-                    <Tooltip title={interest.remarks} placement="top">
-                      <Typography sx={{ color: mutedColor, fontSize: "0.65rem", textAlign: "center", width: "100%", overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
-                        {interest.remarks}
-                      </Typography>
-                    </Tooltip>
-                  </Box>
-                )}
-              </Card>
+              <DesktopRateCard
+                key={key}
+                interest={interest}
+                isBest={interest === best}
+              />
             ))}
           </Box>
         </>
@@ -440,98 +346,238 @@ const CurrentRatesTabMobile = memo(function CurrentRatesTabMobile({ profile }: P
         }}
       >
         {cardsInView && mobileSorted.map(([key, interest]) => (
-          <Card
+          <MobileRateCard
             key={key}
-            data-walkthrough={interest === best ? "rate-card-best" : undefined}
-            sx={{
-              backgroundColor: bgColor,
-              border: "1px solid rgba(255,255,255,0.08)",
-              overflow: "hidden",
-            }}
-          >
-            <Box sx={{ display: "flex", alignItems: "stretch", minWidth: 0 }}>
-              <CardActionArea
-                component={RouterLink}
-                to={interest.path}
-                onMouseEnter={() => prefetchRoute(interest.path)}
-                onPointerDown={() => prefetchRoute(interest.path)}
-                sx={{ flex: 1, minWidth: 0, display: "block" }}
-              >
-                <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 } }}>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.25 }}>
-                    <BankLogo bankSlug={interest.slug} size={22} />
-                    <Typography component="h2" variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
-                      {interest.label}
-                    </Typography>
-                    <BankTierBadge mas={bankRegistry.getInstitutionForAccount(interest.slug)?.mas} nested />
-                    {interest.isFuture && (
-                      <Chip
-                        label="Future"
-                        size="small"
-                        variant="outlined"
-                        sx={{ height: 18, fontSize: "0.6rem", color: primaryColor, borderColor: `${primaryColor}60`, "& .MuiChip-label": { px: 0.75 } }}
-                      />
-                    )}
-                  </Box>
-                  {(bankRegistry.getAccount(interest.slug)?.factors ?? []).length > 0 && (
-                    <ChipRow factors={bankRegistry.getAccount(interest.slug)?.factors ?? []} />
-                  )}
-                  {interest.needsAge ? (
-                    <Typography sx={{ color: primaryColor, fontWeight: 700, fontSize: "0.95rem", py: 0.75 }}>
-                      Set age to compare
-                    </Typography>
-                  ) : (
-                    <Box sx={{ display: "flex", gap: 2 }}>
-                      <Box>
-                        <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
-                          Yearly Interest
-                        </Typography>
-                        <Typography
-                          data-walkthrough={interest === best ? "rate-yearly-best" : undefined}
-                          variant="body2"
-                          sx={{ color: textColor, fontWeight: 600, fontSize: "1rem" }}
-                        >
-                          ${(interest.interest.toYearly() ?? 0).toFixed(2)}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
-                          EIR
-                        </Typography>
-                        <Typography
-                          data-walkthrough={interest === best ? "rate-eir-best" : undefined}
-                          variant="body2"
-                          sx={{ color: textColor, fontWeight: 600, fontSize: "1.1rem" }}
-                        >
-                          {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
-                        </Typography>
-                      </Box>
-                    </Box>
-                  )}
-                </CardContent>
-              </CardActionArea>
-              {interest.url && (
-                <Box sx={{ display: "flex", alignItems: "center", pr: 0.5 }}>
-                  <Tooltip title="Visit official website" placement="left">
-                    <IconButton
-                      component="a"
-                      href={interest.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      size="small"
-                      aria-label={`Visit the ${interest.name} website`}
-                      sx={{ color: primaryColor }}
-                    >
-                      <LanguageIcon fontSize="small" />
-                    </IconButton>
-                  </Tooltip>
-                </Box>
-              )}
-            </Box>
-          </Card>
+            interest={interest}
+            isBest={interest === best}
+          />
         ))}
       </Box>
     </Box>
+  );
+});
+
+// ── Rate cards ────────────────────────────────────────────────────
+
+interface RateCardProps {
+  interest: ResultProp;
+  /** True when this card is the current best non-age-gated result. */
+  isBest: boolean;
+}
+
+/**
+ * One desktop rate card.
+ *
+ * `memo` is effective here because `getRateResult()` returns the same
+ * ResultProp object while the profile fields the rate depends on are
+ * unchanged: editing Age or Salary no longer re-renders every bank card.
+ */
+const DesktopRateCard = memo(function DesktopRateCard({
+  interest,
+  isBest,
+}: RateCardProps) {
+  return (
+    <Card
+      data-walkthrough={isBest ? "rate-card-best" : undefined}
+      sx={{
+        backgroundColor: bgColor,
+        border: `1px solid ${textColor}10`,
+        borderRadius: 2,
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        transform: "scale(0.99)",
+        transition: "transform 0.15s ease",
+        "&:hover": { transform: "scale(1)", boxShadow: `0 4px 20px ${primaryColor}20` },
+      }}
+    >
+      <CardActionArea
+        component={RouterLink}
+        to={interest.path}
+        onMouseEnter={() => prefetchRoute(interest.path)}
+        onPointerDown={() => prefetchRoute(interest.path)}
+        sx={{
+          p: 2,
+          pb: interest.remarks ? 1 : 2,
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+        }}
+      >
+        {/* Bank name + current/future label */}
+        <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.5 }}>
+          <BankLogo bankSlug={interest.slug} size={26} />
+          <Typography component="h2" sx={{ color: textColor, fontWeight: 600, fontSize: "0.95rem" }}>
+            {interest.label}
+          </Typography>
+          <BankTierBadge mas={bankRegistry.getInstitutionForAccount(interest.slug)?.mas} nested />
+          {interest.isFuture && (
+            <Chip
+              label="Future"
+              size="small"
+              variant="outlined"
+              sx={{ height: 18, fontSize: "0.6rem", color: primaryColor, borderColor: `${primaryColor}60`, "& .MuiChip-label": { px: 0.75 } }}
+            />
+          )}
+        </Box>
+
+        {/* Factor chips — single row with dynamic overflow */}
+        {(bankRegistry.getAccount(interest.slug)?.factors ?? []).length > 0 && (
+          <ChipRow factors={bankRegistry.getAccount(interest.slug)?.factors ?? []} />
+        )}
+
+        {/* EIR large, or the age prompt when the profile has no age */}
+        <Box sx={{ mt: "auto", textAlign: "center", width: "100%" }}>
+          {interest.needsAge ? (
+            <>
+              <Typography
+                data-walkthrough={isBest ? "rate-eir-best" : undefined}
+                sx={{ color: primaryColor, fontSize: "1.4rem", fontWeight: 700, lineHeight: 1.2 }}
+              >
+                Set age
+              </Typography>
+              <Typography sx={{ color: mutedColor, fontSize: "0.75rem" }}>
+                to compare
+              </Typography>
+            </>
+          ) : (
+            <>
+              <Typography
+                data-walkthrough={isBest ? "rate-eir-best" : undefined}
+                sx={{ color: primaryColor, fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}
+              >
+                {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
+              </Typography>
+              <Typography sx={{ color: mutedColor, fontSize: "0.75rem" }}>
+                EIR
+              </Typography>
+            </>
+          )}
+        </Box>
+
+        {/* Yearly interest */}
+        {!interest.needsAge && (
+          <Typography
+            data-walkthrough={isBest ? "rate-yearly-best" : undefined}
+            sx={{ color: textColor, fontSize: "1rem", fontWeight: 600, mt: 0.5, textAlign: "center", width: "100%" }}
+          >
+            ${(interest.interest.toYearly() ?? 0).toFixed(2)}/yr
+          </Typography>
+        )}
+
+      </CardActionArea>
+
+      {/* Remarks live outside the card link: they may contain their own links. */}
+      {interest.remarks && (
+        <Box sx={{ px: 2, pb: 2 }}>
+          <Tooltip title={interest.remarks} placement="top">
+            <Typography sx={{ color: mutedColor, fontSize: "0.65rem", textAlign: "center", width: "100%", overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
+              {interest.remarks}
+            </Typography>
+          </Tooltip>
+        </Box>
+      )}
+    </Card>
+
+  );
+});
+
+/** Mobile card variant: compact horizontal layout with an external link. */
+const MobileRateCard = memo(function MobileRateCard({
+  interest,
+  isBest,
+}: RateCardProps) {
+  return (
+    <Card
+      data-walkthrough={isBest ? "rate-card-best" : undefined}
+      sx={{
+        backgroundColor: bgColor,
+        border: "1px solid rgba(255,255,255,0.08)",
+        overflow: "hidden",
+      }}
+    >
+      <Box sx={{ display: "flex", alignItems: "stretch", minWidth: 0 }}>
+        <CardActionArea
+          component={RouterLink}
+          to={interest.path}
+          onMouseEnter={() => prefetchRoute(interest.path)}
+          onPointerDown={() => prefetchRoute(interest.path)}
+          sx={{ flex: 1, minWidth: 0, display: "block" }}
+        >
+          <CardContent sx={{ p: 1.5, "&:last-child": { pb: 1.5 } }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", mb: 0.25 }}>
+              <BankLogo bankSlug={interest.slug} size={22} />
+              <Typography component="h2" variant="subtitle1" sx={{ color: textColor, fontWeight: 600, fontSize: "0.9rem" }}>
+                {interest.label}
+              </Typography>
+              <BankTierBadge mas={bankRegistry.getInstitutionForAccount(interest.slug)?.mas} nested />
+              {interest.isFuture && (
+                <Chip
+                  label="Future"
+                  size="small"
+                  variant="outlined"
+                  sx={{ height: 18, fontSize: "0.6rem", color: primaryColor, borderColor: `${primaryColor}60`, "& .MuiChip-label": { px: 0.75 } }}
+                />
+              )}
+            </Box>
+            {(bankRegistry.getAccount(interest.slug)?.factors ?? []).length > 0 && (
+              <ChipRow factors={bankRegistry.getAccount(interest.slug)?.factors ?? []} />
+            )}
+            {interest.needsAge ? (
+              <Typography sx={{ color: primaryColor, fontWeight: 700, fontSize: "0.95rem", py: 0.75 }}>
+                Set age to compare
+              </Typography>
+            ) : (
+              <Box sx={{ display: "flex", gap: 2 }}>
+                <Box>
+                  <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
+                    Yearly Interest
+                  </Typography>
+                  <Typography
+                    data-walkthrough={isBest ? "rate-yearly-best" : undefined}
+                    variant="body2"
+                    sx={{ color: textColor, fontWeight: 600, fontSize: "1rem" }}
+                  >
+                    ${(interest.interest.toYearly() ?? 0).toFixed(2)}
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography variant="caption" sx={{ color: textColor, opacity: 0.6, fontSize: "0.7rem" }}>
+                    EIR
+                  </Typography>
+                  <Typography
+                    data-walkthrough={isBest ? "rate-eir-best" : undefined}
+                    variant="body2"
+                    sx={{ color: textColor, fontWeight: 600, fontSize: "1.1rem" }}
+                  >
+                    {(interest.interest.toYearlyPercent() ?? 0).toFixed(2)}%
+                  </Typography>
+                </Box>
+              </Box>
+            )}
+          </CardContent>
+        </CardActionArea>
+        {interest.url && (
+          <Box sx={{ display: "flex", alignItems: "center", pr: 0.5 }}>
+            <Tooltip title="Visit official website" placement="left">
+              <IconButton
+                component="a"
+                href={interest.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="small"
+                aria-label={`Visit the ${interest.name} website`}
+                sx={{ color: primaryColor }}
+              >
+                <LanguageIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        )}
+      </Box>
+    </Card>
+
   );
 });
 
@@ -745,26 +791,13 @@ function pickBestCurrentResult(
 function useResults(profile: Profile): Record<string, ResultProp> {
   return useMemo(() => {
     const map: Record<string, ResultProp> = {};
-    const ageUnknown = profile.Age <= 0;
     for (const account of bankRegistry.accounts) {
-      const ageDependent = account.isAgeDependent;
       for (const node of deriveRateNodes(
         account.slug,
         account.name,
         account.history,
       )) {
-        map[node.key] = {
-          interest: node.interestFn(profile),
-          url: account.url,
-          remarks: formatRemarks(account.description),
-          lastUpdated: node.effectiveDate,
-          slug: account.slug,
-          path: bankRegistry.getAccountPath(account.slug) ?? "/",
-          name: node.name,
-          label: node.label,
-          isFuture: node.isFuture,
-          needsAge: ageUnknown && ageDependent,
-        };
+        map[node.key] = getRateResult(node, account, profile);
       }
     }
     return map;
