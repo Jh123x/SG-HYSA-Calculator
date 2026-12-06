@@ -759,13 +759,6 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
                     x1="85"
                     x2="76"
-                    y1="365.8333333333333"
-                    y2="365.8333333333333"
-                  />
-                  <line
-                    class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
-                    x1="85"
-                    x2="76"
                     y1="296.66666666666674"
                     y2="296.66666666666674"
                   />
@@ -773,22 +766,8 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
                     x1="85"
                     x2="76"
-                    y1="227.5"
-                    y2="227.5"
-                  />
-                  <line
-                    class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
-                    x1="85"
-                    x2="76"
                     y1="158.33333333333337"
                     y2="158.33333333333337"
-                  />
-                  <line
-                    class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
-                    x1="85"
-                    x2="76"
-                    y1="89.16666666666666"
-                    y2="89.16666666666666"
                   />
                   <line
                     class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
@@ -1417,31 +1396,6 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                   </g>
                   <g
                     class="MuiChartsAxis-tickContainer"
-                    transform="translate(0, 365.8333333333333)"
-                  >
-                    <line
-                      class="MuiChartsAxis-tick"
-                      x2="-6"
-                    />
-                    <text
-                      class="MuiChartsAxis-tickLabel"
-                      dominant-baseline="central"
-                      style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
-                      text-anchor="end"
-                      x="-8"
-                      y="0"
-                    >
-                      <tspan
-                        dominant-baseline="central"
-                        dy="0px"
-                        x="-8"
-                      >
-                        $0.5k
-                      </tspan>
-                    </text>
-                  </g>
-                  <g
-                    class="MuiChartsAxis-tickContainer"
                     transform="translate(0, 296.66666666666674)"
                   >
                     <line
@@ -1467,31 +1421,6 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                   </g>
                   <g
                     class="MuiChartsAxis-tickContainer"
-                    transform="translate(0, 227.5)"
-                  >
-                    <line
-                      class="MuiChartsAxis-tick"
-                      x2="-6"
-                    />
-                    <text
-                      class="MuiChartsAxis-tickLabel"
-                      dominant-baseline="central"
-                      style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
-                      text-anchor="end"
-                      x="-8"
-                      y="0"
-                    >
-                      <tspan
-                        dominant-baseline="central"
-                        dy="0px"
-                        x="-8"
-                      >
-                        $1.5k
-                      </tspan>
-                    </text>
-                  </g>
-                  <g
-                    class="MuiChartsAxis-tickContainer"
                     transform="translate(0, 158.33333333333337)"
                   >
                     <line
@@ -1512,31 +1441,6 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         x="-8"
                       >
                         $2k
-                      </tspan>
-                    </text>
-                  </g>
-                  <g
-                    class="MuiChartsAxis-tickContainer"
-                    transform="translate(0, 89.16666666666666)"
-                  >
-                    <line
-                      class="MuiChartsAxis-tick"
-                      x2="-6"
-                    />
-                    <text
-                      class="MuiChartsAxis-tickLabel"
-                      dominant-baseline="central"
-                      style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
-                      text-anchor="end"
-                      x="-8"
-                      y="0"
-                    >
-                      <tspan
-                        dominant-baseline="central"
-                        dy="0px"
-                        x="-8"
-                      >
-                        $2.5k
                       </tspan>
                     </text>
                   </g>
@@ -2392,13 +2296,6 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
                     x1="85"
                     x2="76"
-                    y1="365.8333333333333"
-                    y2="365.8333333333333"
-                  />
-                  <line
-                    class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
-                    x1="85"
-                    x2="76"
                     y1="296.66666666666674"
                     y2="296.66666666666674"
                   />
@@ -2406,22 +2303,8 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
                     x1="85"
                     x2="76"
-                    y1="227.5"
-                    y2="227.5"
-                  />
-                  <line
-                    class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
-                    x1="85"
-                    x2="76"
                     y1="158.33333333333337"
                     y2="158.33333333333337"
-                  />
-                  <line
-                    class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
-                    x1="85"
-                    x2="76"
-                    y1="89.16666666666666"
-                    y2="89.16666666666666"
                   />
                   <line
                     class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
@@ -3050,31 +2933,6 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                   </g>
                   <g
                     class="MuiChartsAxis-tickContainer"
-                    transform="translate(0, 365.8333333333333)"
-                  >
-                    <line
-                      class="MuiChartsAxis-tick"
-                      x2="-6"
-                    />
-                    <text
-                      class="MuiChartsAxis-tickLabel"
-                      dominant-baseline="central"
-                      style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
-                      text-anchor="end"
-                      x="-8"
-                      y="0"
-                    >
-                      <tspan
-                        dominant-baseline="central"
-                        dy="0px"
-                        x="-8"
-                      >
-                        $0.5k
-                      </tspan>
-                    </text>
-                  </g>
-                  <g
-                    class="MuiChartsAxis-tickContainer"
                     transform="translate(0, 296.66666666666674)"
                   >
                     <line
@@ -3100,31 +2958,6 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                   </g>
                   <g
                     class="MuiChartsAxis-tickContainer"
-                    transform="translate(0, 227.5)"
-                  >
-                    <line
-                      class="MuiChartsAxis-tick"
-                      x2="-6"
-                    />
-                    <text
-                      class="MuiChartsAxis-tickLabel"
-                      dominant-baseline="central"
-                      style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
-                      text-anchor="end"
-                      x="-8"
-                      y="0"
-                    >
-                      <tspan
-                        dominant-baseline="central"
-                        dy="0px"
-                        x="-8"
-                      >
-                        $1.5k
-                      </tspan>
-                    </text>
-                  </g>
-                  <g
-                    class="MuiChartsAxis-tickContainer"
                     transform="translate(0, 158.33333333333337)"
                   >
                     <line
@@ -3145,31 +2978,6 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         x="-8"
                       >
                         $2k
-                      </tspan>
-                    </text>
-                  </g>
-                  <g
-                    class="MuiChartsAxis-tickContainer"
-                    transform="translate(0, 89.16666666666666)"
-                  >
-                    <line
-                      class="MuiChartsAxis-tick"
-                      x2="-6"
-                    />
-                    <text
-                      class="MuiChartsAxis-tickLabel"
-                      dominant-baseline="central"
-                      style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
-                      text-anchor="end"
-                      x="-8"
-                      y="0"
-                    >
-                      <tspan
-                        dominant-baseline="central"
-                        dy="0px"
-                        x="-8"
-                      >
-                        $2.5k
                       </tspan>
                     </text>
                   </g>

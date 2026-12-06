@@ -48,8 +48,43 @@ exports[`InterestVsSavingsChart > should match snapshot 1`] = `
               class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
               x1="85"
               x2="76"
-              y1="127.5"
-              y2="127.5"
+              y1="235"
+              y2="235"
+            />
+            <line
+              class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
+              x1="85"
+              x2="76"
+              y1="192"
+              y2="192"
+            />
+            <line
+              class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
+              x1="85"
+              x2="76"
+              y1="149"
+              y2="149"
+            />
+            <line
+              class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
+              x1="85"
+              x2="76"
+              y1="106"
+              y2="106"
+            />
+            <line
+              class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
+              x1="85"
+              x2="76"
+              y1="62.99999999999999"
+              y2="62.99999999999999"
+            />
+            <line
+              class="MuiChartsGrid-line MuiChartsGrid-horizontalLine css-195sd4n-MuiChartsGrid-line"
+              x1="85"
+              x2="76"
+              y1="20"
+              y2="20"
             />
           </g>
           <g
@@ -112,7 +147,7 @@ exports[`InterestVsSavingsChart > should match snapshot 1`] = `
             />
             <g
               class="MuiChartsAxis-tickContainer"
-              transform="translate(0, 127.5)"
+              transform="translate(0, 235)"
             >
               <line
                 class="MuiChartsAxis-tick"
@@ -132,6 +167,131 @@ exports[`InterestVsSavingsChart > should match snapshot 1`] = `
                   x="-8"
                 >
                   $0k
+                </tspan>
+              </text>
+            </g>
+            <g
+              class="MuiChartsAxis-tickContainer"
+              transform="translate(0, 192)"
+            >
+              <line
+                class="MuiChartsAxis-tick"
+                x2="-6"
+              />
+              <text
+                class="MuiChartsAxis-tickLabel"
+                dominant-baseline="central"
+                style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
+                text-anchor="end"
+                x="-8"
+                y="0"
+              >
+                <tspan
+                  dominant-baseline="central"
+                  dy="0px"
+                  x="-8"
+                >
+                  $0.2k
+                </tspan>
+              </text>
+            </g>
+            <g
+              class="MuiChartsAxis-tickContainer"
+              transform="translate(0, 149)"
+            >
+              <line
+                class="MuiChartsAxis-tick"
+                x2="-6"
+              />
+              <text
+                class="MuiChartsAxis-tickLabel"
+                dominant-baseline="central"
+                style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
+                text-anchor="end"
+                x="-8"
+                y="0"
+              >
+                <tspan
+                  dominant-baseline="central"
+                  dy="0px"
+                  x="-8"
+                >
+                  $0.4k
+                </tspan>
+              </text>
+            </g>
+            <g
+              class="MuiChartsAxis-tickContainer"
+              transform="translate(0, 106)"
+            >
+              <line
+                class="MuiChartsAxis-tick"
+                x2="-6"
+              />
+              <text
+                class="MuiChartsAxis-tickLabel"
+                dominant-baseline="central"
+                style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
+                text-anchor="end"
+                x="-8"
+                y="0"
+              >
+                <tspan
+                  dominant-baseline="central"
+                  dy="0px"
+                  x="-8"
+                >
+                  $0.6k
+                </tspan>
+              </text>
+            </g>
+            <g
+              class="MuiChartsAxis-tickContainer"
+              transform="translate(0, 62.99999999999999)"
+            >
+              <line
+                class="MuiChartsAxis-tick"
+                x2="-6"
+              />
+              <text
+                class="MuiChartsAxis-tickLabel"
+                dominant-baseline="central"
+                style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
+                text-anchor="end"
+                x="-8"
+                y="0"
+              >
+                <tspan
+                  dominant-baseline="central"
+                  dy="0px"
+                  x="-8"
+                >
+                  $0.8k
+                </tspan>
+              </text>
+            </g>
+            <g
+              class="MuiChartsAxis-tickContainer"
+              transform="translate(0, 20)"
+            >
+              <line
+                class="MuiChartsAxis-tick"
+                x2="-6"
+              />
+              <text
+                class="MuiChartsAxis-tickLabel"
+                dominant-baseline="central"
+                style="font-family: "Roboto", "Helvetica", "Arial", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.66; letter-spacing: 0.03333em; fill: rgb(134, 134, 139);"
+                text-anchor="end"
+                x="-8"
+                y="0"
+              >
+                <tspan
+                  dominant-baseline="central"
+                  dy="0px"
+                  x="-8"
+                >
+                  $1k
                 </tspan>
               </text>
             </g>

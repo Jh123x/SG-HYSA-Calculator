@@ -145,6 +145,20 @@ export const InterestVsSavingsChart = ({
     };
   });
 
+  // Round the y-axis up to the next thousand. MUI's default "nice" domain can
+  // jump a whole extra $1k step (0 → $2k → $4k) on short charts, which squashes
+  // the plotted lines into the bottom of the plot.
+  const yMax = useMemo(() => {
+    let maxValue = 0;
+    for (const point of data) {
+      for (const line of lines) {
+        const value = point[line.dataKey];
+        if (typeof value === "number" && value > maxValue) maxValue = value;
+      }
+    }
+    return Math.max(1000, Math.ceil(maxValue / 1000) * 1000);
+  }, [data, lines]);
+
   // Keep visibility controlled so the tooltip can follow legend toggles.
   // Every series starts visible; the Select all / Deselect all controls and
   // the legend let the reader thin out a dense chart without hiding anything
@@ -247,6 +261,10 @@ export const InterestVsSavingsChart = ({
               label: "Yearly Interest ($)",
               scaleType: "linear",
               min: 0,
+              max: yMax,
+              // Four labels read well on the shorter desktop plot; phones
+              // keep MUI's denser default for the tall 460px chart.
+              ...(isCompact ? {} : { tickNumber: 4 }),
               valueFormatter: (v) => `$${v / 1000}k`,
               tickLabelStyle: { fill: mutedColor, fontSize: 12, fontWeight: 400 },
             },
