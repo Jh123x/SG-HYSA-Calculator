@@ -94,6 +94,7 @@ const InterestGraphView = memo(function InterestGraphView({
         borderRadius: isCompact ? 0 : undefined,
         borderLeft: isCompact ? 0 : undefined,
         borderRight: isCompact ? 0 : undefined,
+        boxSizing: "border-box",
         minHeight: height === "fill" ? "100%" : undefined,
         display: "flex",
         flexDirection: "column",
@@ -135,10 +136,16 @@ const InterestGraphView = memo(function InterestGraphView({
           <InterestVsSavingsChart
             lines={lines}
             profile={profile}
+            fill={height === "fill"}
             height={height === "fill" ? undefined : height}
             containerSx={
               height === "fill"
-                ? { flex: 1, minHeight: 0 }
+                ? {
+                    flex: 1,
+                    minHeight: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                  }
                 : undefined
             }
           >

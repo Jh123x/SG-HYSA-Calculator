@@ -144,7 +144,7 @@ const CurrentRatesTabDesktop = memo(function CurrentRatesTabDesktop({ profile }:
           />
         }
         bottomLeft={
-          <Box sx={{ height: "40vh", minHeight: 0 }}>
+          <Box sx={{ height: "100%", minHeight: 0 }}>
             <DeferredInterestGraph profile={profile} height="fill" />
           </Box>
       }
