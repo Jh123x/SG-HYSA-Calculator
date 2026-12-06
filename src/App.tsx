@@ -1,4 +1,4 @@
-import { lazy, useState, useEffect, useCallback, Suspense } from "react";
+import { lazy, useState, useEffect, useCallback, useRef, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { Box, CircularProgress } from "@mui/material";
 import { Layout } from "./Layout";
@@ -29,7 +29,18 @@ const WalkthroughPage = lazy(() => import("./pages/WalkthroughPage"));
 
 const defaults = NewProfile({});
 
-export const App = () => {
+/**
+ * Resolve the initial profile once, before the first render.
+ *
+ * This used to run on every App render (including every keystroke), which
+ * meant a synchronous localStorage read, JSON.parse and URL parse on the
+ * input path. None of it can change after mount: the URL is only read to seed
+ * state and the stored profile is only read at startup.
+ */
+const readInitialProfileState = (): {
+  profile: Profile;
+  pendingUrlProfile: Profile | null;
+} => {
   const urlSearch = window.location.search;
   const localStr = localStorage.getItem(STORE_KEY);
   const localProfile: Profile = localStr ? JSON.parse(localStr) : defaults;
@@ -44,19 +55,28 @@ export const App = () => {
     JSON.stringify(localProfile) !== JSON.stringify(defaults) &&
     JSON.stringify(urlProfile) !== JSON.stringify(localProfile);
 
-  // Start with local profile; if no conflict, transparently load from URL
-  const [currProfile, setCurrProfile] = useState<Profile>(() => {
-    if (urlProfile && !hasConflict) {
-      localStorage.setItem(STORE_KEY, JSON.stringify(urlProfile));
-      return urlProfile;
-    }
-    return localProfile;
-  });
+  if (urlProfile && !hasConflict) {
+    localStorage.setItem(STORE_KEY, JSON.stringify(urlProfile));
+    return { profile: urlProfile, pendingUrlProfile: null };
+  }
+  return {
+    profile: localProfile,
+    pendingUrlProfile: hasConflict ? urlProfile : null,
+  };
+};
+
+export const App = () => {
+  const [initial] = useState(readInitialProfileState);
+  const [currProfile, setCurrProfile] = useState<Profile>(initial.profile);
 
   // Pending URL profile waiting for user confirmation
   const [pendingUrlProfile, setPendingUrlProfile] = useState<Profile | null>(
-    hasConflict ? urlProfile : null,
+    initial.pendingUrlProfile,
   );
+
+  // Keep the newest profile for the pagehide flush without re-subscribing.
+  const latestProfile = useRef(currProfile);
+  latestProfile.current = currProfile;
 
   const onAcceptShared = useCallback(() => {
     if (pendingUrlProfile) {
@@ -72,12 +92,26 @@ export const App = () => {
     replaceUrl(window.location.pathname);
   }, []);
 
-  // Sync profile changes to localStorage + URL
+  // Sync profile changes to localStorage + URL.
+  //
+  // Debounced so a burst of keystrokes writes once instead of forcing a
+  // synchronous localStorage write and history replace for every character.
+  // `pagehide` flushes the latest value so a reload never loses the profile.
   useEffect(() => {
-    localStorage.setItem(STORE_KEY, JSON.stringify(currProfile));
-    const search = mergeProfileSearch(currProfile, window.location.search);
-    const newUrl = `${window.location.pathname}${search}`;
-    replaceUrl(newUrl);
+    const persist = (profile: Profile) => {
+      localStorage.setItem(STORE_KEY, JSON.stringify(profile));
+      const search = mergeProfileSearch(profile, window.location.search);
+      replaceUrl(`${window.location.pathname}${search}`);
+    };
+
+    const timerId = window.setTimeout(() => persist(currProfile), 120);
+    const onPageHide = () => persist(latestProfile.current);
+    window.addEventListener("pagehide", onPageHide);
+
+    return () => {
+      window.clearTimeout(timerId);
+      window.removeEventListener("pagehide", onPageHide);
+    };
   }, [currProfile]);
 
   return (

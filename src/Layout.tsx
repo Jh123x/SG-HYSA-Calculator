@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Outlet } from "react-router";
 import { Container, GlobalStyles, Box } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
@@ -47,6 +47,27 @@ export const Layout = ({
   const mainFlex = isMobile ? undefined : 1;
   const mainMinHeight = isMobile ? undefined : 0;
 
+  // Emotion serialises this object on every render, and the layout re-renders
+  // on every profile keystroke. The values only change when the breakpoint
+  // does, so build the style object once per layout mode.
+  const globalStyles = useMemo(
+    () => ({
+      body: {
+        backgroundColor: bgColor,
+        margin: "0px",
+        padding: "0px",
+        height: rootHeight,
+        width: "100%",
+        overflow: bodyOverflow,
+      },
+      "#root": {
+        height: rootHeight,
+        ...(rootOverflow ? { overflow: rootOverflow } : {}),
+      },
+    }),
+    [rootHeight, bodyOverflow, rootOverflow],
+  );
+
   // `overflow: hidden` still allows *programmatic* scrolling. Anything that
   // scrolls the document (scrollIntoView, focus handling, an ad slot padding
   // <body>) shifts the whole shell up and clips the header away, and the user
@@ -63,22 +84,7 @@ export const Layout = ({
 
   return (
     <ThemeProvider theme={theme}>
-      <GlobalStyles
-        styles={{
-          body: {
-            backgroundColor: bgColor,
-            margin: "0px",
-            padding: "0px",
-            height: rootHeight,
-            width: "100%",
-            overflow: bodyOverflow,
-          },
-          "#root": {
-            height: rootHeight,
-            ...(rootOverflow ? { overflow: rootOverflow } : {}),
-          },
-        }}
-      />
+      <GlobalStyles styles={globalStyles} />
       <Box
         sx={{
           display: "flex",
