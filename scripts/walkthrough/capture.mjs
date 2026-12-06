@@ -136,13 +136,10 @@ async function launchBrowser() {
   if (channel) {
     return chromium.launch({ channel, headless: true });
   }
-  try {
-    // CI installs the bundled Chromium.
-    return await chromium.launch({ headless: true });
-  } catch {
-    // Local dev usually has Google Chrome but no Playwright browser.
-    return chromium.launch({ channel: "chrome", headless: true });
-  }
+  // Pin to the Playwright-managed Chromium that CI installs. A system Chrome
+  // fallback would make fingerprints depend on the maintainer's browser
+  // version, so fail with Playwright's install hint instead.
+  return chromium.launch({ headless: true });
 }
 
 async function settle(page, ms = 500) {
@@ -361,6 +358,21 @@ async function captureFlow(
     .waitForLoadState("networkidle", { timeout: 10_000 })
     .catch(() => {});
   await page.evaluate(() => document.fonts.ready);
+
+  // The calculator's chart and cards are lazy-mounted when they enter the
+  // viewport. On the desktop home view they are visible, so wait for them
+  // before the first fingerprint: a cold Vite compile can otherwise finish
+  // after `networkidle` and change the first step's DOM after capture.
+  const startPath = new URL(flow.startRoute ?? flow.route, base).pathname;
+  if (device.id === "desktop" && startPath === "/") {
+    await page.waitForSelector('[data-walkthrough="rate-card-best"]', {
+      timeout: 15_000,
+    });
+    await page.waitForSelector('[data-walkthrough="interest-graph-chart"] svg', {
+      timeout: 15_000,
+    });
+    await settle(page, 300);
+  }
 
   const steps = [];
   let previousCursor = null;

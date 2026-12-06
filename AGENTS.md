@@ -353,9 +353,12 @@ To add a flow:
    `cursorSelector` when the spotlight should cover a larger area but the
    cursor should point at a specific control inside it, or `position` on a
    `hover` action to aim at a chart point.
-3. Run `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS).
-   It captures both the 1440×900 desktop and 390×844 touch viewports by
-   default; use `--device=desktop` or `--device=mobile` for one. Commit
+3. Run `npx playwright install chromium` once, then
+   `npm run walkthrough:capture -- --only=<id>` (Playwright + local TTS).
+   Capture pins the Playwright-managed Chromium, not a system Chrome, so
+   fingerprints do not depend on the maintainer's browser version. It captures
+   both the 1440×900 desktop and 390×844 touch viewports by default; use
+   `--device=desktop` or `--device=mobile` for one. Commit
    `public/walkthrough/<id>/`, `public/walkthrough/<id>-mobile/`,
    `src/walkthrough/timelines/<id>.yaml`, `<id>-mobile.yaml` and the refreshed
    `src/walkthrough/fingerprints.json`.
