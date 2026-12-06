@@ -1,4 +1,4 @@
-import { lazy, Suspense, useDeferredValue, useMemo, useState } from "react";
+import { lazy, memo, Suspense, useDeferredValue, useMemo, useState } from "react";
 import { Link as RouterLink } from "react-router";
 import {
   Box,
@@ -130,11 +130,11 @@ export const HistoryTab = ({ profile }: Props) => {
 // ── Desktop ──
 // ══════════════════════════════════════════════════════════════════
 
-const HistoryTabDesktop = ({
+const HistoryTabDesktop = memo(function HistoryTabDesktop({
   profile,
   chartMode,
   setChartMode,
-}: Props & { chartMode: ChartMode; setChartMode: (m: ChartMode) => void }) => {
+}: Props & { chartMode: ChartMode; setChartMode: (m: ChartMode) => void }) {
   const {
     navigate,
     selectedBanks,
@@ -285,17 +285,17 @@ const HistoryTabDesktop = ({
       />
     </Box>
   );
-};
+});
 
 // ══════════════════════════════════════════════════════════════════
 // ── Mobile ──
 // ══════════════════════════════════════════════════════════════════
 
-const HistoryTabMobile = ({
+const HistoryTabMobile = memo(function HistoryTabMobile({
   profile,
   chartMode,
   setChartMode,
-}: Props & { chartMode: ChartMode; setChartMode: (m: ChartMode) => void }) => {
+}: Props & { chartMode: ChartMode; setChartMode: (m: ChartMode) => void }) {
   const {
     navigate,
     selectedBanks,
@@ -402,7 +402,7 @@ const HistoryTabMobile = ({
       )}
     </Box>
   );
-};
+});
 
 // ── Mobile row-grouped list ──────────────────────────────────────
 

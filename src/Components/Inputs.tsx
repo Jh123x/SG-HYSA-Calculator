@@ -12,7 +12,6 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import { type Profile, NewProfile } from "@/types/profile";
-import { STORE_KEY } from "@/consts/keys";
 import { primaryColor, textColor, mutedColor, dangerColor, borderColor } from "@/consts/theme";
 import type { Field } from "@/types/input";
 import { booleanInputs, numericalInputs } from "@/consts/InputValues";
@@ -60,15 +59,9 @@ export const FormInputs = ({
   onRejectShared,
   leftChildren,
 }: FormInput) => {
-  const [profile, setProfile] = useState<Profile>(currProfile);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [expanded, setExpanded] = useState(false);
   const nextId = useRef(0);
-
-  useEffect(() => {
-    localStorage.setItem(STORE_KEY, JSON.stringify(currProfile));
-    setProfile(currProfile);
-  }, [currProfile]);
 
   const addNotification = useCallback(
     (message: string, severity: AlertColor, duration = 3000) => {
@@ -134,7 +127,7 @@ export const FormInputs = ({
             alwaysShowPlaceholder,
             compactWidth,
           }) => {
-            const value = getStateFromProfile(profile);
+            const value = getStateFromProfile(currProfile);
             return (
               <InputNumberField
                 key={`compact_${label.replace(" ", "_")}`}
@@ -144,7 +137,7 @@ export const FormInputs = ({
                 alwaysShowPlaceholder={alwaysShowPlaceholder}
                 compactWidth={compactWidth}
                 compact
-                onChange={(v) => setCurrProfile(fn(profile, Number(v)))}
+                onChange={(v) => setCurrProfile(fn(currProfile, Number(v)))}
                 value={value}
               />
             );
@@ -201,7 +194,7 @@ export const FormInputs = ({
                 placeholder,
                 alwaysShowPlaceholder,
               }) => {
-                const value = getStateFromProfile(profile);
+                const value = getStateFromProfile(currProfile);
                 return (
                   <InputNumberField
                     key={`expanded_${label.replace(" ", "_")}`}
@@ -209,7 +202,7 @@ export const FormInputs = ({
                     tooltip={tooltip}
                     placeholder={placeholder}
                     alwaysShowPlaceholder={alwaysShowPlaceholder}
-                    onChange={(v) => setCurrProfile(fn(profile, Number(v)))}
+                    onChange={(v) => setCurrProfile(fn(currProfile, Number(v)))}
                     value={value}
                   />
                 );
@@ -228,13 +221,13 @@ export const FormInputs = ({
           >
             {booleanInputs.map(
               ({ label, getStateFromProfile, fn, tooltip }) => {
-                const value = getStateFromProfile(profile);
+                const value = getStateFromProfile(currProfile);
                 return (
                   <InputBooleanField
                     key={label.replace(" ", "_")}
                     label={label}
                     tooltip={tooltip}
-                    onChange={(v) => setCurrProfile(fn(profile, !v))}
+                    onChange={(v) => setCurrProfile(fn(currProfile, !v))}
                     value={value}
                   />
                 );

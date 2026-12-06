@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useOutletContext } from "react-router";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -319,7 +319,7 @@ export interface OptimizePageViewProps {
   profile: Profile;
 }
 
-export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
+export const OptimizePageView = memo(function OptimizePageView({ profile }: OptimizePageViewProps) {
   const { isMobile } = useMobile();
 
   const [stack, setStack] = useState<Profile[]>(() => [
@@ -632,7 +632,7 @@ export const OptimizePageView = ({ profile }: OptimizePageViewProps) => {
       />
     </>
   );
-};
+});
 
 /** Route component: reads the current profile from the Layout outlet context. */
 export const OptimizePage = () => {

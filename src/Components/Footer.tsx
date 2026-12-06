@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
 import { mutedColor, borderColor, primaryColor } from "@/consts/theme";
@@ -5,7 +6,7 @@ import Socials from "./Socials";
 
 const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
 
-export const Footer = () => {
+export const Footer = memo(function Footer() {
   return (
     <Box
       component="footer"
@@ -53,4 +54,4 @@ export const Footer = () => {
       </Button>
     </Box>
   );
-};
+});

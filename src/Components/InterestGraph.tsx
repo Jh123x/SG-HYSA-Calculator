@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { ChartsReferenceLine } from "@mui/x-charts";
 import { Paper, Typography } from "@mui/material";
 import { bankRegistry } from "@/banks";
@@ -6,6 +6,7 @@ import { deriveRateNodes } from "@/logic/rateNodes";
 import { todayISO } from "@/logic/dates";
 import { lineColors, mutedColor, textColor } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import type {Profile} from "@/types/profile";
 import {
   InterestVsSavingsChart,
@@ -38,10 +39,18 @@ interface InterestGraphProps {
  * Renders a line chart for all accounts with historical data and appends
  * consolidated footnotes at the bottom.
  */
-export const InterestGraph = ({
+export const InterestGraph = ({ profile, height = 500 }: InterestGraphProps) => {
+  // Rebuilding ~20 series x 21 points and repainting the SVG on every
+  // keystroke is invisible work: the chart only needs to settle once the
+  // reader pauses. The rate cards above stay live.
+  const chartProfile = useDebouncedValue(profile, 350);
+  return <InterestGraphView profile={chartProfile} height={height} />;
+};
+
+const InterestGraphView = memo(function InterestGraphView({
   profile,
   height = 500,
-}: InterestGraphProps) => {
+}: InterestGraphProps) {
   const { isCompact } = useMobile();
   const today = todayISO();
 
@@ -161,5 +170,5 @@ export const InterestGraph = ({
       </Typography>
     </Paper>
   );
-};
+});
 

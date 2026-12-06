@@ -79,6 +79,9 @@ export default defineConfig({
   },
   build: {
     outDir: "build", // CRA's default build output
+    // Read by scripts/prerender-seo.mjs to preload each route's lazy chunk
+    // from its prerendered HTML instead of waiting for the entry to run first.
+    manifest: true,
   },
   test: {
     globals: true, // Optional: if you want global APIs like describe, test, etc.
