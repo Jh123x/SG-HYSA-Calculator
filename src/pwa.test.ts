@@ -14,6 +14,8 @@ describe("PWA install surface", () => {
     start_url: string;
     scope: string;
     display: string;
+    launch_handler?: { client_mode: string };
+    shortcuts?: Array<{ name: string; url: string }>;
     icons: Array<{ src: string; sizes: string; purpose: string }>;
   };
 
@@ -49,8 +51,20 @@ describe("PWA install surface", () => {
     const sw = read("public/sw.js");
     expect(sw).toContain('addEventListener("fetch"');
     expect(sw).toContain("const BUILD_ASSETS = []");
+    expect(sw).toContain('addEventListener("message"');
+    expect(sw).toContain("SKIP_WAITING");
     expect(read("src/logic/registerServiceWorker.ts")).toContain(
       'serviceWorker.register("/sw.js")',
+    );
+    expect(read("src/logic/registerServiceWorker.ts")).toContain(
+      "navigator.storage?.persist",
+    );
+  });
+
+  it("reuses the installed window and exposes FAQ as a shortcut", () => {
+    expect(manifest.launch_handler?.client_mode).toBe("navigate-existing");
+    expect(manifest.shortcuts?.map((shortcut) => shortcut.url)).toEqual(
+      expect.arrayContaining(["/", "/history", "/optimize", "/faq"]),
     );
   });
 });

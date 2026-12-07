@@ -65,6 +65,8 @@ interface Props {
   height?: number;
   /** Fill the parent container instead of using a pixel height. */
   fill?: boolean;
+  /** Minimum plot height when filling; lets a short landscape viewport shrink it. */
+  minPlotHeight?: number;
   /** Enable click-to-toggle behaviour on legend items (default true). */
   enableLegendToggle?: boolean;
   /** Optional children (e.g. ChartsReferenceLine) */
@@ -88,11 +90,12 @@ export const InterestVsSavingsChart = ({
   profile,
   height = 300,
   fill = false,
+  minPlotHeight = 320,
   enableLegendToggle = true,
   children,
   containerSx,
 }: Props) => {
-  const { isCompact } = useMobile();
+  const { isCompact, isShortLandscape } = useMobile();
   // MUI X needs `undefined` to let the chart fill its flex parent; the prop
   // default above would otherwise pin every chart to 300px.
   const chartHeight = fill ? undefined : height;
@@ -196,7 +199,7 @@ export const InterestVsSavingsChart = ({
   }, [visibleSeriesKey]);
 
   const seriesControls =
-    enableLegendToggle && series.length > 1 ? (
+    enableLegendToggle && series.length > 1 && !isShortLandscape ? (
       <Box
         sx={{
           display: "flex",
@@ -261,7 +264,9 @@ export const InterestVsSavingsChart = ({
           series={series}
           yAxis={[
             {
-              label: "Yearly Interest ($)",
+              // A sideways phone has little vertical room, and the full
+              // rotated label is clipped at the top of the plot.
+              label: isShortLandscape ? "Interest ($)" : "Yearly Interest ($)",
               scaleType: "linear",
               min: 0,
               max: yMax,
@@ -301,8 +306,8 @@ export const InterestVsSavingsChart = ({
               py: 0.5,
               marginBlock: 0.5,
               columnGap: 1.5,
-              rowGap: 0.5,
-              fontSize: "0.72rem",
+              rowGap: isShortLandscape ? 0.25 : 0.5,
+              fontSize: isShortLandscape ? "0.68rem" : "0.72rem",
             },
             ".MuiChartsLegend-item": { minWidth: 0 },
             ".MuiChartsLegend-series": { whiteSpace: "nowrap" },
@@ -310,7 +315,7 @@ export const InterestVsSavingsChart = ({
             // Keep a usable plot even on short desktop viewports; the panel
             // scrolls rather than squeezing the chart down to a sliver.
             ...(fill
-              ? { height: "100%", width: "100%", minHeight: 320 }
+              ? { height: "100%", width: "100%", minHeight: minPlotHeight }
               : {}),
           }}
         >

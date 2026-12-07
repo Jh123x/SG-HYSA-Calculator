@@ -37,10 +37,9 @@ export const Header = memo(function Header() {
   const { isCompact } = useMobile();
 
   // Touch devices never fire mouseenter, so warm the header routes during
-  // idle time instead of making the first tap wait for a chunk.
-  useEffect(() => {
-    prefetchLikelyRoutes();
-  }, []);
+  // idle time instead of making the first tap wait for a chunk. Cancel the
+  // idle callback if the shell unmounts before it runs.
+  useEffect(() => prefetchLikelyRoutes(), []);
 
   return (
     <Box

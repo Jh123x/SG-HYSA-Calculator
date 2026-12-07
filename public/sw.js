@@ -6,7 +6,7 @@
  * are cache-first because their URLs change with every build. Third-party
  * requests (ads, analytics) and large walkthrough media are left untouched.
  */
-const CACHE_NAME = "hysa-shell-v1";
+const CACHE_NAME = "hysa-shell-v2";
 // Replaced with the build's hashed JS/CSS files by scripts/inject-sw-assets.mjs.
 const BUILD_ASSETS = []; // injected at build time
 const MATCH_OPTIONS = { ignoreVary: true };
@@ -27,8 +27,20 @@ self.addEventListener("install", (event) => {
     caches
       .open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting()),
+      .then(() => {
+        // First install: activate immediately so the app works offline right
+        // away. Updates wait until the page offers a reload (see the message
+        // handler below), so an open session is never swapped underneath the
+        // reader.
+        if (!self.registration.active) return self.skipWaiting();
+      }),
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {

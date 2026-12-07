@@ -38,6 +38,8 @@
 
 **Personalised Profile Inputs** — Savings, Salary, Age, Spending, Investment, Insurance, GIRO transactions, Account Increment, Loan Installment, and NTUC membership. Interest is calculated per-bank based on the criteria you meet. Profile persists via `localStorage`.
 
+**Installable mobile app (PWA)** — add the calculator to your home screen for one-tap access. Installed phones get a persistent bottom tab bar, an offline indicator (the app shell and latest rates are served from cache), a one-tap reload when a new version downloads, and the native share sheet. Home-screen shortcuts jump straight to Rates, History, Optimize or FAQ.
+
 <!-- walkthrough:start -->
 ### Walkthrough demos
 

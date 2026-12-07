@@ -225,6 +225,7 @@ const CurrentRatesTabDesktop = memo(function CurrentRatesTabDesktop({ profile }:
 // ── Mobile ────────────────────────────────────────────────────────
 
 const CurrentRatesTabMobile = memo(function CurrentRatesTabMobile({ profile }: Props) {
+  const { isShortLandscape } = useMobile();
   const [mobileSort, setMobileSort] = useState<SortableColumns>("effectiveInterest");
   const [mobileOrder, setMobileOrder] = useState<"asc" | "desc">("desc");
 
@@ -280,9 +281,20 @@ const CurrentRatesTabMobile = memo(function CurrentRatesTabMobile({ profile }: P
       {/* Graph + asterisks together. Edge-to-edge on phones so the plot keeps
           the full viewport width; the card reserves room for its legend and
           notes and grows if they wrap, so they never spill over the sort
-          controls below. */}
-      <Box sx={{ mb: 2.5, mx: { xs: -1.5, sm: 0 } }}>
-        <DeferredInterestGraph profile={profile} height="auto" />
+          controls below. A sideways phone sits above the `sm`/`md` container
+          padding, so cancel those values too. */}
+      <Box
+        sx={{
+          mb: 2.5,
+          mx: isShortLandscape
+            ? { xs: -1.5, sm: -4, md: -5 }
+            : { xs: -1.5, sm: 0 },
+        }}
+      >
+        <DeferredInterestGraph
+          profile={profile}
+          height={isShortLandscape ? "screen" : "auto"}
+        />
       </Box>
 
       {/* Sort bar: dropdown + asc/desc toggle */}
@@ -614,7 +626,7 @@ const DeferredInterestGraph = ({
   height,
 }: {
   profile: Profile;
-  height: number | "fill" | "auto";
+  height: number | "fill" | "auto" | "screen";
 }) => {
   const [ready, setReady] = useState(false);
   const [containerRef, inView] = useInView<HTMLDivElement>({ threshold: 0.5 });
@@ -635,14 +647,35 @@ const DeferredInterestGraph = ({
   // controls below. The wrapper has no height of its own: the card defines
   // the frame once mounted, and the loading placeholder only reserves the
   // plot while the chunk downloads.
+  //
+  // "screen" sizes the card to one dynamic viewport height. Landscape phones
+  // are shorter than the 460px plot, so the plot flexes down to whatever the
+  // legend and notes leave instead of overflowing the screen.
   const isAuto = height === "auto";
-  const chartHeight = isAuto ? 460 : height;
-  const fallbackHeight = isAuto ? chartHeight : height === "fill" ? "100%" : height;
+  const isScreen = height === "screen";
+  const chartHeight: number | "fill" | "screen" = isScreen
+    ? "screen"
+    : isAuto
+      ? 460
+      : height;
+  const fallbackHeight = isScreen
+    ? "calc(100dvh - var(--app-bottom-inset, 0px))"
+    : isAuto
+      ? chartHeight
+      : height === "fill"
+        ? "100%"
+        : height;
 
   return (
     <Box
       ref={containerRef}
-      sx={isAuto ? { width: "100%" } : { height: fallbackHeight, width: "100%" }}
+      sx={
+        isScreen
+          ? { width: "100%" }
+          : isAuto
+            ? { width: "100%" }
+            : { height: fallbackHeight, width: "100%" }
+      }
     >
       {ready ? (
         <Suspense fallback={<ChartFallback height={fallbackHeight} />}>

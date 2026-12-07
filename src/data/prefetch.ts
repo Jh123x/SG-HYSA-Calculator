@@ -20,17 +20,28 @@ const routeLoaders: Record<string, () => Promise<unknown>> = {
  * The browser module cache deduplicates import() calls for the same
  * specifier, so calling this early (on hover) and again later (when
  * React.lazy resolves the route) is safe and idempotent.
+ *
+ * The returned promise always resolves: a prefetch is an optimization, and a
+ * failed or interrupted chunk load must never surface as an unhandled
+ * rejection. Navigation will retry the import if the user actually goes
+ * there. Returning the settled promise also makes the helper testable.
  */
-export const prefetchRoute = (path: string): void => {
+export const prefetchRoute = (path: string): Promise<void> => {
+  const load = (loader: () => Promise<unknown>): Promise<void> =>
+    loader().then(
+      () => undefined,
+      () => undefined,
+    );
+
   // Exact match first
   if (path in routeLoaders) {
-    routeLoaders[path]();
-    return;
+    return load(routeLoaders[path]);
   }
   // Dynamic /bank/<bank>/<account> pattern — same module handles all routes
   if (path.startsWith("/bank/")) {
-    routeLoaders["/bank"]();
+    return load(routeLoaders["/bank"]);
   }
+  return Promise.resolve();
 };
 
 /** Small, frequently-visited chunks that are worth warming during idle time. */
@@ -47,9 +58,12 @@ let prefetchedLikelyRoutes = false;
  * tap render instantly without competing with the initial load.
  *
  * Skipped when the user has Save-Data enabled or is on a very slow connection.
+ * Returns a cleanup that cancels a still-pending idle callback, so a component
+ * that unmounts before the browser idles does not start importing chunks
+ * afterwards.
  */
-export const prefetchLikelyRoutes = (): void => {
-  if (prefetchedLikelyRoutes || typeof window === "undefined") return;
+export const prefetchLikelyRoutes = (): (() => void) => {
+  if (prefetchedLikelyRoutes || typeof window === "undefined") return () => {};
   prefetchedLikelyRoutes = true;
 
   const connection = (
@@ -57,16 +71,21 @@ export const prefetchLikelyRoutes = (): void => {
       connection?: { saveData?: boolean; effectiveType?: string };
     }
   ).connection;
-  if (connection?.saveData) return;
-  if (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType)) return;
+  if (connection?.saveData) return () => {};
+  if (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType)) {
+    return () => {};
+  }
 
   const run = () => {
-    for (const path of LIKELY_ROUTES) prefetchRoute(path);
+    for (const path of LIKELY_ROUTES) {
+      void prefetchRoute(path);
+    }
   };
 
   if (typeof window.requestIdleCallback === "function") {
-    window.requestIdleCallback(run, { timeout: 4000 });
-  } else {
-    window.setTimeout(run, 2000);
+    const id = window.requestIdleCallback(run, { timeout: 4000 });
+    return () => window.cancelIdleCallback?.(id);
   }
+  const id = window.setTimeout(run, 2000);
+  return () => window.clearTimeout(id);
 };

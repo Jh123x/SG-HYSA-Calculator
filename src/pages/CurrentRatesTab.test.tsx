@@ -219,4 +219,40 @@ describe("CurrentRatesTab chart frame", () => {
     expect(style.height).toBe("auto");
     expect(parseFloat(style.minHeight) || 0).toBe(0);
   }, CHART_MOUNT_TIMEOUT * 2);
+
+  /**
+   * A phone held sideways is shorter than the chart's 460px plot. The card
+   * must switch to one dynamic viewport height (minus the installed app's
+   * bottom bar) instead of overflowing the screen, and the space-hungry
+   * desktop controls must drop out.
+   */
+  it("pins the chart to the viewport in short landscape", async () => {
+    mockUseMobile.mockReturnValue({
+      isMobile: true,
+      isCompact: true,
+      isShortLandscape: true,
+    });
+    renderTab();
+    await waitForChart();
+
+    const graph = document.querySelector(
+      '[data-walkthrough="interest-graph"]',
+    ) as HTMLElement;
+    const style = getComputedStyle(graph);
+    expect(style.height).toBe(
+      "calc(100dvh - var(--app-bottom-inset, 0px))",
+    );
+    expect(style.maxHeight).toBe(
+      "calc(100dvh - var(--app-bottom-inset, 0px))",
+    );
+
+    // The frame now grows with the card instead of reserving a fixed height.
+    expect(getComputedStyle(graph.parentElement!).height).toBe("auto");
+
+    // These only exist with room to spare.
+    expect(screen.queryByText(/Touch and drag/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Select all" })).toBeNull();
+    expect(document.body.textContent).toContain("Interest ($)");
+    expect(document.body.textContent).not.toContain("Yearly Interest ($)");
+  }, CHART_MOUNT_TIMEOUT * 2);
 });

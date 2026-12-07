@@ -28,7 +28,8 @@ const BUILT_IN_NOTES = [
 
 interface InterestGraphProps {
   profile: Profile;
-  height?: number | "fill";
+  /** Pixel height, fill the parent, or fit the (dynamic) viewport height. */
+  height?: number | "fill" | "screen";
 }
 
 /**
@@ -49,8 +50,14 @@ const InterestGraphView = memo(function InterestGraphView({
   profile,
   height = 500,
 }: InterestGraphProps) {
-  const { isCompact } = useMobile();
+  const { isCompact, isShortLandscape } = useMobile();
   const today = todayISO();
+  // "screen" means the card should occupy exactly one viewport (dynamic
+  // `dvh`, so mobile browser chrome is excluded). The chart then flexes to
+  // whatever is left after the legend and notes, which keeps the whole graph
+  // visible on a phone held sideways.
+  const fill = height === "fill" || height === "screen";
+  const screen = height === "screen";
 
   // The registry is a module-level singleton, so the line list only changes
   // when the calendar day (and therefore the current/future split) changes.
@@ -93,7 +100,15 @@ const InterestGraphView = memo(function InterestGraphView({
         borderLeft: isCompact ? 0 : undefined,
         borderRight: isCompact ? 0 : undefined,
         boxSizing: "border-box",
-        minHeight: height === "fill" ? "100%" : undefined,
+        ...(screen
+          ? {
+              // Leave room for an installed app's bottom tab bar (0px in a
+              // normal browser tab, where the variable is not set).
+              height: "calc(100dvh - var(--app-bottom-inset, 0px))",
+              maxHeight: "calc(100dvh - var(--app-bottom-inset, 0px))",
+              minHeight: 0,
+            }
+          : { minHeight: height === "fill" ? "100%" : undefined }),
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
@@ -108,7 +123,7 @@ const InterestGraphView = memo(function InterestGraphView({
           width: "100%",
         }}
       >
-        {isCompact && (
+        {isCompact && !isShortLandscape && (
           <Typography
             sx={{
               color: mutedColor,
@@ -134,10 +149,11 @@ const InterestGraphView = memo(function InterestGraphView({
           <InterestVsSavingsChart
             lines={lines}
             profile={profile}
-            fill={height === "fill"}
-            height={height === "fill" ? undefined : height}
+            fill={fill}
+            height={fill ? undefined : height}
+            minPlotHeight={screen ? 120 : undefined}
             containerSx={
-              height === "fill"
+              fill
                 ? {
                     flex: 1,
                     minHeight: 0,
