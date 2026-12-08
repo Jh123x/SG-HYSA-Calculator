@@ -75,7 +75,7 @@ describe("ArticlesPage", () => {
         }
     });
 
-    it("pins the HYSA guide and changelog above the article feed", () => {
+    it("pins the HYSA guide and changelog below the filters", () => {
         renderArticles();
 
         const pinned = screen.getByRole("region", { name: "Pinned posts" });
@@ -92,14 +92,30 @@ describe("ArticlesPage", () => {
         expect(changelog.getAttribute("href")).toBe("/changelog");
         expect(within(pinned).getAllByText("Pinned")).toHaveLength(2);
 
-        const filterNav = screen.getByRole("navigation", {
-            name: /filter articles/i,
-        });
-        for (const link of [guide, changelog]) {
-            expect(
-                link.compareDocumentPosition(filterNav) &
+        const isAfter = (node: HTMLElement) =>
+            Boolean(
+                node.compareDocumentPosition(pinned) &
                     Node.DOCUMENT_POSITION_FOLLOWING,
-            ).toBeTruthy();
+            );
+        const isBefore = (node: HTMLElement) =>
+            Boolean(
+                pinned.compareDocumentPosition(node) &
+                    Node.DOCUMENT_POSITION_FOLLOWING,
+            );
+
+        expect(
+            isAfter(
+                screen.getByRole("navigation", { name: /filter articles/i }),
+            ),
+        ).toBe(true);
+        for (const article of ARTICLES) {
+            expect(
+                isBefore(
+                    screen.getByRole("link", {
+                        name: new RegExp(article.title, "i"),
+                    }),
+                ),
+            ).toBe(true);
         }
     });
 

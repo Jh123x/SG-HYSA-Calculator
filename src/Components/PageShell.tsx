@@ -25,6 +25,11 @@ interface PageShellProps {
     children: ReactNode;
     /** Maximum width of the hero. The reading column stays narrower. */
     maxWidth?: number;
+    /**
+     * Let the body use the hero's full width instead of the narrower reading
+     * column. Use it for card grids, never for prose.
+     */
+    wideContent?: boolean;
 }
 
 /**
@@ -44,6 +49,7 @@ export const PageShell = ({
     breadcrumbs,
     children,
     maxWidth = 1400,
+    wideContent = false,
 }: PageShellProps) => (
     <Box
         sx={{
@@ -226,7 +232,9 @@ export const PageShell = ({
             </Box>
         </Box>
 
-        <Box sx={{ width: "100%", maxWidth: 1180 }}>{children}</Box>
+        <Box sx={{ width: "100%", maxWidth: wideContent ? maxWidth : 1180 }}>
+            {children}
+        </Box>
     </Box>
 );
 

@@ -163,8 +163,6 @@ export const ArticlesPage = () => {
         filter === "all"
             ? sortedArticles
             : sortedArticles.filter((article) => article.category === filter);
-    const featured = filter === "all" ? visible[0] : undefined;
-    const rest = featured ? visible.slice(1) : visible;
 
     return (
         <PageShell
@@ -221,36 +219,8 @@ export const ArticlesPage = () => {
                 { label: "Calculator", to: "/" },
                 { label: "Articles" },
             ]}
+            wideContent
         >
-            <Box
-                component="section"
-                aria-label="Pinned posts"
-                sx={{
-                    display: "grid",
-                    gridTemplateColumns: {
-                        xs: "1fr",
-                        md: "repeat(2, minmax(0, 1fr))",
-                    },
-                    gap: 2,
-                    mb: 3,
-                }}
-            >
-                <PinnedPost
-                    title="High Yield Savings Account Singapore"
-                    meta="Start here"
-                    description={GUIDE_DESCRIPTION}
-                    to={GUIDE_PATH}
-                    cta="Read the guide"
-                />
-                <PinnedPost
-                    title="Calculator changelog"
-                    meta={`Latest ${formatArticleDate(latestChangelog)}`}
-                    description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
-                    to="/changelog"
-                    cta="View changelog"
-                />
-            </Box>
-
             <Box
                 component="nav"
                 aria-label="Filter articles"
@@ -302,11 +272,34 @@ export const ArticlesPage = () => {
                 </Typography>
             </Box>
 
-            {featured && (
-                <Box sx={{ mb: 2 }}>
-                    <ArticleCard article={featured} featured />
-                </Box>
-            )}
+            <Box
+                component="section"
+                aria-label="Pinned posts"
+                sx={{
+                    display: "grid",
+                    gridTemplateColumns: {
+                        xs: "1fr",
+                        md: "repeat(2, minmax(0, 1fr))",
+                    },
+                    gap: 2,
+                    mb: 3,
+                }}
+            >
+                <PinnedPost
+                    title="High Yield Savings Account Singapore"
+                    meta="Start here"
+                    description={GUIDE_DESCRIPTION}
+                    to={GUIDE_PATH}
+                    cta="Read the guide"
+                />
+                <PinnedPost
+                    title="Calculator changelog"
+                    meta={`Latest ${formatArticleDate(latestChangelog)}`}
+                    description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
+                    to="/changelog"
+                    cta="View changelog"
+                />
+            </Box>
 
             <Box
                 sx={{
@@ -319,7 +312,7 @@ export const ArticlesPage = () => {
                     alignItems: "start",
                 }}
             >
-                {rest.map((article) => (
+                {visible.map((article) => (
                     <ArticleCard key={article.slug} article={article} />
                 ))}
             </Box>

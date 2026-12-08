@@ -53,7 +53,7 @@ and a Remotion player.
 | [EIR & yearly interest](https://hysa.jh123x.com/walkthrough?flow=eir) | `/` | 10 chapters · 1:39 | 10 chapters · 1:39 |
 | [Historical rates](https://hysa.jh123x.com/walkthrough?flow=history) | `/history` | 9 chapters · 1:16 | 9 chapters · 1:16 |
 | [Optimize](https://hysa.jh123x.com/walkthrough?flow=optimize) | `/optimize` | 12 chapters · 1:37 | 12 chapters · 1:37 |
-| [Articles & tiers](https://hysa.jh123x.com/walkthrough?flow=discover) | `/lookup` | 7 chapters · 1:00 | 7 chapters · 1:00 |
+| [Articles & tiers](https://hysa.jh123x.com/walkthrough?flow=discover) | `/articles` | 8 chapters · 1:11 | 8 chapters · 1:11 |
 
 See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the full chapter list and the
 capture/regeneration workflow. Run `npm run docs:check` after changing a

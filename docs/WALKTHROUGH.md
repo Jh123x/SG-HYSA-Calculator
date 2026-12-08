@@ -19,7 +19,7 @@ cannot drift apart.
 | [Compare EIR and yearly interest](#compare-eir-and-yearly-interest) | `/` | 10 chapters · 1:39 | 10 chapters · 1:39 |
 | [Track historical rates](#track-historical-rates) | `/history` | 9 chapters · 1:16 | 9 chapters · 1:16 |
 | [Optimize your accounts](#optimize-your-accounts) | `/optimize` | 12 chapters · 1:37 | 12 chapters · 1:37 |
-| [Find articles and check bank tiers](#find-articles-and-check-bank-tiers) | `/lookup` | 7 chapters · 1:00 | 7 chapters · 1:00 |
+| [Find articles and check bank tiers](#find-articles-and-check-bank-tiers) | `/articles` | 8 chapters · 1:11 | 8 chapters · 1:11 |
 
 ## Compare EIR and yearly interest
 
@@ -182,15 +182,16 @@ Start from your current best account, read the conditions and net cost of each c
 
 ## Find articles and check bank tiers
 
-**Route:** [`/lookup`](https://hysa.jh123x.com/lookup)
+**Route:** [`/articles`](https://hysa.jh123x.com/articles)
 
-**Desktop:** 7 chapters · 1:00 · captured 2026-12-08
-**Mobile:** 7 chapters · 1:00 · captured 2026-12-08
+**Desktop:** 8 chapters · 1:11 · captured 2026-12-08
+**Mobile:** 8 chapters · 1:11 · captured 2026-12-08
 
-Use the header lookup to search for an article, open the result, and switch to the tier guide to understand the MAS licence badge on every account.
+Open the articles hub to see the pinned guide and changelog, search for an article with the header lookup, open the result, and switch to the tier guide to understand the MAS licence badge on every account.
 
 **What you'll learn**
 
+- How the articles hub keeps the HYSA guide and changelog pinned above the feed.
 - How to open lookup from the header on any page.
 - How to search across articles, accounts, banks and FAQ answers at once.
 - How to open an article and jump to a section or its FAQ.
@@ -200,28 +201,31 @@ Use the header lookup to search for an article, open the result, and switch to t
 
 | # | Time | Chapter |
 | --- | --- | --- |
-| 1 | `0:00` | Need an answer? The search icon in the header opens lookup. |
-| 2 | `0:07` | Type a topic, not just an exact title — “fixed deposit” works. |
-| 3 | `0:16` | Results group articles, accounts, banks and FAQ answers together. |
-| 4 | `0:25` | Articles appear with the other result types — open the explainer. |
-| 5 | `0:34` | Use the article contents and FAQ to jump straight to the answer. |
-| 6 | `0:41` | Need the licence badge? Open Tiers from the header. |
-| 7 | `0:48` | A tier is a licence type, not a safety score — check “Not a bank”. |
+| 1 | `0:00` | The pinned guide and changelog sit under the article filters. |
+| 2 | `0:11` | Need an answer? The search icon in the header opens lookup. |
+| 3 | `0:18` | Type a topic, not just an exact title — “fixed deposit” works. |
+| 4 | `0:27` | Results group articles, accounts, banks and FAQ answers together. |
+| 5 | `0:35` | Articles appear with the other result types — open the explainer. |
+| 6 | `0:45` | Use the article contents and FAQ to jump straight to the answer. |
+| 7 | `0:52` | Need the licence badge? Open Tiers from the header. |
+| 8 | `0:59` | A tier is a licence type, not a safety score — check “Not a bank”. |
 
 ### Chapters — mobile
 
 | # | Time | Chapter |
 | --- | --- | --- |
-| 1 | `0:00` | Need an answer? The search icon in the header opens lookup. |
-| 2 | `0:07` | Type a topic, not just an exact title — “fixed deposit” works. |
-| 3 | `0:16` | Results group articles, accounts, banks and FAQ answers together. |
-| 4 | `0:25` | Articles appear with the other result types — open the explainer. |
-| 5 | `0:34` | Use the article contents and FAQ to jump straight to the answer. |
-| 6 | `0:41` | Need the licence badge? Open Tiers from the header. |
-| 7 | `0:48` | A tier is a licence type, not a safety score — check “Not a bank”. |
+| 1 | `0:00` | The pinned guide and changelog sit under the article filters. |
+| 2 | `0:11` | Need an answer? The search icon in the header opens lookup. |
+| 3 | `0:18` | Type a topic, not just an exact title — “fixed deposit” works. |
+| 4 | `0:27` | Results group articles, accounts, banks and FAQ answers together. |
+| 5 | `0:35` | Articles appear with the other result types — open the explainer. |
+| 6 | `0:45` | Use the article contents and FAQ to jump straight to the answer. |
+| 7 | `0:52` | Need the licence badge? Open Tiers from the header. |
+| 8 | `0:59` | A tier is a licence type, not a safety score — check “Not a bank”. |
 
 **Good to know**
 
+- The articles hub filters by category and keeps the HYSA guide and changelog pinned above the feed.
 - Search with a topic like “fixed deposit”, “no salary credit” or a bank name — not only an exact article title.
 - Article results link straight to the relevant explainer, and the article contents list jumps to each section.
 - A tier badge describes the licence type, not the quality or safety of the product.

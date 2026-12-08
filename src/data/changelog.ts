@@ -36,6 +36,29 @@ export const CHANGELOG_REPO_URL =
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     {
         date: "2026-12-08",
+        pr: 107,
+        title: "A full-width articles hub",
+        description:
+            "The articles page now uses the full page width, shows every article at the same card size, and keeps the pinned guide and changelog directly under the filters.",
+        links: [{ path: "/articles", label: "Articles" }],
+    },
+    {
+        date: "2026-12-08",
+        pr: 106,
+        title: "Article hub, pinned guide and changelog page",
+        description:
+            "The articles hub pins the HYSA guide and a dated changelog above the feed, and the calculator's feature history now has a page of its own.",
+        links: [
+            { path: "/articles", label: "Articles" },
+            { path: "/changelog", label: "Changelog" },
+            {
+                path: "/high-yield-savings-account-singapore",
+                label: "HYSA guide",
+            },
+        ],
+    },
+    {
+        date: "2026-12-08",
         pr: 104,
         title: "UOB Stash, OCBC Savings and POSB Savings",
         description:
