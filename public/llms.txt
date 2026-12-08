@@ -4,7 +4,7 @@
 > the effective interest rate (EIR) and the yearly interest you would actually
 > earn for your own balance, age, salary and spending.
 
-Last updated: 2026-12-04. Rates are compiled from official bank pages, and every
+Last updated: 2026-12-08. Rates are compiled from official bank pages, and every
 account page lists its dated rate snapshots with source links. This is a
 comparison tool, not financial advice.
 
@@ -51,16 +51,19 @@ comparison tool, not financial advice.
 - [HSBC](https://hysa.jh123x.com/bank/hsbc)
 - [CIMB](https://hysa.jh123x.com/bank/cimb)
 
-## Accounts compared (19)
+## Accounts compared (22)
 
 - [UOB One](https://hysa.jh123x.com/bank/uob/one-account)
+- [UOB Stash](https://hysa.jh123x.com/bank/uob/stash-account)
 - [OCBC 360](https://hysa.jh123x.com/bank/ocbc/360-account)
+- [OCBC Savings](https://hysa.jh123x.com/bank/ocbc/savings-account)
 - [Mari Savings](https://hysa.jh123x.com/bank/maribank/savings-account)
 - [Standard Chartered Bonus$aver](https://hysa.jh123x.com/bank/standard-chartered/bonus-saver)
 - [Trust Bank (Signature)](https://hysa.jh123x.com/bank/trust/signature)
 - [Trust Bank (Zen)](https://hysa.jh123x.com/bank/trust/zen)
 - [Trust Bank (Flex)](https://hysa.jh123x.com/bank/trust/flex)
 - [DBS Multiplier](https://hysa.jh123x.com/bank/dbs/multiplier-account)
+- [POSB Savings](https://hysa.jh123x.com/bank/dbs/posb-savings-account)
 - [GXS Savings](https://hysa.jh123x.com/bank/gxs/savings-account)
 - [Chocolate Finance](https://hysa.jh123x.com/bank/chocolate/savings)
 - [BOC SuperSaver](https://hysa.jh123x.com/bank/boc/supersaver)
