@@ -1,0 +1,100 @@
+name: Release
+
+# Tag and publish a release only after Node CI passes for the exact commit on
+# `main`, so a red build never gets a tag. `workflow_run` reuses the CI verdict
+# instead of running the whole build/test matrix a second time.
+#
+# `workflow_dispatch` covers the first release (no tag exists yet), a forced
+# bump, or publishing a commit whose CI run predates this workflow. The version
+# is derived from Conventional Commits by scripts/release/next-version.mjs.
+on:
+  workflow_run:
+    workflows: [Node CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which semver bump to apply
+        type: choice
+        options: [auto, major, minor, patch]
+        default: auto
+      dry_run:
+        description: Print the next version and notes without creating a release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create semver release
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the tag and the GitHub release
+    steps:
+      - name: Check out the commit CI verified
+        uses: actions/checkout@v4
+        with:
+          # `workflow_run` by default checks out the current tip of the default
+          # branch; release the exact commit the CI run tested instead.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test the release planner
+        run: npx vitest run scripts/release
+
+      - name: Work out the next version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump || 'auto' }}
+        run: >-
+          node scripts/release/next-version.mjs
+          --bump "$BUMP"
+          --github-output
+          --notes-file release-notes.md
+
+      - name: Show release notes
+        if: steps.version.outputs.should_release == 'true'
+        run: cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report skipped release
+        if: steps.version.outputs.should_release != 'true'
+        run: 'echo "No release: ${{ steps.version.outputs.reason }}" >> "$GITHUB_STEP_SUMMARY"'
+
+      - name: Create GitHub release
+        if: >-
+          steps.version.outputs.should_release == 'true' &&
+          inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          TARGET: ${{ steps.version.outputs.commit }}
+        # Publishing the release creates the tag at `TARGET`, keeping the tag
+        # and the release in one atomic step. A re-run is a no-op because the
+        # planner reports `should_release=false` once the tag exists.
+        run: >-
+          gh release create "$TAG"
+          --target "$TARGET"
+          --title "$TAG"
+          --notes-file release-notes.md
