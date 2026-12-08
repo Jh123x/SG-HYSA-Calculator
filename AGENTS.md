@@ -9,7 +9,7 @@
 - **Stack**: React 19, MUI 9, TypeScript, Vite, Vitest
 - **Theme**: Dark mode (`bgColor: #282828`, `textColor: #FFFFFF`, `primaryColor: #9550ff`)
 - **Tests**: 500+ test cases across all bank files + components
-- **CI**: GitHub Actions (`node.yml`) — runs `tsc`, `docs:check`, `walkthrough:check`, `readme:screenshots:check`, `npm test` + `npm run build` on push/PR to `main`
+- **CI**: GitHub Actions (`node.yml`) — runs `tsc`, `docs:check`, `walkthrough:check`, `readme:screenshots:check`, `npm test` + `npm run build` on push/PR to `main`; `release.yml` tags `vX.Y.Z` and publishes a GitHub release after `node.yml` passes on `main`
 
 ## Directory Structure
 
@@ -98,6 +98,8 @@ scripts/walkthrough/         # Playwright capture + TTS helpers
 scripts/prerender-seo.mjs    # Post-build: one HTML file per route + _redirects
 imgs/                        # GENERATED README screenshots + manifest (committed)
 scripts/readme-screenshots.mjs # Playwright capture + CI verification
+scripts/release/next-version.mjs # Conventional Commits -> next semver tag + release notes
+docs/RELEASING.md            # Release workflow, bump rules and troubleshooting
 ```
 
 ## Core Architecture
@@ -484,6 +486,17 @@ npx vitest --update   # Update snapshots
     the rendered content/styles or a committed image no longer matches the
     manifest. Re-run the capture after UI changes instead of hand-editing the
     images.
+
+21. **Releases are tag-driven** — `release.yml` runs after Node CI passes on
+    `main`, derives the next `vX.Y.Z` tag from Conventional Commits via
+    `scripts/release/next-version.mjs`, and creates the GitHub release (tag and
+    release are created together, so no orphan tags). Do not bump versions by
+    hand or push release commits; `package.json` only seeds the first release.
+    `feat` → minor, `fix`/`perf`/`refactor`/`revert` → patch,
+    `docs`/`test`/`chore`/`ci`/`build`/`style` → no release, unknown types →
+    patch, and `!`/`BREAKING CHANGE:` → major. See
+    `docs/RELEASING.md`. The planner has tests in
+    `scripts/release/next-version.test.mjs` that run under `npm test`.
 
 ## Adding New Test Cases for an Account
 
