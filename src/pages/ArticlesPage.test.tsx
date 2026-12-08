@@ -75,7 +75,7 @@ describe("ArticlesPage", () => {
         }
     });
 
-    it("shows the pinned guide and changelog below the article feed", () => {
+    it("pins the HYSA guide and changelog below the filters", () => {
         renderArticles();
 
         const pinned = screen.getByRole("region", { name: "Pinned posts" });
@@ -97,6 +97,11 @@ describe("ArticlesPage", () => {
                 node.compareDocumentPosition(pinned) &
                     Node.DOCUMENT_POSITION_FOLLOWING,
             );
+        const isBefore = (node: HTMLElement) =>
+            Boolean(
+                pinned.compareDocumentPosition(node) &
+                    Node.DOCUMENT_POSITION_FOLLOWING,
+            );
 
         expect(
             isAfter(
@@ -105,7 +110,7 @@ describe("ArticlesPage", () => {
         ).toBe(true);
         for (const article of ARTICLES) {
             expect(
-                isAfter(
+                isBefore(
                     screen.getByRole("link", {
                         name: new RegExp(article.title, "i"),
                     }),

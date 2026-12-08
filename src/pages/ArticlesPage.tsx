@@ -273,6 +273,35 @@ export const ArticlesPage = () => {
             </Box>
 
             <Box
+                component="section"
+                aria-label="Pinned posts"
+                sx={{
+                    display: "grid",
+                    gridTemplateColumns: {
+                        xs: "1fr",
+                        md: "repeat(2, minmax(0, 1fr))",
+                    },
+                    gap: 2,
+                    mb: 3,
+                }}
+            >
+                <PinnedPost
+                    title="High Yield Savings Account Singapore"
+                    meta="Start here"
+                    description={GUIDE_DESCRIPTION}
+                    to={GUIDE_PATH}
+                    cta="Read the guide"
+                />
+                <PinnedPost
+                    title="Calculator changelog"
+                    meta={`Latest ${formatArticleDate(latestChangelog)}`}
+                    description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
+                    to="/changelog"
+                    cta="View changelog"
+                />
+            </Box>
+
+            <Box
                 sx={{
                     display: "grid",
                     gridTemplateColumns: {
@@ -307,35 +336,6 @@ export const ArticlesPage = () => {
                     </Typography>
                 </Paper>
             )}
-
-            <Box
-                component="section"
-                aria-label="Pinned posts"
-                sx={{
-                    display: "grid",
-                    gridTemplateColumns: {
-                        xs: "1fr",
-                        md: "repeat(2, minmax(0, 1fr))",
-                    },
-                    gap: 2,
-                    mt: 3,
-                }}
-            >
-                <PinnedPost
-                    title="High Yield Savings Account Singapore"
-                    meta="Start here"
-                    description={GUIDE_DESCRIPTION}
-                    to={GUIDE_PATH}
-                    cta="Read the guide"
-                />
-                <PinnedPost
-                    title="Calculator changelog"
-                    meta={`Latest ${formatArticleDate(latestChangelog)}`}
-                    description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
-                    to="/changelog"
-                    cta="View changelog"
-                />
-            </Box>
 
             <Paper
                 sx={{
