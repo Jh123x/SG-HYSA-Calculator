@@ -445,24 +445,40 @@ const discoverFlow: WalkthroughFlow = {
   id: "discover",
   title: "Find articles and check bank tiers",
   shortTitle: "Articles & tiers",
-  tagline: "Search for an explainer, then check what a bank's licence badge means.",
+  tagline:
+    "Browse the articles hub, search for an explainer, then check what a bank's licence badge means.",
   summary:
-    "Use the header lookup to search for an article, open the result, and switch to the tier guide to understand the MAS licence badge on every account.",
-  route: "/lookup",
+    "Open the articles hub to see the pinned guide and changelog, search for an article with the header lookup, open the result, and switch to the tier guide to understand the MAS licence badge on every account.",
+  route: "/articles",
   startRoute: "/",
   demoProfile: WALKTHROUGH_DEMO_PROFILE,
   learn: [
+    "How the articles hub keeps the HYSA guide and changelog pinned above the feed.",
     "How to open lookup from the header on any page.",
     "How to search across articles, accounts, banks and FAQ answers at once.",
     "How to open an article and jump to a section or its FAQ.",
     "Where to check a bank's MAS licence tier and what “Not a bank” means.",
   ],
   tips: [
+    "The articles hub filters by category and keeps the HYSA guide and changelog pinned above the feed.",
     "Search with a topic like “fixed deposit”, “no salary credit” or a bank name — not only an exact article title.",
     "Article results link straight to the relevant explainer, and the article contents list jumps to each section.",
     "A tier badge describes the licence type, not the quality or safety of the product.",
   ],
   steps: [
+    {
+      id: "hub",
+      caption: "The pinned guide and changelog sit under the article filters.",
+      narration:
+        "Every explainer and rate update lives on the articles hub. The HYSA guide and changelog are pinned right under the filters, above the feed.",
+      actions: [
+        {
+          kind: "goto",
+          path: "/articles",
+          description: "Open the articles hub",
+        },
+      ],
+    },
     {
       id: "open-lookup",
       caption: "Need an answer? The search icon in the header opens lookup.",

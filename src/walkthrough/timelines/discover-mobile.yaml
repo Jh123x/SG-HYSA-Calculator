@@ -7,10 +7,20 @@ viewport:
 fps: 30
 capturedAt: 2026-12-08
 steps:
+  - id: hub
+    caption: The pinned guide and changelog sit under the article filters.
+    narration: Every explainer and rate update lives on the articles hub. The HYSA guide and changelog are pinned right under the filters, above the feed.
+    image: /walkthrough/discover-mobile/step-01-hub.webp
+    audio: /walkthrough/discover-mobile/audio/hub.mp3
+    audioDurationMs: 10344
+    durationMs: 10744
+    focus: null
+    cursor: null
+    actionDescription: Open the articles hub
   - id: open-lookup
     caption: Need an answer? The search icon in the header opens lookup.
     narration: Need to find something? The search icon in the header opens lookup from any page.
-    image: /walkthrough/discover-mobile/step-01-open-lookup.webp
+    image: /walkthrough/discover-mobile/step-02-open-lookup.webp
     audio: /walkthrough/discover-mobile/audio/open-lookup.mp3
     audioDurationMs: 6720
     durationMs: 7120
@@ -20,7 +30,7 @@ steps:
   - id: search
     caption: Type a topic, not just an exact title — “fixed deposit” works.
     narration: Type a topic instead of an exact title. Try “fixed deposit”, “no salary credit” or a bank name.
-    image: /walkthrough/discover-mobile/step-02-search.webp
+    image: /walkthrough/discover-mobile/step-03-search.webp
     audio: /walkthrough/discover-mobile/audio/search.mp3
     audioDurationMs: 8736
     durationMs: 9136
@@ -36,7 +46,7 @@ steps:
   - id: query
     caption: Results group articles, accounts, banks and FAQ answers together.
     narration: Results group articles, accounts, banks and FAQ answers together, so you can pick the right kind of answer.
-    image: /walkthrough/discover-mobile/step-03-query.webp
+    image: /walkthrough/discover-mobile/step-04-query.webp
     audio: /walkthrough/discover-mobile/audio/query.mp3
     audioDurationMs: 8040
     durationMs: 8440
@@ -52,7 +62,7 @@ steps:
   - id: open-article
     caption: Articles appear with the other result types — open the explainer.
     narration: Articles appear alongside accounts, banks and FAQ answers. Open the explainer to read the full comparison.
-    image: /walkthrough/discover-mobile/step-04-open-article.webp
+    image: /walkthrough/discover-mobile/step-05-open-article.webp
     audio: /walkthrough/discover-mobile/audio/open-article.mp3
     audioDurationMs: 8952
     durationMs: 9352
@@ -68,7 +78,7 @@ steps:
   - id: article-faq
     caption: Use the article contents and FAQ to jump straight to the answer.
     narration: Every article has a contents list and a FAQ at the end, so you can jump straight to the part you need.
-    image: /walkthrough/discover-mobile/step-05-article-faq.webp
+    image: /walkthrough/discover-mobile/step-06-article-faq.webp
     audio: /walkthrough/discover-mobile/audio/article-faq.mp3
     audioDurationMs: 6936
     durationMs: 7336
@@ -84,7 +94,7 @@ steps:
   - id: tiers
     caption: Need the licence badge? Open Tiers from the header.
     narration: Need to understand the licence badge on an account? Open the tier guide from the header.
-    image: /walkthrough/discover-mobile/step-06-tiers.webp
+    image: /walkthrough/discover-mobile/step-07-tiers.webp
     audio: /walkthrough/discover-mobile/audio/tiers.mp3
     audioDurationMs: 6576
     durationMs: 6976
@@ -100,7 +110,7 @@ steps:
   - id: not-a-bank
     caption: A tier is a licence type, not a safety score — check “Not a bank”.
     narration: A tier badge describes the licence type, not the quality or safety of the product. Check the “Not a bank” explanation too, especially for non-bank providers.
-    image: /walkthrough/discover-mobile/step-07-not-a-bank.webp
+    image: /walkthrough/discover-mobile/step-08-not-a-bank.webp
     audio: /walkthrough/discover-mobile/audio/not-a-bank.mp3
     audioDurationMs: 11472
     durationMs: 11872
@@ -113,4 +123,4 @@ steps:
       x: 294.6
       y: 422.28125
     actionDescription: Show the current screen
-totalDurationMs: 60232
+totalDurationMs: 70976
