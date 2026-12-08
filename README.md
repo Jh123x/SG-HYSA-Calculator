@@ -130,6 +130,23 @@ matches the manifest. If Playwright's bundled Chromium is not installed, the
 script falls back to a local Google Chrome; run
 `npx playwright install chromium` to install the CI browser locally.
 
+### Releasing
+
+Merging to `main` is enough to release. Once Node CI passes for the new commit,
+the `Release` workflow derives the next `vMAJOR.MINOR.PATCH` tag from the
+Conventional Commits since the last tag (`feat` → minor, `fix`/`perf`/`refactor`
+→ patch, `!`/`BREAKING CHANGE` → major, `docs`/`chore`/`ci`/`test` → no release)
+and publishes a GitHub release with grouped notes. Preview the next release
+locally with:
+
+```bash
+node scripts/release/next-version.mjs
+```
+
+Force a level with `--bump major|minor|patch`, or run the workflow manually
+(Actions → Release → Run workflow) with an optional dry run. See
+[`docs/RELEASING.md`](docs/RELEASING.md) for the bump rules and troubleshooting.
+
 ### Tech Stack
 
 | Layer           | Technology               |
