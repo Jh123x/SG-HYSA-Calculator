@@ -163,8 +163,6 @@ export const ArticlesPage = () => {
         filter === "all"
             ? sortedArticles
             : sortedArticles.filter((article) => article.category === filter);
-    const featured = filter === "all" ? visible[0] : undefined;
-    const rest = featured ? visible.slice(1) : visible;
 
     return (
         <PageShell
@@ -303,12 +301,6 @@ export const ArticlesPage = () => {
                 </Typography>
             </Box>
 
-            {featured && (
-                <Box sx={{ mb: 2 }}>
-                    <ArticleCard article={featured} featured />
-                </Box>
-            )}
-
             <Box
                 sx={{
                     display: "grid",
@@ -320,7 +312,7 @@ export const ArticlesPage = () => {
                     alignItems: "start",
                 }}
             >
-                {rest.map((article) => (
+                {visible.map((article) => (
                     <ArticleCard key={article.slug} article={article} />
                 ))}
             </Box>

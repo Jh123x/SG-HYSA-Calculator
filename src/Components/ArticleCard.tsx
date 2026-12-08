@@ -37,13 +37,7 @@ export function formatArticleDate(iso: string): string {
     });
 }
 
-export const ArticleCard = ({
-    article,
-    featured = false,
-}: {
-    article: Article;
-    featured?: boolean;
-}) => {
+export const ArticleCard = ({ article }: { article: Article }) => {
     const style = CATEGORY_STYLE[article.category];
     const Icon = style.icon;
 
@@ -56,7 +50,7 @@ export const ArticleCard = ({
                 display: "flex",
                 flexDirection: "column",
                 p: { xs: 2, sm: 2.5 },
-                pr: featured ? { xs: 2, sm: 2.5, md: 20 } : { xs: 2, sm: 2.5 },
+                pr: { xs: 2, sm: 2.5 },
                 borderRadius: 3,
                 border: `1px solid ${borderColor}`,
                 backgroundColor: surfaceColor,
@@ -78,49 +72,6 @@ export const ArticleCard = ({
                 },
             }}
         >
-            {featured && (
-                <Box
-                    aria-hidden="true"
-                    sx={{
-                        display: { xs: "none", md: "flex" },
-                        position: "absolute",
-                        top: 20,
-                        right: 20,
-                        bottom: 20,
-                        width: 140,
-                        flexDirection: "column",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: 1.25,
-                        borderRadius: 2,
-                        backgroundColor: `${style.color}0a`,
-                        border: `1px solid ${style.color}25`,
-                    }}
-                >
-                    <Icon sx={{ fontSize: 46, color: style.color, opacity: 0.6 }} />
-                    <Box
-                        sx={{
-                            display: "flex",
-                            alignItems: "flex-end",
-                            gap: 0.5,
-                            height: 24,
-                            opacity: 0.55,
-                        }}
-                    >
-                        {[8, 14, 20, 12, 24].map((height, index) => (
-                            <Box
-                                key={index}
-                                sx={{
-                                    width: 5,
-                                    height,
-                                    borderRadius: 0.5,
-                                    backgroundColor: style.color,
-                                }}
-                            />
-                        ))}
-                    </Box>
-                </Box>
-            )}
             <Box
                 sx={{
                     display: "flex",
@@ -157,13 +108,11 @@ export const ArticleCard = ({
             </Box>
 
             <Typography
-                component={featured ? "h2" : "h3"}
+                component="h3"
                 sx={{
                     color: textColor,
                     fontWeight: 700,
-                    fontSize: featured
-                        ? { xs: "1.3rem", sm: "1.55rem" }
-                        : { xs: "1.02rem", sm: "1.1rem" },
+                    fontSize: { xs: "1.02rem", sm: "1.1rem" },
                     lineHeight: 1.25,
                     letterSpacing: "-0.01em",
                     mb: 1,
@@ -176,7 +125,7 @@ export const ArticleCard = ({
                 sx={{
                     color: textColor,
                     opacity: 0.68,
-                    fontSize: featured ? "0.9rem" : "0.82rem",
+                    fontSize: "0.82rem",
                     lineHeight: 1.6,
                     mb: 2,
                 }}
