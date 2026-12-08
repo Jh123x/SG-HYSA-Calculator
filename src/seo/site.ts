@@ -48,6 +48,12 @@ export const ARTICLES_TITLE =
 export const ARTICLES_DESCRIPTION =
     "Guides, comparisons and dated rate updates for Singapore high-yield savings accounts, from the team behind the live HYSA calculator.";
 
+/** Dated log of every calculator feature, keyed to its merge into main. */
+export const CHANGELOG_PATH = "/changelog";
+export const CHANGELOG_TITLE = "Calculator Changelog — SG HYSA Calculator";
+export const CHANGELOG_DESCRIPTION =
+    "Every feature shipped to the SG HYSA Calculator, newest first and dated by the day it merged into main, with a link to each pull request.";
+
 export const LOOKUP_TITLE =
     "Look Up Singapore Savings Account Rates & Answers — SG HYSA";
 export const LOOKUP_DESCRIPTION =

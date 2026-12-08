@@ -18,6 +18,7 @@ import {
     articleSeo,
     articlesSeo,
     bankSeo,
+    changelogSeo,
     faqSeo,
     guideDateModified,
     guideSeo,
@@ -48,12 +49,9 @@ export function prerenderRoutes(): SeoConfig[] {
         walkthroughSeo(),
         tiersSeo(),
         lookupSeo(),
-        articlesSeo(ARTICLES),
-        guideSeo(
-            GUIDE_FAQ,
-            accounts,
-            guideDateModified(latestRate, latestFeature),
-        ),
+        articlesSeo(ARTICLES, latestFeature),
+        changelogSeo(latestFeature),
+        guideSeo(GUIDE_FAQ, accounts, guideDateModified(latestRate)),
         ...ARTICLES.map(articleSeo),
     ];
 

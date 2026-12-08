@@ -15,7 +15,6 @@ import {
     FAQ_TITLE,
     GUIDE_DESCRIPTION,
     GUIDE_TITLE,
-    GUIDE_PUBLISHED,
     HISTORY_DESCRIPTION,
     LOOKUP_DESCRIPTION,
     LOOKUP_TITLE,
@@ -29,13 +28,14 @@ import {
     WALKTHROUGH_TITLE,
 } from "./site";
 import { applySeo } from "./useSeo";
-import { guideDateModified } from "./routes";
+import { articlesSeo, changelogSeo } from "./routes";
 import {
     buildHomeStructuredData,
     latestRateDate,
     schemaAccounts,
 } from "./accounts";
 import { bankRegistry } from "@/banks";
+import { ARTICLES } from "@/data/articles";
 import { FULL_FAQ } from "@/data/faq";
 import { todayISO } from "@/logic/dates";
 
@@ -147,17 +147,34 @@ describe("structured data", () => {
         expect(date <= todayISO()).toBe(true);
     });
 
-    it("dates the guide by its newest rate or shipped feature", () => {
-        expect(guideDateModified("2026-12-07", "2026-12-08")).toBe(
-            "2026-12-08",
+    it("builds a CollectionPage for the dedicated changelog", () => {
+        const seo = changelogSeo("2026-12-08");
+        const graph = (
+            seo.structuredData as {
+                "@graph": { "@type": string; dateModified?: string }[];
+            }
+        )["@graph"];
+        expect(seo.path).toBe("/changelog");
+        expect(graph.map((node) => node["@type"])).toEqual(
+            expect.arrayContaining(["CollectionPage", "BreadcrumbList"]),
         );
-        expect(guideDateModified("2026-12-08", "2026-11-30")).toBe(
-            "2026-12-08",
-        );
-        // Never older than the page's publication date.
-        expect(guideDateModified("2025-01-01", "2025-01-01")).toBe(
-            GUIDE_PUBLISHED,
-        );
+        expect(
+            graph.find((node) => node["@type"] === "CollectionPage")
+                ?.dateModified,
+        ).toBe("2026-12-08");
+    });
+
+    it("dates the articles page by its newest article or pinned changelog entry", () => {
+        const seo = articlesSeo(ARTICLES, "2026-12-08");
+        const graph = (
+            seo.structuredData as {
+                "@graph": { "@type": string; dateModified?: string }[];
+            }
+        )["@graph"];
+        expect(
+            graph.find((node) => node["@type"] === "CollectionPage")
+                ?.dateModified,
+        ).toBe("2026-12-08");
     });
 
     it("emits a visible FAQPage for the FAQ entries", () => {

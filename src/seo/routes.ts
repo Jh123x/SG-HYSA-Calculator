@@ -29,6 +29,9 @@ import {
     buildGuideStructuredData,
     buildHomeStructuredData,
     buildPageStructuredData,
+    CHANGELOG_DESCRIPTION,
+    CHANGELOG_PATH,
+    CHANGELOG_TITLE,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
     GUIDE_DESCRIPTION,
@@ -89,17 +92,11 @@ export function faqSeo(
 }
 
 /**
- * Freshness date shown on the guide and used as its `dateModified`. It follows
- * whichever is newest: the latest bank rate, the latest shipped feature from
- * the changelog, or the page's publication date.
+ * Freshness date shown on the guide and used as its `dateModified`. The guide
+ * is newer than most rate changes, so this must not precede `datePublished`.
  */
-export function guideDateModified(
-    latestRate: string,
-    latestFeature: string = GUIDE_PUBLISHED,
-): string {
-    return [latestRate, latestFeature, GUIDE_PUBLISHED].reduce((latest, date) =>
-        date > latest ? date : latest,
-    );
+export function guideDateModified(latestRate: string): string {
+    return latestRate > GUIDE_PUBLISHED ? latestRate : GUIDE_PUBLISHED;
 }
 
 export function guideSeo(
@@ -129,8 +126,12 @@ function newestFirst(articles: readonly Article[]): Article[] {
     return [...articles].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
-export function articlesSeo(articles: readonly Article[]): SeoConfig {
+export function articlesSeo(
+    articles: readonly Article[],
+    latestFeature: string = "",
+): SeoConfig {
     const sorted = newestFirst(articles);
+    const articleDate = sorted[0]?.updatedAt ?? "2026-01-01";
     return {
         title: ARTICLES_TITLE,
         description: ARTICLES_DESCRIPTION,
@@ -139,7 +140,8 @@ export function articlesSeo(articles: readonly Article[]): SeoConfig {
             title: ARTICLES_TITLE,
             description: ARTICLES_DESCRIPTION,
             path: "/articles",
-            dateModified: sorted[0]?.updatedAt ?? "2026-01-01",
+            dateModified:
+                latestFeature > articleDate ? latestFeature : articleDate,
             articles: sorted.map((article) => ({
                 title: article.title,
                 path: articlePath(article.slug),
@@ -147,6 +149,21 @@ export function articlesSeo(articles: readonly Article[]): SeoConfig {
                 datePublished: article.publishedAt,
                 section: ARTICLE_CATEGORY_LABELS[article.category],
             })),
+        }),
+    };
+}
+
+export function changelogSeo(dateModified: string): SeoConfig {
+    return {
+        title: CHANGELOG_TITLE,
+        description: CHANGELOG_DESCRIPTION,
+        path: CHANGELOG_PATH,
+        structuredData: buildPageStructuredData({
+            title: CHANGELOG_TITLE,
+            description: CHANGELOG_DESCRIPTION,
+            path: CHANGELOG_PATH,
+            dateModified,
+            pageType: "CollectionPage",
         }),
     };
 }

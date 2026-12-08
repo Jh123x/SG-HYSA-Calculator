@@ -57,6 +57,7 @@ describe("canonical route manifest", () => {
                 "/tiers",
                 "/lookup",
                 "/articles",
+                "/changelog",
                 "/high-yield-savings-account-singapore",
                 "/bank/ocbc",
                 "/bank/ocbc/360-account",

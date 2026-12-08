@@ -21,6 +21,7 @@ const BankRoutePage = lazy(() => import("./pages/BankRoutePage"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
 const HysaGuidePage = lazy(() => import("./pages/HysaGuidePage"));
 const ArticlesPage = lazy(() => import("./pages/ArticlesPage"));
+const ChangelogPage = lazy(() => import("./pages/ChangelogPage"));
 const ArticlePage = lazy(() => import("./pages/ArticlePage"));
 const LookupPage = lazy(() => import("./pages/LookupPage"));
 const TiersPage = lazy(() => import("./pages/TiersPage"));
@@ -191,6 +192,15 @@ export const App = () => {
               </Box>
             }>
               <HysaGuidePage />
+            </Suspense>
+          } />
+          <Route path="/changelog" element={
+            <Suspense fallback={
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                <CircularProgress sx={{ color: primaryColor }} />
+              </Box>
+            }>
+              <ChangelogPage />
             </Suspense>
           } />
           <Route path="/articles" element={
