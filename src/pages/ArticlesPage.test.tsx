@@ -74,6 +74,36 @@ describe("ArticlesPage", () => {
             ).toBeNull();
         }
     });
+
+    it("pins a changelog teaser above the article feed", () => {
+        renderArticles();
+
+        const teaser = screen.getByRole("link", {
+            name: /view changelog/i,
+        });
+        expect(teaser.getAttribute("href")).toBe("/changelog");
+
+        const filterNav = screen.getByRole("navigation", {
+            name: /filter articles/i,
+        });
+        expect(
+            teaser.compareDocumentPosition(filterNav) &
+                Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+
+        expect(screen.getByText("Pinned")).toBeTruthy();
+        expect(screen.getByText("Calculator changelog")).toBeTruthy();
+    });
+
+    it("keeps the pinned changelog teaser visible while filtering", () => {
+        renderArticles();
+        fireEvent.click(screen.getByRole("button", { name: /^explainer$/i }));
+
+        expect(
+            screen.getByRole("link", { name: /view changelog/i }),
+        ).toBeTruthy();
+        expect(screen.getByText("Pinned")).toBeTruthy();
+    });
 });
 
 describe("ArticlePage", () => {
