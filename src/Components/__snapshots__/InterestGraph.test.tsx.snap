@@ -58,7 +58,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
               </li>
               <li
                 class="MuiChartsLegend-item"
-                data-series="ocbc-360-account::current"
+                data-series="uob-stash-account::current"
               >
                 <button
                   class="MuiChartsLegend-series"
@@ -76,6 +76,39 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
                         stroke="#34d058"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    UOB Stash
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="ocbc-360-account::current"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#f5a623"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -108,7 +141,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#34d058"
+                        stroke="#f5a623"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -116,7 +149,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
                         fill="#fff"
-                        stroke="#34d058"
+                        stroke="#f5a623"
                         stroke-width="2"
                         transform="translate(8, 8) "
                       />
@@ -126,6 +159,39 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
                     OCBC 360 (2026/12)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="ocbc-savings-account::current"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#ff6b4a"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    OCBC Savings
                   </span>
                 </button>
               </li>
@@ -148,7 +214,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#f5a623"
+                        stroke="#a78bfa"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -181,7 +247,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#ff6b4a"
+                        stroke="#f44b42"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -214,7 +280,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#a78bfa"
+                        stroke="#67b8f7"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -247,7 +313,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#f44b42"
+                        stroke="#56d470"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -280,7 +346,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#67b8f7"
+                        stroke="#f7c948"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -313,7 +379,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#56d470"
+                        stroke="#ff9175"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -324,6 +390,39 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
                     DBS Multiplier
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="posb-savings-account::current"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#c4b5fd"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    POSB Savings
                   </span>
                 </button>
               </li>
@@ -346,7 +445,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#f7c948"
+                        stroke="#fb7b70"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -379,7 +478,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#ff9175"
+                        stroke="#93cbfa"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -412,7 +511,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#c4b5fd"
+                        stroke="#8ae39b"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -445,7 +544,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#fb7b70"
+                        stroke="#fad87a"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -478,7 +577,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#93cbfa"
+                        stroke="#ffb399"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -511,7 +610,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#8ae39b"
+                        stroke="#e0d4fd"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -544,7 +643,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#fad87a"
+                        stroke="#fca9a2"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -577,7 +676,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#ffb399"
+                        stroke="#f5f5f7"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -610,7 +709,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#e0d4fd"
+                        stroke="#484850"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -643,7 +742,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#fca9a2"
+                        stroke="#5b5bd6"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -676,7 +775,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#f5f5f7"
+                        stroke="#34d058"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -793,6 +892,33 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
+                      id="_r_1_-uob-stash-account::current-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_1_-uob-stash-account::current-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,434.885,84.7,434.769,84.55,434.308C84.4,433.847,84.25,420.475,84.1,413.558C83.95,406.642,83.8,399.725,83.65,392.808C83.5,385.892,83.35,379.897,83.2,372.058C83.05,364.219,82.9,354.536,82.75,345.775C82.6,337.014,82.45,328.253,82.3,319.492C82.15,310.731,82,304.506,81.85,293.208C81.7,281.911,81.55,265.542,81.4,251.708C81.25,237.875,81.1,224.042,80.95,210.208C80.8,196.375,80.65,169.169,80.5,168.708C80.35,168.247,80.2,168.247,80.05,168.017C79.9,167.786,79.75,167.556,79.6,167.325C79.45,167.094,79.3,166.864,79.15,166.633C79,166.403,78.85,166.172,78.7,165.942C78.55,165.711,78.4,165.481,78.25,165.25C78.1,165.019,77.95,164.789,77.8,164.558C77.65,164.328,77.5,164.097,77.35,163.867C77.2,163.636,77.05,163.406,76.9,163.175C76.75,162.944,76.6,162.714,76.45,162.483C76.3,162.253,76.15,162.022,76,161.792"
+                        data-series="uob-stash-account::current"
+                        data-series-id="uob-stash-account::current"
+                        fill="none"
+                        opacity="1"
+                        stroke="#34d058"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
                       id="_r_1_-ocbc-360-account::current-line-clip"
                     >
                       <rect
@@ -814,7 +940,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="ocbc-360-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#34d058"
+                        stroke="#f5a623"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -841,7 +967,34 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="ocbc-360-account::future::2026-12-01__future"
                         fill="none"
                         opacity="1"
-                        stroke="#34d058"
+                        stroke="#f5a623"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
+                      id="_r_1_-ocbc-savings-account::current-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_1_-ocbc-savings-account::current-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,434.769,84.7,434.539,84.55,434.308C84.4,434.078,84.25,433.847,84.1,433.617C83.95,433.386,83.8,433.156,83.65,432.925C83.5,432.694,83.35,432.464,83.2,432.233C83.05,432.003,82.9,431.772,82.75,431.542C82.6,431.311,82.45,431.081,82.3,430.85C82.15,430.619,82,430.389,81.85,430.158C81.7,429.928,81.55,429.697,81.4,429.467C81.25,429.236,81.1,429.006,80.95,428.775C80.8,428.544,80.65,428.314,80.5,428.083C80.35,427.853,80.2,427.622,80.05,427.392C79.9,427.161,79.75,426.931,79.6,426.7C79.45,426.469,79.3,426.239,79.15,426.008C79,425.778,78.85,425.547,78.7,425.317C78.55,425.086,78.4,424.856,78.25,424.625C78.1,424.394,77.95,424.164,77.8,423.933C77.65,423.703,77.5,423.472,77.35,423.242C77.2,423.011,77.05,422.781,76.9,422.55C76.75,422.319,76.6,422.089,76.45,421.858C76.3,421.628,76.15,421.397,76,421.167"
+                        data-series="ocbc-savings-account::current"
+                        data-series-id="ocbc-savings-account::current"
+                        fill="none"
+                        opacity="1"
+                        stroke="#ff6b4a"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -868,7 +1021,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="mari-savings-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#f5a623"
+                        stroke="#a78bfa"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -895,7 +1048,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="standard-chartered-bonus-saver::current"
                         fill="none"
                         opacity="1"
-                        stroke="#ff6b4a"
+                        stroke="#f44b42"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -922,7 +1075,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="trust-bank-signature::current"
                         fill="none"
                         opacity="1"
-                        stroke="#a78bfa"
+                        stroke="#67b8f7"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -949,7 +1102,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="trust-bank-zen::current"
                         fill="none"
                         opacity="1"
-                        stroke="#f44b42"
+                        stroke="#56d470"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -976,7 +1129,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="trust-bank-flex::current"
                         fill="none"
                         opacity="1"
-                        stroke="#67b8f7"
+                        stroke="#f7c948"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1003,7 +1156,34 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="dbs-multiplier-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#56d470"
+                        stroke="#ff9175"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
+                      id="_r_1_-posb-savings-account::current-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_1_-posb-savings-account::current-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,434.769,84.7,434.539,84.55,434.308C84.4,434.078,84.25,433.847,84.1,433.617C83.95,433.386,83.8,433.156,83.65,432.925C83.5,432.694,83.35,432.464,83.2,432.233C83.05,432.003,82.9,431.772,82.75,431.542C82.6,431.311,82.45,431.081,82.3,430.85C82.15,430.619,82,430.389,81.85,430.158C81.7,429.928,81.55,429.697,81.4,429.467C81.25,429.236,81.1,429.006,80.95,428.775C80.8,428.544,80.65,428.314,80.5,428.083C80.35,427.853,80.2,427.622,80.05,427.392C79.9,427.161,79.75,426.931,79.6,426.7C79.45,426.469,79.3,426.239,79.15,426.008C79,425.778,78.85,425.547,78.7,425.317C78.55,425.086,78.4,424.856,78.25,424.625C78.1,424.394,77.95,424.164,77.8,423.933C77.65,423.703,77.5,423.472,77.35,423.242C77.2,423.011,77.05,422.781,76.9,422.55C76.75,422.319,76.6,422.089,76.45,421.858C76.3,421.628,76.15,421.397,76,421.167"
+                        data-series="posb-savings-account::current"
+                        data-series-id="posb-savings-account::current"
+                        fill="none"
+                        opacity="1"
+                        stroke="#c4b5fd"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1030,7 +1210,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="gxs-savings-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#f7c948"
+                        stroke="#fb7b70"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1057,7 +1237,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="chocolate-finance::current"
                         fill="none"
                         opacity="1"
-                        stroke="#ff9175"
+                        stroke="#93cbfa"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1084,7 +1264,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="boc-supersaver::current"
                         fill="none"
                         opacity="1"
-                        stroke="#c4b5fd"
+                        stroke="#8ae39b"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1111,7 +1291,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="boc-smartsaver::current"
                         fill="none"
                         opacity="1"
-                        stroke="#fb7b70"
+                        stroke="#fad87a"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1138,7 +1318,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="maybank-saveup::current"
                         fill="none"
                         opacity="1"
-                        stroke="#93cbfa"
+                        stroke="#ffb399"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1165,7 +1345,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="maybank-isavvy::current"
                         fill="none"
                         opacity="1"
-                        stroke="#8ae39b"
+                        stroke="#e0d4fd"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1192,7 +1372,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="maybank-isavvy-plus::current"
                         fill="none"
                         opacity="1"
-                        stroke="#fad87a"
+                        stroke="#fca9a2"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1219,7 +1399,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="citi-wealth-first-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#ffb399"
+                        stroke="#f5f5f7"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1246,7 +1426,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="citi-interest-booster-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#e0d4fd"
+                        stroke="#484850"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1273,7 +1453,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="hsbc-everyday-global::current"
                         fill="none"
                         opacity="1"
-                        stroke="#fca9a2"
+                        stroke="#5b5bd6"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1300,7 +1480,7 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         data-series-id="cimb-fastsaver::current"
                         fill="none"
                         opacity="1"
-                        stroke="#f5f5f7"
+                        stroke="#34d058"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -1595,7 +1775,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
               </li>
               <li
                 class="MuiChartsLegend-item"
-                data-series="ocbc-360-account::current"
+                data-series="uob-stash-account::current"
               >
                 <button
                   class="MuiChartsLegend-series"
@@ -1613,6 +1793,39 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
                         stroke="#34d058"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    UOB Stash
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="ocbc-360-account::current"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#f5a623"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1645,7 +1858,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#34d058"
+                        stroke="#f5a623"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1653,7 +1866,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
                         fill="#fff"
-                        stroke="#34d058"
+                        stroke="#f5a623"
                         stroke-width="2"
                         transform="translate(8, 8) "
                       />
@@ -1663,6 +1876,39 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
                     OCBC 360 (2026/12)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="ocbc-savings-account::current"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#ff6b4a"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    OCBC Savings
                   </span>
                 </button>
               </li>
@@ -1685,7 +1931,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#f5a623"
+                        stroke="#a78bfa"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1718,7 +1964,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#ff6b4a"
+                        stroke="#f44b42"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1751,7 +1997,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#a78bfa"
+                        stroke="#67b8f7"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1784,7 +2030,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#f44b42"
+                        stroke="#56d470"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1817,7 +2063,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#67b8f7"
+                        stroke="#f7c948"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1850,7 +2096,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#56d470"
+                        stroke="#ff9175"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1861,6 +2107,39 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
                     DBS Multiplier
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="posb-savings-account::current"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#c4b5fd"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    POSB Savings
                   </span>
                 </button>
               </li>
@@ -1883,7 +2162,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#f7c948"
+                        stroke="#fb7b70"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1916,7 +2195,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#ff9175"
+                        stroke="#93cbfa"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1949,7 +2228,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#c4b5fd"
+                        stroke="#8ae39b"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -1982,7 +2261,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#fb7b70"
+                        stroke="#fad87a"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -2015,7 +2294,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#93cbfa"
+                        stroke="#ffb399"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -2048,7 +2327,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#8ae39b"
+                        stroke="#e0d4fd"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -2081,7 +2360,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#fad87a"
+                        stroke="#fca9a2"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -2114,7 +2393,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#ffb399"
+                        stroke="#f5f5f7"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -2147,7 +2426,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#e0d4fd"
+                        stroke="#484850"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -2180,7 +2459,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#fca9a2"
+                        stroke="#5b5bd6"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -2213,7 +2492,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       <path
                         class="MuiChartsLabelMark-fill"
                         d="M 1 8 L 15 8"
-                        stroke="#f5f5f7"
+                        stroke="#34d058"
                         stroke-linecap="round"
                         stroke-width="2"
                         vector-effect="non-scaling-stroke"
@@ -2330,6 +2609,33 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
+                      id="_r_b_-uob-stash-account::current-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_b_-uob-stash-account::current-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,434.885,84.7,434.769,84.55,434.308C84.4,433.847,84.25,420.475,84.1,413.558C83.95,406.642,83.8,399.725,83.65,392.808C83.5,385.892,83.35,379.897,83.2,372.058C83.05,364.219,82.9,354.536,82.75,345.775C82.6,337.014,82.45,328.253,82.3,319.492C82.15,310.731,82,304.506,81.85,293.208C81.7,281.911,81.55,265.542,81.4,251.708C81.25,237.875,81.1,224.042,80.95,210.208C80.8,196.375,80.65,169.169,80.5,168.708C80.35,168.247,80.2,168.247,80.05,168.017C79.9,167.786,79.75,167.556,79.6,167.325C79.45,167.094,79.3,166.864,79.15,166.633C79,166.403,78.85,166.172,78.7,165.942C78.55,165.711,78.4,165.481,78.25,165.25C78.1,165.019,77.95,164.789,77.8,164.558C77.65,164.328,77.5,164.097,77.35,163.867C77.2,163.636,77.05,163.406,76.9,163.175C76.75,162.944,76.6,162.714,76.45,162.483C76.3,162.253,76.15,162.022,76,161.792"
+                        data-series="uob-stash-account::current"
+                        data-series-id="uob-stash-account::current"
+                        fill="none"
+                        opacity="1"
+                        stroke="#34d058"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
                       id="_r_b_-ocbc-360-account::current-line-clip"
                     >
                       <rect
@@ -2351,7 +2657,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="ocbc-360-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#34d058"
+                        stroke="#f5a623"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2378,7 +2684,34 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="ocbc-360-account::future::2026-12-01__future"
                         fill="none"
                         opacity="1"
-                        stroke="#34d058"
+                        stroke="#f5a623"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
+                      id="_r_b_-ocbc-savings-account::current-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_b_-ocbc-savings-account::current-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,434.769,84.7,434.539,84.55,434.308C84.4,434.078,84.25,433.847,84.1,433.617C83.95,433.386,83.8,433.156,83.65,432.925C83.5,432.694,83.35,432.464,83.2,432.233C83.05,432.003,82.9,431.772,82.75,431.542C82.6,431.311,82.45,431.081,82.3,430.85C82.15,430.619,82,430.389,81.85,430.158C81.7,429.928,81.55,429.697,81.4,429.467C81.25,429.236,81.1,429.006,80.95,428.775C80.8,428.544,80.65,428.314,80.5,428.083C80.35,427.853,80.2,427.622,80.05,427.392C79.9,427.161,79.75,426.931,79.6,426.7C79.45,426.469,79.3,426.239,79.15,426.008C79,425.778,78.85,425.547,78.7,425.317C78.55,425.086,78.4,424.856,78.25,424.625C78.1,424.394,77.95,424.164,77.8,423.933C77.65,423.703,77.5,423.472,77.35,423.242C77.2,423.011,77.05,422.781,76.9,422.55C76.75,422.319,76.6,422.089,76.45,421.858C76.3,421.628,76.15,421.397,76,421.167"
+                        data-series="ocbc-savings-account::current"
+                        data-series-id="ocbc-savings-account::current"
+                        fill="none"
+                        opacity="1"
+                        stroke="#ff6b4a"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2405,7 +2738,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="mari-savings-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#f5a623"
+                        stroke="#a78bfa"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2432,7 +2765,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="standard-chartered-bonus-saver::current"
                         fill="none"
                         opacity="1"
-                        stroke="#ff6b4a"
+                        stroke="#f44b42"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2459,7 +2792,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="trust-bank-signature::current"
                         fill="none"
                         opacity="1"
-                        stroke="#a78bfa"
+                        stroke="#67b8f7"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2486,7 +2819,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="trust-bank-zen::current"
                         fill="none"
                         opacity="1"
-                        stroke="#f44b42"
+                        stroke="#56d470"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2513,7 +2846,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="trust-bank-flex::current"
                         fill="none"
                         opacity="1"
-                        stroke="#67b8f7"
+                        stroke="#f7c948"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2540,7 +2873,34 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="dbs-multiplier-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#56d470"
+                        stroke="#ff9175"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
+                      id="_r_b_-posb-savings-account::current-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_b_-posb-savings-account::current-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,434.769,84.7,434.539,84.55,434.308C84.4,434.078,84.25,433.847,84.1,433.617C83.95,433.386,83.8,433.156,83.65,432.925C83.5,432.694,83.35,432.464,83.2,432.233C83.05,432.003,82.9,431.772,82.75,431.542C82.6,431.311,82.45,431.081,82.3,430.85C82.15,430.619,82,430.389,81.85,430.158C81.7,429.928,81.55,429.697,81.4,429.467C81.25,429.236,81.1,429.006,80.95,428.775C80.8,428.544,80.65,428.314,80.5,428.083C80.35,427.853,80.2,427.622,80.05,427.392C79.9,427.161,79.75,426.931,79.6,426.7C79.45,426.469,79.3,426.239,79.15,426.008C79,425.778,78.85,425.547,78.7,425.317C78.55,425.086,78.4,424.856,78.25,424.625C78.1,424.394,77.95,424.164,77.8,423.933C77.65,423.703,77.5,423.472,77.35,423.242C77.2,423.011,77.05,422.781,76.9,422.55C76.75,422.319,76.6,422.089,76.45,421.858C76.3,421.628,76.15,421.397,76,421.167"
+                        data-series="posb-savings-account::current"
+                        data-series-id="posb-savings-account::current"
+                        fill="none"
+                        opacity="1"
+                        stroke="#c4b5fd"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2567,7 +2927,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="gxs-savings-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#f7c948"
+                        stroke="#fb7b70"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2594,7 +2954,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="chocolate-finance::current"
                         fill="none"
                         opacity="1"
-                        stroke="#ff9175"
+                        stroke="#93cbfa"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2621,7 +2981,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="boc-supersaver::current"
                         fill="none"
                         opacity="1"
-                        stroke="#c4b5fd"
+                        stroke="#8ae39b"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2648,7 +3008,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="boc-smartsaver::current"
                         fill="none"
                         opacity="1"
-                        stroke="#fb7b70"
+                        stroke="#fad87a"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2675,7 +3035,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="maybank-saveup::current"
                         fill="none"
                         opacity="1"
-                        stroke="#93cbfa"
+                        stroke="#ffb399"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2702,7 +3062,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="maybank-isavvy::current"
                         fill="none"
                         opacity="1"
-                        stroke="#8ae39b"
+                        stroke="#e0d4fd"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2729,7 +3089,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="maybank-isavvy-plus::current"
                         fill="none"
                         opacity="1"
-                        stroke="#fad87a"
+                        stroke="#fca9a2"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2756,7 +3116,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="citi-wealth-first-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#ffb399"
+                        stroke="#f5f5f7"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2783,7 +3143,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="citi-interest-booster-account::current"
                         fill="none"
                         opacity="1"
-                        stroke="#e0d4fd"
+                        stroke="#484850"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2810,7 +3170,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="hsbc-everyday-global::current"
                         fill="none"
                         opacity="1"
-                        stroke="#fca9a2"
+                        stroke="#5b5bd6"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />
@@ -2837,7 +3197,7 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         data-series-id="cimb-fastsaver::current"
                         fill="none"
                         opacity="1"
-                        stroke="#f5f5f7"
+                        stroke="#34d058"
                         stroke-linejoin="round"
                         stroke-width="2"
                       />

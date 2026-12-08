@@ -7,7 +7,7 @@ export class OcbcInfo extends BankInfo {
       id: "ocbc",
       name: "OCBC",
       website: "https://www.ocbc.com/",
-      description: 'Oversea-Chinese Banking Corporation is a Singapore bank offering the OCBC 360 account, which rewards salary crediting, saving, spending, insurance and investments.',
+      description: 'Oversea-Chinese Banking Corporation is a Singapore bank offering the OCBC 360 and basic savings accounts, which reward salary crediting, saving, spending, insurance and investments.',
       logo,
       mas: {
         tier: "Local Bank",

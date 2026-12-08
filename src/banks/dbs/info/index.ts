@@ -7,7 +7,7 @@ export class DbsInfo extends BankInfo {
       id: "dbs",
       name: "DBS",
       website: "https://www.dbs.com.sg/",
-      description: 'DBS is a Singapore bank offering the Multiplier account, which rewards eligible transactions across salary, spending, insurance, investments and loans.',
+      description: 'DBS is a Singapore bank offering the DBS Multiplier and POSB Savings accounts. The Multiplier rewards eligible transactions across salary, spending, insurance, investments and loans.',
       logo,
       mas: {
         tier: "Local Bank",

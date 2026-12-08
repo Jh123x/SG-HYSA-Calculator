@@ -191,24 +191,27 @@ new `Bank` instance in `src/banks/index.ts`.
 | #   | Bank Account                      | Key Criteria                                                                             |
 | --- | --------------------------------- | ---------------------------------------------------------------------------------------- |
 | 1   | **UOB One**                       | $500 card spend, $1,600 salary, 3 GIRO                                                   |
-| 2   | **OCBC 360**                      | $1,800 salary, $500 ADB increase, $500 spend, insurance, investment, $200k balance       |
-| 3   | **Maribank**                      | Flat rate, capped at $100k                                                               |
-| 4   | **Standard Chartered Bonus$aver** | $2,000 card spend, salary credit, 3 bill payments, insurance, investment                 |
-| 5   | **Trust Bank (Signature)**        | 5× $30 card spend, NTUC Link, salary deposit, $100k balance                              |
-| 6   | **Trust Bank (Zen)**              | Flat 0.4% up to $1.2M                                                                    |
-| 7   | **Trust Bank (Flex)**             | Flex Plan: top 3 bonus scoops, Trust+ minimum $100k                                      |
-| 8   | **DBS Multiplier**                | Income + transactions across categories (credit card, home loan, insurance, investments) |
-| 9   | **GXS**                           | Boost pocket (3-month) + savings pocket up to $85k                                       |
-| 10  | **Chocolate Finance**             | 2% first $20k, 1.8% next $80k (not a bank — a fund)                                      |
-| 11  | **Bank of China SuperSaver**      | PayNow-linked, salary credit                                                             |
-| 12  | **Bank of China SmartSaver**      | Card spend, salary credit, 3 bill payments, insurance                                    |
-| 13  | **Maybank Save Up**               | Flat tiered: 0.1875%–0.3125%                                                             |
-| 14  | **Maybank iSAVvy**                | Flat tiered: 0.1875%–0.38%                                                               |
-| 15  | **Maybank iSAVvy Plus**           | Flat tiered base + 1.52% p.a. bonus (ADB growth required)                                |
-| 16  | **Citi Wealth First**             | Citigold+ only, bonus capped at $500k                                                    |
-| 17  | **Citi Interest Booster**         | Base 1.5% first $50k + six bonus missions                                                |
-| 18  | **HSBC Everyday Global**          | Rewards+ salary, spend, investment, insurance, mortgage; capped at $100k                 |
-| 19  | **CIMB FastSaver**                | Tiered 0.50%–1.58% + salary/GIRO and card bonuses on the first $25k                      |
+| 2   | **UOB Stash**                     | Maintain or increase monthly average balance; tiered 0.05%–3.00%                         |
+| 3   | **OCBC 360**                      | $1,800 salary, $500 ADB increase, $500 spend, insurance, investment, $200k balance       |
+| 4   | **OCBC Savings**                  | Flat 0.05% on the entire balance                                                         |
+| 5   | **Maribank**                      | Flat rate, capped at $100k                                                               |
+| 6   | **Standard Chartered Bonus$aver** | $2,000 card spend, salary credit, 3 bill payments, insurance, investment                 |
+| 7   | **Trust Bank (Signature)**        | 5× $30 card spend, NTUC Link, salary deposit, $100k balance                              |
+| 8   | **Trust Bank (Zen)**              | Flat 0.4% up to $1.2M                                                                    |
+| 9   | **Trust Bank (Flex)**             | Flex Plan: top 3 bonus scoops, Trust+ minimum $100k                                      |
+| 10  | **DBS Multiplier**                | Income + transactions across categories (credit card, home loan, insurance, investments) |
+| 11  | **POSB Savings**                  | Flat 0.05% on the entire balance                                                         |
+| 12  | **GXS**                           | Boost pocket (3-month) + savings pocket up to $85k                                       |
+| 13  | **Chocolate Finance**             | 2% first $20k, 1.8% next $80k (not a bank — a fund)                                      |
+| 14  | **Bank of China SuperSaver**      | PayNow-linked, salary credit                                                             |
+| 15  | **Bank of China SmartSaver**      | Card spend, salary credit, 3 bill payments, insurance                                    |
+| 16  | **Maybank Save Up**               | Flat tiered: 0.1875%–0.3125%                                                             |
+| 17  | **Maybank iSAVvy**                | Flat tiered: 0.1875%–0.38%                                                               |
+| 18  | **Maybank iSAVvy Plus**           | Flat tiered base + 1.52% p.a. bonus (ADB growth required)                                |
+| 19  | **Citi Wealth First**             | Citigold+ only, bonus capped at $500k                                                    |
+| 20  | **Citi Interest Booster**         | Base 1.5% first $50k + six bonus missions                                                |
+| 21  | **HSBC Everyday Global**          | Rewards+ salary, spend, investment, insurance, mortgage; capped at $100k                 |
+| 22  | **CIMB FastSaver**                | Tiered 0.50%–1.58% + salary/GIRO and card bonuses on the first $25k                      |
 
 ---
 

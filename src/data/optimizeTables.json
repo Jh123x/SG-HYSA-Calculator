@@ -70,6 +70,35 @@
         ]
       }
     },
+    "uob-stash-account": {
+      "2025-07-01": {
+        "booleans": [],
+        "Savings": [
+          10000,
+          40000,
+          70000,
+          100000
+        ]
+      },
+      "2025-12-01": {
+        "booleans": [],
+        "Savings": [
+          10000,
+          40000,
+          70000,
+          100000
+        ]
+      },
+      "2026-11-01": {
+        "booleans": [],
+        "Savings": [
+          10000,
+          40000,
+          70000,
+          100000
+        ]
+      }
+    },
     "ocbc-360-account": {
       "2025-07-01": {
         "booleans": [],
@@ -185,6 +214,11 @@
         "MonthlyAccIncrease": [
           500
         ]
+      }
+    },
+    "ocbc-savings-account": {
+      "2024-05-01": {
+        "booleans": []
       }
     },
     "mari-savings-account": {
@@ -513,6 +547,11 @@
           14000,
           29000
         ]
+      }
+    },
+    "posb-savings-account": {
+      "2024-05-01": {
+        "booleans": []
       }
     },
     "gxs-savings-account": {
