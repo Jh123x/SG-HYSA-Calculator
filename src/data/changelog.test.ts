@@ -18,6 +18,7 @@ const STATIC_PATHS = new Set([
     "/optimize",
     "/walkthrough",
     "/articles",
+    "/changelog",
     GUIDE_PATH,
 ]);
 
