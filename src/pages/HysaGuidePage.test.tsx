@@ -3,6 +3,11 @@ import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { HysaGuidePage } from "./HysaGuidePage";
 import { bankRegistry } from "@/banks";
+import {
+    CHANGELOG_ENTRIES,
+    CHANGELOG_REPO_URL,
+    latestChangelogDate,
+} from "@/data/changelog";
 
 function renderPage() {
     return render(
@@ -55,6 +60,48 @@ describe("HysaGuidePage", () => {
         });
         expect(links.length).toBeGreaterThan(0);
         expect(links[0].getAttribute("href")).toBe("/");
+    });
+
+    it("lists the newest feature first in the changelog", () => {
+        renderPage();
+        expect(
+            screen.getByRole("heading", {
+                level: 2,
+                name: "What's new in the calculator",
+            }),
+        ).toBeTruthy();
+        expect(
+            screen.getByRole("link", { name: "What's new" }).getAttribute("href"),
+        ).toBe("#changelog");
+
+        const list = screen.getByRole("list", {
+            name: "Calculator feature changelog",
+        });
+        const items = within(list).getAllByRole("listitem");
+        expect(items).toHaveLength(CHANGELOG_ENTRIES.length);
+        expect(
+            items.map((item) =>
+                item.querySelector("time")?.getAttribute("datetime"),
+            ),
+        ).toEqual(CHANGELOG_ENTRIES.map((entry) => entry.date));
+        expect(items[0]?.querySelector("time")?.getAttribute("datetime")).toBe(
+            latestChangelogDate(),
+        );
+    });
+
+    it("links each changelog entry to its merged pull request", () => {
+        renderPage();
+        const list = screen.getByRole("list", {
+            name: "Calculator feature changelog",
+        });
+        for (const entry of CHANGELOG_ENTRIES) {
+            const link = within(list).getByRole("link", {
+                name: `PR #${entry.pr}`,
+            });
+            expect(link.getAttribute("href")).toBe(
+                `${CHANGELOG_REPO_URL}/pull/${entry.pr}`,
+            );
+        }
     });
 
     it("carries enough editorial copy to compete for an informational query", () => {

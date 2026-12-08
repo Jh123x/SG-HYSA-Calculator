@@ -17,6 +17,12 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
 import { NewProfile } from "@/types/profile";
 import { GUIDE_FAQ } from "@/data/guide";
+import {
+    CHANGELOG_ENTRIES,
+    CHANGELOG_REPO_URL,
+    changelogPrUrl,
+    latestChangelogDate,
+} from "@/data/changelog";
 import { useSeo } from "@/seo/useSeo";
 import { guideDateModified, guideSeo } from "@/seo/routes";
 import { latestRateDate, schemaAccounts } from "@/seo/accounts";
@@ -113,6 +119,17 @@ const linkSx = {
     "&:hover": { textDecoration: "underline" },
 } as const;
 
+const changelogDateFormatter = new Intl.DateTimeFormat("en-SG", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+});
+
+/** `2026-12-08` -> `8 December 2026`, in the reader's local calendar. */
+function formatChangelogDate(isoDate: string): string {
+    return changelogDateFormatter.format(new Date(`${isoDate}T00:00:00`));
+}
+
 const TOC = [
     { id: "what-is-a-hysa", label: "What is a HYSA in Singapore?" },
     { id: "compare-rates", label: "Compare rates for S$50,000" },
@@ -121,6 +138,7 @@ const TOC = [
     { id: "open-an-account", label: "How to open an account" },
     { id: "mistakes", label: "Common mistakes" },
     { id: "faqs", label: "FAQs" },
+    { id: "changelog", label: "What's new" },
 ] as const;
 
 /**
@@ -133,7 +151,10 @@ const TOC = [
  */
 export const HysaGuidePage = () => {
     const rows = useGuideRows();
-    const dateModified = guideDateModified(latestRateDate());
+    const dateModified = guideDateModified(
+        latestRateDate(),
+        latestChangelogDate(),
+    );
 
     const seo = useMemo(
         () => guideSeo(GUIDE_FAQ, schemaAccounts(), dateModified),
@@ -749,9 +770,10 @@ export const HysaGuidePage = () => {
                         lists dated rate snapshots with a source link. The
                         comparison table is recalculated from the same data as
                         the calculator, not copied from a static spreadsheet.
-                        This is a comparison tool, not financial advice — check
-                        the current terms with the bank before you open or
-                        switch an account.
+                        The changelog below records when each part of the tool
+                        shipped. This is a comparison tool, not financial
+                        advice — check the current terms with the bank before
+                        you open or switch an account.
                     </Typography>
                     <Typography variant="body2" sx={{ color: mutedColor, fontSize: "0.8rem" }}>
                         Sources:{" "}
@@ -782,6 +804,138 @@ export const HysaGuidePage = () => {
                             IRAS: interest and tax
                         </MuiLink>
                     </Typography>
+                </Box>
+
+                <Box component="section" id="changelog">
+                    <Typography component="h2" variant="h4" sx={h2Sx}>
+                        What&apos;s new in the calculator
+                    </Typography>
+                    <Typography variant="body1" sx={bodySx}>
+                        The calculator is actively maintained. Each entry below
+                        is one feature pull request merged into the
+                        project&apos;s main branch, dated by the day it merged;
+                        the{" "}
+                        <MuiLink
+                            href={`${CHANGELOG_REPO_URL}/pulls?q=is%3Apr+is%3Amerged`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            sx={linkSx}
+                        >
+                            full pull request history
+                        </MuiLink>{" "}
+                        is public. Bank rate changes are not listed here — the{" "}
+                        <MuiLink
+                            component={RouterLink}
+                            to="/history"
+                            sx={linkSx}
+                        >
+                            rate history
+                        </MuiLink>{" "}
+                        tracks each one with a source.
+                    </Typography>
+                    <Box
+                        component="ol"
+                        aria-label="Calculator feature changelog"
+                        sx={{ listStyle: "none", p: 0, m: 0, mt: 2.5 }}
+                    >
+                        {CHANGELOG_ENTRIES.map((entry) => (
+                            <Box
+                                component="li"
+                                key={`${entry.date}-${entry.pr}`}
+                                sx={{
+                                    position: "relative",
+                                    borderLeft: `2px solid ${borderColor}`,
+                                    pl: 2.5,
+                                    pb: 2.5,
+                                    "&:last-of-type": { pb: 0 },
+                                    "&::before": {
+                                        content: '""',
+                                        position: "absolute",
+                                        left: -5,
+                                        top: 6,
+                                        width: 8,
+                                        height: 8,
+                                        borderRadius: "50%",
+                                        backgroundColor: primaryColor,
+                                    },
+                                }}
+                            >
+                                <Box
+                                    component="time"
+                                    dateTime={entry.date}
+                                    sx={{
+                                        display: "block",
+                                        color: mutedColor,
+                                        fontSize: "0.72rem",
+                                        fontWeight: 700,
+                                        letterSpacing: "0.05em",
+                                        textTransform: "uppercase",
+                                    }}
+                                >
+                                    {formatChangelogDate(entry.date)}
+                                </Box>
+                                <Typography
+                                    sx={{
+                                        color: textColor,
+                                        fontWeight: 600,
+                                        fontSize: "0.95rem",
+                                        mt: 0.25,
+                                    }}
+                                >
+                                    {entry.title}
+                                </Typography>
+                                <Typography
+                                    sx={{
+                                        color: textColor,
+                                        opacity: 0.78,
+                                        fontSize: "0.88rem",
+                                        lineHeight: 1.7,
+                                        mt: 0.25,
+                                    }}
+                                >
+                                    {entry.description}
+                                </Typography>
+                                <Box
+                                    sx={{
+                                        display: "flex",
+                                        flexWrap: "wrap",
+                                        gap: 1.5,
+                                        mt: 0.75,
+                                    }}
+                                >
+                                    {entry.links?.map((link) => (
+                                        <MuiLink
+                                            key={link.path}
+                                            component={RouterLink}
+                                            to={link.path}
+                                            sx={{
+                                                ...linkSx,
+                                                fontSize: "0.78rem",
+                                            }}
+                                        >
+                                            {link.label} →
+                                        </MuiLink>
+                                    ))}
+                                    <MuiLink
+                                        href={changelogPrUrl(entry)}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        sx={{
+                                            ...linkSx,
+                                            color: mutedColor,
+                                            fontSize: "0.78rem",
+                                            "&:hover": {
+                                                color: primaryColor,
+                                                textDecoration: "underline",
+                                            },
+                                        }}
+                                    >
+                                        PR #{entry.pr}
+                                    </MuiLink>
+                                </Box>
+                            </Box>
+                        ))}
+                    </Box>
                 </Box>
             </Box>
         </PageShell>
