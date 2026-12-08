@@ -58,6 +58,16 @@ describe("MAS tier guide data", () => {
     expect(trust?.accounts).toHaveLength(3);
   });
 
+  it("uses account-specific icons where a product has its own brand", () => {
+    const dbs = banksByPrimaryTier["Local Bank"].find(
+      (bank) => bank.institution === "DBS Bank Ltd.",
+    );
+    expect(
+      dbs?.accounts.find((account) => account.slug === "posb-savings-account")
+        ?.icon,
+    ).toMatch(/posb-savings\/logo\.webp$/);
+  });
+
   it("places CIMB in the Full Bank tier at bank level", () => {
     expect(banksByPrimaryTier["Full Bank"].map((bank) => bank.label)).toContain(
       "CIMB",

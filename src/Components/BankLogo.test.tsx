@@ -13,4 +13,18 @@ describe("BankLogo", () => {
     expect(image.getAttribute("loading")).toBe("lazy");
     expect(image.getAttribute("decoding")).toBe("async");
   });
+
+  it("uses the institution logo by default", () => {
+    render(<BankLogo bankSlug="dbs-multiplier-account" size={24} />);
+
+    const image = screen.getByRole("img", { name: "DBS logo" });
+    expect(image.getAttribute("src")).toMatch(/dbs\/info\/logo\.webp$/);
+  });
+
+  it("prefers an account-specific logo when one is defined", () => {
+    render(<BankLogo bankSlug="posb-savings-account" size={24} />);
+
+    const image = screen.getByRole("img", { name: "POSB Savings logo" });
+    expect(image.getAttribute("src")).toMatch(/posb-savings\/logo\.webp$/);
+  });
 });

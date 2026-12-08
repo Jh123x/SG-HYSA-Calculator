@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-07
+capturedAt: 2026-12-08
 steps:
   - id: open-lookup
     caption: Need an answer? The search icon in the header opens lookup.

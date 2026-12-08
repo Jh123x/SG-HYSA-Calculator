@@ -14,15 +14,19 @@ interface BankLogoProps {
 
 /**
  * Bank mark for an account, resolved through the registry so every surface
- * gets the same logo stored under the bank's info/ directory.
+ * gets the same logo.
  *
- * Renders a neutral icon fallback if an institution has no logo.
+ * An account-specific logo (e.g. POSB Savings under DBS) takes precedence
+ * over the owning institution's mark. Renders a neutral icon fallback if no
+ * logo is available.
  */
 export const BankLogo = ({ bankSlug, logo: explicitLogo, size = 24 }: BankLogoProps) => {
+  const account = bankSlug ? bankRegistry.getAccount(bankSlug) : undefined;
   const institution = bankSlug
     ? bankRegistry.getInstitutionForAccount(bankSlug)
     : undefined;
-  const logo = explicitLogo ?? institution?.logo;
+  const logo = explicitLogo ?? account?.logo ?? institution?.logo;
+  const label = account?.logo ? account.name : institution?.name ?? "Bank";
 
   return (
     <Box
@@ -45,7 +49,7 @@ export const BankLogo = ({ bankSlug, logo: explicitLogo, size = 24 }: BankLogoPr
         <Box
           component="img"
           src={logo}
-          alt={`${institution?.name ?? "Bank"} logo`}
+          alt={`${label} logo`}
           width={size}
           height={size}
           loading="lazy"

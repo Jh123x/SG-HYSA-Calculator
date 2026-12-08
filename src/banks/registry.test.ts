@@ -15,13 +15,16 @@ import { MAS_BANKING_TIERS, type MasBankingTier } from "@/types/mas";
  */
 const EXPECTED_TIERS: Record<string, MasBankingTier> = {
   "uob-one-account": "Local Bank",
+  "uob-stash-account": "Local Bank",
   "ocbc-360-account": "Local Bank",
+  "ocbc-savings-account": "Local Bank",
   "mari-savings-account": "Local Bank",
   "standard-chartered-bonus-saver": "Qualifying Full Bank",
   "trust-bank-signature": "Full Bank",
   "trust-bank-zen": "Full Bank",
   "trust-bank-flex": "Full Bank",
   "dbs-multiplier-account": "Local Bank",
+  "posb-savings-account": "Local Bank",
   "gxs-savings-account": "Local Bank",
   "boc-supersaver": "Qualifying Full Bank",
   "boc-smartsaver": "Qualifying Full Bank",
@@ -36,13 +39,16 @@ const EXPECTED_TIERS: Record<string, MasBankingTier> = {
 
 const EXPECTED_ACCOUNT_ORDER = [
   "uob-one-account",
+  "uob-stash-account",
   "ocbc-360-account",
+  "ocbc-savings-account",
   "mari-savings-account",
   "standard-chartered-bonus-saver",
   "trust-bank-signature",
   "trust-bank-zen",
   "trust-bank-flex",
   "dbs-multiplier-account",
+  "posb-savings-account",
   "gxs-savings-account",
   "chocolate-finance",
   "boc-supersaver",
@@ -80,6 +86,27 @@ describe("Bank registry", () => {
     expect(
       bankRegistry.getInstitution("maybank")?.accounts.map((a) => a.slug),
     ).toEqual(["maybank-saveup", "maybank-isavvy", "maybank-isavvy-plus"]);
+
+    expect(
+      bankRegistry.getInstitution("uob")?.accounts.map((a) => a.slug),
+    ).toEqual(["uob-one-account", "uob-stash-account"]);
+
+    expect(
+      bankRegistry.getInstitution("ocbc")?.accounts.map((a) => a.slug),
+    ).toEqual(["ocbc-360-account", "ocbc-savings-account"]);
+
+    expect(
+      bankRegistry.getInstitution("dbs")?.accounts.map((a) => a.slug),
+    ).toEqual(["dbs-multiplier-account", "posb-savings-account"]);
+  });
+
+  it("lets an account override its institution's logo", () => {
+    expect(
+      bankRegistry.requireAccount("posb-savings-account").logo,
+    ).toMatch(/posb-savings\/logo\.webp$/);
+    expect(
+      bankRegistry.requireAccount("dbs-multiplier-account").logo,
+    ).toBeUndefined();
   });
 
   it("models non-bank providers separately from banks", () => {
@@ -112,7 +139,10 @@ describe("Bank registry", () => {
   it("builds canonical bank and account routes", () => {
     const expected: Record<string, string> = {
       "uob-one-account": "/bank/uob/one-account",
+      "uob-stash-account": "/bank/uob/stash-account",
       "ocbc-360-account": "/bank/ocbc/360-account",
+      "ocbc-savings-account": "/bank/ocbc/savings-account",
+      "posb-savings-account": "/bank/dbs/posb-savings-account",
       "mari-savings-account": "/bank/maribank/savings-account",
       "trust-bank-signature": "/bank/trust/signature",
       "citi-wealth-first-account": "/bank/citibank/wealth-first-account",

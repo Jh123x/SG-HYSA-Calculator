@@ -7,7 +7,7 @@ export class UobInfo extends BankInfo {
       id: "uob",
       name: "UOB",
       website: "https://www.uob.com.sg/",
-      description: 'United Overseas Bank is a Singapore bank offering the UOB One account, which rewards salary crediting, card spend and GIRO transactions.',
+      description: 'United Overseas Bank is a Singapore bank offering the UOB One and UOB Stash accounts, which reward salary crediting, card spend and GIRO transactions, or simply maintaining your monthly average balance.',
       logo,
       mas: {
         tier: "Local Bank",
