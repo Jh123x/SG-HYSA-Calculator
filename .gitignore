@@ -37,6 +37,8 @@ yarn-error.log*
 !/scripts/readme-screenshots.mjs
 !/scripts/walkthrough/
 !/scripts/walkthrough/**
+!/scripts/release/
+!/scripts/release/**
 /.npm-cache
 /.tmp-tts
 
