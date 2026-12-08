@@ -105,6 +105,7 @@ export const ArticlesPage = () => {
                 { label: "Calculator", to: "/" },
                 { label: "Articles" },
             ]}
+            wideContent
         >
             <Box
                 component="nav"
