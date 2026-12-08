@@ -29,6 +29,9 @@ import {
     buildGuideStructuredData,
     buildHomeStructuredData,
     buildPageStructuredData,
+    CHANGELOG_DESCRIPTION,
+    CHANGELOG_PATH,
+    CHANGELOG_TITLE,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
     GUIDE_DESCRIPTION,
@@ -123,8 +126,12 @@ function newestFirst(articles: readonly Article[]): Article[] {
     return [...articles].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
-export function articlesSeo(articles: readonly Article[]): SeoConfig {
+export function articlesSeo(
+    articles: readonly Article[],
+    latestFeature: string = "",
+): SeoConfig {
     const sorted = newestFirst(articles);
+    const articleDate = sorted[0]?.updatedAt ?? "2026-01-01";
     return {
         title: ARTICLES_TITLE,
         description: ARTICLES_DESCRIPTION,
@@ -133,7 +140,8 @@ export function articlesSeo(articles: readonly Article[]): SeoConfig {
             title: ARTICLES_TITLE,
             description: ARTICLES_DESCRIPTION,
             path: "/articles",
-            dateModified: sorted[0]?.updatedAt ?? "2026-01-01",
+            dateModified:
+                latestFeature > articleDate ? latestFeature : articleDate,
             articles: sorted.map((article) => ({
                 title: article.title,
                 path: articlePath(article.slug),
@@ -141,6 +149,21 @@ export function articlesSeo(articles: readonly Article[]): SeoConfig {
                 datePublished: article.publishedAt,
                 section: ARTICLE_CATEGORY_LABELS[article.category],
             })),
+        }),
+    };
+}
+
+export function changelogSeo(dateModified: string): SeoConfig {
+    return {
+        title: CHANGELOG_TITLE,
+        description: CHANGELOG_DESCRIPTION,
+        path: CHANGELOG_PATH,
+        structuredData: buildPageStructuredData({
+            title: CHANGELOG_TITLE,
+            description: CHANGELOG_DESCRIPTION,
+            path: CHANGELOG_PATH,
+            dateModified,
+            pageType: "CollectionPage",
         }),
     };
 }

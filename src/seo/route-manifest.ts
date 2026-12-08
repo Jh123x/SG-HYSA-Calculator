@@ -9,6 +9,7 @@
 
 import { bankRegistry } from "@/banks";
 import { ARTICLES } from "@/data/articles";
+import { latestChangelogDate } from "@/data/changelog";
 import { FAQ_LAST_VERIFIED, FULL_FAQ } from "@/data/faq";
 import { GUIDE_FAQ } from "@/data/guide";
 import { latestRateDate, schemaAccounts } from "./accounts";
@@ -17,6 +18,7 @@ import {
     articleSeo,
     articlesSeo,
     bankSeo,
+    changelogSeo,
     faqSeo,
     guideDateModified,
     guideSeo,
@@ -37,6 +39,7 @@ import type { SeoConfig } from "./useSeo";
 export function prerenderRoutes(): SeoConfig[] {
     const accounts = schemaAccounts();
     const latestRate = latestRateDate();
+    const latestFeature = latestChangelogDate();
 
     const routes: SeoConfig[] = [
         homeSeo(accounts),
@@ -46,7 +49,8 @@ export function prerenderRoutes(): SeoConfig[] {
         walkthroughSeo(),
         tiersSeo(),
         lookupSeo(),
-        articlesSeo(ARTICLES),
+        articlesSeo(ARTICLES, latestFeature),
+        changelogSeo(latestFeature),
         guideSeo(GUIDE_FAQ, accounts, guideDateModified(latestRate)),
         ...ARTICLES.map(articleSeo),
     ];

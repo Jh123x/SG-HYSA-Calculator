@@ -1,16 +1,19 @@
 import { useMemo, useState } from "react";
 import { Box, Button, Chip, Paper, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import PushPinOutlinedIcon from "@mui/icons-material/PushPinOutlined";
 import { Link as RouterLink } from "react-router";
-import { ArticleCard } from "@/Components/ArticleCard";
+import { ArticleCard, formatArticleDate } from "@/Components/ArticleCard";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import {
     ARTICLES,
     ARTICLE_CATEGORY_LABELS,
     type ArticleCategory,
 } from "@/data/articles";
+import { latestChangelogDate } from "@/data/changelog";
 import { useSeo } from "@/seo/useSeo";
 import { articlesSeo } from "@/seo/routes";
+import { GUIDE_DESCRIPTION, GUIDE_PATH } from "@/seo/site";
 import {
     borderColor,
     mutedColor,
@@ -37,10 +40,123 @@ const sortedArticles = [...ARTICLES].sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt),
 );
 
+interface PinnedPostProps {
+    title: string;
+    meta: string;
+    description: string;
+    to: string;
+    cta: string;
+}
+
+/** One pinned post above the article feed. */
+function PinnedPost({ title, meta, description, to, cta }: PinnedPostProps) {
+    return (
+        <Paper
+            sx={{
+                position: "relative",
+                display: "flex",
+                flexDirection: "column",
+                p: { xs: 2, sm: 2.5 },
+                borderRadius: 3,
+                border: `1px solid ${borderColor}`,
+                backgroundColor: surfaceColor,
+                overflow: "hidden",
+                "&::before": {
+                    content: '""',
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 2,
+                    background: `linear-gradient(90deg, ${primaryColor}, transparent 80%)`,
+                },
+            }}
+        >
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1,
+                    flexWrap: "wrap",
+                    mb: 0.5,
+                }}
+            >
+                <Chip
+                    icon={
+                        <PushPinOutlinedIcon
+                            sx={{ fontSize: "14px !important" }}
+                        />
+                    }
+                    label="Pinned"
+                    size="small"
+                    variant="outlined"
+                    sx={{
+                        height: 22,
+                        color: primaryColor,
+                        borderColor: `${primaryColor}55`,
+                        backgroundColor: `${primaryColor}12`,
+                        fontSize: "0.64rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.05em",
+                        textTransform: "uppercase",
+                        "& .MuiChip-label": { px: 0.75 },
+                        "& .MuiChip-icon": { color: primaryColor, ml: 0.75 },
+                    }}
+                />
+                <Typography
+                    component="h2"
+                    sx={{
+                        color: textColor,
+                        fontWeight: 700,
+                        fontSize: { xs: "1rem", sm: "1.15rem" },
+                        lineHeight: 1.35,
+                    }}
+                >
+                    {title}
+                </Typography>
+            </Box>
+            <Typography
+                sx={{ color: mutedColor, fontSize: "0.72rem", mb: 0.75 }}
+            >
+                {meta}
+            </Typography>
+            <Typography
+                sx={{ color: mutedColor, fontSize: "0.82rem", lineHeight: 1.6 }}
+            >
+                {description}
+            </Typography>
+            <Box sx={{ mt: "auto", pt: 2 }}>
+                <Button
+                    component={RouterLink}
+                    to={to}
+                    variant="outlined"
+                    endIcon={<ArrowForwardIcon />}
+                    sx={{
+                        color: primaryColor,
+                        borderColor: `${primaryColor}70`,
+                        textTransform: "none",
+                        fontWeight: 600,
+                        "&:hover": {
+                            borderColor: primaryColor,
+                            backgroundColor: `${primaryColor}12`,
+                        },
+                    }}
+                >
+                    {cta}
+                </Button>
+            </Box>
+        </Paper>
+    );
+}
+
 export const ArticlesPage = () => {
     const [filter, setFilter] = useState<Filter>("all");
+    const latestChangelog = latestChangelogDate();
 
-    const seo = useMemo(() => articlesSeo(ARTICLES), []);
+    const seo = useMemo(
+        () => articlesSeo(ARTICLES, latestChangelog),
+        [latestChangelog],
+    );
     useSeo(seo);
 
     const visible =
@@ -107,6 +223,35 @@ export const ArticlesPage = () => {
             ]}
             wideContent
         >
+            <Box
+                component="section"
+                aria-label="Pinned posts"
+                sx={{
+                    display: "grid",
+                    gridTemplateColumns: {
+                        xs: "1fr",
+                        md: "repeat(2, minmax(0, 1fr))",
+                    },
+                    gap: 2,
+                    mb: 3,
+                }}
+            >
+                <PinnedPost
+                    title="High Yield Savings Account Singapore"
+                    meta="Start here"
+                    description={GUIDE_DESCRIPTION}
+                    to={GUIDE_PATH}
+                    cta="Read the guide"
+                />
+                <PinnedPost
+                    title="Calculator changelog"
+                    meta={`Latest ${formatArticleDate(latestChangelog)}`}
+                    description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
+                    to="/changelog"
+                    cta="View changelog"
+                />
+            </Box>
+
             <Box
                 component="nav"
                 aria-label="Filter articles"

@@ -749,9 +749,18 @@ export const HysaGuidePage = () => {
                         lists dated rate snapshots with a source link. The
                         comparison table is recalculated from the same data as
                         the calculator, not copied from a static spreadsheet.
-                        This is a comparison tool, not financial advice — check
-                        the current terms with the bank before you open or
-                        switch an account.
+                        The{" "}
+                        <MuiLink
+                            component={RouterLink}
+                            to="/changelog"
+                            sx={linkSx}
+                        >
+                            changelog
+                        </MuiLink>{" "}
+                        records when each part of the tool shipped. This is a
+                        comparison tool, not financial advice — check the
+                        current terms with the bank before you open or switch
+                        an account.
                     </Typography>
                     <Typography variant="body2" sx={{ color: mutedColor, fontSize: "0.8rem" }}>
                         Sources:{" "}
@@ -783,6 +792,7 @@ export const HysaGuidePage = () => {
                         </MuiLink>
                     </Typography>
                 </Box>
+
             </Box>
         </PageShell>
     );

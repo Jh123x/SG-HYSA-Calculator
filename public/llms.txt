@@ -27,6 +27,7 @@ comparison tool, not financial advice.
 - [FAQ](https://hysa.jh123x.com/faq): answered questions on EIR, bonus criteria, balance caps, fees and rate updates, with sources.
 - [Tier guide](https://hysa.jh123x.com/tiers): what each MAS bank licence tier means, plus every tracked account grouped by tier.
 - [Walkthrough](https://hysa.jh123x.com/walkthrough): narrated product tours and written guides.
+- [Changelog](https://hysa.jh123x.com/changelog): every feature shipped to the calculator, newest first and dated by its merge into main.
 
 ## Articles
 

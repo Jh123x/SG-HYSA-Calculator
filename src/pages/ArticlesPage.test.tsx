@@ -74,6 +74,47 @@ describe("ArticlesPage", () => {
             ).toBeNull();
         }
     });
+
+    it("pins the HYSA guide and changelog above the article feed", () => {
+        renderArticles();
+
+        const pinned = screen.getByRole("region", { name: "Pinned posts" });
+        const guide = within(pinned).getByRole("link", {
+            name: /read the guide/i,
+        });
+        expect(guide.getAttribute("href")).toBe(
+            "/high-yield-savings-account-singapore",
+        );
+
+        const changelog = within(pinned).getByRole("link", {
+            name: /view changelog/i,
+        });
+        expect(changelog.getAttribute("href")).toBe("/changelog");
+        expect(within(pinned).getAllByText("Pinned")).toHaveLength(2);
+
+        const filterNav = screen.getByRole("navigation", {
+            name: /filter articles/i,
+        });
+        for (const link of [guide, changelog]) {
+            expect(
+                link.compareDocumentPosition(filterNav) &
+                    Node.DOCUMENT_POSITION_FOLLOWING,
+            ).toBeTruthy();
+        }
+    });
+
+    it("keeps both pinned posts visible while filtering", () => {
+        renderArticles();
+        fireEvent.click(screen.getByRole("button", { name: /^explainer$/i }));
+
+        const pinned = screen.getByRole("region", { name: "Pinned posts" });
+        expect(
+            within(pinned).getByRole("link", { name: /read the guide/i }),
+        ).toBeTruthy();
+        expect(
+            within(pinned).getByRole("link", { name: /view changelog/i }),
+        ).toBeTruthy();
+    });
 });
 
 describe("ArticlePage", () => {

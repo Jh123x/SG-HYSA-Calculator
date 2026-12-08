@@ -26,6 +26,7 @@ const STATIC_ROUTES = [
   "/",
   "/high-yield-savings-account-singapore",
   "/articles",
+  "/changelog",
   "/lookup",
   "/history",
   "/faq",
