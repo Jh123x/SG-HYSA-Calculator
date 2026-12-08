@@ -21,7 +21,7 @@ src/
 │   │   ├── bank.ts                   # abstract Bank (requires MasRegistration)
 │   │   ├── non_bank_provider.ts      # Chocolate-Finance-style provider
 │   │   ├── account.ts                # abstract Account (+ derived factors)
-│   │   ├── account_info.ts           # slug/name/url/description value object
+│   │   ├── account_info.ts           # slug/name/url/logo/description value object
 │   │   ├── rate_snapshot.ts          # RateSnapshot class
 │   │   ├── current_rate.ts           # deriveCurrentFromHistory()
 │   │   ├── factors.ts                # auto-detect Profile fields
@@ -129,7 +129,7 @@ FinancialInstitution (id, name, website, logo, accounts)
 ├── Bank               (requires MasRegistration)
 └── NonBankProvider    (no MAS licence, e.g. Chocolate Finance)
 
-Account (slug, routeSegment, name, url, description, history)
+Account (slug, routeSegment, name, url, description, logo?, history)
 RateSnapshot (effectiveDate, interestFn, changeSummary, sourceUrl)
 ```
 
@@ -188,7 +188,7 @@ current interest function; do not hand-maintain them.
 1. Create `src/banks/<bank>/info/index.ts` — class extending `BankInfo` (id, name,
    website, imported logo, MAS registration). Drop the logo in the same `info/` dir.
 2. Create `src/banks/<bank>/account/<product>/` with:
-   - `info.ts` — class extending `AccountInfo` (slug, routeSegment, name, url, description)
+   - `info.ts` — class extending `AccountInfo` (slug, routeSegment, name, url, logo?, description). Set `logo` only when the product is branded differently from its institution (e.g. POSB Savings under DBS); otherwise it inherits the institution logo.
    - `interest.ts` — dated interest functions
    - `history.ts` — class whose `snapshots` array holds `new RateSnapshot({...})`
    - `index.ts` — class extending `Account` that wires `info` + `history`

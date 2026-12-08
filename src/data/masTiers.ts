@@ -112,7 +112,7 @@ function toTierAccounts(institution: FinancialInstitution): TierAccount[] {
   return institution.accounts.map((account) => ({
     slug: account.slug,
     name: account.name,
-    icon: institution.logo,
+    icon: account.logo ?? institution.logo,
   }));
 }
 

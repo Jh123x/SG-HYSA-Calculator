@@ -32,6 +32,11 @@ export abstract class Account {
     return this.info.url;
   }
 
+  /** Account-specific logo, if the product is branded differently from its bank. */
+  get logo(): string | undefined {
+    return this.info.logo;
+  }
+
   get description(): string {
     return this.info.description;
   }

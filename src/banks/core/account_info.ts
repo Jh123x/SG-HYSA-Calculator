@@ -11,6 +11,13 @@ export interface AccountInfoInit {
   /** Official product page or rate-notice URL. */
   url: string;
   /**
+   * Optional account-specific logo.
+   *
+   * Defaults to the owning institution's logo. Set this when a product is
+   * branded differently from its institution (e.g. POSB Savings under DBS).
+   */
+  logo?: string;
+  /**
    * Plain-text description shown on cards and detail pages.
    *
    * Formatting conventions (rendered by `formatRemarks`):
@@ -27,6 +34,7 @@ export class AccountInfo {
   readonly routeSegment: string;
   readonly name: string;
   readonly url: string;
+  readonly logo?: string;
   readonly description: string;
 
   constructor({
@@ -34,12 +42,14 @@ export class AccountInfo {
     routeSegment,
     name,
     url,
+    logo,
     description,
   }: AccountInfoInit) {
     this.slug = slug;
     this.routeSegment = routeSegment;
     this.name = name;
     this.url = url;
+    this.logo = logo;
     this.description = description;
   }
 }
