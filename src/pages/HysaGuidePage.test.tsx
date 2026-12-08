@@ -57,6 +57,13 @@ describe("HysaGuidePage", () => {
         expect(links[0].getAttribute("href")).toBe("/");
     });
 
+    it("links to the dedicated changelog", () => {
+        renderPage();
+        expect(
+            screen.getByRole("link", { name: "changelog" }).getAttribute("href"),
+        ).toBe("/changelog");
+    });
+
     it("carries enough editorial copy to compete for an informational query", () => {
         const { container } = renderPage();
         const words = (container.textContent ?? "")

@@ -59,6 +59,7 @@ comparison tool, not financial advice.
 - [FAQ](${SITE}/faq): answered questions on EIR, bonus criteria, balance caps, fees and rate updates, with sources.
 - [Tier guide](${SITE}/tiers): what each MAS bank licence tier means, plus every tracked account grouped by tier.
 - [Walkthrough](${SITE}/walkthrough): narrated product tours and written guides.
+- [Changelog](${SITE}/changelog): every feature shipped to the calculator, newest first and dated by its merge into main.
 
 ## Articles
 

@@ -32,6 +32,7 @@ describe("static SEO files", () => {
       /^\/high-yield-savings-account-singapore\s+\/high-yield-savings-account-singapore\.html\s+200\s*$/m,
     );
     expect(redirects).toMatch(/^\/articles\s+\/articles\.html\s+200\s*$/m);
+    expect(redirects).toMatch(/^\/changelog\s+\/changelog\.html\s+200\s*$/m);
     expect(redirects).toMatch(/^\/articles\/\*\s+\/index\.html\s+200\s*$/m);
     expect(redirects).toMatch(/^\/lookup\s+\/lookup\.html\s+200\s*$/m);
   });

@@ -10,6 +10,7 @@ const routeLoaders: Record<string, () => Promise<unknown>> = {
   "/walkthrough": () => import("@/pages/WalkthroughPage"),
   "/history": () => import("@/pages/HistoryTab"),
   "/lookup": () => import("@/pages/LookupPage"),
+  "/changelog": () => import("@/pages/ChangelogPage"),
   "/": () => import("@/pages/CurrentRatesTab"),
   "/bank": () => import("@/pages/BankDetailPage"),
 };

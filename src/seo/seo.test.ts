@@ -28,12 +28,14 @@ import {
     WALKTHROUGH_TITLE,
 } from "./site";
 import { applySeo } from "./useSeo";
+import { articlesSeo, changelogSeo } from "./routes";
 import {
     buildHomeStructuredData,
     latestRateDate,
     schemaAccounts,
 } from "./accounts";
 import { bankRegistry } from "@/banks";
+import { ARTICLES } from "@/data/articles";
 import { FULL_FAQ } from "@/data/faq";
 import { todayISO } from "@/logic/dates";
 
@@ -143,6 +145,36 @@ describe("structured data", () => {
         const date = latestRateDate();
         expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(date <= todayISO()).toBe(true);
+    });
+
+    it("builds a CollectionPage for the dedicated changelog", () => {
+        const seo = changelogSeo("2026-12-08");
+        const graph = (
+            seo.structuredData as {
+                "@graph": { "@type": string; dateModified?: string }[];
+            }
+        )["@graph"];
+        expect(seo.path).toBe("/changelog");
+        expect(graph.map((node) => node["@type"])).toEqual(
+            expect.arrayContaining(["CollectionPage", "BreadcrumbList"]),
+        );
+        expect(
+            graph.find((node) => node["@type"] === "CollectionPage")
+                ?.dateModified,
+        ).toBe("2026-12-08");
+    });
+
+    it("dates the articles page by its newest article or pinned changelog entry", () => {
+        const seo = articlesSeo(ARTICLES, "2026-12-08");
+        const graph = (
+            seo.structuredData as {
+                "@graph": { "@type": string; dateModified?: string }[];
+            }
+        )["@graph"];
+        expect(
+            graph.find((node) => node["@type"] === "CollectionPage")
+                ?.dateModified,
+        ).toBe("2026-12-08");
     });
 
     it("emits a visible FAQPage for the FAQ entries", () => {
