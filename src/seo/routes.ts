@@ -89,11 +89,17 @@ export function faqSeo(
 }
 
 /**
- * Freshness date shown on the guide and used as its `dateModified`. The guide
- * is newer than most rate changes, so this must not precede `datePublished`.
+ * Freshness date shown on the guide and used as its `dateModified`. It follows
+ * whichever is newest: the latest bank rate, the latest shipped feature from
+ * the changelog, or the page's publication date.
  */
-export function guideDateModified(latestRate: string): string {
-    return latestRate > GUIDE_PUBLISHED ? latestRate : GUIDE_PUBLISHED;
+export function guideDateModified(
+    latestRate: string,
+    latestFeature: string = GUIDE_PUBLISHED,
+): string {
+    return [latestRate, latestFeature, GUIDE_PUBLISHED].reduce((latest, date) =>
+        date > latest ? date : latest,
+    );
 }
 
 export function guideSeo(

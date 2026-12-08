@@ -15,6 +15,7 @@ import {
     FAQ_TITLE,
     GUIDE_DESCRIPTION,
     GUIDE_TITLE,
+    GUIDE_PUBLISHED,
     HISTORY_DESCRIPTION,
     LOOKUP_DESCRIPTION,
     LOOKUP_TITLE,
@@ -28,6 +29,7 @@ import {
     WALKTHROUGH_TITLE,
 } from "./site";
 import { applySeo } from "./useSeo";
+import { guideDateModified } from "./routes";
 import {
     buildHomeStructuredData,
     latestRateDate,
@@ -143,6 +145,19 @@ describe("structured data", () => {
         const date = latestRateDate();
         expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(date <= todayISO()).toBe(true);
+    });
+
+    it("dates the guide by its newest rate or shipped feature", () => {
+        expect(guideDateModified("2026-12-07", "2026-12-08")).toBe(
+            "2026-12-08",
+        );
+        expect(guideDateModified("2026-12-08", "2026-11-30")).toBe(
+            "2026-12-08",
+        );
+        // Never older than the page's publication date.
+        expect(guideDateModified("2025-01-01", "2025-01-01")).toBe(
+            GUIDE_PUBLISHED,
+        );
     });
 
     it("emits a visible FAQPage for the FAQ entries", () => {
