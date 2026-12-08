@@ -75,34 +75,45 @@ describe("ArticlesPage", () => {
         }
     });
 
-    it("pins a changelog teaser above the article feed", () => {
+    it("pins the HYSA guide and changelog above the article feed", () => {
         renderArticles();
 
-        const teaser = screen.getByRole("link", {
+        const pinned = screen.getByRole("region", { name: "Pinned posts" });
+        const guide = within(pinned).getByRole("link", {
+            name: /read the guide/i,
+        });
+        expect(guide.getAttribute("href")).toBe(
+            "/high-yield-savings-account-singapore",
+        );
+
+        const changelog = within(pinned).getByRole("link", {
             name: /view changelog/i,
         });
-        expect(teaser.getAttribute("href")).toBe("/changelog");
+        expect(changelog.getAttribute("href")).toBe("/changelog");
+        expect(within(pinned).getAllByText("Pinned")).toHaveLength(2);
 
         const filterNav = screen.getByRole("navigation", {
             name: /filter articles/i,
         });
-        expect(
-            teaser.compareDocumentPosition(filterNav) &
-                Node.DOCUMENT_POSITION_FOLLOWING,
-        ).toBeTruthy();
-
-        expect(screen.getByText("Pinned")).toBeTruthy();
-        expect(screen.getByText("Calculator changelog")).toBeTruthy();
+        for (const link of [guide, changelog]) {
+            expect(
+                link.compareDocumentPosition(filterNav) &
+                    Node.DOCUMENT_POSITION_FOLLOWING,
+            ).toBeTruthy();
+        }
     });
 
-    it("keeps the pinned changelog teaser visible while filtering", () => {
+    it("keeps both pinned posts visible while filtering", () => {
         renderArticles();
         fireEvent.click(screen.getByRole("button", { name: /^explainer$/i }));
 
+        const pinned = screen.getByRole("region", { name: "Pinned posts" });
         expect(
-            screen.getByRole("link", { name: /view changelog/i }),
+            within(pinned).getByRole("link", { name: /read the guide/i }),
         ).toBeTruthy();
-        expect(screen.getByText("Pinned")).toBeTruthy();
+        expect(
+            within(pinned).getByRole("link", { name: /view changelog/i }),
+        ).toBeTruthy();
     });
 });
 

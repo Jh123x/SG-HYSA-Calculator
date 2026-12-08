@@ -13,6 +13,7 @@ import {
 import { latestChangelogDate } from "@/data/changelog";
 import { useSeo } from "@/seo/useSeo";
 import { articlesSeo } from "@/seo/routes";
+import { GUIDE_DESCRIPTION, GUIDE_PATH } from "@/seo/site";
 import {
     borderColor,
     mutedColor,
@@ -38,6 +39,115 @@ const FILTERS: { value: Filter; label: string }[] = [
 const sortedArticles = [...ARTICLES].sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt),
 );
+
+interface PinnedPostProps {
+    title: string;
+    meta: string;
+    description: string;
+    to: string;
+    cta: string;
+}
+
+/** One pinned post above the article feed. */
+function PinnedPost({ title, meta, description, to, cta }: PinnedPostProps) {
+    return (
+        <Paper
+            sx={{
+                position: "relative",
+                display: "flex",
+                flexDirection: "column",
+                p: { xs: 2, sm: 2.5 },
+                borderRadius: 3,
+                border: `1px solid ${borderColor}`,
+                backgroundColor: surfaceColor,
+                overflow: "hidden",
+                "&::before": {
+                    content: '""',
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 2,
+                    background: `linear-gradient(90deg, ${primaryColor}, transparent 80%)`,
+                },
+            }}
+        >
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1,
+                    flexWrap: "wrap",
+                    mb: 0.5,
+                }}
+            >
+                <Chip
+                    icon={
+                        <PushPinOutlinedIcon
+                            sx={{ fontSize: "14px !important" }}
+                        />
+                    }
+                    label="Pinned"
+                    size="small"
+                    variant="outlined"
+                    sx={{
+                        height: 22,
+                        color: primaryColor,
+                        borderColor: `${primaryColor}55`,
+                        backgroundColor: `${primaryColor}12`,
+                        fontSize: "0.64rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.05em",
+                        textTransform: "uppercase",
+                        "& .MuiChip-label": { px: 0.75 },
+                        "& .MuiChip-icon": { color: primaryColor, ml: 0.75 },
+                    }}
+                />
+                <Typography
+                    component="h2"
+                    sx={{
+                        color: textColor,
+                        fontWeight: 700,
+                        fontSize: { xs: "1rem", sm: "1.15rem" },
+                        lineHeight: 1.35,
+                    }}
+                >
+                    {title}
+                </Typography>
+            </Box>
+            <Typography
+                sx={{ color: mutedColor, fontSize: "0.72rem", mb: 0.75 }}
+            >
+                {meta}
+            </Typography>
+            <Typography
+                sx={{ color: mutedColor, fontSize: "0.82rem", lineHeight: 1.6 }}
+            >
+                {description}
+            </Typography>
+            <Box sx={{ mt: "auto", pt: 2 }}>
+                <Button
+                    component={RouterLink}
+                    to={to}
+                    variant="outlined"
+                    endIcon={<ArrowForwardIcon />}
+                    sx={{
+                        color: primaryColor,
+                        borderColor: `${primaryColor}70`,
+                        textTransform: "none",
+                        fontWeight: 600,
+                        "&:hover": {
+                            borderColor: primaryColor,
+                            backgroundColor: `${primaryColor}12`,
+                        },
+                    }}
+                >
+                    {cta}
+                </Button>
+            </Box>
+        </Paper>
+    );
+}
 
 export const ArticlesPage = () => {
     const [filter, setFilter] = useState<Filter>("all");
@@ -112,113 +222,34 @@ export const ArticlesPage = () => {
                 { label: "Articles" },
             ]}
         >
-            <Paper
+            <Box
+                component="section"
+                aria-label="Pinned posts"
                 sx={{
-                    position: "relative",
-                    mb: 3,
-                    p: { xs: 2, sm: 2.5 },
-                    borderRadius: 3,
-                    border: `1px solid ${borderColor}`,
-                    backgroundColor: surfaceColor,
-                    overflow: "hidden",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 2,
-                    flexWrap: "wrap",
-                    "&::before": {
-                        content: '""',
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        height: 2,
-                        background: `linear-gradient(90deg, ${primaryColor}, transparent 80%)`,
+                    display: "grid",
+                    gridTemplateColumns: {
+                        xs: "1fr",
+                        md: "repeat(2, minmax(0, 1fr))",
                     },
+                    gap: 2,
+                    mb: 3,
                 }}
             >
-                <Box sx={{ minWidth: 0 }}>
-                    <Box
-                        sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 1,
-                            flexWrap: "wrap",
-                            mb: 0.5,
-                        }}
-                    >
-                        <Chip
-                            icon={
-                                <PushPinOutlinedIcon
-                                    sx={{ fontSize: "14px !important" }}
-                                />
-                            }
-                            label="Pinned"
-                            size="small"
-                            variant="outlined"
-                            sx={{
-                                height: 22,
-                                color: primaryColor,
-                                borderColor: `${primaryColor}55`,
-                                backgroundColor: `${primaryColor}12`,
-                                fontSize: "0.64rem",
-                                fontWeight: 700,
-                                letterSpacing: "0.05em",
-                                textTransform: "uppercase",
-                                "& .MuiChip-label": { px: 0.75 },
-                                "& .MuiChip-icon": {
-                                    color: primaryColor,
-                                    ml: 0.75,
-                                },
-                            }}
-                        />
-                        <Typography
-                            sx={{
-                                color: textColor,
-                                fontWeight: 700,
-                                fontSize: { xs: "1rem", sm: "1.15rem" },
-                            }}
-                        >
-                            Calculator changelog
-                        </Typography>
-                        <Typography
-                            sx={{ color: mutedColor, fontSize: "0.72rem" }}
-                        >
-                            Latest {formatArticleDate(latestChangelog)}
-                        </Typography>
-                    </Box>
-                    <Typography
-                        sx={{
-                            color: mutedColor,
-                            fontSize: "0.82rem",
-                            lineHeight: 1.6,
-                        }}
-                    >
-                        Every feature merged into the calculator, newest first,
-                        with the day it shipped and a link to each pull
-                        request.
-                    </Typography>
-                </Box>
-                <Button
-                    component={RouterLink}
+                <PinnedPost
+                    title="High Yield Savings Account Singapore"
+                    meta="Start here"
+                    description={GUIDE_DESCRIPTION}
+                    to={GUIDE_PATH}
+                    cta="Read the guide"
+                />
+                <PinnedPost
+                    title="Calculator changelog"
+                    meta={`Latest ${formatArticleDate(latestChangelog)}`}
+                    description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
                     to="/changelog"
-                    variant="outlined"
-                    endIcon={<ArrowForwardIcon />}
-                    sx={{
-                        color: primaryColor,
-                        borderColor: `${primaryColor}70`,
-                        textTransform: "none",
-                        fontWeight: 600,
-                        flexShrink: 0,
-                        "&:hover": {
-                            borderColor: primaryColor,
-                            backgroundColor: `${primaryColor}12`,
-                        },
-                    }}
-                >
-                    View changelog
-                </Button>
-            </Paper>
+                    cta="View changelog"
+                />
+            </Box>
 
             <Box
                 component="nav"
