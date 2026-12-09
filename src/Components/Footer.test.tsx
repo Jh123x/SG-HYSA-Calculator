@@ -25,6 +25,13 @@ describe("Footer", () => {
     expect(link.getAttribute("href")).toBe(ISSUES_URL);
   });
 
+  it("shows the affiliation notice", () => {
+    const { container } = renderFooter();
+    expect(container.textContent).toContain(
+      "Not affiliated with, endorsed by or sponsored by any bank listed on this site.",
+    );
+  });
+
   it("does not duplicate site navigation in the footer", () => {
     const { getAllByRole } = renderFooter();
     const hrefs = getAllByRole("link").map((link) =>
