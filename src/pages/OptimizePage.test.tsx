@@ -143,8 +143,14 @@ describe("OptimizePage desktop", () => {
   it("shows the financial disclaimer", () => {
     renderPage(MID_PROFILE);
 
-    expect(screen.getByText(/Not financial advice/i)).toBeTruthy();
-    expect(screen.getByText(/can change at any time/i)).toBeTruthy();
+    expect(
+      screen.getByText(/Calculated from the conditions you enter/i),
+    ).toBeTruthy();
+    expect(
+      screen
+        .getByRole("link", { name: /Not financial advice/i })
+        .getAttribute("href"),
+    ).toBe("/legal");
   });
 
   it("puts rate deltas beside EIR and yearly instead of separate columns", () => {

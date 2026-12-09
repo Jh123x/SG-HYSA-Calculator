@@ -21,6 +21,7 @@ import { useSeo } from "@/seo/useSeo";
 import { guideDateModified, guideSeo } from "@/seo/routes";
 import { latestRateDate, schemaAccounts } from "@/seo/accounts";
 import { PageMeta, PageShell } from "@/Components/PageShell";
+import { Disclaimer } from "@/Components/LegalNote";
 import { GUIDE_DESCRIPTION } from "@/seo/site";
 import {
     borderColor,
@@ -757,10 +758,8 @@ export const HysaGuidePage = () => {
                         >
                             changelog
                         </MuiLink>{" "}
-                        records when each part of the tool shipped. This is a
-                        comparison tool, not financial advice — check the
-                        current terms with the bank before you open or switch
-                        an account.
+                        records when each part of the tool shipped.{" "}
+                        <Disclaimer />
                     </Typography>
                     <Typography variant="body2" sx={{ color: mutedColor, fontSize: "0.8rem" }}>
                         Sources:{" "}
