@@ -284,6 +284,7 @@ export const FormInputs = ({
           </Button>
           <ShareButton
             profile={currProfile}
+            surface="calculator"
             onCopied={() =>
               addNotification("Profile URL copied to clipboard!", "success")
             }

@@ -124,6 +124,63 @@
                 window.history.replaceState.bind(window.history);
         </script>
 
+        <!--
+            Shared profile links put savings/salary/age in the address bar. That
+            query string would be the initial page URL reported to GTM/GA4, so
+            extract the profile fields into memory and strip them from the URL
+            before the container loads. The app hydrates its inputs from
+            window.__hysaSharedProfile. Keep this list in sync with the Profile
+            interface (src/types/profile.ts); a test compares them.
+        -->
+        <script data-hysa-profile-cleanup>
+            (function () {
+                var PROFILE_FIELDS = [
+                    "Savings",
+                    "Age",
+                    "Salary",
+                    "Spending",
+                    "Investment",
+                    "Insurance",
+                    "GiroTransactions",
+                    "MonthlyAccIncrease",
+                    "LoanInstallment",
+                    "IsNTUCMember",
+                    "OneTimeLoan",
+                    "ReferredCustomer",
+                    "IsShopeeVip",
+                    "PayNowReceived",
+                    "FXSpend",
+                ];
+                var params = new URLSearchParams(window.location.search);
+                var shared = {};
+                var found = false;
+
+                for (var i = 0; i < PROFILE_FIELDS.length; i++) {
+                    var field = PROFILE_FIELDS[i];
+                    if (!params.has(field)) continue;
+                    shared[field] = params.get(field);
+                    params.delete(field);
+                    found = true;
+                }
+
+                // Always define the marker (even as {}) so the app can tell
+                // that the cleanup ran and does not fall back to a URL that
+                // may still contain profile fields.
+                window.__hysaSharedProfile = shared;
+                if (!found) return;
+
+                var search = params.toString();
+                var cleanUrl =
+                    window.location.pathname +
+                    (search ? "?" + search : "") +
+                    window.location.hash;
+                var replaceState =
+                    window.__hysaNativeReplaceState ||
+                    window.history.replaceState.bind(window.history);
+                replaceState(null, "", cleanUrl);
+            })();
+        </script>
+
         <!-- Google Tag Manager -->
         <script>
             (function (w, d, s, l, i) {

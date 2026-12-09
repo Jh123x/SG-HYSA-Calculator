@@ -27,6 +27,7 @@ import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
 import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
 import type { Account, FinancialInstitution } from "@/banks";
 import { formatRemarks } from "@/logic/bankFormatter";
+import { track } from "@/logic/analytics";
 import { resolveHistoryForChart } from "@/logic/history";
 import { formatDate, parseISODate, todayISO } from "@/logic/dates";
 import { dateFormatter } from "@/consts/formatter";
@@ -395,7 +396,18 @@ const AccountDetail = memo(function AccountDetail({
         </Box>
         {info.url && (
           <Tooltip title="Visit official website">
-            <IconButton href={info.url} target="_blank" rel="noopener noreferrer" sx={{ color: primaryColor }}><LanguageIcon /></IconButton>
+            <IconButton
+              href={info.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                track("account_opened", { slug: info.slug });
+                track("outbound_bank_click", { slug: info.slug });
+              }}
+              sx={{ color: primaryColor }}
+            >
+              <LanguageIcon />
+            </IconButton>
           </Tooltip>
         )}
       </Box>
@@ -456,7 +468,18 @@ const AccountDetail = memo(function AccountDetail({
                   <TableCell sx={{ color: textColor, textAlign: "center", p: 0.5 }}>
                     {snapshot.sourceUrl && (
                       <Tooltip title="Visit source page">
-                        <IconButton size="small" href={snapshot.sourceUrl} target="_blank" rel="noopener noreferrer" sx={{ color: primaryColor }}><OpenInNewIcon fontSize="small" /></IconButton>
+                        <IconButton
+                          size="small"
+                          href={snapshot.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            track("outbound_bank_click", { slug: info.slug })
+                          }
+                          sx={{ color: primaryColor }}
+                        >
+                          <OpenInNewIcon fontSize="small" />
+                        </IconButton>
                       </Tooltip>
                     )}
                   </TableCell>

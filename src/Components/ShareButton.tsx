@@ -5,21 +5,26 @@ import CheckIcon from "@mui/icons-material/Check";
 import { primaryColor, textColor, bgColor } from "@/consts/theme";
 import type {Profile} from "@/types/profile";
 import { profileToUrl } from "@/logic/profileUrl";
+import { track } from "@/logic/analytics";
 
 interface ShareButtonProps {
   profile: Profile;
   onCopied?: () => void;
   compact?: boolean;
+  /** Where the share action lives, e.g. "calculator" or "optimize". */
+  surface?: string;
 }
 
 export const ShareButton = ({
   profile,
   onCopied,
   compact = false,
+  surface = "calculator",
 }: ShareButtonProps) => {
   const [copied, setCopied] = useState(false);
 
   const handleShare = useCallback(async () => {
+    track("share_clicked", { surface });
     const url = profileToUrl(profile);
 
     // Installed apps (and modern mobile browsers) have a native share sheet,
@@ -44,7 +49,7 @@ export const ShareButton = ({
     setCopied(true);
     onCopied?.();
     setTimeout(() => setCopied(false), 2000);
-  }, [profile, onCopied]);
+  }, [profile, onCopied, surface]);
 
   return (
     <Button
