@@ -2,6 +2,8 @@ import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { CurrentRatesTab } from "./CurrentRatesTab";
+import { ShareSummaryContext } from "@/Components/ShareSummaryContext";
+import { shareSummaryForProfile } from "@/logic/shareSummary";
 import { NewProfile, type Profile } from "@/types/profile";
 
 const { mockUseMobile } = vi.hoisted(() => ({
@@ -255,4 +257,30 @@ describe("CurrentRatesTab chart frame", () => {
     expect(document.body.textContent).toContain("Interest ($)");
     expect(document.body.textContent).not.toContain("Yearly Interest ($)");
   }, CHART_MOUNT_TIMEOUT * 2);
+});
+
+describe("CurrentRatesTab share summary", () => {
+  it("publishes the computed share summary for the profile", () => {
+    mockUseMobile.mockReturnValue({ isMobile: false, isCompact: false });
+    const publish = vi.fn();
+
+    render(
+      <MemoryRouter>
+        <ShareSummaryContext.Provider value={publish}>
+          <CurrentRatesTab profile={profile} />
+        </ShareSummaryContext.Provider>
+      </MemoryRouter>,
+    );
+
+    expect(publish).toHaveBeenCalled();
+    const [publishedProfile, summary] =
+      publish.mock.calls[publish.mock.calls.length - 1];
+    expect(publishedProfile).toEqual(profile);
+    expect(summary).toEqual(shareSummaryForProfile(profile));
+    expect(summary?.accountName).toBeTruthy();
+    expect(summary?.yearlyDollars).toBeGreaterThan(0);
+    expect(summary?.eirPercent).toBeGreaterThan(0);
+    // The message always carries a date, so it must be a real ISO date.
+    expect(summary?.asOfDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
 });
