@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-08
+capturedAt: 2026-12-10
 steps:
   - id: hub
     caption: The pinned guide and changelog sit under the article filters.

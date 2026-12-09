@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-08
+capturedAt: 2026-12-10
 steps:
   - id: open
     caption: Start on Current Rates — hover over the History tab.
@@ -32,12 +32,12 @@ steps:
     durationMs: 4408
     focus:
       x: 12
-      y: 624.734375
+      y: 603.734375
       width: 366
       height: 40
     cursor:
       x: 304.8
-      y: 644.734375
+      y: 623.734375
     actionDescription: Open the History tab
   - id: mode
     caption: Can switch between EIR and yearly interest, whichever you prefer one.
@@ -48,12 +48,12 @@ steps:
     durationMs: 9736
     focus:
       x: 72.78125
-      y: 574.34375
+      y: 553.34375
       width: 60.8125
       height: 38.390625
     cursor:
       x: 151.59375
-      y: 593.5390625
+      y: 572.5390625
     actionDescription: Switch the chart to EIR
   - id: select
     caption: Pick up to five accounts to compare together.
@@ -96,12 +96,12 @@ steps:
     durationMs: 9592
     focus:
       x: 12
-      y: 601.125
+      y: 580.125
       width: 366
       height: 193.625
     cursor:
       x: 304.8
-      y: 697.9375
+      y: 676.9375
     actionDescription: Show the current screen
   - id: details
     caption: Click a bank to see its full history.

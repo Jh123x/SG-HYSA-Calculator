@@ -3,6 +3,7 @@ import { Box, Button, Typography } from "@mui/material";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
 import { mutedColor, borderColor, primaryColor } from "@/consts/theme";
 import Socials from "./Socials";
+import { AffiliationNotice } from "./LegalNote";
 
 const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
 
@@ -23,6 +24,15 @@ export const Footer = memo(function Footer() {
         flexWrap: "wrap",
       }}
     >
+      <AffiliationNotice
+        sx={{
+          fontSize: { xs: "0.62rem", sm: "0.68rem" },
+          lineHeight: 1.35,
+          textAlign: "center",
+          flexBasis: { xs: "100%", md: "auto" },
+          order: { xs: -1, md: 0 },
+        }}
+      />
       <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
         © Jh123x {new Date().getFullYear()}
       </Typography>

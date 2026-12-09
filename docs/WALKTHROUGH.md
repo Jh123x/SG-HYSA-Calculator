@@ -25,8 +25,8 @@ cannot drift apart.
 
 **Route:** [`/`](https://hysa.jh123x.com)
 
-**Desktop:** 10 chapters · 1:39 · captured 2026-12-08
-**Mobile:** 10 chapters · 1:39 · captured 2026-12-08
+**Desktop:** 10 chapters · 1:39 · captured 2026-12-10
+**Mobile:** 10 chapters · 1:39 · captured 2026-12-10
 
 Start from your profile, rank every supported account by effective interest rate (EIR) or by the dollars you would earn this year, and read the comparison chart.
 
@@ -77,8 +77,8 @@ Start from your profile, rank every supported account by effective interest rate
 
 **Route:** [`/history`](https://hysa.jh123x.com/history)
 
-**Desktop:** 9 chapters · 1:16 · captured 2026-12-08
-**Mobile:** 9 chapters · 1:16 · captured 2026-12-08
+**Desktop:** 9 chapters · 1:16 · captured 2026-12-10
+**Mobile:** 9 chapters · 1:16 · captured 2026-12-10
 
 Compare up to five accounts on one timeline, switch between EIR and yearly interest, then open a bank to read every rate snapshot and its change summary.
 
@@ -127,8 +127,8 @@ Compare up to five accounts on one timeline, switch between EIR and yearly inter
 
 **Route:** [`/optimize`](https://hysa.jh123x.com/optimize)
 
-**Desktop:** 12 chapters · 1:37 · captured 2026-12-08
-**Mobile:** 12 chapters · 1:37 · captured 2026-12-08
+**Desktop:** 12 chapters · 1:37 · captured 2026-12-10
+**Mobile:** 12 chapters · 1:37 · captured 2026-12-10
 
 Start from your current best account, read the conditions and net cost of each candidate, explore a change, and set which levers the optimizer should prefer.
 
@@ -184,8 +184,8 @@ Start from your current best account, read the conditions and net cost of each c
 
 **Route:** [`/articles`](https://hysa.jh123x.com/articles)
 
-**Desktop:** 8 chapters · 1:11 · captured 2026-12-08
-**Mobile:** 8 chapters · 1:11 · captured 2026-12-08
+**Desktop:** 8 chapters · 1:11 · captured 2026-12-10
+**Mobile:** 8 chapters · 1:11 · captured 2026-12-10
 
 Open the articles hub to see the pinned guide and changelog, search for an article with the header lookup, open the result, and switch to the tier guide to understand the MAS licence badge on every account.
 

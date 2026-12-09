@@ -5,7 +5,7 @@ viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-08
+capturedAt: 2026-12-10
 steps:
   - id: open
     caption: Optimize starts from your current best account one.

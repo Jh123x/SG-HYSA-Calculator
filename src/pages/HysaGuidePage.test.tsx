@@ -64,6 +64,18 @@ describe("HysaGuidePage", () => {
         ).toBe("/changelog");
     });
 
+    it("shows the canonical financial disclaimer", () => {
+        renderPage();
+        expect(
+            screen.getByText(/Calculated from the conditions you enter/i),
+        ).toBeTruthy();
+        expect(
+            screen
+                .getByRole("link", { name: "Not financial advice" })
+                .getAttribute("href"),
+        ).toBe("/legal");
+    });
+
     it("carries enough editorial copy to compete for an informational query", () => {
         const { container } = renderPage();
         const words = (container.textContent ?? "")
