@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { track, trackCalculatorEngaged } from "./analytics";
-import { STORE_KEY } from "@/consts/keys";
-import { NewProfile } from "@/types/profile";
 
 const payloads = (): Array<Record<string, unknown>> => window.dataLayer ?? [];
 
@@ -17,6 +15,7 @@ afterEach(() => {
     delete window.__hysaSharedProfile;
     localStorage.clear();
     sessionStorage.clear();
+    vi.restoreAllMocks();
     vi.unstubAllEnvs();
 });
 
@@ -66,15 +65,16 @@ describe("track", () => {
     });
 
     it("throws in development when the current profile value is forwarded", () => {
-        localStorage.setItem(
-            STORE_KEY,
-            JSON.stringify(NewProfile({ Savings: 50_000, Salary: 6_000 })),
+        // Mock the read instead of persisting a fixture: CodeQL treats
+        // writing profile data to localStorage as clear-text storage.
+        vi.spyOn(window.localStorage, "getItem").mockReturnValue(
+            JSON.stringify({ GiroTransactions: 3, LoanInstallment: 1_500 }),
         );
 
-        expect(() => track("test_event", { value: 50_000 })).toThrow(
+        expect(() => track("test_event", { value: 3 })).toThrow(
             /profile value/i,
         );
-        expect(() => track("test_event", { value: "6000" })).toThrow(
+        expect(() => track("test_event", { value: "1500" })).toThrow(
             /profile value/i,
         );
         expect(payloads()).toEqual([]);
