@@ -126,10 +126,6 @@ export function renderRedirects(paths: readonly string[]): string {
 
     lines.push(
         "",
-        "# Legacy comparison URLs now live under /articles.",
-        "/compare/*  /articles/:splat  301",
-        "/compare  /articles  301",
-        "",
         "# SPA-only routes: unknown article or account slugs are resolved in-app",
         "# (and render a noindex not-found view) rather than 404ing at the edge.",
         "/articles/*  /index.html  200",
