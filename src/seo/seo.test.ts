@@ -21,6 +21,8 @@ import {
     HISTORY_TITLE,
     HOME_DESCRIPTION,
     HOME_TITLE,
+    LEGAL_DESCRIPTION,
+    LEGAL_TITLE,
     OPTIMIZE_DESCRIPTION,
     OPTIMIZE_TITLE,
     SITE_URL,
@@ -69,6 +71,7 @@ describe("SEO copy", () => {
         { title: LOOKUP_TITLE, description: LOOKUP_DESCRIPTION },
         { title: OPTIMIZE_TITLE, description: OPTIMIZE_DESCRIPTION },
         { title: WALKTHROUGH_TITLE, description: WALKTHROUGH_DESCRIPTION },
+        { title: LEGAL_TITLE, description: LEGAL_DESCRIPTION },
     ];
 
     it("keeps titles short enough for search results", () => {

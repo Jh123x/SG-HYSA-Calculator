@@ -43,6 +43,10 @@ import {
     HOME_DESCRIPTION,
     HOME_TITLE,
     latestHistoryDate,
+    LEGAL_DESCRIPTION,
+    LEGAL_LAST_UPDATED,
+    LEGAL_PATH,
+    LEGAL_TITLE,
     LOOKUP_DESCRIPTION,
     LOOKUP_TITLE,
     OPTIMIZE_DESCRIPTION,
@@ -184,6 +188,21 @@ export function articleSeo(article: Article): SeoConfig {
             section: ARTICLE_CATEGORY_LABELS[article.category],
             keywords: article.keywords,
             faqEntries: article.faq,
+        }),
+    };
+}
+
+/** Canonical legal and data notice at `/legal`. */
+export function legalSeo(): SeoConfig {
+    return {
+        title: LEGAL_TITLE,
+        description: LEGAL_DESCRIPTION,
+        path: LEGAL_PATH,
+        structuredData: buildPageStructuredData({
+            title: "Legal & Data Notice",
+            description: LEGAL_DESCRIPTION,
+            path: LEGAL_PATH,
+            dateModified: LEGAL_LAST_UPDATED,
         }),
     };
 }

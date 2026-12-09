@@ -33,6 +33,7 @@ const STATIC_ROUTES = [
   "/tiers",
   "/optimize",
   "/walkthrough",
+  "/legal",
 ];
 const errors = [];
 

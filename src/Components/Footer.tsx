@@ -1,7 +1,10 @@
 import { memo } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
+import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
+import { Link as RouterLink } from "react-router";
 import { mutedColor, borderColor, primaryColor } from "@/consts/theme";
+import { LEGAL_PATH } from "@/seo/site";
 import Socials from "./Socials";
 import { AffiliationNotice } from "./LegalNote";
 
@@ -50,6 +53,18 @@ export const Footer = memo(function Footer() {
         © Jh123x {new Date().getFullYear()}
       </Typography>
       <Socials />
+      <Button
+        component={RouterLink}
+        to={LEGAL_PATH}
+        aria-label="Legal and data notice"
+        size="small"
+        startIcon={<GavelOutlinedIcon />}
+        sx={footerLinkSx}
+      >
+        <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+          Legal
+        </Box>
+      </Button>
       <Button
         component="a"
         href={ISSUES_URL}
