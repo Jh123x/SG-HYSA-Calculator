@@ -17,6 +17,7 @@ import type { FinancialInstitution } from "@/banks";
 import { BankLogo } from "@/Components/BankLogo";
 import { BankTierBadge } from "@/Components/BankTierBadge";
 import { useMobile } from "@/hooks/useMobile";
+import { track } from "@/logic/analytics";
 import { useSeo } from "@/seo/useSeo";
 import { bankSeo } from "@/seo/routes";
 import {
@@ -107,6 +108,9 @@ export const BankInfoPage = ({ institution }: BankInfoPageProps) => {
             href={institution.website}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              track("outbound_bank_click", { slug: institution.id })
+            }
             startIcon={<LanguageIcon />}
             size="small"
             sx={{ color: primaryColor, textTransform: "none", flexShrink: 0 }}
