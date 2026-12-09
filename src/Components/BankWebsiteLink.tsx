@@ -2,6 +2,7 @@ import { Button } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { bankRegistry } from "@/banks";
 import { mutedColor, primaryColor } from "@/consts/theme";
+import { track } from "@/logic/analytics";
 
 /** External link to the selected bank's official product page. */
 export const BankWebsiteLink = ({
@@ -20,6 +21,10 @@ export const BankWebsiteLink = ({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => {
+        track("account_opened", { slug: bankSlug });
+        track("outbound_bank_click", { slug: bankSlug });
+      }}
       size="small"
       startIcon={<OpenInNewIcon />}
       sx={{

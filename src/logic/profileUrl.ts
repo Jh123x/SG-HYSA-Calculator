@@ -69,6 +69,25 @@ export const hasProfileSearch = (rawSearch: string): boolean => {
 };
 
 /**
+ * Rebuild a query string from `window.__hysaSharedProfile`.
+ *
+ * The inline cleanup script in `index.html` stores the raw values it removed
+ * from the address bar. Filtering here as well keeps the app safe if a stale or
+ * hand-written marker contains unrelated keys.
+ */
+export const sharedProfileToSearch = (
+  shared: Record<string, string>,
+): string => {
+  const params = new URLSearchParams();
+  for (const field of PROFILE_FIELDS) {
+    const value = shared[field];
+    if (value !== undefined) params.set(field, value);
+  }
+  const qs = params.toString();
+  return qs ? `?${qs}` : "";
+};
+
+/**
  * Replace the profile fields in an existing query string while preserving
  * unrelated params (walkthrough flow/device, campaign tags, etc.).
  */
