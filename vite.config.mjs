@@ -65,7 +65,25 @@ const moveEntryScriptToBody = () => ({
   },
 });
 
+/**
+ * Open Graph cards are absolute URLs, so a Netlify deploy preview must point
+ * them at the preview domain; the production cards do not exist until the PR
+ * is merged. Canonical links stay on SITE_URL (see src/seo/site.ts).
+ *
+ * Netlify sets NETLIFY=true and DEPLOY_PRIME_URL for every build. Local builds
+ * and unit tests leave the value empty and fall back to the production origin.
+ */
+const ogOrigin = (() => {
+  if (!process.env.NETLIFY) return "";
+  const value =
+    process.env.VITE_OG_ORIGIN || process.env.DEPLOY_PRIME_URL || "";
+  return value.trim().replace(/\/+$/, "");
+})();
+
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_OG_ORIGIN": JSON.stringify(ogOrigin),
+  },
   plugins: [
     injectCurrentYear(),
     walkthroughYamlPlugin(),

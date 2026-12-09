@@ -15,6 +15,16 @@ import type { FaqEntry } from "@/data/faq";
 import type { RateSnapshot } from "@/banks/core/rate_snapshot";
 
 export const SITE_URL = "https://hysa.jh123x.com";
+
+/**
+ * Origin for Open Graph card URLs. Netlify deploy previews set
+ * DEPLOY_PRIME_URL at build time so WhatsApp/Telegram fetch the preview-hosted
+ * cards instead of the production URLs, which do not exist until the PR is
+ * merged. Canonical links and structured data stay on SITE_URL.
+ */
+const OG_ORIGIN = (
+    (import.meta.env?.VITE_OG_ORIGIN as string | undefined)?.trim() || SITE_URL
+).replace(/\/+$/, "");
 /** Evaluated at module load so year-sensitive titles roll over automatically. */
 export const CURRENT_YEAR = new Date().getFullYear();
 export const SITE_NAME = "SG HYSA Calculator";
@@ -36,7 +46,7 @@ export const SITE_LOGO_HEIGHT = 512;
  * `scripts/generate-og.mjs` into `public/og/<slug>.png`.
  */
 export const OG_IMAGE_PATH = "/og/default.png";
-export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;
+export const OG_IMAGE_URL = `${OG_ORIGIN}${OG_IMAGE_PATH}`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_ALT =
@@ -64,7 +74,7 @@ export const DEFAULT_OG_IMAGE: OgImage = {
  */
 export function accountOgImage(slug: string, name: string): OgImage {
     return {
-        url: `${SITE_URL}/og/${slug}.png`,
+        url: `${OG_ORIGIN}/og/${slug}.png`,
         width: OG_IMAGE_WIDTH,
         height: OG_IMAGE_HEIGHT,
         alt: `${name} current effective interest rate card`,
@@ -155,11 +165,24 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 const AUTHOR_ID = `${SITE_URL}/#author`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
-/** Absolute, canonical URL for an in-site path. */
-export function absoluteUrl(path: string): string {
+function absoluteUrlFrom(origin: string, path: string): string {
     if (/^https?:\/\//i.test(path)) return path;
     const normalized = path.startsWith("/") ? path : `/${path}`;
-    return `${SITE_URL}${normalized === "/" ? "/" : normalized.replace(/\/+$/, "")}`;
+    return `${origin}${normalized === "/" ? "/" : normalized.replace(/\/+$/, "")}`;
+}
+
+/** Absolute, canonical URL for an in-site path. */
+export function absoluteUrl(path: string): string {
+    return absoluteUrlFrom(SITE_URL, path);
+}
+
+/**
+ * Absolute Open Graph URL for an in-site path. Identical to {@link absoluteUrl}
+ * on production, but points at the deploy-preview origin when Netlify builds a
+ * preview so the social crawlers can fetch the card that was just generated.
+ */
+export function ogUrl(path: string): string {
+    return absoluteUrlFrom(OG_ORIGIN, path);
 }
 
 /** Title used for an account detail page. */

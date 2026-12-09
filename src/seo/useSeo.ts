@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { robotsContent } from "./prerender";
-import { absoluteUrl, DEFAULT_OG_IMAGE, type OgImage } from "./site";
+import { absoluteUrl, DEFAULT_OG_IMAGE, ogUrl, type OgImage } from "./site";
 
 const SEO_ATTR = "data-seo";
 
@@ -76,12 +76,14 @@ export function applySeo(config: SeoConfig): void {
     upsertMeta("name", "robots", robots);
     upsertMeta("property", "og:title", config.title);
     upsertMeta("property", "og:description", config.description);
-    upsertMeta("property", "og:url", absoluteUrl(config.path));
+    upsertMeta("property", "og:url", ogUrl(config.path));
     upsertMeta("property", "og:type", config.ogType ?? "website");
     upsertMeta("property", "og:image", image.url);
+    upsertMeta("property", "og:image:type", "image/png");
     upsertMeta("property", "og:image:width", String(image.width));
     upsertMeta("property", "og:image:height", String(image.height));
     upsertMeta("property", "og:image:alt", image.alt);
+    upsertMeta("property", "og:image:secure_url", image.url);
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", config.title);
     upsertMeta("name", "twitter:description", config.description);

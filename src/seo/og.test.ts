@@ -139,6 +139,21 @@ describe("Open Graph cards", () => {
         ).toBe("Test card");
         expect(
             document.head
+                .querySelector('meta[property="og:image:type"]')
+                ?.getAttribute("content"),
+        ).toBe("image/png");
+        expect(
+            document.head
+                .querySelector('meta[property="og:image:secure_url"]')
+                ?.getAttribute("content"),
+        ).toBe(`${SITE_URL}/og/test.png`);
+        expect(
+            document.head
+                .querySelector('meta[property="og:url"]')
+                ?.getAttribute("content"),
+        ).toBe(`${SITE_URL}/history`);
+        expect(
+            document.head
                 .querySelector('meta[name="twitter:card"]')
                 ?.getAttribute("content"),
         ).toBe("summary_large_image");
@@ -159,8 +174,12 @@ describe("Open Graph cards", () => {
         expect(html).toContain(
             `<meta property="og:image" content="${DEFAULT_OG_IMAGE.url}" />`,
         );
+        expect(html).toContain('<meta property="og:image:type" content="image/png" />');
         expect(html).toContain('<meta property="og:image:width" content="1200" />');
         expect(html).toContain('<meta property="og:image:height" content="630" />');
+        expect(html).toContain(
+            `<meta property="og:image:secure_url" content="${DEFAULT_OG_IMAGE.url}" />`,
+        );
         expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
     });
 
@@ -185,8 +204,12 @@ describe("Open Graph cards", () => {
         expect(html).toContain(
             '<meta property="og:image" content="https://hysa.jh123x.com/og/default.png" />',
         );
+        expect(html).toContain('<meta property="og:image:type" content="image/png" />');
         expect(html).toContain('<meta property="og:image:width" content="1200" />');
         expect(html).toContain('<meta property="og:image:height" content="630" />');
+        expect(html).toContain(
+            '<meta property="og:image:secure_url" content="https://hysa.jh123x.com/og/default.png" />',
+        );
         expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
     });
 
