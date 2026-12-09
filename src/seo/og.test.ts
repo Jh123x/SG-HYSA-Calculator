@@ -73,6 +73,36 @@ describe("Open Graph cards", () => {
         }
     });
 
+    it("records a content and image hash for every generated card", () => {
+        const manifest = JSON.parse(
+            readFileSync("public/og/manifest.json", "utf8"),
+        ) as {
+            version: number;
+            cards: {
+                file: string;
+                contentHash: string;
+                imageSha256: string;
+                width: number;
+                height: number;
+            }[];
+        };
+
+        expect(manifest.version).toBe(1);
+        expect(manifest.cards).toHaveLength(bankRegistry.accounts.length + 1);
+
+        const files = new Set(manifest.cards.map((card) => card.file));
+        expect(files.has("default.png")).toBe(true);
+        for (const account of bankRegistry.accounts) {
+            expect(files.has(`${account.slug}.png`)).toBe(true);
+        }
+        for (const card of manifest.cards) {
+            expect(card.contentHash).toMatch(/^[0-9a-f]{64}$/);
+            expect(card.imageSha256).toMatch(/^[0-9a-f]{64}$/);
+            expect(card.width).toBe(OG_IMAGE_WIDTH);
+            expect(card.height).toBe(OG_IMAGE_HEIGHT);
+        }
+    });
+
     it("writes og:image, dimensions, alt and twitter:card from applySeo", () => {
         document.head.innerHTML = "";
         applySeo({

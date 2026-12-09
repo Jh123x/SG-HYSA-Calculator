@@ -12,18 +12,27 @@
  *   - the Inter woff2 in `scripts/og/fonts/` is inlined into the template,
  *   - the viewport, colour profile and font-rendering flags are fixed.
  *
- * `--check` re-renders every card into memory and compares the PNG bytes with
- * the committed file, so CI fails when a rate, label or template changes
- * without regenerating the cards.
+ * `--check` re-renders every card and compares:
+ *   - the SHA-256 of the exact HTML bytes rendered for the card (rates,
+ *     labels, template and CSS all feed this hash),
+ *   - the SHA-256 and dimensions of the committed PNG,
+ *   - the raw PNG bytes when the manifest was generated on this platform.
+ *
+ * Comparing raw PNG bytes across operating systems is not possible: Chromium
+ * rasterises glyphs with the platform font backend, so a macOS screenshot and
+ * a Linux screenshot of the same HTML differ by a few antialiased pixels. The
+ * content hash is the portable guard that fails when a rate or template is
+ * stale; the raw byte check still runs on the machine that captured the cards.
  *
  * Usage:
- *   npm run og:images            # regenerate public/og/*.png
+ *   npm run og:images            # regenerate public/og/*.png + manifest.json
  *   npm run og:check             # CI verification
  *
  * If Playwright's browser cache lives outside the default location (as in the
  * agent workspace), point `PLAYWRIGHT_BROWSERS_PATH` at it when running.
  */
 
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,6 +44,7 @@ const TEMPLATE_PATH = resolve(ROOT, "scripts/og/template.html");
 const FONT_PATH = resolve(ROOT, "scripts/og/fonts/InterVariable.woff2");
 const LOGO_PATH = resolve(ROOT, "public/hysa_logo.webp");
 const OG_DIR = resolve(ROOT, "public/og");
+const MANIFEST_PATH = resolve(OG_DIR, "manifest.json");
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 630;
 const FOOTER_LINE =
@@ -82,6 +92,10 @@ function assertInside(parent, child) {
   if (!child.startsWith(root)) {
     throw new Error(`Refusing to write outside ${parent}: ${child}`);
   }
+}
+
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
 }
 
 function escapeHtml(value) {
@@ -202,8 +216,7 @@ async function loadData() {
   }
 }
 
-function buildCards({ bankRegistry, deriveCurrentFromHistory, demoProfile }) {
-  const rateDate = process.env.OG_CARD_DATE ?? DEFAULT_CARD_DATE;
+function buildCards({ bankRegistry, deriveCurrentFromHistory, demoProfile }, rateDate) {
   if (Number.isNaN(Date.parse(rateDate))) {
     throw new Error(`Invalid OG_CARD_DATE: ${String(rateDate)}`);
   }
@@ -378,7 +391,8 @@ async function renderCards(browser, cards, template, fontDataUrl, logoDataUrl) {
         `  ${check ? "checking" : "rendering"} public/og/${card.file}`,
       );
 
-      await page.setContent(fillTemplate(template, card, fontDataUrl, logoDataUrl), {
+      const html = fillTemplate(template, card, fontDataUrl, logoDataUrl);
+      await page.setContent(html, {
         waitUntil: "load",
       });
       await page.evaluate(async () => {
@@ -411,7 +425,7 @@ async function renderCards(browser, cards, template, fontDataUrl, logoDataUrl) {
         );
       }
 
-      rendered.push({ card, png });
+      rendered.push({ card, png, contentHash: sha256(html) });
     }
   } finally {
     await page.close();
@@ -432,7 +446,7 @@ function listPngs() {
     .sort();
 }
 
-function writeCards(rendered) {
+function writeCards(rendered, cardDate) {
   mkdirSync(OG_DIR, { recursive: true });
 
   const expected = expectedFiles(rendered.map(({ card }) => card));
@@ -452,14 +466,84 @@ function writeCards(rendered) {
       `  wrote public/og/${card.file} (${(png.length / 1024).toFixed(1)} kB, EIR ${card.statValue}, ${card.rateDate})`,
     );
   }
+
+  const manifest = {
+    version: 1,
+    cardDate,
+    renderer: {
+      platform: process.platform,
+      arch: process.arch,
+    },
+    cards: rendered.map(({ card, png, contentHash }) => ({
+      file: card.file,
+      contentHash,
+      imageSha256: sha256(png),
+      width: CARD_WIDTH,
+      height: CARD_HEIGHT,
+    })),
+  };
+  writeFileSync(
+    MANIFEST_PATH,
+    `${JSON.stringify(manifest, null, 2)}\n`,
+    "utf8",
+  );
+  console.log(
+    `  wrote public/og/manifest.json (${rendered.length} cards, ${process.platform}/${process.arch})`,
+  );
 }
 
-function checkCards(rendered) {
-  const errors = [];
+function readManifest() {
+  if (!existsSync(MANIFEST_PATH)) {
+    throw new Error(
+      `Missing ${MANIFEST_PATH}. Run \`npm run og:images\`.`,
+    );
+  }
 
-  for (const { card, png } of rendered) {
+  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+  if (manifest?.version !== 1 || !Array.isArray(manifest.cards)) {
+    throw new Error(
+      "public/og/manifest.json has an unsupported format. Run `npm run og:images`.",
+    );
+  }
+  return manifest;
+}
+
+function checkCards(rendered, cardDate) {
+  let manifest;
+  try {
+    manifest = readManifest();
+  } catch (error) {
+    return [error.message];
+  }
+
+  const errors = [];
+  if (manifest.cardDate !== cardDate) {
+    errors.push(
+      `public/og/manifest.json: cards were generated for ${manifest.cardDate}, expected ${cardDate}. Run \`npm run og:images\`.`,
+    );
+  }
+
+  const manifestByFile = new Map(
+    manifest.cards.map((entry) => [entry.file, entry]),
+  );
+  const sameRenderer =
+    manifest.renderer?.platform === process.platform &&
+    manifest.renderer?.arch === process.arch;
+
+  for (const { card, png, contentHash } of rendered) {
     const file = resolve(OG_DIR, card.file);
     assertInside(OG_DIR, file);
+    const manifestCard = manifestByFile.get(card.file);
+
+    if (!manifestCard) {
+      errors.push(
+        `public/og/${card.file}: missing from public/og/manifest.json. Run \`npm run og:images\`.`,
+      );
+    } else if (manifestCard.contentHash !== contentHash) {
+      errors.push(
+        `public/og/${card.file}: rates or card template changed since the card was generated. Run \`npm run og:images\`.`,
+      );
+    }
 
     if (!existsSync(file)) {
       errors.push(
@@ -476,11 +560,32 @@ function checkCards(rendered) {
           `public/og/${card.file}: is ${size.width}x${size.height}, expected ${CARD_WIDTH}x${CARD_HEIGHT}.`,
         );
       }
+      if (
+        manifestCard &&
+        (manifestCard.width !== size.width ||
+          manifestCard.height !== size.height)
+      ) {
+        errors.push(
+          `public/og/${card.file}: dimensions do not match public/og/manifest.json. Run \`npm run og:images\`.`,
+        );
+      }
     } catch (error) {
       errors.push(`public/og/${card.file}: ${error.message}`);
     }
 
-    if (!committed.equals(png)) {
+    if (
+      manifestCard &&
+      sha256(committed) !== manifestCard.imageSha256
+    ) {
+      errors.push(
+        `public/og/${card.file}: committed image does not match public/og/manifest.json. Run \`npm run og:images\`.`,
+      );
+    }
+
+    // Raw PNG bytes are only comparable on the machine that generated them:
+    // Chromium's platform font backend changes the antialiasing between macOS
+    // and Linux. The content hash above is the portable stale-card guard.
+    if (sameRenderer && !committed.equals(png)) {
       errors.push(
         `public/og/${card.file}: does not match a fresh render of the current rates/template. Run \`npm run og:images\`.`,
       );
@@ -495,6 +600,13 @@ function checkCards(rendered) {
       );
     }
   }
+  for (const entry of manifest.cards) {
+    if (!expected.has(entry.file)) {
+      errors.push(
+        `public/og/manifest.json: orphaned entry for ${entry.file}. Run \`npm run og:images\`.`,
+      );
+    }
+  }
 
   return errors;
 }
@@ -503,13 +615,14 @@ async function main() {
   const template = readTemplate();
   const fontDataUrl = dataUrl(FONT_PATH, "font/woff2");
   const logoDataUrl = dataUrl(LOGO_PATH, "image/webp");
+  const cardDate = process.env.OG_CARD_DATE ?? DEFAULT_CARD_DATE;
 
   console.log(
-    `Open Graph cards → ${check ? "check" : "generate"} (${process.env.OG_CARD_DATE ?? DEFAULT_CARD_DATE})`,
+    `Open Graph cards → ${check ? "check" : "generate"} (${cardDate})`,
   );
 
   const data = await loadData();
-  const cards = buildCards(data);
+  const cards = buildCards(data, cardDate);
   console.log(
     `  ${cards.length - 1} account cards + 1 site-wide default card`,
   );
@@ -529,7 +642,7 @@ async function main() {
   }
 
   if (check) {
-    const errors = checkCards(rendered);
+    const errors = checkCards(rendered, cardDate);
     if (errors.length > 0) {
       console.error("\nOpen Graph card check failed:");
       for (const error of errors) console.error(`  - ${error}`);
@@ -540,7 +653,7 @@ async function main() {
     return;
   }
 
-  writeCards(rendered);
+  writeCards(rendered, cardDate);
   console.log(
     `  wrote ${rendered.length} cards to public/og (${CARD_WIDTH}x${CARD_HEIGHT})`,
   );

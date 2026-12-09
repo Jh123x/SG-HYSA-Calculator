@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "cardDate": "2026-12-04T12:00:00+08:00",
+  "renderer": {
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "cards": [
+    {
+      "file": "default.png",
+      "contentHash": "7df7b30e506ae37f9358b27efa8fad1f911c788e56873a148c533c20f847a5bd",
+      "imageSha256": "564a9838f26a72afa728aa0c81b786f211ab9137a8b29da9c05b43a9732e17ba",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "uob-one-account.png",
+      "contentHash": "e1887a9b67ea46906067c527209d69ad54c1845c1f4882facea9ec3708683155",
+      "imageSha256": "59ecc13c3e86db5ef72a0dbff525a4566ff843ef589b83d9b652ce8b2c5b5680",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "uob-stash-account.png",
+      "contentHash": "6895f2421e228c06938d3e8c732b015a532520bb7ab4df0c1e215140ed3378a3",
+      "imageSha256": "b1b97cf116197e9b31c55cc7b764f58d3af41cfc061213ea7b3b765516ead7c6",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "ocbc-360-account.png",
+      "contentHash": "b6ab01f5e04e2c3761c495f59ee90d22393ff12645c8d89b9cce5617f8425126",
+      "imageSha256": "34afae19b158c117eab293b8920411d5013a545984e73045c095a04f5297b683",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "ocbc-savings-account.png",
+      "contentHash": "404a1f0299e91db49a5d65183667b5d78036f7501db5d713235caf5c9a71d587",
+      "imageSha256": "b7ef4ccdd8e04b61e2590700d0be9795dcb52bc9dac08d8c964606072d8b3c3f",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "mari-savings-account.png",
+      "contentHash": "c9b66e364f3835c23e2207a8dd09dbe680596fd34a7504e922ed3a1c9e6f329f",
+      "imageSha256": "a26d5bb724b84d2edb68f6455faeaa3e59b7295ca33cbb28c0ff354c94be408d",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "standard-chartered-bonus-saver.png",
+      "contentHash": "846174ab86cdeef38c6cf3378235c152f6de1ddd4ed77fd01d27c7944372ea8e",
+      "imageSha256": "27184031f20e9181813a0e54410790ad7911450e002c54978a3e85d0a99e764d",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "trust-bank-signature.png",
+      "contentHash": "490207c1c921a5c51e369a17987ff7943da7a26f2d2f706a9d3788f87a4d2c41",
+      "imageSha256": "7e14c9986bd7af2245246dbeb4ed779157d2dcb15bdbf78d615a342b343a3d6f",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "trust-bank-zen.png",
+      "contentHash": "b4986443f98180df26e12d61ea42d95cebb25388e00b1db29be90a9ed5207f5a",
+      "imageSha256": "9283127a3275bb63892e971b67ba73efa682807b06d72848e4362b6a490bf5fd",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "trust-bank-flex.png",
+      "contentHash": "7bf3f178f9bfd66ae32ade8da1851dee31d5be3067e758640531c8f020abbb75",
+      "imageSha256": "3c0b3324469f240bd9bc9d2980af2b772249483aba570ee2fba6fe61e57d165a",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "dbs-multiplier-account.png",
+      "contentHash": "4e2494a1eff9e679faa8913643069a7569b9563ddab67dc1c30c80b45e89ba4e",
+      "imageSha256": "80aea4ea317e31e78d043544c96584b84a7ba878e890727d57bd87e0abbf1bbf",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "posb-savings-account.png",
+      "contentHash": "0e6ab186d59fc04c0db724ad3166ec202f09d74013067571824f075279a01ea0",
+      "imageSha256": "cffe607f361349180b610da5b0dc3dab4b4d9a59a49425f2f41fac99fa3cbf20",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "gxs-savings-account.png",
+      "contentHash": "9e03123fa210fa1da89b70ad0b4493bd7e95e7c30beadeb8cbffb89d1ac7d52c",
+      "imageSha256": "3bc1f35b4ae1a1d8d209d6318fbd9435a9d61e9ff053a82cfaafe8ec035135ad",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "chocolate-finance.png",
+      "contentHash": "383a36fd12e6163cc45796bb7c1c128a6f0d2a8f5b8d1bde34eccde5cf69c1ef",
+      "imageSha256": "9b0f7c6754ea7a98e5e13c830054cc5dc6620e95fbd1b414853cf66c39a9f2f6",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "boc-supersaver.png",
+      "contentHash": "2bf47477d6389d0395f3e67fe8c300ec2249f7fb440ce46f9721c3926fccc234",
+      "imageSha256": "edb3eeeda68f25e76a954e025e7ea64965427f7aaf13b70cf46e733245d452c3",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "boc-smartsaver.png",
+      "contentHash": "6bf3e6591386a079c09eb18ee5a639abe6b71b19ad772cd8e5938b4064c63243",
+      "imageSha256": "03bd13534b87b658d8fbe8eb352706e2b311fd2145f8cf21816b546b8c8d971e",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "maybank-saveup.png",
+      "contentHash": "6a7a3b7f6e4a35e07f1593d04ab0409703f7c6ab737458d15bc205d6a2ad4f24",
+      "imageSha256": "36f9db3e8d37d6e8c5cada614385ce27b4da614ffa4b797c48cd7ca876510800",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "maybank-isavvy.png",
+      "contentHash": "9cba5126f34a1734222dd19ca60980ecd81c4628ee72a2d37d5766eb1976898c",
+      "imageSha256": "c17d99648a299a94fb155ef80e859b730350e6f4eb97c3cfbdcbb74718999d78",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "maybank-isavvy-plus.png",
+      "contentHash": "dac8481245aa56ce503d2ab8477182e105d98b2604bfb845ef425de54fd69df3",
+      "imageSha256": "b74e246ef459fd18c5da948e69c91257d5af6ee8770c84891f7435d02dba35a5",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "citi-wealth-first-account.png",
+      "contentHash": "1f072a8a13bbb9b76cfbca1554364750a689c789790f8393ebca066110a437b4",
+      "imageSha256": "ae9f45875bfeda9bd982439e5552e64bb104c87de8e0c428c5840cb5df9991b1",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "citi-interest-booster-account.png",
+      "contentHash": "9a2ab9dcd6779f434d18be1885501462771160474eb2e33827778077837a06cf",
+      "imageSha256": "fe4c880d34f2cd4e4feed132da2f11d9f8cb62265d28c6bca798f86bf1619525",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "hsbc-everyday-global.png",
+      "contentHash": "d5b7db6706994bd4b69db7456abde266ecb148c93d44cce654991473b30de7a5",
+      "imageSha256": "a9ba9c945e4dcd9b90d228b440fa4e8e51b38c7e31bed894d1e7af1aa76239d9",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "cimb-fastsaver.png",
+      "contentHash": "f19b6d719a757fac1ba9666d468b16a54d42e7ceb1204b78baa361812e3be30a",
+      "imageSha256": "ae4dc3ee3d17437c7ef5b2cc1b7e2cbc23cc623f15c413c5a677232b209678c4",
+      "width": 1200,
+      "height": 630
+    }
+  ]
+}
