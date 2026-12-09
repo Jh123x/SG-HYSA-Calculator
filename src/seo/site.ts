@@ -84,6 +84,12 @@ export const TIERS_TITLE =
 export const TIERS_DESCRIPTION =
     "What MAS bank licence tiers mean, which tracked Singapore banks are in each tier, and what 'Not a bank' means for SDIC deposit protection and segregated investment funds. SGS Primary Dealer is explained separately.";
 
+export const COMPARE_PATH = "/compare";
+export const COMPARE_TITLE =
+    "Head-to-Head Savings Account Comparisons — SG HYSA";
+export const COMPARE_DESCRIPTION =
+    "Side-by-side comparisons of the Singapore savings accounts savers argue about, with live EIR tables, balance caps, salary and spend conditions, and a clear verdict.";
+
 /** Single canonical legal and data notice. */
 export const LEGAL_PATH = "/legal";
 export const LEGAL_TITLE = "Legal & Data Notice — SG HYSA Calculator";
@@ -119,12 +125,12 @@ export function absoluteUrl(path: string): string {
 
 /** Title used for an account detail page. */
 export function bankTitle(name: string): string {
-    return `${name} Interest Rate & EIR — HYSA Calculator`;
+    return `${name} Interest Rate & Calculator`;
 }
 
 /** Description used for an account detail page. */
 export function bankDescription(name: string): string {
-    return `${name} interest rate history and EIR. See every dated rate change, the current effective rate for your balance, and the conditions that affect it.`;
+    return `${name} interest rate and calculator: the current EIR for your balance, every dated rate change, and the salary, spend and balance conditions behind it.`;
 }
 
 /** Title used for a bank overview page. */

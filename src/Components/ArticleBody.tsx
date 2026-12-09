@@ -580,19 +580,31 @@ function Block({ block }: { block: ArticleBlock }) {
     }
 }
 
-export const ArticleBody = ({ article }: { article: Article }) => (
+/** Render a list of article/comparison blocks without an `Article` wrapper. */
+export const ContentBlocks = ({ blocks }: { blocks: ArticleBlock[] }) => (
     <Box>
-        {article.blocks.map((block, index) => (
+        {blocks.map((block, index) => (
             <Block key={`${block.kind}-${index}`} block={block} />
         ))}
     </Box>
 );
 
-export function articleSections(article: Article): { id: string; text: string }[] {
-    return article.blocks
+export const ArticleBody = ({ article }: { article: Article }) => (
+    <ContentBlocks blocks={article.blocks} />
+);
+
+/** H2 anchors for a block list, used by the contents rail. */
+export function contentSections(
+    blocks: ArticleBlock[],
+): { id: string; text: string }[] {
+    return blocks
         .filter(
             (block): block is Extract<ArticleBlock, { kind: "h2" }> =>
                 block.kind === "h2",
         )
         .map((block) => ({ id: headingId(block.text), text: block.text }));
+}
+
+export function articleSections(article: Article): { id: string; text: string }[] {
+    return contentSections(article.blocks);
 }
