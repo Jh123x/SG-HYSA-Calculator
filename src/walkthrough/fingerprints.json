@@ -9,7 +9,7 @@
     },
     "discover:desktop:hub": {
       "title": "Savings Articles & Rate Updates — SG HYSA Calculator",
-      "contentHash": "9d5529098812411db452c8ac303460166051339a8b8b618d1aaabc4f7cd05e8b",
+      "contentHash": "15a2c32c3df00842085927e3b649bcc52d0dc0db69cbf4685c1b6f002cc31bc9",
       "styleHash": "4e7853acb7b86b95386c54bf854fa1de8a49d5315d34dd80be7960b969873b1a"
     },
     "discover:desktop:not-a-bank": {
@@ -24,17 +24,17 @@
     },
     "discover:desktop:open-lookup": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
-      "contentHash": "7af7db440f54ed7b260290cff75547220bb1287afdbb5f860036e1e167265b38",
+      "contentHash": "a6739d41ecd258236d44def4ae83d5dca3f50b67070ebd9fb9ac3a246354f791",
       "styleHash": "483a1c7ca2126792eeb799bd4eef1c3ce4ee5bae1d0325d01566459c5ae86121"
     },
     "discover:desktop:query": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
-      "contentHash": "89927f035636ec5451cc1f67758d767bee20f4f97d4c5371d8a9a114ea5c4cad",
+      "contentHash": "6feca338a687f13536833125da1201059ebbf20cc69a3303e49ba9c37f6e2e2a",
       "styleHash": "baae84b7f0866e466b4b29069959d6de7faf2483169057d544d6d69c844c3830"
     },
     "discover:desktop:search": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
-      "contentHash": "7af7db440f54ed7b260290cff75547220bb1287afdbb5f860036e1e167265b38",
+      "contentHash": "a6739d41ecd258236d44def4ae83d5dca3f50b67070ebd9fb9ac3a246354f791",
       "styleHash": "483a1c7ca2126792eeb799bd4eef1c3ce4ee5bae1d0325d01566459c5ae86121"
     },
     "discover:desktop:tiers": {
@@ -49,7 +49,7 @@
     },
     "discover:mobile:hub": {
       "title": "Savings Articles & Rate Updates — SG HYSA Calculator",
-      "contentHash": "a7217c5503d56551f701688c34ae876e61201d59016024ec48ae82a19fe4bf8a",
+      "contentHash": "729e4952b1d540500d2342462eb823f687f1d565b8d9f4c269df480443292b3d",
       "styleHash": "9aa881b48b9a2069e7b8946d6107c038a51ef332acf6a006457ac2386109da4a"
     },
     "discover:mobile:not-a-bank": {
@@ -64,17 +64,17 @@
     },
     "discover:mobile:open-lookup": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
-      "contentHash": "520cc6e7eed4a1a4343fbd6bfa77077fffcdf745034ae6672921ac8c65acf2a0",
+      "contentHash": "147eba8e9987d2190ee3b1001443cfd8863631821bcb98961dd3f8361509d926",
       "styleHash": "d8edc2cf59c6de4ca54b4acbc55f5eedde908cac19731ac52eef523caedc8dba"
     },
     "discover:mobile:query": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
-      "contentHash": "646439d55e978994b3995d24b300471372643fbfa67dd10d22f71494358d76ce",
+      "contentHash": "6540089b083cf495367a915a75e7c0fe659605a3491d558979d25968e845c8ec",
       "styleHash": "72616d687174728bd24cc1753633519fa75d6340c9170b8a5ae3dfcea2b58bdd"
     },
     "discover:mobile:search": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
-      "contentHash": "520cc6e7eed4a1a4343fbd6bfa77077fffcdf745034ae6672921ac8c65acf2a0",
+      "contentHash": "147eba8e9987d2190ee3b1001443cfd8863631821bcb98961dd3f8361509d926",
       "styleHash": "d8edc2cf59c6de4ca54b4acbc55f5eedde908cac19731ac52eef523caedc8dba"
     },
     "discover:mobile:tiers": {

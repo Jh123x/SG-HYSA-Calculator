@@ -168,7 +168,7 @@ describe("structured data", () => {
     });
 
     it("dates the articles page by its newest article or pinned changelog entry", () => {
-        const seo = articlesSeo(ARTICLES, "2026-12-08");
+        const seo = articlesSeo(ARTICLES, "2027-01-01");
         const graph = (
             seo.structuredData as {
                 "@graph": { "@type": string; dateModified?: string }[];
@@ -177,7 +177,7 @@ describe("structured data", () => {
         expect(
             graph.find((node) => node["@type"] === "CollectionPage")
                 ?.dateModified,
-        ).toBe("2026-12-08");
+        ).toBe("2027-01-01");
     });
 
     it("emits a visible FAQPage for the FAQ entries", () => {

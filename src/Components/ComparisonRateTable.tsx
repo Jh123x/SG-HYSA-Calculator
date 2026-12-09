@@ -14,7 +14,7 @@ import {
     Typography,
 } from "@mui/material";
 import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
-import type { Comparison } from "@/data/comparisons";
+import type { ArticleComparison } from "@/data/articles";
 import {
     borderColor,
     mutedColor,
@@ -24,7 +24,8 @@ import {
 } from "@/consts/theme";
 
 interface ComparisonRateTableProps {
-    comparison: Comparison;
+    title: string;
+    comparison: ArticleComparison;
 }
 
 interface ComparisonRow {
@@ -62,7 +63,10 @@ const tableCellSx = {
  * the calculator uses, so a rate change updates the table without editing the
  * comparison copy. The best EIR in each profile column is highlighted.
  */
-export function ComparisonRateTable({ comparison }: ComparisonRateTableProps) {
+export function ComparisonRateTable({
+    title,
+    comparison,
+}: ComparisonRateTableProps) {
     const rows = useMemo<ComparisonRow[]>(
         () =>
             comparison.accountSlugs
@@ -133,7 +137,7 @@ export function ComparisonRateTable({ comparison }: ComparisonRateTableProps) {
             >
                 <Table
                     size="small"
-                    aria-label={`${comparison.title} interest rate comparison`}
+                    aria-label={`${title} interest rate comparison`}
                 >
                     <TableHead>
                         <TableRow>

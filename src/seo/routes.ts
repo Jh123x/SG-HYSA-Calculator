@@ -13,7 +13,6 @@
 
 import type { Account } from "@/banks/core/account";
 import type { Article } from "@/data/articles";
-import type { Comparison } from "@/data/comparisons";
 import { ARTICLE_CATEGORY_LABELS, articlePath } from "@/data/articleMeta";
 import type { FaqEntry } from "@/data/faq";
 import {
@@ -33,9 +32,6 @@ import {
     CHANGELOG_DESCRIPTION,
     CHANGELOG_PATH,
     CHANGELOG_TITLE,
-    COMPARE_DESCRIPTION,
-    COMPARE_PATH,
-    COMPARE_TITLE,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
     GUIDE_DESCRIPTION,
@@ -192,48 +188,6 @@ export function articleSeo(article: Article): SeoConfig {
             section: ARTICLE_CATEGORY_LABELS[article.category],
             keywords: article.keywords,
             faqEntries: article.faq,
-        }),
-    };
-}
-
-/** Hub for the head-to-head comparison pages at `/compare`. */
-export function compareIndexSeo(comparisons: readonly Comparison[]): SeoConfig {
-    const dateModified = comparisons.reduce(
-        (latest, comparison) =>
-            comparison.updatedAt > latest ? comparison.updatedAt : latest,
-        "",
-    );
-    return {
-        title: COMPARE_TITLE,
-        description: COMPARE_DESCRIPTION,
-        path: COMPARE_PATH,
-        structuredData: buildPageStructuredData({
-            title: COMPARE_TITLE,
-            description: COMPARE_DESCRIPTION,
-            path: COMPARE_PATH,
-            dateModified: dateModified || undefined,
-            pageType: "CollectionPage",
-        }),
-    };
-}
-
-/** One head-to-head comparison at `/compare/<slug>`. */
-export function comparisonSeo(comparison: Comparison): SeoConfig {
-    const path = `${COMPARE_PATH}/${comparison.slug}`;
-    return {
-        title: comparison.seoTitle,
-        description: comparison.description,
-        path,
-        ogType: "article",
-        structuredData: buildArticleStructuredData({
-            title: comparison.title,
-            description: comparison.description,
-            path,
-            datePublished: comparison.publishedAt,
-            dateModified: comparison.updatedAt,
-            section: "Comparisons",
-            keywords: comparison.keywords,
-            faqEntries: comparison.faq,
         }),
     };
 }

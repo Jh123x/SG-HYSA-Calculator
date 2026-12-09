@@ -24,7 +24,12 @@ import {
 
 type Filter = ArticleCategory | "all";
 
-const CATEGORY_ORDER: ArticleCategory[] = ["explainer", "rate-watch", "data"];
+const CATEGORY_ORDER: ArticleCategory[] = [
+    "comparison",
+    "explainer",
+    "rate-watch",
+    "data",
+];
 
 const FILTERS: { value: Filter; label: string }[] = [
     { value: "all", label: "All articles" },

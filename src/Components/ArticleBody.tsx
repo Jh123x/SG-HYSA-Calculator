@@ -18,6 +18,7 @@ import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import { Link as RouterLink } from "react-router";
 import { RichText } from "@/Components/RichText";
+import { ComparisonRateTable } from "./ComparisonRateTable";
 import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
 import type { Article, ArticleBlock } from "@/data/articles";
 import { NewProfile } from "@/types/profile";
@@ -343,7 +344,13 @@ function RateChangesBlock({
     );
 }
 
-function Block({ block }: { block: ArticleBlock }) {
+function Block({
+    block,
+    article,
+}: {
+    block: ArticleBlock;
+    article?: Article;
+}) {
     switch (block.kind) {
         case "p":
             return (
@@ -524,6 +531,49 @@ function Block({ block }: { block: ArticleBlock }) {
                     caption={block.caption}
                 />
             );
+        case "comparisonRates":
+            if (!article?.comparison) return null;
+            return (
+                <ComparisonRateTable
+                    title={article.title}
+                    comparison={article.comparison}
+                />
+            );
+        case "accountLinks": {
+            const accounts = block.slugs
+                .map((slug) => bankRegistry.getAccount(slug))
+                .filter(
+                    (account): account is NonNullable<typeof account> =>
+                        account !== undefined,
+                )
+                .map((account) => ({
+                    name: account.name,
+                    path: bankRegistry.getAccountPath(account.slug) ?? "/",
+                }));
+            if (accounts.length === 0) return null;
+            return (
+                <Typography component="p" sx={bodySx}>
+                    {block.intro ?? "Full rate history and conditions:"}{" "}
+                    {accounts.map((account, index) => (
+                        <Box component="span" key={account.path}>
+                            {index > 0
+                                ? index === accounts.length - 1
+                                    ? " and "
+                                    : ", "
+                                : null}
+                            <MuiLink
+                                component={RouterLink}
+                                to={account.path}
+                                sx={{ color: primaryColor }}
+                            >
+                                {account.name}
+                            </MuiLink>
+                        </Box>
+                    ))}
+                    .
+                </Typography>
+            );
+        }
         case "cta":
             return (
                 <Paper
@@ -580,17 +630,27 @@ function Block({ block }: { block: ArticleBlock }) {
     }
 }
 
-/** Render a list of article/comparison blocks without an `Article` wrapper. */
-export const ContentBlocks = ({ blocks }: { blocks: ArticleBlock[] }) => (
+/** Render article blocks, with the optional article for comparison sections. */
+export const ContentBlocks = ({
+    blocks,
+    article,
+}: {
+    blocks: ArticleBlock[];
+    article?: Article;
+}) => (
     <Box>
         {blocks.map((block, index) => (
-            <Block key={`${block.kind}-${index}`} block={block} />
+            <Block
+                key={`${block.kind}-${index}`}
+                block={block}
+                article={article}
+            />
         ))}
     </Box>
 );
 
 export const ArticleBody = ({ article }: { article: Article }) => (
-    <ContentBlocks blocks={article.blocks} />
+    <ContentBlocks blocks={article.blocks} article={article} />
 );
 
 /** H2 anchors for a block list, used by the contents rail. */

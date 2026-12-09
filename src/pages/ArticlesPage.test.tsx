@@ -191,6 +191,48 @@ describe("ArticlePage", () => {
         expect(within(table).getAllByRole("row").length).toBeGreaterThan(1);
     });
 
+    it("renders a comparison article with the live rate table and account links", () => {
+        const article = ARTICLES.find(
+            (entry) => entry.slug === "uob-one-vs-ocbc-360",
+        )!;
+        renderArticle(article.slug);
+
+        expect(
+            screen.getByRole("heading", { level: 1, name: article.title }),
+        ).toBeTruthy();
+        expect(screen.getByText(/Verdict/i)).toBeTruthy();
+
+        const table = screen.getByRole("table", {
+            name: /interest rate comparison/i,
+        });
+        expect(within(table).getByText("UOB One")).toBeTruthy();
+        expect(within(table).getByText("OCBC 360")).toBeTruthy();
+
+        expect(
+            screen.getByRole("heading", {
+                level: 2,
+                name: /frequently asked questions/i,
+            }),
+        ).toBeTruthy();
+        expect(
+            screen.getByText(/Is UOB One or OCBC 360 better in 2026/i),
+        ).toBeTruthy();
+
+        for (const path of ["/bank/uob/one-account", "/bank/ocbc/360-account"]) {
+            expect(
+                screen
+                    .getAllByRole("link")
+                    .some((link) => link.getAttribute("href") === path),
+            ).toBe(true);
+        }
+
+        expect(
+            document.head
+                .querySelector('link[rel="canonical"]')
+                ?.getAttribute("href"),
+        ).toBe(`https://hysa.jh123x.com/articles/${article.slug}`);
+    });
+
     it("shows the not-found page for an unknown slug", () => {
         renderArticle("not-a-real-article");
         expect(

@@ -35,8 +35,8 @@ export async function withBankRegistry(fn) {
 }
 
 /**
- * Load the bank registry, article metadata and comparison content in one Vite
- * SSR session. Used by the sitemap, llms.txt and docs-check scripts.
+ * Load the bank registry and article metadata in one Vite SSR session. Used by
+ * the sitemap, llms.txt and docs-check scripts.
  */
 export async function withSiteModules(fn) {
   const server = await createServer({
@@ -49,14 +49,7 @@ export async function withSiteModules(fn) {
   try {
     const { bankRegistry } = await server.ssrLoadModule("/src/banks/index.ts");
     const { ARTICLES } = await server.ssrLoadModule("/src/data/articles.ts");
-    const { COMPARISONS } = await server.ssrLoadModule(
-      "/src/data/comparisons.ts",
-    );
-    return await fn({
-      bankRegistry,
-      articles: ARTICLES,
-      comparisons: COMPARISONS,
-    });
+    return await fn({ bankRegistry, articles: ARTICLES });
   } finally {
     await server.close();
   }

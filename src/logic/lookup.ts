@@ -40,12 +40,6 @@ const PAGES: Omit<LookupResult, "score" | "category">[] = [
         path: "/articles",
     },
     {
-        id: "page-compare",
-        title: "Head-to-head account comparisons",
-        subtitle: "Side-by-side EIR comparisons for the pairs savers argue about.",
-        path: "/compare",
-    },
-    {
         id: "page-faq",
         title: "Frequently asked questions",
         subtitle: "Answers on EIR, bonus criteria, SDIC, fees and switching.",

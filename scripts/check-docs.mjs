@@ -26,7 +26,6 @@ const STATIC_ROUTES = [
   "/",
   "/high-yield-savings-account-singapore",
   "/articles",
-  "/compare",
   "/changelog",
   "/lookup",
   "/history",
@@ -179,7 +178,7 @@ function checkTimeline(flow, steps, device, timeline, key) {
 
 }
 
-function checkSitemap(registry, articles, comparisons) {
+function checkSitemap(registry, articles) {
   const sitemap = readText("public/sitemap.xml");
   if (!sitemap) return;
 
@@ -195,9 +194,6 @@ function checkSitemap(registry, articles, comparisons) {
       }),
     ).filter(Boolean),
     ...articles.map((article) => `${SITE}/articles/${article.slug}`),
-    ...comparisons.map(
-      (comparison) => `${SITE}/compare/${comparison.slug}`,
-    ),
   ]);
   const actual = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => match[1],
@@ -224,8 +220,7 @@ function checkSitemap(registry, articles, comparisons) {
   }
 }
 
-const { bankRegistry: registry, articles, comparisons } =
-  await withSiteModules((loaded) => loaded);
+const { bankRegistry: registry, articles } = await withSiteModules((loaded) => loaded);
 
 await withWalkthroughModules(async ({ flows, devices, docs, timelines }) => {
   const docsPath = docs.DOCS_PATH;
@@ -354,7 +349,7 @@ await withWalkthroughModules(async ({ flows, devices, docs, timelines }) => {
     }
   }
 
-  checkSitemap(registry, articles, comparisons);
+  checkSitemap(registry, articles);
 });
 
 if (errors.length > 0) {

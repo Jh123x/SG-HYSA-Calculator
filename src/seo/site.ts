@@ -84,12 +84,6 @@ export const TIERS_TITLE =
 export const TIERS_DESCRIPTION =
     "What MAS bank licence tiers mean, which tracked Singapore banks are in each tier, and what 'Not a bank' means for SDIC deposit protection and segregated investment funds. SGS Primary Dealer is explained separately.";
 
-export const COMPARE_PATH = "/compare";
-export const COMPARE_TITLE =
-    "Head-to-Head Savings Account Comparisons — SG HYSA";
-export const COMPARE_DESCRIPTION =
-    "Side-by-side comparisons of the Singapore savings accounts savers argue about, with live EIR tables, balance caps, salary and spend conditions, and a clear verdict.";
-
 /** Single canonical legal and data notice. */
 export const LEGAL_PATH = "/legal";
 export const LEGAL_TITLE = "Legal & Data Notice — SG HYSA Calculator";

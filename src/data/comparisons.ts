@@ -1,15 +1,14 @@
 /**
- * Head-to-head savings account comparisons.
+ * Head-to-head savings account comparison content.
  *
- * These pages answer the queries people type into forums and search engines
+ * These entries answer the queries people type into forums and search engines
  * ("UOB One vs OCBC 360", "Chocolate Finance vs Maribank") with a side-by-side
  * table generated from the same bank registry the calculator uses. The prose
- * is deliberately stored as plain data so the page, the route manifest, the
- * RSS feed and the sitemap all read the same content without importing React.
+ * is deliberately stored as plain data; `comparisonArticles.ts` maps each entry
+ * onto the article model so `/articles/<slug>` owns the route and sitemap.
  *
- * Keep `accountSlugs` in registry order where possible: the comparison table
- * renders them in that order, and `comparisonsForAccount()` uses the list to
- * cross-link every account detail page.
+ * Keep `accountSlugs` in registry order: the comparison table renders them in
+ * that order.
  */
 
 import type { Profile } from "@/types/profile";
@@ -25,7 +24,7 @@ export interface ComparisonProfile {
 }
 
 export interface Comparison {
-    /** URL segment under `/compare/`. */
+    /** Article slug: the comparison is served at `/articles/<slug>`. */
     slug: string;
     /** Visible H1. */
     title: string;
@@ -37,7 +36,7 @@ export interface Comparison {
     updatedAt: string;
     readingMinutes: number;
     keywords: string[];
-    /** Registry slugs compared on this page, in table order. */
+    /** Registry slugs compared in this article, in table order. */
     accountSlugs: string[];
     /** One-paragraph answer shown above the table. */
     verdict: string;
@@ -625,18 +624,3 @@ export const COMPARISONS: Comparison[] = [
         ],
     },
 ];
-
-export function getComparison(slug: string): Comparison | undefined {
-    return COMPARISONS.find((comparison) => comparison.slug === slug);
-}
-
-export function comparisonPath(slug: string): string {
-    return `/compare/${slug}`;
-}
-
-/** Comparisons that include the given registry account slug. */
-export function comparisonsForAccount(accountSlug: string): Comparison[] {
-    return COMPARISONS.filter((comparison) =>
-        comparison.accountSlugs.includes(accountSlug),
-    );
-}
