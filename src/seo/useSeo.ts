@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { robotsContent } from "./prerender";
-import { absoluteUrl } from "./site";
+import { absoluteUrl, DEFAULT_OG_IMAGE, ogUrl, SITE_LONG_NAME, type OgImage } from "./site";
 
 const SEO_ATTR = "data-seo";
 
@@ -13,6 +13,11 @@ export interface SeoConfig {
     path: string;
     /** Open Graph type. Defaults to `website`. */
     ogType?: string;
+    /**
+     * Open Graph card for this route. Defaults to the site-wide card, so
+     * routes without their own generated image still share a 1200x630 card.
+     */
+    ogImage?: OgImage;
     /** Exclude the page from search indexes (e.g. unknown bank slugs). */
     noindex?: boolean;
     /** JSON-LD payload. Replaces the previous route's structured data. */
@@ -65,15 +70,28 @@ export function applySeo(config: SeoConfig): void {
 
     document.title = config.title;
 
+    const image = config.ogImage ?? DEFAULT_OG_IMAGE;
     const robots = robotsContent(config.noindex);
     upsertMeta("name", "description", config.description);
     upsertMeta("name", "robots", robots);
     upsertMeta("property", "og:title", config.title);
     upsertMeta("property", "og:description", config.description);
-    upsertMeta("property", "og:url", absoluteUrl(config.path));
+    upsertMeta("property", "og:url", ogUrl(config.path));
     upsertMeta("property", "og:type", config.ogType ?? "website");
+    upsertMeta("property", "og:site_name", SITE_LONG_NAME);
+    upsertMeta("property", "og:locale", "en_SG");
+    upsertMeta("property", "og:image", image.url);
+    upsertMeta("property", "og:image:type", "image/png");
+    upsertMeta("property", "og:image:width", String(image.width));
+    upsertMeta("property", "og:image:height", String(image.height));
+    upsertMeta("property", "og:image:alt", image.alt);
+    upsertMeta("property", "og:image:secure_url", image.url);
+    upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", config.title);
     upsertMeta("name", "twitter:description", config.description);
+    upsertMeta("name", "twitter:image", image.url);
+    upsertMeta("name", "twitter:image:src", image.url);
+    upsertMeta("name", "twitter:image:alt", image.alt);
 
     let canonical = document.head.querySelector<HTMLLinkElement>(
         'link[rel="canonical"]',
@@ -104,6 +122,7 @@ export function useSeo(config: SeoConfig): void {
             description: config.description,
             path: config.path,
             ogType: config.ogType,
+            ogImage: config.ogImage,
             noindex: config.noindex,
             structuredData: serialised ? JSON.parse(serialised) : undefined,
         });
@@ -112,6 +131,10 @@ export function useSeo(config: SeoConfig): void {
         config.description,
         config.path,
         config.ogType,
+        config.ogImage?.url,
+        config.ogImage?.width,
+        config.ogImage?.height,
+        config.ogImage?.alt,
         config.noindex,
         serialised,
     ]);

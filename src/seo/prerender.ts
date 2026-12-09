@@ -10,7 +10,7 @@
  * so a crawler and a browser see identical metadata.
  */
 
-import { absoluteUrl } from "./site";
+import { absoluteUrl, DEFAULT_OG_IMAGE, ogUrl, SITE_LONG_NAME } from "./site";
 import type { SeoConfig } from "./useSeo";
 
 export const SEO_HEAD_START = "<!-- seo:head:start -->";
@@ -50,17 +50,31 @@ function escapeJson(payload: object): string {
  */
 export function renderSeoHead(config: SeoConfig): string {
     const url = absoluteUrl(config.path);
+    const socialUrl = ogUrl(config.path);
+    const image = config.ogImage ?? DEFAULT_OG_IMAGE;
     const tags = [
         `<title>${escapeText(config.title)}</title>`,
         `<meta name="description" content="${escapeAttribute(config.description)}" />`,
         `<meta name="robots" content="${robotsContent(config.noindex)}" />`,
         `<meta property="og:type" content="${escapeAttribute(config.ogType ?? "website")}" />`,
+        `<meta property="og:site_name" content="${escapeAttribute(SITE_LONG_NAME)}" />`,
+        `<meta property="og:locale" content="en_SG" />`,
         `<meta property="og:title" content="${escapeAttribute(config.title)}" />`,
         `<meta property="og:description" content="${escapeAttribute(config.description)}" />`,
-        `<meta property="og:url" content="${url}" />`,
+        `<meta property="og:url" content="${socialUrl}" />`,
+        `<meta property="og:image" content="${escapeAttribute(image.url)}" />`,
+        `<meta property="og:image:type" content="image/png" />`,
+        `<meta property="og:image:width" content="${image.width}" />`,
+        `<meta property="og:image:height" content="${image.height}" />`,
+        `<meta property="og:image:alt" content="${escapeAttribute(image.alt)}" />`,
+        `<meta property="og:image:secure_url" content="${escapeAttribute(image.url)}" />`,
         `<link rel="canonical" href="${url}" />`,
+        `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="twitter:title" content="${escapeAttribute(config.title)}" />`,
         `<meta name="twitter:description" content="${escapeAttribute(config.description)}" />`,
+        `<meta name="twitter:image" content="${escapeAttribute(image.url)}" />`,
+        `<meta name="twitter:image:src" content="${escapeAttribute(image.url)}" />`,
+        `<meta name="twitter:image:alt" content="${escapeAttribute(image.alt)}" />`,
     ];
 
     if (config.structuredData) {

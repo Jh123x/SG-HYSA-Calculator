@@ -16,6 +16,7 @@ import type { Article } from "@/data/articles";
 import { ARTICLE_CATEGORY_LABELS, articlePath } from "@/data/articleMeta";
 import type { FaqEntry } from "@/data/faq";
 import {
+    accountOgImage,
     ARTICLES_DESCRIPTION,
     ARTICLES_TITLE,
     bankDescription,
@@ -32,6 +33,7 @@ import {
     CHANGELOG_DESCRIPTION,
     CHANGELOG_PATH,
     CHANGELOG_TITLE,
+    DEFAULT_OG_IMAGE,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
     GUIDE_DESCRIPTION,
@@ -65,6 +67,7 @@ export function homeSeo(accounts: readonly SchemaAccount[]): SeoConfig {
         title: HOME_TITLE,
         description: HOME_DESCRIPTION,
         path: "/",
+        ogImage: DEFAULT_OG_IMAGE,
         structuredData: buildHomeStructuredData([...accounts]),
     };
 }
@@ -280,6 +283,7 @@ export function accountSeo(account: Account, path: string): SeoConfig {
         title: bankTitle(account.name),
         description,
         path,
+        ogImage: accountOgImage(account.slug, account.name),
         structuredData: buildAccountStructuredData({
             name: account.name,
             path,
