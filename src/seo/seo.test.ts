@@ -21,6 +21,8 @@ import {
     HISTORY_TITLE,
     HOME_DESCRIPTION,
     HOME_TITLE,
+    LEGAL_DESCRIPTION,
+    LEGAL_TITLE,
     OPTIMIZE_DESCRIPTION,
     OPTIMIZE_TITLE,
     SITE_URL,
@@ -69,6 +71,7 @@ describe("SEO copy", () => {
         { title: LOOKUP_TITLE, description: LOOKUP_DESCRIPTION },
         { title: OPTIMIZE_TITLE, description: OPTIMIZE_DESCRIPTION },
         { title: WALKTHROUGH_TITLE, description: WALKTHROUGH_DESCRIPTION },
+        { title: LEGAL_TITLE, description: LEGAL_DESCRIPTION },
     ];
 
     it("keeps titles short enough for search results", () => {
@@ -165,7 +168,7 @@ describe("structured data", () => {
     });
 
     it("dates the articles page by its newest article or pinned changelog entry", () => {
-        const seo = articlesSeo(ARTICLES, "2026-12-08");
+        const seo = articlesSeo(ARTICLES, "2027-01-01");
         const graph = (
             seo.structuredData as {
                 "@graph": { "@type": string; dateModified?: string }[];
@@ -174,7 +177,7 @@ describe("structured data", () => {
         expect(
             graph.find((node) => node["@type"] === "CollectionPage")
                 ?.dateModified,
-        ).toBe("2026-12-08");
+        ).toBe("2027-01-01");
     });
 
     it("emits a visible FAQPage for the FAQ entries", () => {

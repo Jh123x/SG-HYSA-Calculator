@@ -25,6 +25,13 @@ describe("Footer", () => {
     expect(link.getAttribute("href")).toBe(ISSUES_URL);
   });
 
+  it("links to the legal notice next to the issue link", () => {
+    const { getByRole } = renderFooter();
+    const link = getByRole("link", { name: "Legal and data notice" });
+    expect(link.getAttribute("href")).toBe("/legal");
+    expect(link.getAttribute("tabindex")).toBe("0");
+  });
+
   it("shows the affiliation notice", () => {
     const { container } = renderFooter();
     expect(container.textContent).toContain(

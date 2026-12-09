@@ -22,6 +22,7 @@ const STATIC_PATHS = [
   { path: "/tiers", priority: "0.7" },
   { path: "/optimize", priority: "0.8" },
   { path: "/walkthrough", priority: "0.7" },
+  { path: "/legal", priority: "0.3" },
 ];
 
 function generate({ bankRegistry: registry, articles }) {

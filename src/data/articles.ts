@@ -5,7 +5,31 @@
  * through Vite's SSR loader without pulling React into the build scripts.
  */
 
-export type ArticleCategory = "explainer" | "rate-watch" | "data";
+import type { Profile } from "@/types/profile";
+import { COMPARISON_ARTICLES } from "./comparisonArticles";
+
+export type ArticleCategory =
+    | "explainer"
+    | "rate-watch"
+    | "data"
+    | "comparison";
+
+export interface ArticleComparisonProfile {
+    /** Column heading in the rate table. */
+    label: string;
+    /** Small print explaining exactly which conditions the profile meets. */
+    note: string;
+    profile: Profile;
+}
+
+/** Metadata for the live side-by-side table inside a comparison article. */
+export interface ArticleComparison {
+    /** Registry slugs compared, in table order. */
+    accountSlugs: string[];
+    profiles: ArticleComparisonProfile[];
+    /** One-paragraph answer shown above the table. */
+    verdict: string;
+}
 
 export type ArticleBlock =
     | { kind: "p"; text: string }
@@ -39,6 +63,8 @@ export type ArticleBlock =
           limit?: number;
           caption?: string;
       }
+    | { kind: "comparisonRates" }
+    | { kind: "accountLinks"; slugs: string[]; intro?: string }
     | { kind: "cta"; title: string; text: string; label: string; to: string };
 
 export interface ArticleFaqEntry {
@@ -59,11 +85,13 @@ export interface Article {
     keywords: string[];
     blocks: ArticleBlock[];
     faq?: ArticleFaqEntry[];
+    /** Present when the article renders the live comparison rate table. */
+    comparison?: ArticleComparison;
 }
 
 export { ARTICLE_CATEGORY_LABELS, articlePath } from "./articleMeta";
 
-export const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
     {
         slug: "singapore-savings-rate-changes-2026",
         title: "Singapore Savings Account Rate Changes in 2026",
@@ -790,6 +818,11 @@ export const ARTICLES: Article[] = [
             },
         ],
     },
+];
+
+export const ARTICLES: Article[] = [
+    ...BASE_ARTICLES,
+    ...COMPARISON_ARTICLES,
 ];
 
 export function getArticle(slug: string): Article | undefined {

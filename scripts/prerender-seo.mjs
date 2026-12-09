@@ -35,6 +35,7 @@ function sourceForPath(path) {
   if (path === "/optimize") return "src/pages/OptimizePage.tsx";
   if (path === "/tiers") return "src/pages/TiersPage.tsx";
   if (path === "/lookup") return "src/pages/LookupPage.tsx";
+  if (path === "/legal") return "src/pages/LegalPage.tsx";
   if (path === "/articles") return "src/pages/ArticlesPage.tsx";
   if (path.startsWith("/articles/")) return "src/pages/ArticlePage.tsx";
   if (path === "/high-yield-savings-account-singapore")

@@ -35,8 +35,8 @@ export async function withBankRegistry(fn) {
 }
 
 /**
- * Load both the bank registry and the article metadata in one Vite SSR
- * session. Used by the sitemap, llms.txt and docs-check scripts.
+ * Load the bank registry and article metadata in one Vite SSR session. Used by
+ * the sitemap, llms.txt and docs-check scripts.
  */
 export async function withSiteModules(fn) {
   const server = await createServer({

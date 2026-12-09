@@ -84,6 +84,17 @@ export const TIERS_TITLE =
 export const TIERS_DESCRIPTION =
     "What MAS bank licence tiers mean, which tracked Singapore banks are in each tier, and what 'Not a bank' means for SDIC deposit protection and segregated investment funds. SGS Primary Dealer is explained separately.";
 
+/** Single canonical legal and data notice. */
+export const LEGAL_PATH = "/legal";
+export const LEGAL_TITLE = "Legal & Data Notice — SG HYSA Calculator";
+export const LEGAL_DESCRIPTION =
+    "What the SG HYSA Calculator is, how your profile data and analytics are handled, why bank links may change, how rates are checked and how to report a problem.";
+/**
+ * Date the notice was last reviewed. The page renders this as
+ * "Last updated: <month year>" and the schema uses the full ISO date.
+ */
+export const LEGAL_LAST_UPDATED = "2026-12-10";
+
 export const BANK_NOT_FOUND_TITLE = "Bank Not Found — SG HYSA Calculator";
 export const NOT_FOUND_TITLE = "Page Not Found — SG HYSA Calculator";
 export const NOT_FOUND_DESCRIPTION =
@@ -108,12 +119,12 @@ export function absoluteUrl(path: string): string {
 
 /** Title used for an account detail page. */
 export function bankTitle(name: string): string {
-    return `${name} Interest Rate & EIR — HYSA Calculator`;
+    return `${name} Interest Rate & Calculator`;
 }
 
 /** Description used for an account detail page. */
 export function bankDescription(name: string): string {
-    return `${name} interest rate history and EIR. See every dated rate change, the current effective rate for your balance, and the conditions that affect it.`;
+    return `${name} interest rate and calculator: the current EIR for your balance, every dated rate change, and the salary, spend and balance conditions behind it.`;
 }
 
 /** Title used for a bank overview page. */

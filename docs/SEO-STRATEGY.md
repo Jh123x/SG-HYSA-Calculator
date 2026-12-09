@@ -386,8 +386,8 @@ then add the next.
 
 ### P3 — 90–180 days
 
-- Programmatic “X vs Y” account comparison pages, only where the data is genuinely
-  different; monitor cannibalisation before scaling.
+- Programmatic “X vs Y” account comparison articles under `/articles`, only where
+  the data is genuinely different; monitor cannibalisation before scaling.
 - Monthly refresh cadence: update the year in titles, the “last updated” date and the
   guide’s rate commentary.
 - Brand/entity work: consistent `Organization` details, author profiles, `sameAs`

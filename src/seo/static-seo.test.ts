@@ -35,6 +35,11 @@ describe("static SEO files", () => {
     expect(redirects).toMatch(/^\/changelog\s+\/changelog\.html\s+200\s*$/m);
     expect(redirects).toMatch(/^\/articles\/\*\s+\/index\.html\s+200\s*$/m);
     expect(redirects).toMatch(/^\/lookup\s+\/lookup\.html\s+200\s*$/m);
+    expect(redirects).toMatch(/^\/legal\s+\/legal\.html\s+200\s*$/m);
+    expect(redirects).toMatch(
+      /^\/articles\/uob-one-vs-ocbc-360\s+\/articles\/uob-one-vs-ocbc-360\.html\s+200\s*$/m,
+    );
+    expect(redirects).not.toContain("/compare");
   });
 
   it("keeps the custom 404 page out of the index", () => {

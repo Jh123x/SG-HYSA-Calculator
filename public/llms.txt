@@ -4,7 +4,7 @@
 > the effective interest rate (EIR) and the yearly interest you would actually
 > earn for your own balance, age, salary and spending.
 
-Last updated: 2026-12-08. Rates are compiled from official bank pages, and every
+Last updated: 2026-12-09. Rates are compiled from official bank pages, and every
 account page lists its dated rate snapshots with source links. This is a
 comparison tool, not financial advice.
 
@@ -20,7 +20,7 @@ comparison tool, not financial advice.
 
 - [Calculator](https://hysa.jh123x.com/): current EIR and yearly interest for every account, sortable by rate or by dollars earned.
 - [High yield savings account Singapore guide](https://hysa.jh123x.com/high-yield-savings-account-singapore): how HYSAs work, a live S$50,000 comparison table, which account fits which profile, and the conditions behind each rate.
-- [Articles and rate updates](https://hysa.jh123x.com/articles): explainers, comparisons and dated rate updates for Singapore savings accounts.
+- [Articles and rate updates](https://hysa.jh123x.com/articles): explainers, head-to-head comparisons and dated rate updates for Singapore savings accounts.
 - [Lookup](https://hysa.jh123x.com/lookup): search accounts, banks, rate history, articles and FAQ answers in one place.
 - [Rate history](https://hysa.jh123x.com/history): dated rate changes per account, with charts.
 - [Optimize](https://hysa.jh123x.com/optimize): the best account for a profile, plus one-step improvements and their yearly value.
@@ -35,6 +35,10 @@ comparison tool, not financial advice.
 - [MAS Bank Licence Tiers Explained](https://hysa.jh123x.com/articles/mas-bank-licence-tiers-explained): A bank badge tells you what a provider is licensed to do, not how safe it is. Here is every MAS banking licence type, what it permits, and what it means for your savings.
 - [High Yield Savings Account vs Fixed Deposit in Singapore](https://hysa.jh123x.com/articles/high-yield-savings-account-vs-fixed-deposit): A HYSA keeps your money accessible but the rate can move. A fixed deposit locks in a rate but your money. Here is how to choose between them.
 - [Best Savings Account in Singapore Without Salary Credit](https://hysa.jh123x.com/articles/best-savings-account-without-salary-credit-singapore): No salary credit does not mean no interest. These accounts pay a flat or tiered rate without forcing you to move your income — with trade-offs worth understanding.
+- [UOB One vs OCBC 360: Which Pays More in 2026?](https://hysa.jh123x.com/articles/uob-one-vs-ocbc-360): OCBC 360 pays more up to S$100,000 when you meet its salary, spend and top-up conditions. UOB One overtakes it above S$100,000 because its tiers still pay to S$150,000.
+- [OCBC 360 vs DBS Multiplier: Which Fits Your Profile?](https://hysa.jh123x.com/articles/ocbc-360-vs-dbs-multiplier): DBS Multiplier wins at S$50,000 on salary and card spend alone. OCBC 360 wins from S$100,000, and pulls ahead if you also grow your balance by S$500 a month.
+- [Maribank vs GXS vs Trust: Which Digital Bank Pays Most?](https://hysa.jh123x.com/articles/maribank-vs-gxs-vs-trust): GXS pays the most on a simple S$50,000 balance through its 3-month Boost Pocket, but the money is locked. Maribank is the simplest account, and Trust only competes at S$100,000+ or with several Flex scoops.
+- [Chocolate Finance vs Maribank: Higher Yield or SDIC Protection?](https://hysa.jh123x.com/articles/chocolate-finance-vs-maribank): Chocolate Finance pays roughly twice Maribank's base rate, but it is not a bank and is not SDIC-protected. Maribank is the safer home for an emergency fund; Chocolate suits cash you can treat as an investment.
 
 ## Banks tracked (13)
 

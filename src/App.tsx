@@ -29,6 +29,7 @@ const LookupPage = lazy(() => import("./pages/LookupPage"));
 const TiersPage = lazy(() => import("./pages/TiersPage"));
 const OptimizePage = lazy(() => import("./pages/OptimizePage"));
 const WalkthroughPage = lazy(() => import("./pages/WalkthroughPage"));
+const LegalPage = lazy(() => import("./pages/LegalPage"));
 
 const defaults = NewProfile({});
 
@@ -288,6 +289,15 @@ export const App = () => {
               </Box>
             }>
               <WalkthroughPage />
+            </Suspense>
+          } />
+          <Route path="/legal" element={
+            <Suspense fallback={
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                <CircularProgress sx={{ color: primaryColor }} />
+              </Box>
+            }>
+              <LegalPage />
             </Suspense>
           } />
           <Route path="*" element={<NotFoundPage />} />

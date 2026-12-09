@@ -3,6 +3,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import UpdateOutlinedIcon from "@mui/icons-material/UpdateOutlined";
 import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
+import CompareArrowsOutlinedIcon from "@mui/icons-material/CompareArrowsOutlined";
 import { Link as RouterLink } from "react-router";
 import {
     accentAmber,
@@ -27,6 +28,7 @@ export const CATEGORY_STYLE: Record<
     explainer: { color: primaryColor, icon: MenuBookOutlinedIcon },
     "rate-watch": { color: accentAmber, icon: UpdateOutlinedIcon },
     data: { color: accentGreen, icon: InsightsOutlinedIcon },
+    comparison: { color: primaryColor, icon: CompareArrowsOutlinedIcon },
 };
 
 export function formatArticleDate(iso: string): string {

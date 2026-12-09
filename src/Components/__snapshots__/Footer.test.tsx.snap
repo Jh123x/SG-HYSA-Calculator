@@ -108,6 +108,34 @@ exports[`Footer > should match snapshot 1`] = `
       </a>
     </div>
     <a
+      aria-label="Legal and data notice"
+      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-1ovu3vs-MuiButtonBase-root-MuiButton-root"
+      data-discover="true"
+      href="/legal"
+      tabindex="0"
+    >
+      <span
+        class="MuiButton-icon MuiButton-startIcon css-t70kls-MuiButton-startIcon"
+      >
+        <svg
+          aria-hidden="true"
+          class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+          data-testid="GavelOutlinedIcon"
+          focusable="false"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M1 21h12v2H1zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83zM12.32 1l5.66 5.66-2.83 2.83-5.66-5.66zM3.83 9.48l5.66 5.66-2.83 2.83L1 12.31z"
+          />
+        </svg>
+      </span>
+      <span
+        class="MuiBox-root css-u5d1ce"
+      >
+        Legal
+      </span>
+    </a>
+    <a
       aria-label="Report an issue"
       class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeSmall MuiButton-colorPrimary css-1ovu3vs-MuiButtonBase-root-MuiButton-root"
       href="https://github.com/Jh123x/SG-HYSA-Calculator/issues"

@@ -11,6 +11,7 @@ export const ARTICLE_CATEGORY_LABELS: Record<ArticleCategory, string> = {
     explainer: "Explainer",
     "rate-watch": "Rate watch",
     data: "Data",
+    comparison: "Comparison",
 };
 
 export function articlePath(slug: string): string {
