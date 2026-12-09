@@ -4,6 +4,7 @@ import {
   mergeProfileSearch,
   profileToSearch,
   searchToProfile,
+  sharedProfileToSearch,
 } from "./profileUrl";
 import { NewProfile } from "@/types/profile";
 
@@ -178,5 +179,12 @@ describe("profile query helpers", () => {
   it("returns an empty string when there is nothing to serialize", () => {
     expect(mergeProfileSearch(NewProfile({}), "")).toBe("");
     expect(mergeProfileSearch(NewProfile({}), "?flow=eir")).toBe("?flow=eir");
+  });
+
+  it("rebuilds a profile query from the pre-GTM shared marker", () => {
+    expect(
+      sharedProfileToSearch({ Savings: "50000", Salary: "6000", flow: "eir" }),
+    ).toBe("?Savings=50000&Salary=6000");
+    expect(sharedProfileToSearch({})).toBe("");
   });
 });
