@@ -429,9 +429,12 @@ Set up before the next content push:
 - **Google Search Console** (domain property): submit `sitemap.xml`; check Page
   Indexing for the guide; request indexing after deploy.
 - **Bing Webmaster Tools**: import from GSC; Bing feeds Copilot.
-- **GA4 via GTM**: add events for `guide_cta_click` (guide → calculator) and
-  `calculator_engaged` (first input change). The site already uses `replaceUrl` so
-  profile writes do not create fake page views.
+- **GA4 via GTM**: `index.html` strips profile params from shared links before
+  the container loads, then `src/logic/analytics.ts` sends `calculator_engaged`,
+  `guide_cta_click`, `account_opened`, `optimize_viewed`, `share_clicked`,
+  `sort_changed` and `outbound_bank_click` through `track()`, which refuses to
+  forward profile names or values. URL writes continue to use `replaceUrl`, so
+  they do not create fake page views.
 - **Rank tracking**: 10 keywords, weekly. Minimum set:
   `high yield savings account singapore`, `best high yield savings account singapore`,
   `high yield savings account singapore 2026`, `high interest savings account singapore`,

@@ -7,16 +7,11 @@
  * shareable links, and those values must not be sent to Google Analytics.
  *
  * `index.html` captures the native `replaceState` before the GTM snippet runs.
- * `replaceUrl` prefers that reference, so profile writes still update the
- * address bar without generating a page view. Route navigation continues to
- * use React Router's `pushState` and is tracked normally.
+ * The same reference strips profile params from a shared link before GTM
+ * loads, and `replaceUrl` prefers it for subsequent profile writes, so the
+ * address bar updates without generating a page view. Route navigation
+ * continues to use React Router's `pushState` and is tracked normally.
  */
-
-declare global {
-    interface Window {
-        __hysaNativeReplaceState?: History["replaceState"];
-    }
-}
 
 /**
  * Replace the current history entry without triggering analytics history

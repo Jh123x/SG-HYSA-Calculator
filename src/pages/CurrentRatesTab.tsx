@@ -36,6 +36,7 @@ import { useSeo } from "@/seo/useSeo";
 import { homeSeo } from "@/seo/routes";
 import { schemaAccounts } from "@/seo/accounts";
 import { prefetchRoute } from "@/data/prefetch";
+import { track } from "@/logic/analytics";
 
 /**
  * The chart pulls in the whole MUI X Charts stack (~90 kB gzipped). Keeping it
@@ -60,6 +61,11 @@ const SORT_OPTIONS: { value: SortableColumns; label: string }[] = [
   { value: "yearlyInterest", label: "Yearly Interest" },
   { value: "name", label: "Account Name" },
 ];
+
+/** Only the column is sent; sort direction and profile values stay local. */
+const trackSort = (column: SortableColumns) => {
+  track("sort_changed", { column });
+};
 
 /**
  * Current Rates tab:
@@ -162,6 +168,7 @@ const CurrentRatesTabDesktop = memo(function CurrentRatesTabDesktop({ profile }:
                   const val = e.target.value;
                   if (val === "name" || val === "yearlyInterest" || val === "effectiveInterest") {
                     setOrderBy(val);
+                    trackSort(val);
                   }
                 }}
                 sx={{
@@ -189,7 +196,11 @@ const CurrentRatesTabDesktop = memo(function CurrentRatesTabDesktop({ profile }:
               value={order}
               exclusive
               size="small"
-              onChange={(_, v) => v && setOrder(v)}
+              onChange={(_, v) => {
+                if (!v) return;
+                setOrder(v);
+                trackSort(orderBy);
+              }}
             >
               <ToggleButton value="asc" aria-label="Asc sort" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
                 <ArrowUpwardIcon fontSize="small" sx={{ mr: 0.5 }} />Asc
@@ -309,6 +320,7 @@ const CurrentRatesTabMobile = memo(function CurrentRatesTabMobile({ profile }: P
               const val = e.target.value;
               if (val === "name" || val === "yearlyInterest" || val === "effectiveInterest") {
                 setMobileSort(val);
+                trackSort(val);
               }
             }}
             sx={{
@@ -336,7 +348,11 @@ const CurrentRatesTabMobile = memo(function CurrentRatesTabMobile({ profile }: P
           value={mobileOrder}
           exclusive
           size="small"
-          onChange={(_, v) => v && setMobileOrder(v)}
+          onChange={(_, v) => {
+            if (!v) return;
+            setMobileOrder(v);
+            trackSort(mobileSort);
+          }}
         >
           <ToggleButton value="asc" aria-label="Asc sort" sx={{ ...TOGGLE_SX, px: 1, "&.Mui-selected:hover": { opacity: 0.85 } }}>
             <ArrowUpwardIcon fontSize="small" sx={{ mr: 0.5 }} />Asc
@@ -580,6 +596,10 @@ const MobileRateCard = memo(function MobileRateCard({
                 href={interest.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  track("account_opened", { slug: interest.slug });
+                  track("outbound_bank_click", { slug: interest.slug });
+                }}
                 size="small"
                 aria-label={`Visit the ${interest.name} website`}
                 sx={{ color: primaryColor }}

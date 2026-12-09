@@ -17,6 +17,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
 import { NewProfile } from "@/types/profile";
 import { GUIDE_FAQ } from "@/data/guide";
+import { track } from "@/logic/analytics";
 import { useSeo } from "@/seo/useSeo";
 import { guideDateModified, guideSeo } from "@/seo/routes";
 import { latestRateDate, schemaAccounts } from "@/seo/accounts";
@@ -42,6 +43,9 @@ const GUIDE_PROFILE = NewProfile({
     Spending: 1_000,
     GiroTransactions: 3,
 });
+
+/** Guide -> calculator CTAs; the event deliberately carries no profile data. */
+const trackGuideCta = () => track("guide_cta_click");
 
 interface GuideRow {
     slug: string;
@@ -177,6 +181,7 @@ export const HysaGuidePage = () => {
                     <Button
                         component={RouterLink}
                         to="/"
+                        onClick={trackGuideCta}
                         variant="contained"
                         endIcon={<ArrowForwardIcon />}
                         sx={{
@@ -229,7 +234,12 @@ export const HysaGuidePage = () => {
                 <Typography variant="body1" sx={bodySx}>
                     This guide compares every high-yield savings account
                     tracked by the{" "}
-                    <MuiLink component={RouterLink} to="/" sx={linkSx}>
+                    <MuiLink
+                        component={RouterLink}
+                        to="/"
+                        onClick={trackGuideCta}
+                        sx={linkSx}
+                    >
                         SG HYSA Calculator
                     </MuiLink>
                     . The table below is calculated live from the same rate
@@ -487,7 +497,12 @@ export const HysaGuidePage = () => {
                     >
                         Illustrative only. Rates, tiers and conditions change;
                         verify the current terms with the bank.{" "}
-                        <MuiLink component={RouterLink} to="/" sx={linkSx}>
+                        <MuiLink
+                            component={RouterLink}
+                            to="/"
+                            onClick={trackGuideCta}
+                            sx={linkSx}
+                        >
                             Calculate your own EIR →
                         </MuiLink>
                     </Typography>
@@ -718,6 +733,7 @@ export const HysaGuidePage = () => {
                     <Button
                         component={RouterLink}
                         to="/"
+                        onClick={trackGuideCta}
                         variant="contained"
                         endIcon={<ArrowForwardIcon />}
                         sx={{

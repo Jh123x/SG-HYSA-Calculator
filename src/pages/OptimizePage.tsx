@@ -29,6 +29,7 @@ import {
 } from "@/logic/optimizePriorities";
 import { useMobile } from "@/hooks/useMobile";
 import { useProfileUrlSync } from "@/hooks/useProfileUrlSync";
+import { track } from "@/logic/analytics";
 import {
   accentAmber,
   accentGreen,
@@ -405,6 +406,11 @@ export const OptimizePageView = memo(function OptimizePageView({ profile }: Opti
   const seo = useMemo(() => optimizeSeo(latestRateDate()), []);
   useSeo(seo);
 
+  // One view event per mount of the optimize route; no profile values.
+  useEffect(() => {
+    track("optimize_viewed");
+  }, []);
+
   return (
     <>
 
@@ -468,7 +474,7 @@ export const OptimizePageView = memo(function OptimizePageView({ profile }: Opti
             }}
           >
             <WatchWalkthroughButton flowId="optimize" compact={isMobile} />
-            <ShareButton profile={focus} compact />
+            <ShareButton profile={focus} compact surface="optimize" />
             <Button
               data-walkthrough="optimize-priorities"
               variant="outlined"
