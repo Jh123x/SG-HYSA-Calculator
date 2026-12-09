@@ -12,7 +12,7 @@ const SUMMARY: ShareSummary = {
 };
 
 const SUMMARY_TEXT =
-  "I'd earn S$1,710/yr (3.42% EIR) on UOB One — rates as of 8 Dec 2026. What does your balance earn?";
+  "I'd earn S$1,710/yr (3.42% EIR) on UOB One. Rates as of 8 Dec 2026. What does your balance earn?";
 
 const DATED_QUESTION =
   /^Rates as of \d{1,2} [A-Z][a-z]{2} \d{4}\. What does your balance earn\?$/;
@@ -98,7 +98,7 @@ describe("ShareButton", () => {
     const text = share.mock.calls[0][0].text as string;
 
     expect(text).toMatch(
-      /^I'd earn S\$[\d,]+\/yr \(\d+\.\d{2}% EIR\) on .+ — rates as of \d{1,2} [A-Z][a-z]{2} \d{4}\. What does your balance earn\?$/,
+      /^I'd earn S\$[\d,]+\/yr \(\d+\.\d{2}% EIR\) on .+\. Rates as of \d{1,2} [A-Z][a-z]{2} \d{4}\. What does your balance earn\?$/,
     );
     expect(text.startsWith("I'd earn")).toBe(true);
   });
@@ -188,7 +188,7 @@ describe("buildShareText", () => {
         asOfDate: "2026-12-01",
       }),
     ).toBe(
-      "I'd earn S$2,750/yr (2.70% EIR) on OCBC 360 — rates as of 1 Dec 2026. What does your balance earn?",
+      "I'd earn S$2,750/yr (2.70% EIR) on OCBC 360. Rates as of 1 Dec 2026. What does your balance earn?",
     );
   });
 

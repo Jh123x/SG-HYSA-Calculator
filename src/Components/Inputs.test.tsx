@@ -81,7 +81,7 @@ describe("Form Inputs", () => {
       `S$${Math.round(summary!.yearlyDollars).toLocaleString("en-SG")}/yr`,
     );
     expect(copied).toContain(`(${summary!.eirPercent.toFixed(2)}% EIR)`);
-    expect(copied).toMatch(/— rates as of \d{1,2} [A-Z][a-z]{2} \d{4}\./);
+    expect(copied).toMatch(/\. Rates as of \d{1,2} [A-Z][a-z]{2} \d{4}\./);
     expect(copied).toContain("What does your balance earn?");
     expect(copied).toContain("Savings=100000");
     expect(copied).not.toContain("My savings profile");

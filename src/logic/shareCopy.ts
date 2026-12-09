@@ -73,5 +73,5 @@ export function buildShareText(summary?: ShareSummary): string {
   }
 
   const { amount, eir } = formatShareResult(summary);
-  return `I'd earn ${amount} (${eir}% EIR) on ${summary.accountName} — rates as of ${formatShareDate(summary.asOfDate)}. ${SHARE_QUESTION}`;
+  return `I'd earn ${amount} (${eir}% EIR) on ${summary.accountName}. Rates as of ${formatShareDate(summary.asOfDate)}. ${SHARE_QUESTION}`;
 }

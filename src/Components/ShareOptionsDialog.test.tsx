@@ -106,7 +106,7 @@ describe("ShareOptionsDialog", () => {
     };
     expect(data.title).toBe("SG HYSA Calculator");
     expect(data.text).toContain(
-      "I'd earn S$1,710/yr (3.42% EIR) on UOB One — rates as of 8 Dec 2026. What does your balance earn?",
+      "I'd earn S$1,710/yr (3.42% EIR) on UOB One. Rates as of 8 Dec 2026. What does your balance earn?",
     );
     expect(data.text).toContain("https://hysa.jh123x.com");
     expect(data.files).toHaveLength(1);

@@ -235,7 +235,7 @@ export const ShareOptionsDialog = ({
       <DialogTitle sx={{ pb: 0.5 }}>Share your result</DialogTitle>
       <DialogContent ref={contentRef}>
         <Typography sx={{ color: mutedColor, fontSize: "0.8rem", mb: 1.5 }}>
-          Your phone&apos;s share sheet opens next — choose Instagram Stories,
+          Your phone&apos;s share sheet opens next. Choose Instagram Stories,
           LinkedIn or Reddit there. The image has the rate date and{" "}
           {SITE_URL.replace(/^https?:\/\//, "")} on it.
         </Typography>
@@ -304,7 +304,7 @@ export const ShareOptionsDialog = ({
         </Typography>
 
         <Typography sx={{ color: mutedColor, fontSize: "0.7rem", mt: 1.25 }}>
-          Instagram Stories cannot carry a clickable link — the site address
+          Instagram Stories cannot carry a clickable link. The site address
           is on the image. Add a link sticker for a tappable one.
         </Typography>
 
