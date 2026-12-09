@@ -87,6 +87,22 @@ describe("ShareButton", () => {
     expect(text).not.toMatch(/you should|guaranteed|best|recommend|I switched/i);
   });
 
+  it("computes the summary on demand when the rate page has not published it", async () => {
+    const share = mockShare();
+    const profile = NewProfile({ Savings: 50_000, Age: 30 });
+
+    render(<ShareButton profile={profile} />);
+    fireEvent.click(screen.getByRole("button", { name: /Share/ }));
+
+    await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
+    const text = share.mock.calls[0][0].text as string;
+
+    expect(text).toMatch(
+      /^I'd earn S\$[\d,]+\/yr \(\d+\.\d{2}% EIR\) on .+ — rates as of \d{1,2} [A-Z][a-z]{2} \d{4}\. What does your balance earn\?$/,
+    );
+    expect(text.startsWith("I'd earn")).toBe(true);
+  });
+
   it("omits the summary clause gracefully when no account can be computed", async () => {
     const share = mockShare();
 
