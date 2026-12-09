@@ -10,8 +10,10 @@ import {
   hasProfileSearch,
   mergeProfileSearch,
   searchToProfile,
+  sharedProfileToSearch,
 } from "./logic/profileUrl";
 import { replaceUrl } from "@/logic/browserHistory";
+import { trackCalculatorEngaged } from "@/logic/analytics";
 import { primaryColor } from "./consts/theme";
 
 const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
@@ -42,7 +44,14 @@ const readInitialProfileState = (): {
   profile: Profile;
   pendingUrlProfile: Profile | null;
 } => {
-  const urlSearch = window.location.search;
+  // The inline script in index.html strips shared profile params from the URL
+  // before GTM loads and keeps them in memory instead. Fall back to the query
+  // string for tests/dev builds where that script did not run.
+  const sharedProfile = window.__hysaSharedProfile;
+  const urlSearch =
+    sharedProfile !== undefined
+      ? sharedProfileToSearch(sharedProfile)
+      : window.location.search;
   const localStr = localStorage.getItem(STORE_KEY);
   const localProfile: Profile = localStr ? JSON.parse(localStr) : defaults;
   const urlProfile: Profile | null = hasProfileSearch(urlSearch)
@@ -79,8 +88,24 @@ export const App = () => {
   const latestProfile = useRef(currProfile);
   latestProfile.current = currProfile;
 
+  // The hydrated profile must not be written back into the address bar: a
+  // shared link is cleaned before GTM loads, and mirroring the values again on
+  // mount would undo that. Only a user action (edit or accepting a shared
+  // profile) turns URL syncing back on. A ref rather than a one-shot flag keeps
+  // this correct under StrictMode's double effect invocation.
+  const hasEditedProfile = useRef(false);
+
+  // User edits (typing, clearing) are the signal that the calculator was
+  // actually used and that the URL may mirror the profile again.
+  const updateProfile = useCallback((next: Profile) => {
+    hasEditedProfile.current = true;
+    setCurrProfile(next);
+    trackCalculatorEngaged();
+  }, []);
+
   const onAcceptShared = useCallback(() => {
     if (pendingUrlProfile) {
+      hasEditedProfile.current = true;
       setCurrProfile(pendingUrlProfile);
       localStorage.setItem(STORE_KEY, JSON.stringify(pendingUrlProfile));
       setPendingUrlProfile(null);
@@ -99,18 +124,26 @@ export const App = () => {
   // synchronous localStorage write and history replace for every character.
   // `pagehide` flushes the latest value so a reload never loses the profile.
   useEffect(() => {
-    const persist = (profile: Profile) => {
+    const save = (profile: Profile) => {
       localStorage.setItem(STORE_KEY, JSON.stringify(profile));
+    };
+    const persist = (profile: Profile) => {
+      save(profile);
       const search = mergeProfileSearch(profile, window.location.search);
       replaceUrl(`${window.location.pathname}${search}`);
     };
 
-    const timerId = window.setTimeout(() => persist(currProfile), 120);
-    const onPageHide = () => persist(latestProfile.current);
+    // Until the user edits, keep the address bar clean: no profile values on
+    // first load (shared or locally stored). `pagehide` only flushes storage.
+    const timerId = hasEditedProfile.current
+      ? window.setTimeout(() => persist(currProfile), 120)
+      : undefined;
+    // A reload must never lose the profile.
+    const onPageHide = () => save(latestProfile.current);
     window.addEventListener("pagehide", onPageHide);
 
     return () => {
-      window.clearTimeout(timerId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
       window.removeEventListener("pagehide", onPageHide);
     };
   }, [currProfile]);
@@ -122,7 +155,7 @@ export const App = () => {
           element={
             <Layout
               currProfile={currProfile}
-              setCurrProfile={setCurrProfile}
+              setCurrProfile={updateProfile}
               pendingUrlProfile={pendingUrlProfile}
               onAcceptShared={onAcceptShared}
               onRejectShared={onRejectShared}
