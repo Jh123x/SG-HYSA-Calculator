@@ -57,7 +57,7 @@ const tableCellSx = {
 } as const;
 
 /**
- * Live side-by-side EIR table for a comparison page.
+ * Live side-by-side EIR table for a comparison article.
  *
  * Every number comes from the bank registry and the same interest functions
  * the calculator uses, so a rate change updates the table without editing the
