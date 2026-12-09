@@ -43,7 +43,9 @@
     "walkthrough:docs": "node scripts/generate-walkthrough-docs.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "readme:screenshots": "node scripts/readme-screenshots.mjs",
-    "readme:screenshots:check": "node scripts/readme-screenshots.mjs --check"
+    "readme:screenshots:check": "node scripts/readme-screenshots.mjs --check",
+    "og:images": "node scripts/generate-og.mjs",
+    "og:check": "node scripts/generate-og.mjs --check"
   },
   "browserslist": {
     "production": [

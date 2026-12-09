@@ -35,6 +35,9 @@ yarn-error.log*
 !/scripts/check-docs.mjs
 !/scripts/generate-walkthrough-docs.mjs
 !/scripts/readme-screenshots.mjs
+!/scripts/generate-og.mjs
+!/scripts/og/
+!/scripts/og/**
 !/scripts/walkthrough/
 !/scripts/walkthrough/**
 !/scripts/release/
