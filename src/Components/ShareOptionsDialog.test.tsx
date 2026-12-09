@@ -76,6 +76,7 @@ describe("ShareOptionsDialog", () => {
     expect(
       await screen.findByRole("button", { name: /Reddit/ }),
     ).toBeTruthy();
+    expect(mockCreateDataUrl).toHaveBeenCalledWith(SUMMARY, "linkedin");
     await waitFor(() =>
       expect(mockCreateBlob).toHaveBeenCalledWith(SUMMARY, "instagram"),
     );

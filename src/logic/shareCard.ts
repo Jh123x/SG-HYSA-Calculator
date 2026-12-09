@@ -1,11 +1,15 @@
 /**
  * Share-card image generation for the mobile social options.
  *
- * The card is a user-specific PNG rendered with Canvas. The visual language
- * mirrors the build-time Open Graph cards in `scripts/og/` (same top bar,
- * logo mark, date pill, green accent, theme tokens and footer/disclaimer),
- * because those cards are rendered by Playwright at build time and cannot be
- * produced for a user's live profile in the browser.
+ * The card is a user-specific PNG rendered with Canvas. It follows the
+ * build-time Open Graph cards in `scripts/og/`: same 1200x630 landscape
+ * composition for LinkedIn/Reddit, same top bar, logo mark, date pill, stat
+ * card, green accent, theme tokens and footer/disclaimer. Instagram Stories
+ * uses a 9:16 adaptation of the same components.
+ *
+ * The OG cards are rendered by Playwright at build time for a demo profile;
+ * they cannot be produced for a user's live profile in the browser, so this
+ * module mirrors their layout at runtime.
  */
 
 import { SITE_LOGO_URL, SITE_URL } from "@/seo/site";
@@ -20,6 +24,7 @@ import {
 import {
   formatShareDate,
   formatShareResult,
+  formatShareYearly,
   SHARE_QUESTION,
 } from "./shareCopy";
 import type { ShareSummary } from "./shareSummary";
@@ -31,11 +36,14 @@ export interface ShareCardSize {
   height: number;
 }
 
-/** Stories get 9:16; LinkedIn and Reddit get a square that crops well. */
+/**
+ * LinkedIn and Reddit use the exact OG card size. Stories use a 9:16
+ * adaptation of the same composition.
+ */
 export const SHARE_CARD_SIZE: Record<SharePlatform, ShareCardSize> = {
   instagram: { width: 1080, height: 1920 },
-  linkedin: { width: 1200, height: 1200 },
-  reddit: { width: 1200, height: 1200 },
+  linkedin: { width: 1200, height: 630 },
+  reddit: { width: 1200, height: 630 },
 };
 
 /**
@@ -48,11 +56,17 @@ export const SHARE_CARD_FOOTER =
 export interface ShareCardModel {
   platform: SharePlatform;
   brand: string;
-  lead: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  meta: string;
+  dateLabel: string;
+  statLabel: string;
+  statValue: string;
+  statUnit: string;
   amount: string;
   detail: string;
   asOf: string;
-  dateLabel: string;
   question: string;
   site: string;
 }
@@ -75,11 +89,17 @@ export function buildShareCardModel(
   return {
     platform,
     brand: "SG HYSA Calculator",
-    lead: "I'd earn",
+    eyebrow: "Your yearly interest",
+    title: summary.accountName,
+    subtitle: SHARE_QUESTION,
+    meta: "Calculated from your savings profile. EIR after bonus conditions and balance caps.",
+    dateLabel: `Rates as of ${date}`,
+    statLabel: "Yearly interest",
+    statValue: `S$${formatShareYearly(summary.yearlyDollars)}`,
+    statUnit: `${eir}% EIR`,
     amount,
     detail: `${eir}% EIR on ${summary.accountName}`,
     asOf: `rates as of ${date}`,
-    dateLabel: `Rates as of ${date}`,
     question: SHARE_QUESTION,
     site: siteUrl.replace(/^https?:\/\//, "").replace(/\/+$/, ""),
   };
@@ -153,35 +173,61 @@ function roundedRect(
   ctx.rect(x, y, width, height);
 }
 
+interface TopBarMetrics {
+  padding: number;
+  topY: number;
+  logoSize: number;
+  brandSize: number;
+  pillFont: number;
+  pillHeight: number;
+}
+
+function topBarMetrics(
+  platform: SharePlatform,
+  width: number,
+  height: number,
+): TopBarMetrics {
+  if (platform === "instagram") {
+    return {
+      padding: width * 0.09,
+      topY: height * 0.075,
+      logoSize: 64,
+      brandSize: 30,
+      pillFont: 26,
+      pillHeight: 56,
+    };
+  }
+  // Values taken from scripts/og/template.html for the 1200x630 card.
+  return {
+    padding: 64,
+    topY: 75,
+    logoSize: 46,
+    brandSize: 21,
+    pillFont: 17,
+    pillHeight: 44,
+  };
+}
+
 /** Draws the OG card's top bar: logo + brand on the left, date pill right. */
 function drawTopBar(
   ctx: CanvasRenderingContext2D,
   model: ShareCardModel,
   width: number,
-  height: number,
-  padding: number,
+  metrics: TopBarMetrics,
   logo: HTMLImageElement | null,
 ): void {
-  const story = model.platform === "instagram";
-  const topY = story ? height * 0.075 : height * 0.085;
-  const logoSize = story ? 64 : 52;
+  const { padding, topY, logoSize, brandSize, pillFont, pillHeight } = metrics;
 
   if (logo !== null) {
-    ctx.drawImage(
-      logo,
-      padding,
-      topY - logoSize / 2,
-      logoSize,
-      logoSize,
-    );
+    ctx.drawImage(logo, padding, topY - logoSize / 2, logoSize, logoSize);
   } else {
     // Keep the layout stable if the mark cannot be loaded.
     ctx.fillStyle = SURFACE;
-    roundedRect(ctx, padding, topY - logoSize / 2, logoSize, logoSize, 14);
+    roundedRect(ctx, padding, topY - logoSize / 2, logoSize, logoSize, 12);
     ctx.fill();
     ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
     ctx.lineWidth = 2;
-    roundedRect(ctx, padding, topY - logoSize / 2, logoSize, logoSize, 14);
+    roundedRect(ctx, padding, topY - logoSize / 2, logoSize, logoSize, 12);
     ctx.stroke();
     setFont(ctx, logoSize * 0.36, "700");
     ctx.fillStyle = ACCENT;
@@ -190,17 +236,15 @@ function drawTopBar(
   }
 
   ctx.textAlign = "left";
-  setFont(ctx, story ? 36 : 30, "600");
+  setFont(ctx, brandSize, "600");
   ctx.fillStyle = TEXT;
   ctx.fillText(model.brand, padding + logoSize + 16, topY);
 
   // Date pill (same shape as the OG card).
-  const pillFont = story ? 28 : 24;
   setFont(ctx, pillFont, "600");
-  const dot = story ? 8 : 7;
-  const gap = story ? 12 : 10;
-  const padX = story ? 20 : 16;
-  const pillHeight = story ? 56 : 48;
+  const dot = pillFont * 0.42;
+  const gap = pillFont * 0.6;
+  const padX = pillFont * 1.1;
   const textWidth = ctx.measureText(model.dateLabel).width;
   const pillWidth = padX * 2 + dot * 2 + gap + textWidth;
   const pillX = width - padding - pillWidth;
@@ -220,11 +264,240 @@ function drawTopBar(
   ctx.fill();
 
   ctx.fillStyle = TEXT;
+  ctx.fillText(model.dateLabel, pillX + padX + dot * 2 + gap, topY);
+  ctx.textAlign = "center";
+}
+
+interface StatCardMetrics {
+  labelSize: number;
+  valueMax: number;
+  valueMin: number;
+  unitSize: number;
+  padding: number;
+}
+
+function drawStatCard(
+  ctx: CanvasRenderingContext2D,
+  model: ShareCardModel,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  metrics: StatCardMetrics,
+): void {
+  const gradient = ctx.createLinearGradient(x, y, x + width, y + height);
+  gradient.addColorStop(0, "rgba(91, 91, 214, 0.20)");
+  gradient.addColorStop(0.56, "rgba(19, 19, 22, 0.94)");
+  gradient.addColorStop(1, SURFACE);
+
+  ctx.fillStyle = gradient;
+  roundedRect(ctx, x, y, width, height, 24);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+  ctx.lineWidth = 2;
+  roundedRect(ctx, x, y, width, height, 24);
+  ctx.stroke();
+
+  ctx.textAlign = "left";
+  setFont(ctx, metrics.labelSize, "600");
+  ctx.fillStyle = MUTED;
   ctx.fillText(
-    model.dateLabel,
-    pillX + padX + dot * 2 + gap,
-    topY,
+    model.statLabel.toUpperCase(),
+    x + metrics.padding,
+    y + height * 0.16,
   );
+
+  const valueSize = fitFontSize(
+    ctx,
+    model.statValue,
+    width - metrics.padding * 2,
+    metrics.valueMax,
+    metrics.valueMin,
+    "700",
+  );
+  setFont(ctx, valueSize, "700");
+  ctx.fillStyle = GREEN;
+  ctx.fillText(
+    model.statValue,
+    x + metrics.padding,
+    y + height * 0.45,
+  );
+
+  setFont(ctx, metrics.unitSize, "400");
+  ctx.fillStyle = TEXT;
+  ctx.fillText(
+    model.statUnit,
+    x + metrics.padding,
+    y + height * 0.70,
+  );
+  ctx.textAlign = "center";
+}
+
+function drawFooter(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  padding: number,
+  lineY: number,
+  textY: number,
+  maxSize: number,
+): void {
+  ctx.textAlign = "left";
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(padding, lineY);
+  ctx.lineTo(width - padding, lineY);
+  ctx.stroke();
+
+  const size = fitFontSize(
+    ctx,
+    SHARE_CARD_FOOTER,
+    width - padding * 2,
+    maxSize,
+    12,
+    "400",
+  );
+  setFont(ctx, size, "400");
+  ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+  ctx.fillText(SHARE_CARD_FOOTER, padding, textY);
+  ctx.textAlign = "center";
+}
+
+/** 1200x630 layout, mirroring the generated OG cards. */
+function drawLandscapeCard(
+  ctx: CanvasRenderingContext2D,
+  model: ShareCardModel,
+  width: number,
+  height: number,
+  logo: HTMLImageElement | null,
+): void {
+  const metrics = topBarMetrics(model.platform, width, height);
+  const { padding } = metrics;
+  const statWidth = 344;
+  const gap = 46;
+  const leftWidth = width - padding * 2 - statWidth - gap;
+
+  drawTopBar(ctx, model, width, metrics, logo);
+
+  ctx.textAlign = "left";
+
+  // Eyebrow.
+  setFont(ctx, 16, "600");
+  ctx.fillStyle = "#9b9bf2";
+  ctx.fillText(model.eyebrow.toUpperCase(), padding, 190);
+
+  // Title.
+  const titleSize = fitFontSize(
+    ctx,
+    model.title,
+    leftWidth,
+    76,
+    40,
+    "700",
+  );
+  setFont(ctx, titleSize, "700");
+  ctx.fillStyle = TEXT;
+  ctx.fillText(model.title, padding, 250);
+
+  // Question/subtitle.
+  setFont(ctx, 30, "400");
+  ctx.fillStyle = MUTED;
+  const subtitleLines = wrapLines(ctx, model.subtitle, leftWidth, 2);
+  subtitleLines.forEach((line, index) => {
+    ctx.fillText(line, padding, 330 + index * 36);
+  });
+
+  // Context/meta.
+  setFont(ctx, 17, "400");
+  ctx.fillStyle = "#a1a1a8";
+  const metaLines = wrapLines(ctx, model.meta, leftWidth, 2);
+  metaLines.forEach((line, index) => {
+    ctx.fillText(line, padding, 420 + index * 25);
+  });
+
+  drawStatCard(
+    ctx,
+    model,
+    width - padding - statWidth,
+    170,
+    statWidth,
+    300,
+    {
+      labelSize: 16,
+      valueMax: 84,
+      valueMin: 54,
+      unitSize: 20,
+      padding: 30,
+    },
+  );
+
+  drawFooter(ctx, width, padding, 560, 590, 16);
+  ctx.textAlign = "center";
+}
+
+/** 1080x1920 adaptation for Instagram Stories. */
+function drawStoryCard(
+  ctx: CanvasRenderingContext2D,
+  model: ShareCardModel,
+  width: number,
+  height: number,
+  logo: HTMLImageElement | null,
+): void {
+  const metrics = topBarMetrics(model.platform, width, height);
+  const { padding } = metrics;
+  const contentWidth = width - padding * 2;
+
+  drawTopBar(ctx, model, width, metrics, logo);
+
+  ctx.textAlign = "left";
+
+  setFont(ctx, 30, "600");
+  ctx.fillStyle = "#9b9bf2";
+  ctx.fillText(model.eyebrow.toUpperCase(), padding, height * 0.15);
+
+  const titleSize = fitFontSize(
+    ctx,
+    model.title,
+    contentWidth,
+    96,
+    54,
+    "700",
+  );
+  setFont(ctx, titleSize, "700");
+  ctx.fillStyle = TEXT;
+  ctx.fillText(model.title, padding, height * 0.19);
+
+  setFont(ctx, 40, "400");
+  ctx.fillStyle = MUTED;
+  const subtitleLines = wrapLines(ctx, model.subtitle, contentWidth, 2);
+  subtitleLines.forEach((line, index) => {
+    ctx.fillText(line, padding, height * 0.285 + index * 48);
+  });
+
+  setFont(ctx, 26, "400");
+  ctx.fillStyle = "#a1a1a8";
+  const metaLines = wrapLines(ctx, model.meta, contentWidth, 2);
+  metaLines.forEach((line, index) => {
+    ctx.fillText(line, padding, height * 0.36 + index * 38);
+  });
+
+  drawStatCard(
+    ctx,
+    model,
+    padding,
+    height * 0.44,
+    contentWidth,
+    height * 0.28,
+    {
+      labelSize: 26,
+      valueMax: 150,
+      valueMin: 90,
+      unitSize: 36,
+      padding: 50,
+    },
+  );
+
+  drawFooter(ctx, width, padding, height * 0.88, height * 0.92, 26);
   ctx.textAlign = "center";
 }
 
@@ -235,11 +508,6 @@ function drawShareCard(
   height: number,
   logo: HTMLImageElement | null,
 ): void {
-  const story = model.platform === "instagram";
-  const padding = story ? width * 0.09 : width * 0.08;
-  const maxWidth = width - padding * 2;
-
-  // Background and brand accent, matching the OG card's dark gradient.
   ctx.fillStyle = BACKGROUND;
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = ACCENT;
@@ -258,81 +526,14 @@ function drawShareCard(
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, width, height);
 
-  ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  ctx.textAlign = "center";
 
-  drawTopBar(ctx, model, width, height, padding, logo);
-
-  // "I'd earn".
-  const leadSize = story ? 76 : 54;
-  setFont(ctx, leadSize, "400");
-  ctx.fillStyle = MUTED;
-  ctx.fillText(model.lead, width / 2, height * (story ? 0.315 : 0.30));
-
-  // The hero amount uses the same green as the OG card's stat value.
-  const amountSize = fitFontSize(
-    ctx,
-    model.amount,
-    maxWidth,
-    story ? 220 : 150,
-    story ? 110 : 80,
-    "700",
-  );
-  setFont(ctx, amountSize, "700");
-  ctx.fillStyle = GREEN;
-  ctx.fillText(model.amount, width / 2, height * (story ? 0.405 : 0.395));
-
-  // Account and EIR.
-  const detailSize = story ? 64 : 48;
-  setFont(ctx, detailSize, "600");
-  ctx.fillStyle = TEXT;
-  const detailLines = wrapLines(ctx, model.detail, maxWidth, 2);
-  const detailLineHeight = detailSize * 1.25;
-  const detailStart =
-    height * 0.50 - ((detailLines.length - 1) * detailLineHeight) / 2;
-  detailLines.forEach((line, index) => {
-    ctx.fillText(line, width / 2, detailStart + index * detailLineHeight);
-  });
-
-  // Divider.
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(width * 0.3, height * (story ? 0.60 : 0.615));
-  ctx.lineTo(width * 0.7, height * (story ? 0.60 : 0.615));
-  ctx.stroke();
-
-  // Question.
-  const questionSize = story ? 62 : 48;
-  setFont(ctx, questionSize, "600");
-  ctx.fillStyle = TEXT;
-  const questionLines = wrapLines(ctx, model.question, maxWidth, 2);
-  const questionLineHeight = questionSize * 1.3;
-  const questionStart =
-    height * (story ? 0.685 : 0.69) -
-    ((questionLines.length - 1) * questionLineHeight) / 2;
-  questionLines.forEach((line, index) => {
-    ctx.fillText(line, width / 2, questionStart + index * questionLineHeight);
-  });
-
-  // Site address.
-  const siteSize = story ? 44 : 36;
-  setFont(ctx, siteSize, "600");
-  ctx.fillStyle = ACCENT;
-  ctx.fillText(model.site, width / 2, height * 0.865);
-
-  // Footer/disclaimer, same contract as the OG template.
-  const footerSize = fitFontSize(
-    ctx,
-    SHARE_CARD_FOOTER,
-    maxWidth,
-    story ? 26 : 24,
-    16,
-    "400",
-  );
-  setFont(ctx, footerSize, "400");
-  ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-  ctx.fillText(SHARE_CARD_FOOTER, width / 2, height * 0.935);
+  if (model.platform === "instagram") {
+    drawStoryCard(ctx, model, width, height, logo);
+  } else {
+    drawLandscapeCard(ctx, model, width, height, logo);
+  }
 }
 
 let logoPromise: Promise<HTMLImageElement | null> | null = null;

@@ -58,7 +58,7 @@ const PLATFORM_CHOICES: PlatformChoice[] = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    description: "Square post image",
+    description: "1200x630 OG-style card",
     icon: LinkedInIcon,
     fallbackUrl: (text) =>
       `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${text}\n${SITE_URL}`)}`,
@@ -66,7 +66,7 @@ const PLATFORM_CHOICES: PlatformChoice[] = [
   {
     id: "reddit",
     label: "Reddit",
-    description: "Square post image",
+    description: "1200x630 OG-style card",
     icon: RedditIcon,
     fallbackUrl: (text) =>
       `https://www.reddit.com/submit?title=${encodeURIComponent(text)}`,
@@ -125,7 +125,7 @@ export const ShareOptionsDialog = ({
     setFallbackChoice(null);
     setBlobs({});
     setPreviewUrl(null);
-    void createShareCardDataUrl(summary, "instagram").then((url) => {
+    void createShareCardDataUrl(summary, "linkedin").then((url) => {
       if (active) setPreviewUrl(url);
     });
 

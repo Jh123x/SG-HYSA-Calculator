@@ -28,6 +28,7 @@ interface FakeContext {
   fillText: ReturnType<typeof vi.fn>;
   measureText: ReturnType<typeof vi.fn>;
   createRadialGradient: ReturnType<typeof vi.fn>;
+  createLinearGradient: ReturnType<typeof vi.fn>;
   beginPath: ReturnType<typeof vi.fn>;
   moveTo: ReturnType<typeof vi.fn>;
   lineTo: ReturnType<typeof vi.fn>;
@@ -50,6 +51,7 @@ function makeContext(): FakeContext {
     fillText: vi.fn(),
     measureText: vi.fn((text: string) => ({ width: text.length * 12 })),
     createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
+    createLinearGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
     beginPath: vi.fn(),
     moveTo: vi.fn(),
     lineTo: vi.fn(),
@@ -85,16 +87,23 @@ describe("buildShareCardModel", () => {
     expect(model).toMatchObject({
       platform: "instagram",
       brand: "SG HYSA Calculator",
-      lead: "I'd earn",
+      eyebrow: "Your yearly interest",
+      title: "UOB One",
+      subtitle: "What does your balance earn?",
+      meta:
+        "Calculated from your savings profile. EIR after bonus conditions and balance caps.",
+      dateLabel: "Rates as of 8 Dec 2026",
+      statLabel: "Yearly interest",
+      statValue: "S$1,710",
+      statUnit: "3.42% EIR",
       amount: "S$1,710/yr",
       detail: "3.42% EIR on UOB One",
       asOf: "rates as of 8 Dec 2026",
-      dateLabel: "Rates as of 8 Dec 2026",
       question: "What does your balance earn?",
       site: "hysa.jh123x.com",
     });
     expect(
-      `${model.lead} ${model.amount} ${model.detail} ${model.asOf} ${model.question}`,
+      `${model.eyebrow} ${model.title} ${model.subtitle} ${model.meta} ${model.amount} ${model.asOf} ${model.question}`,
     ).not.toMatch(/you should|guaranteed|best|recommend|risk[-\s]?free/i);
   });
 
@@ -108,10 +117,10 @@ describe("buildShareCardModel", () => {
     expect(SHARE_CARD_FOOTER).toContain("Not financial advice");
   });
 
-  it("uses a 9:16 story card and square social cards", () => {
+  it("uses a 9:16 story card and the 1200x630 OG size for social posts", () => {
     expect(SHARE_CARD_SIZE.instagram).toEqual({ width: 1080, height: 1920 });
-    expect(SHARE_CARD_SIZE.linkedin).toEqual({ width: 1200, height: 1200 });
-    expect(SHARE_CARD_SIZE.reddit).toEqual({ width: 1200, height: 1200 });
+    expect(SHARE_CARD_SIZE.linkedin).toEqual({ width: 1200, height: 630 });
+    expect(SHARE_CARD_SIZE.reddit).toEqual({ width: 1200, height: 630 });
   });
 });
 
@@ -129,12 +138,17 @@ describe("share card rendering", () => {
       "data:image/png;base64,abc",
     );
     expect(ctx.fillText).toHaveBeenCalledWith(
-      "S$1,710/yr",
+      "S$1,710",
       expect.any(Number),
       expect.any(Number),
     );
     expect(ctx.fillText).toHaveBeenCalledWith(
-      "3.42% EIR on UOB One",
+      "3.42% EIR",
+      expect.any(Number),
+      expect.any(Number),
+    );
+    expect(ctx.fillText).toHaveBeenCalledWith(
+      "UOB One",
       expect.any(Number),
       expect.any(Number),
     );
