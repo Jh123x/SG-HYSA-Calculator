@@ -44,7 +44,7 @@ jobs:
       contents: write # create the tag and the GitHub release
     steps:
       - name: Check out the commit CI verified
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # `workflow_run` by default checks out the current tip of the default
           # branch; release the exact commit the CI run tested instead.
@@ -53,9 +53,9 @@ jobs:
           fetch-tags: true
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 24.x
           cache: npm
 
       - name: Install dependencies

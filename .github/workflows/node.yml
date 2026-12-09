@@ -13,11 +13,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 24.x
       - name: Install dependencies
         run: npm ci
       - name: Type check
@@ -36,11 +36,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 24.x
       - name: Install dependencies
         run: npm ci
       - name: Install Playwright Chromium
@@ -51,18 +51,18 @@ jobs:
         run: npm run readme:screenshots:check
 
   # Re-render every Open Graph card with the pinned font and frozen rate clock
-  # and compare the PNG bytes with the committed cards. Fails when a rate,
-  # card label, template or card styling changes without regenerating
-  # public/og. Regenerate with `npm run og:images`.
+  # and verify the committed cards still match. Fails when a rate, card label,
+  # template or card styling changes without regenerating public/og. Regenerate
+  # with `npm run og:images`.
   og-cards:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 24.x
       - name: Install dependencies
         run: npm ci
       - name: Install Playwright Chromium
@@ -79,11 +79,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 24.x
       - name: Install dependencies
         run: npm ci
       - name: Install Playwright Chromium
