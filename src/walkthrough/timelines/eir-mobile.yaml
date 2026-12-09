@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-08
+capturedAt: 2026-12-10
 steps:
   - id: open
     caption: Open the calculator. This one ah, all the numbers follow your profile one.
@@ -74,12 +74,12 @@ steps:
     durationMs: 10048
     focus:
       x: 40
-      y: 721.453125
+      y: 711.453125
       width: 140
       height: 36.546875
     cursor:
       x: 198
-      y: 739.7265625
+      y: 729.7265625
     actionDescription: Open the sort menu → Choose the EIR sort option
   - id: best
     caption: Top card = highest EIR for your profile. That one best already.
@@ -154,11 +154,11 @@ steps:
     durationMs: 9496
     focus:
       x: 16
-      y: 411.53125
+      y: 411.0625
       width: 358
-      height: 432.46875
+      height: 432.8125
     cursor:
       x: 302.40000000000003
-      y: 627.765625
+      y: 627.46875
     actionDescription: Open the Optimize page from the CTA
 totalDurationMs: 98728
