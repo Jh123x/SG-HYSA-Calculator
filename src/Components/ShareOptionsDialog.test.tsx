@@ -41,7 +41,7 @@ beforeEach(() => {
   mockCreateBlob.mockResolvedValue(
     new Blob(["png"], { type: "image/png" }),
   );
-  mockCreateDataUrl.mockReturnValue("data:image/png;base64,abc");
+  mockCreateDataUrl.mockResolvedValue("data:image/png;base64,abc");
 });
 
 afterEach(() => {
@@ -56,11 +56,11 @@ describe("ShareOptionsDialog", () => {
     renderDialog();
 
     expect(
-      screen
-        .getByAltText(
+      (
+        await screen.findByAltText(
           /Summary card: S\$1,710\/yr, 3\.42% EIR on UOB One, rates as of 8 Dec 2026/,
         )
-        .getAttribute("src"),
+      ).getAttribute("src"),
     ).toBe("data:image/png;base64,abc");
     expect(screen.getByText("S$1,710/yr · 3.42% EIR")).toBeTruthy();
     expect(

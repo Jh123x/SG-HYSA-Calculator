@@ -124,7 +124,10 @@ export const ShareOptionsDialog = ({
     setStatus(null);
     setFallbackChoice(null);
     setBlobs({});
-    setPreviewUrl(createShareCardDataUrl(summary, "instagram"));
+    setPreviewUrl(null);
+    void createShareCardDataUrl(summary, "instagram").then((url) => {
+      if (active) setPreviewUrl(url);
+    });
 
     void Promise.all(
       PLATFORM_CHOICES.map(async ({ id }) => {

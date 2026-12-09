@@ -1,5 +1,8 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  SHARE_CARD_FOOTER,
   SHARE_CARD_SIZE,
   buildShareCardModel,
   createShareCardBlob,
@@ -29,6 +32,10 @@ interface FakeContext {
   moveTo: ReturnType<typeof vi.fn>;
   lineTo: ReturnType<typeof vi.fn>;
   stroke: ReturnType<typeof vi.fn>;
+  fill: ReturnType<typeof vi.fn>;
+  arc: ReturnType<typeof vi.fn>;
+  rect: ReturnType<typeof vi.fn>;
+  drawImage: ReturnType<typeof vi.fn>;
 }
 
 function makeContext(): FakeContext {
@@ -47,10 +54,27 @@ function makeContext(): FakeContext {
     moveTo: vi.fn(),
     lineTo: vi.fn(),
     stroke: vi.fn(),
+    fill: vi.fn(),
+    arc: vi.fn(),
+    rect: vi.fn(),
+    drawImage: vi.fn(),
   };
 }
 
+class FakeImage {
+  onload: (() => void) | null = null;
+  onerror: (() => void) | null = null;
+  set src(_value: string) {
+    this.onload?.();
+  }
+}
+
+beforeEach(() => {
+  vi.stubGlobal("Image", FakeImage);
+});
+
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -65,12 +89,23 @@ describe("buildShareCardModel", () => {
       amount: "S$1,710/yr",
       detail: "3.42% EIR on UOB One",
       asOf: "rates as of 8 Dec 2026",
+      dateLabel: "Rates as of 8 Dec 2026",
       question: "What does your balance earn?",
       site: "hysa.jh123x.com",
     });
     expect(
       `${model.lead} ${model.amount} ${model.detail} ${model.asOf} ${model.question}`,
-    ).not.toMatch(/you should|guaranteed|best|recommend/i);
+    ).not.toMatch(/you should|guaranteed|best|recommend|risk[-\s]?free/i);
+  });
+
+  it("keeps the OG card footer and disclaimer contract", () => {
+    const template = readFileSync(
+      resolve("scripts/og/template.html"),
+      "utf8",
+    );
+    expect(template).toContain(SHARE_CARD_FOOTER);
+    expect(SHARE_CARD_FOOTER).toContain("Not affiliated with any bank");
+    expect(SHARE_CARD_FOOTER).toContain("Not financial advice");
   });
 
   it("uses a 9:16 story card and square social cards", () => {
@@ -81,7 +116,7 @@ describe("buildShareCardModel", () => {
 });
 
 describe("share card rendering", () => {
-  it("draws the card and returns a PNG data URL", () => {
+  it("draws the card and returns a PNG data URL", async () => {
     const ctx = makeContext();
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
       ctx as unknown as CanvasRenderingContext2D,
@@ -90,7 +125,7 @@ describe("share card rendering", () => {
       "data:image/png;base64,abc",
     );
 
-    expect(createShareCardDataUrl(SUMMARY, "instagram")).toBe(
+    expect(await createShareCardDataUrl(SUMMARY, "instagram")).toBe(
       "data:image/png;base64,abc",
     );
     expect(ctx.fillText).toHaveBeenCalledWith(
@@ -125,8 +160,8 @@ describe("share card rendering", () => {
     expect(blob?.type).toBe("image/png");
   });
 
-  it("returns null when Canvas is unavailable", () => {
+  it("returns null when Canvas is unavailable", async () => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
-    expect(createShareCardDataUrl(SUMMARY, "reddit")).toBeNull();
+    expect(await createShareCardDataUrl(SUMMARY, "reddit")).toBeNull();
   });
 });

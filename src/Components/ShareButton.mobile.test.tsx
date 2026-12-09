@@ -14,7 +14,7 @@ vi.mock("@/hooks/useMobile", () => ({
 
 vi.mock("@/logic/shareCard", () => ({
   createShareCardBlob: vi.fn(async () => new Blob(["png"], { type: "image/png" })),
-  createShareCardDataUrl: vi.fn(() => "data:image/png;base64,abc"),
+  createShareCardDataUrl: vi.fn(async () => "data:image/png;base64,abc"),
   downloadShareCard: vi.fn(),
 }));
 
