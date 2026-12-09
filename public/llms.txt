@@ -21,6 +21,7 @@ comparison tool, not financial advice.
 - [Calculator](https://hysa.jh123x.com/): current EIR and yearly interest for every account, sortable by rate or by dollars earned.
 - [High yield savings account Singapore guide](https://hysa.jh123x.com/high-yield-savings-account-singapore): how HYSAs work, a live S$50,000 comparison table, which account fits which profile, and the conditions behind each rate.
 - [Articles and rate updates](https://hysa.jh123x.com/articles): explainers, comparisons and dated rate updates for Singapore savings accounts.
+- [Head-to-head comparisons](https://hysa.jh123x.com/compare): the savings account pairs savers actually argue about, with live EIR tables and a clear verdict.
 - [Lookup](https://hysa.jh123x.com/lookup): search accounts, banks, rate history, articles and FAQ answers in one place.
 - [Rate history](https://hysa.jh123x.com/history): dated rate changes per account, with charts.
 - [Optimize](https://hysa.jh123x.com/optimize): the best account for a profile, plus one-step improvements and their yearly value.
@@ -35,6 +36,13 @@ comparison tool, not financial advice.
 - [MAS Bank Licence Tiers Explained](https://hysa.jh123x.com/articles/mas-bank-licence-tiers-explained): A bank badge tells you what a provider is licensed to do, not how safe it is. Here is every MAS banking licence type, what it permits, and what it means for your savings.
 - [High Yield Savings Account vs Fixed Deposit in Singapore](https://hysa.jh123x.com/articles/high-yield-savings-account-vs-fixed-deposit): A HYSA keeps your money accessible but the rate can move. A fixed deposit locks in a rate but your money. Here is how to choose between them.
 - [Best Savings Account in Singapore Without Salary Credit](https://hysa.jh123x.com/articles/best-savings-account-without-salary-credit-singapore): No salary credit does not mean no interest. These accounts pay a flat or tiered rate without forcing you to move your income — with trade-offs worth understanding.
+
+## Comparisons
+
+- [UOB One vs OCBC 360: Which Pays More in 2026?](https://hysa.jh123x.com/compare/uob-one-vs-ocbc-360): Compare UOB One and OCBC 360 on the EIR you actually earn at S$50,000, S$100,000 and S$150,000, including salary, spend and monthly top-up conditions.
+- [OCBC 360 vs DBS Multiplier: Which Fits Your Profile?](https://hysa.jh123x.com/compare/ocbc-360-vs-dbs-multiplier): Compare OCBC 360 and DBS Multiplier at S$50,000 and S$100,000, and see how salary, card spend, investment and balance caps change which account wins.
+- [Maribank vs GXS vs Trust: Which Digital Bank Pays Most?](https://hysa.jh123x.com/compare/maribank-vs-gxs-vs-trust): Compare Maribank, GXS Boost Pocket and Trust Bank Flex on EIR at S$50,000 and S$100,000, including lock-in, salary, Shopee VIP and Trust+ conditions.
+- [Chocolate Finance vs Maribank: Higher Yield or SDIC Protection?](https://hysa.jh123x.com/compare/chocolate-finance-vs-maribank): Compare Chocolate Finance's 2.2% first-tier rate with Maribank's SDIC-protected base rate, including caps, guarantees and what happens above S$100,000.
 
 ## Banks tracked (13)
 

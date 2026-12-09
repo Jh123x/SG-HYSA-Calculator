@@ -10,6 +10,8 @@ const routeLoaders: Record<string, () => Promise<unknown>> = {
   "/walkthrough": () => import("@/pages/WalkthroughPage"),
   "/history": () => import("@/pages/HistoryTab"),
   "/lookup": () => import("@/pages/LookupPage"),
+  "/compare": () => import("@/pages/CompareIndexPage"),
+  "/compare/:slug": () => import("@/pages/ComparisonPage"),
   "/changelog": () => import("@/pages/ChangelogPage"),
   "/": () => import("@/pages/CurrentRatesTab"),
   "/bank": () => import("@/pages/BankDetailPage"),
@@ -41,6 +43,10 @@ export const prefetchRoute = (path: string): Promise<void> => {
   // Dynamic /bank/<bank>/<account> pattern — same module handles all routes
   if (path.startsWith("/bank/")) {
     return load(routeLoaders["/bank"]);
+  }
+  // Dynamic /compare/<slug> pattern — same module handles all routes
+  if (path.startsWith("/compare/")) {
+    return load(routeLoaders["/compare/:slug"]);
   }
   return Promise.resolve();
 };

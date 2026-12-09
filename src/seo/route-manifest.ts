@@ -10,6 +10,7 @@
 import { bankRegistry } from "@/banks";
 import { ARTICLES } from "@/data/articles";
 import { latestChangelogDate } from "@/data/changelog";
+import { COMPARISONS } from "@/data/comparisons";
 import { FAQ_LAST_VERIFIED, FULL_FAQ } from "@/data/faq";
 import { GUIDE_FAQ } from "@/data/guide";
 import { latestRateDate, schemaAccounts } from "./accounts";
@@ -19,6 +20,8 @@ import {
     articlesSeo,
     bankSeo,
     changelogSeo,
+    compareIndexSeo,
+    comparisonSeo,
     faqSeo,
     guideDateModified,
     guideSeo,
@@ -53,8 +56,10 @@ export function prerenderRoutes(): SeoConfig[] {
         legalSeo(),
         articlesSeo(ARTICLES, latestFeature),
         changelogSeo(latestFeature),
+        compareIndexSeo(COMPARISONS),
         guideSeo(GUIDE_FAQ, accounts, guideDateModified(latestRate)),
         ...ARTICLES.map(articleSeo),
+        ...COMPARISONS.map(comparisonSeo),
     ];
 
     for (const institution of bankRegistry.institutions) {

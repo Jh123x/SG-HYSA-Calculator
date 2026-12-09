@@ -15,6 +15,7 @@ const STATIC_PATHS = [
   { path: "/", priority: "1.0" },
   { path: "/high-yield-savings-account-singapore", priority: "0.9" },
   { path: "/articles", priority: "0.8" },
+  { path: "/compare", priority: "0.7" },
   { path: "/changelog", priority: "0.6" },
   { path: "/lookup", priority: "0.6" },
   { path: "/history", priority: "0.9" },
@@ -25,7 +26,7 @@ const STATIC_PATHS = [
   { path: "/legal", priority: "0.3" },
 ];
 
-function generate({ bankRegistry: registry, articles }) {
+function generate({ bankRegistry: registry, articles, comparisons }) {
   const today = new Date().toISOString().slice(0, 10);
   const base = "https://hysa.jh123x.com";
 
@@ -53,6 +54,17 @@ function generate({ bankRegistry: registry, articles }) {
       "    <url>",
       `        <loc>${base}/articles/${article.slug}</loc>`,
       `        <lastmod>${article.updatedAt}</lastmod>`,
+      "        <changefreq>monthly</changefreq>",
+      "        <priority>0.7</priority>",
+      "    </url>",
+    );
+  }
+
+  for (const comparison of comparisons) {
+    lines.push(
+      "    <url>",
+      `        <loc>${base}/compare/${comparison.slug}</loc>`,
+      `        <lastmod>${comparison.updatedAt}</lastmod>`,
       "        <changefreq>monthly</changefreq>",
       "        <priority>0.7</priority>",
       "    </url>",
@@ -90,7 +102,7 @@ function generate({ bankRegistry: registry, articles }) {
   const outPath = resolve(ROOT, "public", "sitemap.xml");
   writeFileSync(outPath, lines.join("\n"), "utf8");
   console.log(
-    `sitemap.xml written (${registry.institutions.length} banks, ${registry.accounts.length} accounts, ${articles.length} articles)`,
+    `sitemap.xml written (${registry.institutions.length} banks, ${registry.accounts.length} accounts, ${articles.length} articles, ${comparisons.length} comparisons)`,
   );
 }
 

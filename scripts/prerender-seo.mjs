@@ -38,6 +38,8 @@ function sourceForPath(path) {
   if (path === "/legal") return "src/pages/LegalPage.tsx";
   if (path === "/articles") return "src/pages/ArticlesPage.tsx";
   if (path.startsWith("/articles/")) return "src/pages/ArticlePage.tsx";
+  if (path === "/compare") return "src/pages/CompareIndexPage.tsx";
+  if (path.startsWith("/compare/")) return "src/pages/ComparisonPage.tsx";
   if (path === "/high-yield-savings-account-singapore")
     return "src/pages/HysaGuidePage.tsx";
   // The walkthrough page pulls the Remotion player (~370 kB); prefetching it
