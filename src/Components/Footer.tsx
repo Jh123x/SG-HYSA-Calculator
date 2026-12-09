@@ -3,8 +3,22 @@ import { Box, Button, Typography } from "@mui/material";
 import BugReportOutlinedIcon from "@mui/icons-material/BugReportOutlined";
 import { mutedColor, borderColor, primaryColor } from "@/consts/theme";
 import Socials from "./Socials";
+import { AffiliationNotice } from "./LegalNote";
 
 const ISSUES_URL = "https://github.com/Jh123x/SG-HYSA-Calculator/issues";
+
+const footerLinkSx = {
+  color: mutedColor,
+  textTransform: "none",
+  fontSize: "0.7rem",
+  fontWeight: 500,
+  minWidth: 0,
+  px: 0.75,
+  py: 0.25,
+  "&:hover": { color: primaryColor },
+  "& .MuiButton-startIcon": { mr: { xs: 0, sm: 0.5 } },
+  "& .MuiSvgIcon-root": { fontSize: "1rem" },
+} as const;
 
 export const Footer = memo(function Footer() {
   return (
@@ -23,6 +37,15 @@ export const Footer = memo(function Footer() {
         flexWrap: "wrap",
       }}
     >
+      <AffiliationNotice
+        sx={{
+          fontSize: { xs: "0.62rem", sm: "0.68rem" },
+          lineHeight: 1.35,
+          textAlign: "center",
+          flexBasis: { xs: "100%", md: "auto" },
+          order: { xs: -1, md: 0 },
+        }}
+      />
       <Typography sx={{ fontSize: "0.7rem", color: mutedColor }}>
         © Jh123x {new Date().getFullYear()}
       </Typography>
@@ -35,18 +58,7 @@ export const Footer = memo(function Footer() {
         aria-label="Report an issue"
         size="small"
         startIcon={<BugReportOutlinedIcon />}
-        sx={{
-          color: mutedColor,
-          textTransform: "none",
-          fontSize: "0.7rem",
-          fontWeight: 500,
-          minWidth: 0,
-          px: 0.75,
-          py: 0.25,
-          "&:hover": { color: primaryColor },
-          "& .MuiButton-startIcon": { mr: { xs: 0, sm: 0.5 } },
-          "& .MuiSvgIcon-root": { fontSize: "1rem" },
-        }}
+        sx={footerLinkSx}
       >
         <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
           Report issue

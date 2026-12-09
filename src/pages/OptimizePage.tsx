@@ -3,7 +3,7 @@ import { useOutletContext } from "react-router";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import TuneIcon from "@mui/icons-material/Tune";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import { Disclaimer } from "@/Components/LegalNote";
 import { OptimizeCandidatesTable } from "@/Components/OptimizeCandidatesTable";
 import { CurrentConditions } from "@/Components/CurrentConditions";
 import { ActionPriorityDialog } from "@/Components/ActionPriorityDialog";
@@ -29,8 +29,8 @@ import {
 } from "@/logic/optimizePriorities";
 import { useMobile } from "@/hooks/useMobile";
 import { useProfileUrlSync } from "@/hooks/useProfileUrlSync";
+import { track } from "@/logic/analytics";
 import {
-  accentAmber,
   accentGreen,
   bgColor,
   borderColor,
@@ -405,6 +405,11 @@ export const OptimizePageView = memo(function OptimizePageView({ profile }: Opti
   const seo = useMemo(() => optimizeSeo(latestRateDate()), []);
   useSeo(seo);
 
+  // One view event per mount of the optimize route; no profile values.
+  useEffect(() => {
+    track("optimize_viewed");
+  }, []);
+
   return (
     <>
 
@@ -468,7 +473,7 @@ export const OptimizePageView = memo(function OptimizePageView({ profile }: Opti
             }}
           >
             <WatchWalkthroughButton flowId="optimize" compact={isMobile} />
-            <ShareButton profile={focus} compact />
+            <ShareButton profile={focus} compact surface="optimize" />
             <Button
               data-walkthrough="optimize-priorities"
               variant="outlined"
@@ -486,43 +491,11 @@ export const OptimizePageView = memo(function OptimizePageView({ profile }: Opti
           </Box>
         </Box>
 
-        <Paper
-          elevation={0}
+        <Disclaimer
+          variant="block"
           data-walkthrough="optimize-disclaimer"
-          sx={{
-            mb: 2,
-            p: 1.25,
-            borderRadius: 2,
-            border: `1px solid ${accentAmber}55`,
-            bgcolor: `${accentAmber}12`,
-            display: "flex",
-            alignItems: "flex-start",
-            gap: 1,
-          }}
-        >
-          <WarningAmberIcon
-            sx={{
-              color: accentAmber,
-              fontSize: 19,
-              mt: "1px",
-              flexShrink: 0,
-            }}
-          />
-          <Typography
-            sx={{
-              color: mutedColor,
-              fontSize: "0.76rem",
-              lineHeight: 1.5,
-            }}
-          >
-            <Box component="span" sx={{ color: textColor, fontWeight: 700 }}>
-              Not financial advice.
-            </Box>{" "}
-            Bank rates and conditions can change at any time. This tool is for
-            comparison only — verify the latest terms with the bank before
-            making a decision.
-          </Typography>
-        </Paper>
+          sx={{ mb: 2 }}
+        />
 
         {!isMobile && stack.length > 1 && (
           <Button

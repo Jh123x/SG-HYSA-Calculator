@@ -5,6 +5,11 @@ exports[`Footer > should match snapshot 1`] = `
   <footer
     class="MuiBox-root css-1iivran"
   >
+    <span
+      class="MuiBox-root css-m1fx5f"
+    >
+      Not affiliated with, endorsed by or sponsored by any bank listed on this site.
+    </span>
     <p
       class="MuiTypography-root MuiTypography-body1 css-1qfk12i-MuiTypography-root"
     >
