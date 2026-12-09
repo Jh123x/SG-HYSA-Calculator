@@ -1,12 +1,17 @@
-import { startTransition, useEffect } from "react";
+import { startTransition, useCallback, useEffect, useState } from "react";
 import { Outlet, useNavigate, useLocation, useOutletContext } from "react-router";
 import { Box, ToggleButton, ToggleButtonGroup } from "@mui/material";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { FormInputs } from "./Inputs";
+import {
+  ShareSummaryContext,
+  type ShareSummaryPublisher,
+} from "./ShareSummaryContext";
 import { primaryColor, TOGGLE_SX } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
 import { prefetchRoute } from "@/data/prefetch";
 import type {Profile} from "@/types/profile";
+import type { ShareSummary } from "@/logic/shareSummary";
 
 /** Single source of truth for tab labels — kept concise for mobile screen widths */
 const TAB_LABELS = {
@@ -44,9 +49,34 @@ interface LayoutContext {
  * Tabbed content — early split: Mobile and Desktop are completely separate
  * component trees for clarity and maintainability.
  */
+interface PublishedShareSummary {
+  profile: Profile;
+  summary?: ShareSummary;
+}
+
+interface TabbedContentWithSummaryProps {
+  ctx: LayoutContext;
+  shareSummary?: ShareSummary;
+  publishShareSummary: ShareSummaryPublisher;
+}
+
 export const TabbedContent = () => {
   const ctx = useOutletContext<LayoutContext>();
   const { isMobile } = useMobile();
+  // The rate page (lazy chunk) publishes the computed result here; the input
+  // bar (entry chunk) reads it. The profile tag prevents sharing a summary
+  // from an earlier keystroke.
+  const [published, setPublished] = useState<PublishedShareSummary | null>(
+    null,
+  );
+  const publishShareSummary = useCallback<ShareSummaryPublisher>(
+    (profile, summary) => setPublished({ profile, summary }),
+    [],
+  );
+  const shareSummary =
+    published !== null && published.profile === ctx.currProfile
+      ? published.summary
+      : undefined;
 
   // The two calculator tabs are the most likely next navigation. Warm both
   // chunks as soon as the shell mounts so a tap on the inactive tab does not
@@ -57,14 +87,30 @@ export const TabbedContent = () => {
   }, []);
 
   if (isMobile) {
-    return <TabbedContentMobile ctx={ctx} />;
+    return (
+      <TabbedContentMobile
+        ctx={ctx}
+        shareSummary={shareSummary}
+        publishShareSummary={publishShareSummary}
+      />
+    );
   }
-  return <TabbedContentDesktop ctx={ctx} />;
+  return (
+    <TabbedContentDesktop
+      ctx={ctx}
+      shareSummary={shareSummary}
+      publishShareSummary={publishShareSummary}
+    />
+  );
 };
 
 // ── Desktop: inputs (natural height) → content fills viewport ──
 
-const TabbedContentDesktop = ({ ctx }: { ctx: LayoutContext }) => {
+const TabbedContentDesktop = ({
+  ctx,
+  shareSummary,
+  publishShareSummary,
+}: TabbedContentWithSummaryProps) => {
   const { currProfile, setCurrProfile, pendingUrlProfile, onAcceptShared, onRejectShared } = ctx;
   const navigate = useNavigate();
   const location = useLocation();
@@ -123,6 +169,7 @@ const TabbedContentDesktop = ({ ctx }: { ctx: LayoutContext }) => {
             pendingUrlProfile={pendingUrlProfile}
             onAcceptShared={onAcceptShared}
             onRejectShared={onRejectShared}
+            shareSummary={shareSummary}
             leftChildren={toggleGroup}
           />
         </ErrorBoundary>
@@ -131,7 +178,9 @@ const TabbedContentDesktop = ({ ctx }: { ctx: LayoutContext }) => {
       {/* Content — fills remaining viewport, pages distribute via flex */}
       <Box sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <ErrorBoundary>
-          <Outlet />
+          <ShareSummaryContext.Provider value={publishShareSummary}>
+            <Outlet />
+          </ShareSummaryContext.Provider>
         </ErrorBoundary>
       </Box>
     </Box>
@@ -140,7 +189,11 @@ const TabbedContentDesktop = ({ ctx }: { ctx: LayoutContext }) => {
 
 // ── Mobile: single continuous flow, no compartments ──────────────
 
-const TabbedContentMobile = ({ ctx }: { ctx: LayoutContext }) => {
+const TabbedContentMobile = ({
+  ctx,
+  shareSummary,
+  publishShareSummary,
+}: TabbedContentWithSummaryProps) => {
   const { currProfile, setCurrProfile, pendingUrlProfile, onAcceptShared, onRejectShared } = ctx;
   const navigate = useNavigate();
   const location = useLocation();
@@ -156,6 +209,7 @@ const TabbedContentMobile = ({ ctx }: { ctx: LayoutContext }) => {
           pendingUrlProfile={pendingUrlProfile}
           onAcceptShared={onAcceptShared}
           onRejectShared={onRejectShared}
+          shareSummary={shareSummary}
         />
       </ErrorBoundary>
 
@@ -190,7 +244,9 @@ const TabbedContentMobile = ({ ctx }: { ctx: LayoutContext }) => {
 
       {/* Content — natural flow, no internal scroll */}
       <ErrorBoundary>
-        <Outlet />
+        <ShareSummaryContext.Provider value={publishShareSummary}>
+          <Outlet />
+        </ShareSummaryContext.Provider>
       </ErrorBoundary>
     </Box>
   );

@@ -12,6 +12,7 @@ import { BankTierBadge } from "@/Components/BankTierBadge";
 import { BankLogo } from "@/Components/BankLogo";
 import { EligibleTransactionChoice } from "@/Components/EligibleTransactionChoice";
 import { ShareButton } from "@/Components/ShareButton";
+import { shareSummaryForProfile } from "@/logic/shareSummary";
 import { SharedProfileDialog } from "@/Components/SharedProfileDialog";
 import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
 import { useSeo } from "@/seo/useSeo";
@@ -378,6 +379,12 @@ export const OptimizePageView = memo(function OptimizePageView({ profile }: Opti
     [graph, displayCandidates],
   );
 
+  // Share the same computed result the page is showing for the focused step.
+  const shareSummary = useMemo(
+    () => shareSummaryForProfile(focus),
+    [focus],
+  );
+
   const handleChoicesChange = useCallback(
     (candidateId: string, field: keyof Profile) => {
       setChoices((current) => ({ ...current, [candidateId]: field }));
@@ -473,7 +480,12 @@ export const OptimizePageView = memo(function OptimizePageView({ profile }: Opti
             }}
           >
             <WatchWalkthroughButton flowId="optimize" compact={isMobile} />
-            <ShareButton profile={focus} compact surface="optimize" />
+            <ShareButton
+              profile={focus}
+              summary={shareSummary}
+              compact
+              surface="optimize"
+            />
             <Button
               data-walkthrough="optimize-priorities"
               variant="outlined"
