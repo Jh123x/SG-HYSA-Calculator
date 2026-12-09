@@ -1,13 +1,35 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import {
+  lazy,
+  Suspense,
+  useState,
+  useCallback,
+  useEffect,
+  useRef,
+} from "react";
 import { Button } from "@mui/material";
 import ShareOutlinedIcon from "@mui/icons-material/ShareOutlined";
 import CheckIcon from "@mui/icons-material/Check";
 import { primaryColor, textColor, bgColor } from "@/consts/theme";
 import type {Profile} from "@/types/profile";
 import { profileToUrl } from "@/logic/profileUrl";
-import { todayISO } from "@/logic/dates";
+import {
+  buildShareText,
+  formatShareDate,
+} from "@/logic/shareCopy";
 import type { ShareSummary } from "@/logic/shareSummary";
 import { track } from "@/logic/analytics";
+import { useMobile } from "@/hooks/useMobile";
+
+// The image dialog and the canvas code are only needed after a phone user
+// taps Share; keeping them out of the entry chunk matters more than the tiny
+// load on first open.
+const ShareOptionsDialog = lazy(() =>
+  import("./ShareOptionsDialog").then((mod) => ({
+    default: mod.ShareOptionsDialog,
+  })),
+);
+
+export { buildShareText, formatShareDate };
 
 type ShareSummaryModule = typeof import("@/logic/shareSummary");
 
@@ -24,57 +46,6 @@ interface ShareButtonProps {
   surface?: string;
 }
 
-const SHARE_DATE_FORMAT = new Intl.DateTimeFormat("en-SG", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
-
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-/** `2026-12-08` -> `8 Dec 2026`; falls back to today's date. */
-export function formatShareDate(isoDate?: string): string {
-  const iso =
-    isoDate !== undefined && ISO_DATE.test(isoDate)
-      ? isoDate
-      : todayISO();
-  return SHARE_DATE_FORMAT.format(new Date(`${iso}T00:00:00`));
-}
-
-function isUsableSummary(
-  summary: ShareSummary | undefined,
-): summary is ShareSummary {
-  return Boolean(
-    summary &&
-      summary.accountName.trim().length > 0 &&
-      Number.isFinite(summary.yearlyDollars) &&
-      summary.yearlyDollars > 0 &&
-      Number.isFinite(summary.eirPercent) &&
-      summary.eirPercent > 0,
-  );
-}
-
-/**
- * Share copy for a computed result.
- *
- * A question, never a recommendation: it states what the sender's own balance
- * would earn and asks what the recipient's earns. The rate date is always
- * present so the figure cannot be read as a standing promise.
- */
-export function buildShareText(summary?: ShareSummary): string {
-  if (!isUsableSummary(summary)) {
-    // Without an account to point at, date the message with today so the
-    // question is never shared without a date.
-    return `Rates as of ${formatShareDate()}. What does your balance earn?`;
-  }
-
-  const asOf = formatShareDate(summary.asOfDate);
-
-  const yearly = Math.round(summary.yearlyDollars).toLocaleString("en-SG");
-  const eir = summary.eirPercent.toFixed(2);
-  return `I'd earn S$${yearly}/yr (${eir}% EIR) on ${summary.accountName} — rates as of ${asOf}. What does your balance earn?`;
-}
-
 export const ShareButton = ({
   profile,
   summary,
@@ -82,7 +53,11 @@ export const ShareButton = ({
   compact = false,
   surface = "calculator",
 }: ShareButtonProps) => {
+  const { isMobile } = useMobile();
   const [copied, setCopied] = useState(false);
+  const [optionsSummary, setOptionsSummary] = useState<
+    ShareSummary | undefined
+  >(undefined);
   const summaryModuleRef = useRef<ShareSummaryModule | null>(null);
 
   // Warm the on-demand path while the button is idle. The rate page normally
@@ -124,6 +99,13 @@ export const ShareButton = ({
       }
     }
 
+    // On phones, offer a summary card for social posts. With no computed
+    // result there is nothing to put on the card, so keep the text-only share.
+    if (isMobile && resolved !== undefined) {
+      setOptionsSummary(resolved);
+      return;
+    }
+
     const text = buildShareText(resolved);
     const url = profileToUrl(profile);
 
@@ -149,28 +131,40 @@ export const ShareButton = ({
     setCopied(true);
     onCopied?.();
     setTimeout(() => setCopied(false), 2000);
-  }, [profile, summary, onCopied, surface]);
+  }, [isMobile, profile, summary, onCopied, surface]);
 
   return (
-    <Button
-      type="button"
-      onClick={handleShare}
-      startIcon={copied ? <CheckIcon /> : <ShareOutlinedIcon />}
-      sx={{
-        backgroundColor: copied ? "#2e7d32" : bgColor,
-        color: textColor,
-        padding: compact ? "6px 12px" : "10px 20px",
-        fontSize: compact ? "0.8rem" : undefined,
-        borderRadius: "8px",
-        border: `1px solid ${copied ? "#2e7d32" : primaryColor}`,
-        "&:hover": {
-          backgroundColor: copied
-            ? "#2e7d32"
-            : "rgba(255,255,255,0.08)",
-        },
-      }}
-    >
-      {copied ? "Copied!" : "Share"}
-    </Button>
+    <>
+      <Button
+        type="button"
+        onClick={handleShare}
+        startIcon={copied ? <CheckIcon /> : <ShareOutlinedIcon />}
+        sx={{
+          backgroundColor: copied ? "#2e7d32" : bgColor,
+          color: textColor,
+          padding: compact ? "6px 12px" : "10px 20px",
+          fontSize: compact ? "0.8rem" : undefined,
+          borderRadius: "8px",
+          border: `1px solid ${copied ? "#2e7d32" : primaryColor}`,
+          "&:hover": {
+            backgroundColor: copied
+              ? "#2e7d32"
+              : "rgba(255,255,255,0.08)",
+          },
+        }}
+      >
+        {copied ? "Copied!" : "Share"}
+      </Button>
+
+      {optionsSummary !== undefined && (
+        <Suspense fallback={null}>
+          <ShareOptionsDialog
+            open
+            summary={optionsSummary}
+            onClose={() => setOptionsSummary(undefined)}
+          />
+        </Suspense>
+      )}
+    </>
   );
 };
