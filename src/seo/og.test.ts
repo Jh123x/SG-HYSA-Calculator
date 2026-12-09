@@ -9,6 +9,7 @@ import {
     DEFAULT_OG_IMAGE,
     OG_IMAGE_HEIGHT,
     OG_IMAGE_WIDTH,
+    SITE_LONG_NAME,
     SITE_URL,
 } from "./site";
 import { applySeo } from "./useSeo";
@@ -154,12 +155,27 @@ describe("Open Graph cards", () => {
         ).toBe(`${SITE_URL}/history`);
         expect(
             document.head
+                .querySelector('meta[property="og:site_name"]')
+                ?.getAttribute("content"),
+        ).toBe(SITE_LONG_NAME);
+        expect(
+            document.head
+                .querySelector('meta[property="og:locale"]')
+                ?.getAttribute("content"),
+        ).toBe("en_SG");
+        expect(
+            document.head
                 .querySelector('meta[name="twitter:card"]')
                 ?.getAttribute("content"),
         ).toBe("summary_large_image");
         expect(
             document.head
                 .querySelector('meta[name="twitter:image"]')
+                ?.getAttribute("content"),
+        ).toBe(`${SITE_URL}/og/test.png`);
+        expect(
+            document.head
+                .querySelector('meta[name="twitter:image:src"]')
                 ?.getAttribute("content"),
         ).toBe(`${SITE_URL}/og/test.png`);
     });
@@ -180,7 +196,14 @@ describe("Open Graph cards", () => {
         expect(html).toContain(
             `<meta property="og:image:secure_url" content="${DEFAULT_OG_IMAGE.url}" />`,
         );
+        expect(html).toContain(
+            `<meta property="og:site_name" content="${SITE_LONG_NAME}" />`,
+        );
+        expect(html).toContain('<meta property="og:locale" content="en_SG" />');
         expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
+        expect(html).toContain(
+            `<meta name="twitter:image:src" content="${DEFAULT_OG_IMAGE.url}" />`,
+        );
     });
 
     it("uses the account card in the prerendered head", () => {
@@ -210,7 +233,14 @@ describe("Open Graph cards", () => {
         expect(html).toContain(
             '<meta property="og:image:secure_url" content="https://hysa.jh123x.com/og/default.png" />',
         );
+        expect(html).toContain(
+            '<meta property="og:site_name" content="SG High Yield Savings Account Calculator" />',
+        );
+        expect(html).toContain('<meta property="og:locale" content="en_SG" />');
         expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
+        expect(html).toContain(
+            '<meta name="twitter:image:src" content="https://hysa.jh123x.com/og/default.png" />',
+        );
     });
 
     it("keeps the required footer and banned wording out of the template", () => {

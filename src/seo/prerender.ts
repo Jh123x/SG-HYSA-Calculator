@@ -10,7 +10,7 @@
  * so a crawler and a browser see identical metadata.
  */
 
-import { absoluteUrl, DEFAULT_OG_IMAGE, ogUrl } from "./site";
+import { absoluteUrl, DEFAULT_OG_IMAGE, ogUrl, SITE_LONG_NAME } from "./site";
 import type { SeoConfig } from "./useSeo";
 
 export const SEO_HEAD_START = "<!-- seo:head:start -->";
@@ -57,6 +57,8 @@ export function renderSeoHead(config: SeoConfig): string {
         `<meta name="description" content="${escapeAttribute(config.description)}" />`,
         `<meta name="robots" content="${robotsContent(config.noindex)}" />`,
         `<meta property="og:type" content="${escapeAttribute(config.ogType ?? "website")}" />`,
+        `<meta property="og:site_name" content="${escapeAttribute(SITE_LONG_NAME)}" />`,
+        `<meta property="og:locale" content="en_SG" />`,
         `<meta property="og:title" content="${escapeAttribute(config.title)}" />`,
         `<meta property="og:description" content="${escapeAttribute(config.description)}" />`,
         `<meta property="og:url" content="${socialUrl}" />`,
@@ -71,6 +73,7 @@ export function renderSeoHead(config: SeoConfig): string {
         `<meta name="twitter:title" content="${escapeAttribute(config.title)}" />`,
         `<meta name="twitter:description" content="${escapeAttribute(config.description)}" />`,
         `<meta name="twitter:image" content="${escapeAttribute(image.url)}" />`,
+        `<meta name="twitter:image:src" content="${escapeAttribute(image.url)}" />`,
         `<meta name="twitter:image:alt" content="${escapeAttribute(image.alt)}" />`,
     ];
 

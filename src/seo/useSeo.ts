@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { robotsContent } from "./prerender";
-import { absoluteUrl, DEFAULT_OG_IMAGE, ogUrl, type OgImage } from "./site";
+import { absoluteUrl, DEFAULT_OG_IMAGE, ogUrl, SITE_LONG_NAME, type OgImage } from "./site";
 
 const SEO_ATTR = "data-seo";
 
@@ -78,6 +78,8 @@ export function applySeo(config: SeoConfig): void {
     upsertMeta("property", "og:description", config.description);
     upsertMeta("property", "og:url", ogUrl(config.path));
     upsertMeta("property", "og:type", config.ogType ?? "website");
+    upsertMeta("property", "og:site_name", SITE_LONG_NAME);
+    upsertMeta("property", "og:locale", "en_SG");
     upsertMeta("property", "og:image", image.url);
     upsertMeta("property", "og:image:type", "image/png");
     upsertMeta("property", "og:image:width", String(image.width));
@@ -88,6 +90,7 @@ export function applySeo(config: SeoConfig): void {
     upsertMeta("name", "twitter:title", config.title);
     upsertMeta("name", "twitter:description", config.description);
     upsertMeta("name", "twitter:image", image.url);
+    upsertMeta("name", "twitter:image:src", image.url);
     upsertMeta("name", "twitter:image:alt", image.alt);
 
     let canonical = document.head.querySelector<HTMLLinkElement>(
