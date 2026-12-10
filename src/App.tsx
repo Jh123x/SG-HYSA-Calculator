@@ -18,6 +18,7 @@ import { primaryColor } from "./consts/theme";
 
 const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
 const HistoryTab = lazy(() => import("./pages/HistoryTab"));
+const ComparePage = lazy(() => import("./pages/ComparePage"));
 const BankDetailPage = lazy(() => import("./pages/BankDetailPage"));
 const BankRoutePage = lazy(() => import("./pages/BankRoutePage"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
@@ -181,6 +182,15 @@ export const App = () => {
                 </Box>
               }>
                 <HistoryTab profile={currProfile} />
+              </Suspense>
+            } />
+            <Route path="/compare" element={
+              <Suspense fallback={
+                <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+                  <CircularProgress sx={{ color: primaryColor }} />
+                </Box>
+              }>
+                <ComparePage profile={currProfile} />
               </Suspense>
             } />
             <Route

@@ -420,13 +420,23 @@ exports[`App > should render correctly 1`] = `
                     </button>
                     <button
                       aria-pressed="false"
-                      class="MuiButtonBase-root MuiToggleButtonGroup-grouped MuiToggleButton-root MuiToggleButton-sizeSmall MuiToggleButton-standard MuiToggleButtonGroup-grouped MuiToggleButtonGroup-lastButton css-1jptw77-MuiButtonBase-root-MuiToggleButton-root"
+                      class="MuiButtonBase-root MuiToggleButtonGroup-grouped MuiToggleButton-root MuiToggleButton-sizeSmall MuiToggleButton-standard MuiToggleButtonGroup-grouped MuiToggleButtonGroup-middleButton css-1jptw77-MuiButtonBase-root-MuiToggleButton-root"
                       data-walkthrough="nav-history"
                       tabindex="0"
                       type="button"
                       value="history"
                     >
                       History
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      class="MuiButtonBase-root MuiToggleButtonGroup-grouped MuiToggleButton-root MuiToggleButton-sizeSmall MuiToggleButton-standard MuiToggleButtonGroup-grouped MuiToggleButtonGroup-lastButton css-1jptw77-MuiButtonBase-root-MuiToggleButton-root"
+                      data-walkthrough="nav-compare"
+                      tabindex="0"
+                      type="button"
+                      value="compare"
+                    >
+                      Compare
                     </button>
                   </div>
                   <div
