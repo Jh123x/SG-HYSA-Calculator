@@ -449,7 +449,7 @@
       "accountPath": "/bank/dbs/multiplier-account",
       "eirBeforePercent": 1.8,
       "eirAfterPercent": 1.8,
-      "changeSummary": "No rate change — same multiplier tiers as Aug 2023",
+      "changeSummary": "No rate change - same multiplier tiers as Aug 2023",
       "sourceUrl": "https://www.dbs.com.sg/personal/deposits/bank-earn/multiplier",
       "sourceType": "listed-source"
     },

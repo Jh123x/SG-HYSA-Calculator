@@ -116,6 +116,13 @@ describe("DataPage", () => {
     expect(sourceLinks[0].getAttribute("href")).toMatch(/^https:\/\//);
   });
 
+  it("uses hyphens instead of em dashes", () => {
+    const { container } = renderPage();
+
+    expect(container.textContent).not.toContain("—");
+    expect(document.title).not.toContain("—");
+  });
+
   it("sets its own canonical URL and noindex-free metadata", () => {
     renderPage();
 

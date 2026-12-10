@@ -95,7 +95,7 @@ const bodySx = {
 
 /** `2.5` -> `2.50%`; the first snapshot has no before value. */
 const formatEir = (value: number | null): string =>
-  value === null ? "—" : `${value.toFixed(2)}%`;
+  value === null ? "-" : `${value.toFixed(2)}%`;
 
 /**
  * Citable rate-history dataset at `/data`.
@@ -175,7 +175,7 @@ export const DataPage = () => {
       ]}
       wideContent
     >
-      <PageContentLayout>
+      <PageContentLayout sx={{ gap: { xs: 4, md: 6 } }}>
         <Paper
           id="cite"
           component="section"
@@ -401,7 +401,7 @@ export const DataPage = () => {
           </Box>
           <Typography sx={{ ...bodySx, mb: 1.5, maxWidth: 900 }}>
             Each row names the bank and account and links the source or account
-            page it came from. “—” means the snapshot is the first
+            page it came from. “-” means the snapshot is the first
             tracked rate for that account, so there is no earlier EIR in this
             dataset.
           </Typography>

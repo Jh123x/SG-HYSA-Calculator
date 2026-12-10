@@ -201,6 +201,11 @@ describe("rate-history downloads", () => {
     }
   });
 
+  it("uses hyphens instead of em dashes in the downloads", () => {
+    expect(csvText).not.toContain("—");
+    expect(jsonText).not.toContain("—");
+  });
+
   it("attributes every row to a bank, account and source", () => {
     for (const row of json.rows) {
       expect(row.bankName.length).toBeGreaterThan(0);

@@ -97,7 +97,10 @@ const roundEir = (value: number): number => {
 };
 
 const singleLine = (value: string): string =>
-  value.replace(/\s*\r?\n\s*/g, " ").trim();
+  value
+    .replace(/\s*\r?\n\s*/g, " ")
+    .replace(/—/g, "-")
+    .trim();
 
 /**
  * Build the dataset from the registry's history classes.

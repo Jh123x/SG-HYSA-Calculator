@@ -151,7 +151,7 @@ export const DATA_CSV_PATH = "/data/rate-history.csv";
 export const DATA_JSON_PATH = "/data/rate-history.json";
 export const DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 export const DATA_TITLE =
-    "Singapore Savings Account Rate History Data — CSV & JSON";
+    "Singapore Savings Account Rate History Data - CSV & JSON";
 export const DATA_DESCRIPTION =
     "Download every dated Singapore savings account rate change as CSV or JSON, with old and new EIR for a stated reference profile and source links.";
 
