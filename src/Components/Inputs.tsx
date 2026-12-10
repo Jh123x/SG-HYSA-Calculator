@@ -16,6 +16,7 @@ import { primaryColor, textColor, mutedColor, dangerColor, borderColor } from "@
 import type { Field } from "@/types/input";
 import { booleanInputs, numericalInputs } from "@/consts/InputValues";
 import { ShareButton } from "./ShareButton";
+import type { ShareSummary } from "@/logic/shareSummary";
 import { NotificationStack } from "./NotificationStack";
 import type { AlertColor } from "@mui/material";
 
@@ -43,6 +44,8 @@ interface FormInput {
   pendingUrlProfile: Profile | null;
   onAcceptShared: () => void;
   onRejectShared: () => void;
+  /** Computed result to state in the share copy, when the rate page knows one. */
+  shareSummary?: ShareSummary;
   /** Content to render on the left side of the Clear/Share action bar */
   leftChildren?: React.ReactNode;
 }
@@ -57,6 +60,7 @@ export const FormInputs = ({
   pendingUrlProfile,
   onAcceptShared,
   onRejectShared,
+  shareSummary,
   leftChildren,
 }: FormInput) => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -284,6 +288,7 @@ export const FormInputs = ({
           </Button>
           <ShareButton
             profile={currProfile}
+            summary={shareSummary}
             surface="calculator"
             onCopied={() =>
               addNotification("Profile URL copied to clipboard!", "success")

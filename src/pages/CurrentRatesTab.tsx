@@ -1,4 +1,4 @@
-import { lazy, memo, startTransition, Suspense, useDeferredValue, useState, useMemo, useRef, useEffect } from "react";
+import { lazy, memo, startTransition, Suspense, useDeferredValue, useContext, useState, useMemo, useRef, useEffect } from "react";
 import { Link as RouterLink } from "react-router";
 import {
   Box,
@@ -27,11 +27,13 @@ import type {Profile} from "@/types/profile";
 import { bankRegistry } from "@/banks";
 import { deriveRateNodes } from "@/logic/rateNodes";
 import { getRateResult } from "@/logic/rateResults";
+import { shareSummaryFromResult } from "@/logic/shareSummary";
 import { BankTierBadge } from "@/Components/BankTierBadge";
 import { BankLogo } from "@/Components/BankLogo";
 import { ThreePanelLayout } from "@/Components/ThreePanelLayout";
 import { OptimizeCta } from "@/Components/OptimizeCta";
 import { WatchWalkthroughButton } from "@/Components/WatchWalkthroughButton";
+import { ShareSummaryContext } from "@/Components/ShareSummaryContext";
 import { useSeo } from "@/seo/useSeo";
 import { homeSeo } from "@/seo/routes";
 import { schemaAccounts } from "@/seo/accounts";
@@ -100,6 +102,14 @@ const CurrentRatesTabDesktop = memo(function CurrentRatesTabDesktop({ profile }:
 
   const results = useResults(profile);
   const best = useMemo(() => pickBestCurrentResult(results), [results]);
+  const publishShareSummary = useContext(ShareSummaryContext);
+  const shareSummary = useMemo(
+    () => (best ? shareSummaryFromResult(best) : undefined),
+    [best],
+  );
+  useEffect(() => {
+    publishShareSummary?.(profile, shareSummary);
+  }, [publishShareSummary, profile, shareSummary]);
   const [cardsRef, cardsInView] = useInView<HTMLDivElement>();
 
   const sortedResults = useMemo(() => {
@@ -242,6 +252,14 @@ const CurrentRatesTabMobile = memo(function CurrentRatesTabMobile({ profile }: P
 
   const results = useResults(profile);
   const best = useMemo(() => pickBestCurrentResult(results), [results]);
+  const publishShareSummary = useContext(ShareSummaryContext);
+  const shareSummary = useMemo(
+    () => (best ? shareSummaryFromResult(best) : undefined),
+    [best],
+  );
+  useEffect(() => {
+    publishShareSummary?.(profile, shareSummary);
+  }, [publishShareSummary, profile, shareSummary]);
   const [cardsRef, cardsInView] = useInView<HTMLDivElement>();
 
   const mobileSorted = useMemo(() => {
