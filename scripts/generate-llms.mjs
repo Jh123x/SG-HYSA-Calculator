@@ -55,6 +55,7 @@ comparison tool, not financial advice.
 - [Articles and rate updates](${SITE}/articles): explainers, head-to-head comparisons and dated rate updates for Singapore savings accounts.
 - [Lookup](${SITE}/lookup): search accounts, banks, rate history, articles and FAQ answers in one place.
 - [Rate history](${SITE}/history): dated rate changes per account, with charts.
+- [Compare two accounts](${SITE}/compare): rate history side by side, bank information and a score with a recommendation.
 - [Optimize](${SITE}/optimize): the best account for a profile, plus one-step improvements and their yearly value.
 - [FAQ](${SITE}/faq): answered questions on EIR, bonus criteria, balance caps, fees and rate updates, with sources.
 - [Tier guide](${SITE}/tiers): what each MAS bank licence tier means, plus every tracked account grouped by tier.

@@ -51,6 +51,7 @@ describe("canonical route manifest", () => {
             expect.arrayContaining([
                 "/",
                 "/history",
+                "/compare",
                 "/faq",
                 "/optimize",
                 "/walkthrough",

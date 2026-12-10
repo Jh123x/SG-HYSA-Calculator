@@ -39,7 +39,8 @@ describe("static SEO files", () => {
     expect(redirects).toMatch(
       /^\/articles\/uob-one-vs-ocbc-360\s+\/articles\/uob-one-vs-ocbc-360\.html\s+200\s*$/m,
     );
-    expect(redirects).not.toContain("/compare");
+    expect(redirects).toMatch(/^\/compare\s+\/compare\.html\s+200\s*$/m);
+    expect(redirects).not.toContain("/definitely-not-a-route");
   });
 
   it("keeps the custom 404 page out of the index", () => {

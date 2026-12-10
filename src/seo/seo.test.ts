@@ -10,6 +10,8 @@ import {
     buildGuideStructuredData,
     buildPageStructuredData,
     accountTitle,
+    COMPARE_DESCRIPTION,
+    COMPARE_TITLE,
     CURRENT_YEAR,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
@@ -65,6 +67,7 @@ describe("SEO copy", () => {
     const pages = [
         { title: HOME_TITLE, description: HOME_DESCRIPTION },
         { title: HISTORY_TITLE, description: HISTORY_DESCRIPTION },
+        { title: COMPARE_TITLE, description: COMPARE_DESCRIPTION },
         { title: FAQ_TITLE, description: FAQ_DESCRIPTION },
         { title: GUIDE_TITLE, description: GUIDE_DESCRIPTION },
         { title: ARTICLES_TITLE, description: ARTICLES_DESCRIPTION },

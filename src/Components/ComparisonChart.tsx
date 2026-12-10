@@ -16,7 +16,6 @@ import {
   buildComparisonDataset,
 } from "./comparison/buildDataset";
 import { buildComparisonSeries } from "./comparison/buildSeries";
-import { dateFormatter } from "@/consts/formatter";
 import { useMobile } from "@/hooks/useMobile";
 
 interface ComparisonChartProps {
@@ -91,19 +90,30 @@ export const ComparisonChart = ({
 
 // ── Chart content (only mounted when validation passes) ───────────────
 
+/** Compact month/year label for the time axis; exact dates live in the tables. */
+const AXIS_DATE_FORMATTER = new Intl.DateTimeFormat("en-SG", {
+  month: "short",
+  year: "numeric",
+});
+
+const formatAxisDate = (value: Date | number | string) => {
+  const date = value instanceof Date ? value : new Date(value);
+  return AXIS_DATE_FORMATTER.format(date);
+};
+
 /** Shared x-axis config reused by both chart modes. */
 const X_AXIS = [
   {
     dataKey: "date" as const,
     label: "Date",
     scaleType: "time" as const,
+    // Reserve room for the "Date" label plus horizontal tick labels.
+    height: 64,
     tickLabelStyle: {
-      angle: 45,
-      textAnchor: "start" as const,
       fontSize: 11,
       fill: mutedColor,
     },
-    valueFormatter: dateFormatter,
+    valueFormatter: formatAxisDate,
   },
 ];
 
@@ -121,7 +131,7 @@ const ComparisonChartContent = ({
   profile,
   chartMode,
 }: ComparisonChartProps) => {
-  const { isMobile } = useMobile();
+  const { isMobile, isCompact } = useMobile();
 
   const today = todayISO();
 
@@ -221,7 +231,7 @@ const ComparisonChartContent = ({
               series={activeSeries}
               yAxis={[
                 {
-                  label: yLabel,
+                  label: isCompact ? undefined : yLabel,
                   scaleType: "linear",
                   min: 0,
                   valueFormatter: yFormatter,

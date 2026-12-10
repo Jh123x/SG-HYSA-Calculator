@@ -19,6 +19,7 @@ import {
     articlesSeo,
     bankSeo,
     changelogSeo,
+    compareSeo,
     faqSeo,
     guideDateModified,
     guideSeo,
@@ -45,6 +46,7 @@ export function prerenderRoutes(): SeoConfig[] {
     const routes: SeoConfig[] = [
         homeSeo(accounts),
         historySeo(latestRate),
+        compareSeo(latestRate),
         faqSeo(FULL_FAQ, FAQ_LAST_VERIFIED),
         optimizeSeo(latestRate),
         walkthroughSeo(),

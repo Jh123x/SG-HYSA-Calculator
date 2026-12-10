@@ -9,6 +9,7 @@ const routeLoaders: Record<string, () => Promise<unknown>> = {
   "/optimize": () => import("@/pages/OptimizePage"),
   "/walkthrough": () => import("@/pages/WalkthroughPage"),
   "/history": () => import("@/pages/HistoryTab"),
+  "/compare": () => import("@/pages/ComparePage"),
   "/lookup": () => import("@/pages/LookupPage"),
   "/changelog": () => import("@/pages/ChangelogPage"),
   "/": () => import("@/pages/CurrentRatesTab"),
@@ -46,7 +47,14 @@ export const prefetchRoute = (path: string): Promise<void> => {
 };
 
 /** Small, frequently-visited chunks that are worth warming during idle time. */
-const LIKELY_ROUTES = ["/history", "/faq", "/lookup", "/tiers", "/optimize"];
+const LIKELY_ROUTES = [
+  "/history",
+  "/compare",
+  "/faq",
+  "/lookup",
+  "/tiers",
+  "/optimize",
+];
 
 let prefetchedLikelyRoutes = false;
 

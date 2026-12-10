@@ -8,10 +8,15 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "launch_handler": { "client_mode": "navigate-existing" },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "background_color": "#0a0a0c",
   "theme_color": "#9550ff",
-  "categories": ["finance", "productivity"],
+  "categories": [
+    "finance",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "/icons/pwa-192.png",
@@ -37,25 +42,56 @@
       "name": "Current rates",
       "short_name": "Rates",
       "url": "/",
-      "icons": [{ "src": "/icons/pwa-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Rate history",
       "short_name": "History",
       "url": "/history",
-      "icons": [{ "src": "/icons/pwa-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Optimize my rate",
       "short_name": "Optimize",
       "url": "/optimize",
-      "icons": [{ "src": "/icons/pwa-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "FAQ & guides",
       "short_name": "FAQ",
       "url": "/faq",
-      "icons": [{ "src": "/icons/pwa-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Compare two accounts",
+      "short_name": "Compare",
+      "url": "/compare",
+      "icons": [
+        {
+          "src": "/icons/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

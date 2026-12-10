@@ -18,6 +18,7 @@ const STATIC_PATHS = [
   { path: "/changelog", priority: "0.6" },
   { path: "/lookup", priority: "0.6" },
   { path: "/history", priority: "0.9" },
+  { path: "/compare", priority: "0.8" },
   { path: "/faq", priority: "0.8" },
   { path: "/tiers", priority: "0.7" },
   { path: "/optimize", priority: "0.8" },

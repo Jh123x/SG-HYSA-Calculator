@@ -17,7 +17,23 @@ import type { ShareSummary } from "@/logic/shareSummary";
 const TAB_LABELS = {
   current: "Current Rates",
   history: "History",
+  compare: "Compare",
 } as const;
+
+type CalculatorTab = keyof typeof TAB_LABELS;
+
+const TAB_PATHS: Record<CalculatorTab, string> = {
+  current: "/",
+  history: "/history",
+  compare: "/compare",
+};
+
+/** Resolve the active tab from the route, defaulting to the calculator. */
+const tabFromPath = (pathname: string): CalculatorTab => {
+  if (pathname === "/history") return "history";
+  if (pathname === "/compare") return "compare";
+  return "current";
+};
 
 /** Toggle button styling with heavier text and responsive sizing for tab navigation. */
 const TAB_TOGGLE_SX = {
@@ -78,12 +94,13 @@ export const TabbedContent = () => {
       ? published.summary
       : undefined;
 
-  // The two calculator tabs are the most likely next navigation. Warm both
-  // chunks as soon as the shell mounts so a tap on the inactive tab does not
+  // The calculator tabs are the most likely next navigation. Warm all three
+  // chunks as soon as the shell mounts so a tap on an inactive tab does not
   // have to wait for a cold download (touch devices never hover).
   useEffect(() => {
     prefetchRoute("/");
     prefetchRoute("/history");
+    prefetchRoute("/compare");
   }, []);
 
   if (isMobile) {
@@ -104,6 +121,50 @@ export const TabbedContent = () => {
   );
 };
 
+interface CalculatorTabsProps {
+  activeTab: CalculatorTab;
+  onChange: (tab: CalculatorTab) => void;
+}
+
+/** Shared three-tab switcher used by both layout trees. */
+const CalculatorTabs = ({ activeTab, onChange }: CalculatorTabsProps) => (
+  <ToggleButtonGroup
+    value={activeTab}
+    exclusive
+    onChange={(_event, value) => {
+      if (value) onChange(value as CalculatorTab);
+    }}
+    size="small"
+  >
+    <ToggleButton
+      value="current"
+      sx={TAB_TOGGLE_SX}
+      onMouseEnter={() => prefetchRoute("/")}
+      onPointerDown={() => prefetchRoute("/")}
+    >
+      {TAB_LABELS.current}
+    </ToggleButton>
+    <ToggleButton
+      value="history"
+      data-walkthrough="nav-history"
+      sx={TAB_TOGGLE_SX}
+      onMouseEnter={() => prefetchRoute("/history")}
+      onPointerDown={() => prefetchRoute("/history")}
+    >
+      {TAB_LABELS.history}
+    </ToggleButton>
+    <ToggleButton
+      value="compare"
+      data-walkthrough="nav-compare"
+      sx={TAB_TOGGLE_SX}
+      onMouseEnter={() => prefetchRoute("/compare")}
+      onPointerDown={() => prefetchRoute("/compare")}
+    >
+      {TAB_LABELS.compare}
+    </ToggleButton>
+  </ToggleButtonGroup>
+);
+
 // ── Desktop: inputs (natural height) → content fills viewport ──
 
 const TabbedContentDesktop = ({
@@ -114,31 +175,16 @@ const TabbedContentDesktop = ({
   const { currProfile, setCurrProfile, pendingUrlProfile, onAcceptShared, onRejectShared } = ctx;
   const navigate = useNavigate();
   const location = useLocation();
-  const activeTab = location.pathname === "/history" ? "history" : "current";
+  const activeTab = tabFromPath(location.pathname);
+  const changeTab = useCallback(
+    (tab: CalculatorTab) => {
+      startTransition(() => navigate(TAB_PATHS[tab]));
+    },
+    [navigate],
+  );
 
   const toggleGroup = (
-    <ToggleButtonGroup
-      value={activeTab}
-      exclusive
-      onChange={(_, v) => {
-        if (!v) return;
-        startTransition(() => navigate(v === "history" ? "/history" : "/"));
-      }}
-      size="small"
-    >
-      <ToggleButton value="current" sx={TAB_TOGGLE_SX}
-        onMouseEnter={() => prefetchRoute("/")}
-        onPointerDown={() => prefetchRoute("/")}
-      >
-        {TAB_LABELS.current}
-      </ToggleButton>
-      <ToggleButton value="history" data-walkthrough="nav-history" sx={TAB_TOGGLE_SX}
-        onMouseEnter={() => prefetchRoute("/history")}
-        onPointerDown={() => prefetchRoute("/history")}
-      >
-        {TAB_LABELS.history}
-      </ToggleButton>
-    </ToggleButtonGroup>
+    <CalculatorTabs activeTab={activeTab} onChange={changeTab} />
   );
 
 
@@ -197,7 +243,13 @@ const TabbedContentMobile = ({
   const { currProfile, setCurrProfile, pendingUrlProfile, onAcceptShared, onRejectShared } = ctx;
   const navigate = useNavigate();
   const location = useLocation();
-  const activeTab = location.pathname === "/history" ? "history" : "current";
+  const activeTab = tabFromPath(location.pathname);
+  const changeTab = useCallback(
+    (tab: CalculatorTab) => {
+      startTransition(() => navigate(TAB_PATHS[tab]));
+    },
+    [navigate],
+  );
 
   return (
     <Box component="section" aria-label="Savings calculator" sx={{ pt: 2.5 }}>
@@ -215,31 +267,9 @@ const TabbedContentMobile = ({
 
       {/* Toggle buttons */}
       <Box sx={{ display: "flex", justifyContent: "flex-start", mt: 2, mb: 1.5 }}>
-        <ToggleButtonGroup
-          value={activeTab}
-          exclusive
-          onChange={(_, v) => {
-            if (!v) return;
-            // React 19 transition-aware Suspense: keep the current page
-            // visible while the lazy route chunk loads instead of flashing
-            // the fallback spinner.
-            startTransition(() => navigate(v === "history" ? "/history" : "/"));
-          }}
-          size="small"
-        >
-          <ToggleButton value="current" sx={TAB_TOGGLE_SX}
-            onMouseEnter={() => prefetchRoute("/")}
-            onPointerDown={() => prefetchRoute("/")}
-          >
-            {TAB_LABELS.current}
-          </ToggleButton>
-          <ToggleButton value="history" data-walkthrough="nav-history" sx={TAB_TOGGLE_SX}
-            onMouseEnter={() => prefetchRoute("/history")}
-            onPointerDown={() => prefetchRoute("/history")}
-          >
-            {TAB_LABELS.history}
-          </ToggleButton>
-        </ToggleButtonGroup>
+        {/* React 19 transition-aware Suspense keeps the current page visible
+            while the lazy route chunk loads instead of flashing a spinner. */}
+        <CalculatorTabs activeTab={activeTab} onChange={changeTab} />
       </Box>
 
       {/* Content — natural flow, no internal scroll */}

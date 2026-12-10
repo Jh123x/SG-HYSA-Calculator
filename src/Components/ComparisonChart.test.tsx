@@ -8,7 +8,11 @@ import { bankRegistry } from "@/banks";
 interface MockChartProps {
   series: Array<{ dataKey: string; label: string }>;
   dataset: Array<Record<string, unknown>>;
-  xAxis: Array<{ max?: Date }>;
+  xAxis: Array<{
+    max?: Date;
+    height?: number;
+    valueFormatter?: (value: Date | number | string) => string;
+  }>;
   children?: ReactNode;
 }
 
@@ -66,6 +70,21 @@ describe("Comparison Chart", () => {
     expect(
       props.series.every((s) => s.dataKey.endsWith("_yearlyInterest")),
     ).toBe(true);
+  });
+
+  it("formats the time axis with compact month/year labels", () => {
+    render(
+      <ComparisonChart
+        selectedBanks={["uob-one-account", "ocbc-360-account"]}
+        profile={profile}
+        chartMode="yearly"
+      />,
+    );
+
+    const axis = chartProps[chartProps.length - 1].xAxis[0];
+    expect(axis.height).toBe(64);
+    expect(axis.valueFormatter?.(new Date(2026, 11, 1))).toBe("Dec 2026");
+    expect(axis.valueFormatter?.("2026-01-01")).toBe("Jan 2026");
   });
 
   it("uses EIR data keys in EIR mode", () => {

@@ -28,6 +28,13 @@ const PAGES: Omit<LookupResult, "score" | "category">[] = [
         path: "/history",
     },
     {
+        id: "page-compare",
+        title: "Compare two savings accounts",
+        subtitle:
+            "Pick two accounts, see both rate histories and get a score with a recommendation.",
+        path: "/compare",
+    },
+    {
         id: "page-guide",
         title: "High yield savings account Singapore guide",
         subtitle: "How HYSAs work, how EIR is calculated and which account fits.",
