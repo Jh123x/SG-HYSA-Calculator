@@ -184,13 +184,13 @@
     },
     "history:desktop:bank-chart": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "50cdf25da5216b6794106bd9e6976f07fe7fc6161db51e7b5ad733f0fac2a66e",
-      "styleHash": "5ad0df923c34810208811ce908f8248a95992d36622c1d8c626804143ddaf426"
+      "contentHash": "8f3c6522eb02dccaee444ed48d78dcf4b605bec81d57cc470227a211d3a5f4de",
+      "styleHash": "6fdb73c0b8bfcaec8287a5421d7b2f2aba5987c0624ea812ae53a7d2898314bf"
     },
     "history:desktop:bank-log": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "50cdf25da5216b6794106bd9e6976f07fe7fc6161db51e7b5ad733f0fac2a66e",
-      "styleHash": "5ad0df923c34810208811ce908f8248a95992d36622c1d8c626804143ddaf426"
+      "contentHash": "8f3c6522eb02dccaee444ed48d78dcf4b605bec81d57cc470227a211d3a5f4de",
+      "styleHash": "6fdb73c0b8bfcaec8287a5421d7b2f2aba5987c0624ea812ae53a7d2898314bf"
     },
     "history:desktop:chart": {
       "title": "Singapore High Yield Savings Account Rate History",
@@ -199,8 +199,8 @@
     },
     "history:desktop:details": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "50cdf25da5216b6794106bd9e6976f07fe7fc6161db51e7b5ad733f0fac2a66e",
-      "styleHash": "5ad0df923c34810208811ce908f8248a95992d36622c1d8c626804143ddaf426"
+      "contentHash": "8f3c6522eb02dccaee444ed48d78dcf4b605bec81d57cc470227a211d3a5f4de",
+      "styleHash": "6fdb73c0b8bfcaec8287a5421d7b2f2aba5987c0624ea812ae53a7d2898314bf"
     },
     "history:desktop:logs": {
       "title": "Singapore High Yield Savings Account Rate History",
@@ -229,13 +229,13 @@
     },
     "history:mobile:bank-chart": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "cfdf918d0e55e9f44b79f78e1db4c460e98835093a5e773f6af761a0edf254b2",
-      "styleHash": "d360266995b18a95dc6d133967f436357540b4b48b5de778d5d2839fa3b80a44"
+      "contentHash": "bd6a482317e6be8c9ddf86eb89e98160cf97a068baf99f5d91b924bcb82e9d88",
+      "styleHash": "81439719d9735169b0d8f1bec19bc0b0b3edb2bd9f54c2a3b2755ec89dd3369b"
     },
     "history:mobile:bank-log": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "cfdf918d0e55e9f44b79f78e1db4c460e98835093a5e773f6af761a0edf254b2",
-      "styleHash": "d360266995b18a95dc6d133967f436357540b4b48b5de778d5d2839fa3b80a44"
+      "contentHash": "bd6a482317e6be8c9ddf86eb89e98160cf97a068baf99f5d91b924bcb82e9d88",
+      "styleHash": "81439719d9735169b0d8f1bec19bc0b0b3edb2bd9f54c2a3b2755ec89dd3369b"
     },
     "history:mobile:chart": {
       "title": "Singapore High Yield Savings Account Rate History",
@@ -244,8 +244,8 @@
     },
     "history:mobile:details": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "cfdf918d0e55e9f44b79f78e1db4c460e98835093a5e773f6af761a0edf254b2",
-      "styleHash": "d360266995b18a95dc6d133967f436357540b4b48b5de778d5d2839fa3b80a44"
+      "contentHash": "bd6a482317e6be8c9ddf86eb89e98160cf97a068baf99f5d91b924bcb82e9d88",
+      "styleHash": "81439719d9735169b0d8f1bec19bc0b0b3edb2bd9f54c2a3b2755ec89dd3369b"
     },
     "history:mobile:logs": {
       "title": "Singapore High Yield Savings Account Rate History",

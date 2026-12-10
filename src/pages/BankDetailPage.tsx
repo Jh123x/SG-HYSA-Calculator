@@ -423,6 +423,10 @@ const AccountDetail = memo(function AccountDetail({
         <Chip label={`${info.history.length} rate snapshot${info.history.length !== 1 ? "s" : ""}`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}30` }} />
       </Box>
 
+      <Typography variant="body2" sx={{ color: textColor, opacity: 0.8, mb: 1.5 }}>
+        {info.intro}
+      </Typography>
+
       <Typography variant="body2" sx={{ color: textColor, opacity: 0.75, mb: 1.5 }}>{formatRemarks(info.description)}</Typography>
 
       {info.factors && info.factors.length > 0 && (

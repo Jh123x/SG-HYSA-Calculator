@@ -144,11 +144,11 @@ steps:
     durationMs: 11080
     focus:
       x: 29
-      y: 0.359375
+      y: 0
       width: 332
-      height: 843.640625
+      height: 844
     cursor:
       x: 294.6
-      y: 422.1796875
+      y: 422
     actionDescription: Show the current screen
 totalDurationMs: 75576

@@ -16,13 +16,13 @@ import type { Article } from "@/data/articles";
 import { ARTICLE_CATEGORY_LABELS, articlePath } from "@/data/articleMeta";
 import type { FaqEntry } from "@/data/faq";
 import {
+    accountDescription,
     accountOgImage,
+    accountTitle,
     ARTICLES_DESCRIPTION,
     ARTICLES_TITLE,
-    bankDescription,
     bankInfoDescription,
     bankInfoTitle,
-    bankTitle,
     buildAccountStructuredData,
     buildArticleListStructuredData,
     buildArticleStructuredData,
@@ -44,7 +44,6 @@ import {
     HISTORY_TITLE,
     HOME_DESCRIPTION,
     HOME_TITLE,
-    latestHistoryDate,
     LEGAL_DESCRIPTION,
     LEGAL_LAST_UPDATED,
     LEGAL_PATH,
@@ -61,6 +60,7 @@ import {
     type SchemaAccount,
 } from "./site";
 import type { SeoConfig } from "./useSeo";
+import { accountSeoFacts } from "./accountFacts";
 
 export function homeSeo(accounts: readonly SchemaAccount[]): SeoConfig {
     return {
@@ -278,9 +278,11 @@ export function bankSeo(name: string, path: string): SeoConfig {
 
 /** Account detail, e.g. `/bank/ocbc/360-account`. */
 export function accountSeo(account: Account, path: string): SeoConfig {
-    const description = bankDescription(account.name);
+    const facts = accountSeoFacts(account);
+    const title = accountTitle(account.name);
+    const description = accountDescription(account.name, facts);
     return {
-        title: bankTitle(account.name),
+        title,
         description,
         path,
         ogImage: accountOgImage(account.slug, account.name),
@@ -288,7 +290,7 @@ export function accountSeo(account: Account, path: string): SeoConfig {
             name: account.name,
             path,
             description,
-            dateModified: latestHistoryDate(account.history),
+            dateModified: facts.asOf,
         }),
     };
 }

@@ -41,6 +41,11 @@ export abstract class Account {
     return this.info.description;
   }
 
+  /** Rate-free, account-specific copy shown under the page H1. */
+  get intro(): string {
+    return this.info.intro;
+  }
+
   /** Profile factors that affect this account's current rate (auto-derived). */
   get factors(): readonly string[] {
     if (!this.factorsCache) {
