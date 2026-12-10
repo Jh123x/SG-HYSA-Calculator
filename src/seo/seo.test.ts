@@ -9,7 +9,7 @@ import {
     buildFaqStructuredData,
     buildGuideStructuredData,
     buildPageStructuredData,
-    bankTitle,
+    accountTitle,
     CURRENT_YEAR,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
@@ -30,7 +30,7 @@ import {
     WALKTHROUGH_TITLE,
 } from "./site";
 import { applySeo } from "./useSeo";
-import { articlesSeo, changelogSeo } from "./routes";
+import { accountSeo, articlesSeo, changelogSeo } from "./routes";
 import {
     buildHomeStructuredData,
     latestRateDate,
@@ -93,9 +93,92 @@ describe("SEO copy", () => {
         }
     });
 
-    it("names the bank in its detail title", () => {
-        expect(bankTitle("OCBC 360")).toContain("OCBC 360");
-        expect(bankTitle("OCBC 360").length).toBeLessThanOrEqual(65);
+    it("targets the product query in the account title", () => {
+        const title = accountTitle("OCBC 360");
+        expect(title).toBe("OCBC 360 Interest Rate & Calculator");
+        expect(title.length).toBeLessThanOrEqual(60);
+    });
+});
+
+describe("account page metadata", () => {
+    const accountPages = bankRegistry.accounts.map((account) => {
+        const path = bankRegistry.getAccountPath(account.slug);
+        if (!path) throw new Error(`Missing path for ${account.slug}`);
+        return {
+            account,
+            path,
+            seo: accountSeo(account, path),
+        };
+    });
+
+    it("keeps every account title short and product-focused", () => {
+        for (const { account, seo } of accountPages) {
+            expect(seo.title).toBe(accountTitle(account.name));
+            expect(seo.title).toContain(account.name);
+            expect(seo.title.toLowerCase()).toContain("interest rate");
+            expect(seo.title.toLowerCase()).toContain("calculator");
+            expect(seo.title.length).toBeLessThanOrEqual(60);
+        }
+    });
+
+    it("gives every account a unique description with the live EIR and rate date", () => {
+        const descriptions = accountPages.map(({ seo }) => seo.description);
+        expect(new Set(descriptions).size).toBe(descriptions.length);
+
+        for (const { seo } of accountPages) {
+            expect(seo.description).toMatch(/interest rate & calculator:/);
+            expect(seo.description).toMatch(/\d+\.\d{2}% EIR at S\$[\d,]+/);
+            expect(seo.description).toContain("rates as of");
+            expect(seo.description.length).toBeLessThanOrEqual(155);
+            expect(seo.description.length).toBeGreaterThanOrEqual(110);
+        }
+    });
+
+    it("keeps comparison intent off account pages", () => {
+        for (const { seo, account } of accountPages) {
+            const copy = `${seo.title} ${seo.description} ${account.intro}`;
+            expect(copy).not.toMatch(/\bbest\b/i);
+            expect(copy).not.toMatch(/\bguaranteed\b/i);
+            expect(copy).not.toMatch(/\byou should\b/i);
+        }
+    });
+});
+
+describe("account intro copy", () => {
+    const intros = bankRegistry.accounts.map((account) => account.intro);
+
+    it("gives every account its own intro", () => {
+        expect(new Set(intros).size).toBe(intros.length);
+    });
+
+    it("keeps intros rate-free and free of recommendation language", () => {
+        for (const intro of intros) {
+            expect(intro.length).toBeGreaterThan(100);
+            expect(intro).not.toMatch(/\d+(?:\.\d+)?\s*%|\bp\.a\./i);
+            expect(intro).not.toMatch(/\bbest\b/i);
+            expect(intro).not.toMatch(/\bguaranteed\b/i);
+            expect(intro).not.toMatch(/\byou should\b/i);
+            expect(intro).not.toMatch(/\brisk[-\s]?free\b/i);
+        }
+    });
+
+    it("writes two or three sentences per account without reusing one", () => {
+        const seen = new Set<string>();
+        for (const intro of intros) {
+            const sentences = intro
+                .split(/[.!?]\s+/)
+                .map((sentence) => sentence.trim())
+                .filter(Boolean);
+            expect(sentences.length).toBeGreaterThanOrEqual(2);
+            expect(sentences.length).toBeLessThanOrEqual(3);
+            for (const sentence of sentences) {
+                expect(
+                    seen.has(sentence),
+                    `Reused intro sentence: ${sentence}`,
+                ).toBe(false);
+                seen.add(sentence);
+            }
+        }
     });
 });
 

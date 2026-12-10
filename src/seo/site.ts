@@ -185,14 +185,53 @@ export function ogUrl(path: string): string {
     return absoluteUrlFrom(OG_ORIGIN, path);
 }
 
-/** Title used for an account detail page. */
-export function bankTitle(name: string): string {
+/**
+ * Title used for an account detail page.
+ *
+ * Account names already carry their bank or product brand (`OCBC 360`,
+ * `UOB One`, `Mari Savings`), so prefixing the institution would duplicate it.
+ * The suffix matches the product-level query the page owns instead of the
+ * homepage's comparison intent.
+ */
+export function accountTitle(name: string): string {
     return `${name} Interest Rate & Calculator`;
 }
 
-/** Description used for an account detail page. */
-export function bankDescription(name: string): string {
-    return `${name} interest rate and calculator: the current EIR for your balance, every dated rate change, and the salary, spend and balance conditions behind it.`;
+/** Facts needed to describe an account page without hardcoding a rate. */
+export interface AccountDescriptionFacts {
+    /** Effective interest rate for the illustrative profile, as a percentage. */
+    eir: number;
+    /** Balance in SGD used for the illustration. */
+    savings: number;
+    /** Effective date of the newest rate snapshot in force, if any. */
+    asOf?: string;
+}
+
+const RATE_DATE_FORMAT = new Intl.DateTimeFormat("en-SG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+});
+
+/** `2026-12-08` -> `8 Dec 2026`. */
+export function formatRateDate(isoDate: string): string {
+    return RATE_DATE_FORMAT.format(new Date(`${isoDate}T00:00:00`));
+}
+
+/**
+ * Description used for an account detail page.
+ *
+ * The EIR and date are computed from the account's live rate history by
+ * `accountSeo()`, never typed into prose, so a rate change updates the meta
+ * description on the next render.
+ */
+export function accountDescription(
+    name: string,
+    { eir, savings, asOf }: AccountDescriptionFacts,
+): string {
+    const balance = `S$${savings.toLocaleString("en-SG")}`;
+    const ratesAsOf = asOf ? `, rates as of ${formatRateDate(asOf)}` : "";
+    return `${name} interest rate & calculator: ${eir.toFixed(2)}% EIR at ${balance}${ratesAsOf}. See the live rate table and conditions.`;
 }
 
 /** Title used for a bank overview page. */
@@ -686,7 +725,7 @@ export function buildAccountStructuredData({
     dateModified?: string;
 }): object {
     const url = absoluteUrl(path);
-    const title = bankTitle(name);
+    const title = accountTitle(name);
     return graph([
         {
             "@type": "FinancialProduct",
