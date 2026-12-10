@@ -22,20 +22,6 @@ import {
 import { withSiteModules } from "./bank-registry.mjs";
 
 const SITE = "https://hysa.jh123x.com";
-const STATIC_ROUTES = [
-  "/",
-  "/high-yield-savings-account-singapore",
-  "/articles",
-  "/changelog",
-  "/lookup",
-  "/history",
-  "/compare",
-  "/faq",
-  "/tiers",
-  "/optimize",
-  "/walkthrough",
-  "/legal",
-];
 const errors = [];
 
 function fail(message) {
@@ -179,12 +165,12 @@ function checkTimeline(flow, steps, device, timeline, key) {
 
 }
 
-function checkSitemap(registry, articles) {
+function checkSitemap(registry, articles, staticRoutes) {
   const sitemap = readText("public/sitemap.xml");
   if (!sitemap) return;
 
   const expected = new Set([
-    ...STATIC_ROUTES.map((route) => `${SITE}${route}`),
+    ...staticRoutes.map((route) => `${SITE}${route.path}`),
     ...registry.institutions.map(
       (institution) => `${SITE}${registry.getInstitutionPath(institution)}`,
     ),
@@ -221,7 +207,9 @@ function checkSitemap(registry, articles) {
   }
 }
 
-const { bankRegistry: registry, articles } = await withSiteModules((loaded) => loaded);
+const { bankRegistry: registry, articles, staticRoutes } =
+  await withSiteModules((loaded) => loaded);
+const staticRoutePaths = new Set(staticRoutes.map((route) => route.path));
 
 await withWalkthroughModules(async ({ flows, devices, docs, timelines }) => {
   const docsPath = docs.DOCS_PATH;
@@ -294,7 +282,7 @@ await withWalkthroughModules(async ({ flows, devices, docs, timelines }) => {
         }
       }
     }
-    if (!STATIC_ROUTES.includes(flow.route)) {
+    if (!staticRoutePaths.has(flow.route)) {
       fail(`flow "${flow.id}" starts on unknown route "${flow.route}"`);
     }
     for (const device of devices) {
@@ -350,7 +338,7 @@ await withWalkthroughModules(async ({ flows, devices, docs, timelines }) => {
     }
   }
 
-  checkSitemap(registry, articles);
+  checkSitemap(registry, articles, staticRoutes);
 });
 
 if (errors.length > 0) {

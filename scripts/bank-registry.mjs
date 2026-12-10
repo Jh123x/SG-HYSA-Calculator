@@ -35,8 +35,8 @@ export async function withBankRegistry(fn) {
 }
 
 /**
- * Load the bank registry and article metadata in one Vite SSR session. Used by
- * the sitemap, llms.txt and docs-check scripts.
+ * Load the bank registry, article metadata and the static route list in one
+ * Vite SSR session. Used by the sitemap, llms.txt and docs-check scripts.
  */
 export async function withSiteModules(fn) {
   const server = await createServer({
@@ -49,7 +49,10 @@ export async function withSiteModules(fn) {
   try {
     const { bankRegistry } = await server.ssrLoadModule("/src/banks/index.ts");
     const { ARTICLES } = await server.ssrLoadModule("/src/data/articles.ts");
-    return await fn({ bankRegistry, articles: ARTICLES });
+    const { STATIC_ROUTES } = await server.ssrLoadModule(
+      "/src/seo/staticRoutes.ts",
+    );
+    return await fn({ bankRegistry, articles: ARTICLES, staticRoutes: STATIC_ROUTES });
   } finally {
     await server.close();
   }
@@ -70,7 +73,14 @@ export async function withSeoModules(fn) {
   try {
     const routes = await server.ssrLoadModule("/src/seo/route-manifest.ts");
     const prerender = await server.ssrLoadModule("/src/seo/prerender.ts");
-    return await fn({ ...routes, ...prerender });
+    const { STATIC_ROUTES } = await server.ssrLoadModule(
+      "/src/seo/staticRoutes.ts",
+    );
+    return await fn({
+      ...routes,
+      ...prerender,
+      staticRoutes: STATIC_ROUTES,
+    });
   } finally {
     await server.close();
   }

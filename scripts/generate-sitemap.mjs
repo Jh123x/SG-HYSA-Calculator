@@ -11,22 +11,7 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ROOT, withSiteModules } from "./bank-registry.mjs";
 
-const STATIC_PATHS = [
-  { path: "/", priority: "1.0" },
-  { path: "/high-yield-savings-account-singapore", priority: "0.9" },
-  { path: "/articles", priority: "0.8" },
-  { path: "/changelog", priority: "0.6" },
-  { path: "/lookup", priority: "0.6" },
-  { path: "/history", priority: "0.9" },
-  { path: "/compare", priority: "0.8" },
-  { path: "/faq", priority: "0.8" },
-  { path: "/tiers", priority: "0.7" },
-  { path: "/optimize", priority: "0.8" },
-  { path: "/walkthrough", priority: "0.7" },
-  { path: "/legal", priority: "0.3" },
-];
-
-function generate({ bankRegistry: registry, articles }) {
+function generate({ bankRegistry: registry, articles, staticRoutes }) {
   const today = new Date().toISOString().slice(0, 10);
   const base = "https://hysa.jh123x.com";
 
@@ -38,13 +23,14 @@ function generate({ bankRegistry: registry, articles }) {
     ">",
   ];
 
-  for (const { path, priority } of STATIC_PATHS) {
+  for (const { path, sitemapPriority } of staticRoutes) {
+    if (sitemapPriority === null) continue;
     lines.push(
       "    <url>",
       `        <loc>${base}${path}</loc>`,
       `        <lastmod>${today}</lastmod>`,
       "        <changefreq>weekly</changefreq>",
-      `        <priority>${priority}</priority>`,
+      `        <priority>${sitemapPriority}</priority>`,
       "    </url>",
     );
   }
