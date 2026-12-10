@@ -33,6 +33,9 @@ import {
     CHANGELOG_DESCRIPTION,
     CHANGELOG_PATH,
     CHANGELOG_TITLE,
+    COMPARE_DESCRIPTION,
+    COMPARE_PATH,
+    COMPARE_TITLE,
     DEFAULT_OG_IMAGE,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
@@ -81,6 +84,20 @@ export function historySeo(dateModified?: string): SeoConfig {
             title: HISTORY_TITLE,
             description: HISTORY_DESCRIPTION,
             path: "/history",
+            dateModified,
+        }),
+    };
+}
+
+export function compareSeo(dateModified?: string): SeoConfig {
+    return {
+        title: COMPARE_TITLE,
+        description: COMPARE_DESCRIPTION,
+        path: COMPARE_PATH,
+        structuredData: buildPageStructuredData({
+            title: COMPARE_TITLE,
+            description: COMPARE_DESCRIPTION,
+            path: COMPARE_PATH,
             dateModified,
         }),
     };

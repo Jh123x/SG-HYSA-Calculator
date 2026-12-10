@@ -119,6 +119,12 @@ export const HISTORY_TITLE =
 export const HISTORY_DESCRIPTION =
     "See dated rate changes for Singapore high-yield savings accounts. Track EIR history for UOB One, OCBC 360, DBS Multiplier, Maribank, Trust Bank and GXS.";
 
+export const COMPARE_PATH = "/compare";
+export const COMPARE_TITLE =
+    "Compare Two Savings Accounts Side by Side — SG HYSA";
+export const COMPARE_DESCRIPTION =
+    "Compare two Singapore savings accounts side by side: rate history, bank conditions, MAS tier and a 0–100 score with a recommendation for your profile.";
+
 export const FAQ_TITLE =
     "High Yield Savings Account Singapore FAQ — HYSA Calculator";
 export const FAQ_DESCRIPTION =
