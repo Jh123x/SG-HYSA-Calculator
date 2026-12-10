@@ -9,6 +9,7 @@ import {
     surfaceColor,
     textColor,
 } from "@/consts/theme";
+import { PAGE_MAX_WIDTH } from "@/consts/layout";
 
 export interface PageBreadcrumb {
     label: string;
@@ -48,7 +49,7 @@ export const PageShell = ({
     actions,
     breadcrumbs,
     children,
-    maxWidth = 1400,
+    maxWidth = PAGE_MAX_WIDTH,
     wideContent = false,
 }: PageShellProps) => (
     <Box

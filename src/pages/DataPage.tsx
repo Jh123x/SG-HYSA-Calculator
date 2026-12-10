@@ -18,6 +18,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ShowChartIcon from "@mui/icons-material/ShowChart";
 import { Link as RouterLink } from "react-router";
 import { AffiliationNotice, Disclaimer } from "@/Components/LegalNote";
+import { PageContentLayout } from "@/Components/PageContentLayout";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import {
   borderColor,
@@ -172,8 +173,9 @@ export const DataPage = () => {
         { label: "Rate history", to: "/history" },
         { label: "Data" },
       ]}
+      wideContent
     >
-      <Box sx={{ display: "grid", gap: 3 }}>
+      <PageContentLayout>
         <Paper
           id="cite"
           component="section"
@@ -217,13 +219,10 @@ export const DataPage = () => {
             {citationUrl}. Data date: {dataset.dataDate}.{" "}
             {RATE_HISTORY_CITE_WORDING}.
           </Box>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-              gap: 1,
-              mt: 1.5,
-            }}
+          <PageContentLayout
+            columns={{ xs: 1, sm: 2 }}
+            gap={1}
+            sx={{ mt: 1.5 }}
           >
             <Typography sx={{ ...bodySx, fontSize: "0.78rem" }}>
               Page URL:{" "}
@@ -241,7 +240,7 @@ export const DataPage = () => {
               </Box>{" "}
               ({dataDateLabel})
             </Typography>
-          </Box>
+          </PageContentLayout>
           <Typography
             sx={{ ...bodySx, fontSize: "0.78rem", mt: 1.25 }}
           >
@@ -338,13 +337,7 @@ export const DataPage = () => {
             EIR is calculated by the same interest function the calculator
             uses.
           </Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
-              gap: 1.5,
-            }}
-          >
+          <PageContentLayout columns={{ xs: 1, md: 3 }} gap={1.5}>
             <Paper component="article" sx={methodCardSx}>
               <Typography
                 component="h3"
@@ -385,7 +378,7 @@ export const DataPage = () => {
                 skipped.
               </Typography>
             </Paper>
-          </Box>
+          </PageContentLayout>
         </Box>
 
         <Box component="section" aria-labelledby="changes-heading">
@@ -522,7 +515,7 @@ export const DataPage = () => {
           </Typography>
         </Box>
 
-        <Box sx={{ display: "grid", gap: 1.25 }}>
+        <PageContentLayout gap={1.25}>
           <Disclaimer variant="block" />
           <AffiliationNotice variant="block" />
           <Typography sx={{ ...bodySx, fontSize: "0.75rem" }}>
@@ -537,8 +530,8 @@ export const DataPage = () => {
             for how rates are checked, what analytics records and how to report
             an error.
           </Typography>
-        </Box>
-      </Box>
+        </PageContentLayout>
+      </PageContentLayout>
     </PageShell>
   );
 };
