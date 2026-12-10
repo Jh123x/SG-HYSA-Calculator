@@ -26,6 +26,7 @@ import {
     buildAccountStructuredData,
     buildArticleListStructuredData,
     buildArticleStructuredData,
+    buildDataStructuredData,
     buildFaqStructuredData,
     buildGuideStructuredData,
     buildHomeStructuredData,
@@ -36,6 +37,9 @@ import {
     COMPARE_DESCRIPTION,
     COMPARE_PATH,
     COMPARE_TITLE,
+    DATA_DESCRIPTION,
+    DATA_PATH,
+    DATA_TITLE,
     DEFAULT_OG_IMAGE,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
@@ -86,6 +90,16 @@ export function historySeo(dateModified?: string): SeoConfig {
             path: "/history",
             dateModified,
         }),
+    };
+}
+
+/** Citable rate-history dataset at `/data`, with CSV/JSON downloads. */
+export function dataSeo(dateModified?: string): SeoConfig {
+    return {
+        title: DATA_TITLE,
+        description: DATA_DESCRIPTION,
+        path: DATA_PATH,
+        structuredData: buildDataStructuredData({ dateModified }),
     };
 }
 

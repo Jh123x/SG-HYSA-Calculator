@@ -82,6 +82,13 @@ export const STATIC_ROUTES = [
     pageSource: "src/pages/HistoryTab.tsx",
   },
   {
+    id: "data",
+    path: "/data",
+    layout: "plain",
+    sitemapPriority: "0.8",
+    pageSource: "src/pages/DataPage.tsx",
+  },
+  {
     id: "compare",
     path: "/compare",
     layout: "tabbed",

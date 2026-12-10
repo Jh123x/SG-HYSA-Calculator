@@ -15,6 +15,7 @@ import {
     articlesSeo,
     changelogSeo,
     compareSeo,
+    dataSeo,
     faqSeo,
     guideDateModified,
     guideSeo,
@@ -50,6 +51,7 @@ const STATIC_ROUTE_SEO: Record<
     changelog: ({ latestFeature }) => changelogSeo(latestFeature),
     lookup: () => lookupSeo(),
     history: ({ latestRate }) => historySeo(latestRate),
+    data: ({ latestRate }) => dataSeo(latestRate),
     compare: ({ latestRate }) => compareSeo(latestRate),
     faq: ({ faqEntries, faqLastVerified }) =>
         faqSeo(faqEntries, faqLastVerified),
