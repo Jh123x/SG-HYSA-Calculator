@@ -104,6 +104,12 @@ export default defineConfig({
   test: {
     globals: true, // Optional: if you want global APIs like describe, test, etc.
     environment: "jsdom",
+    // Reuse the jsdom environment per worker instead of building it for every
+    // one of the ~100 test files, which was ~30% of the suite's runtime.
+    // Per-file isolation is kept. jsdom makes `location` unforgeable in this
+    // pool, so code that reloads goes through `@/logic/pageReload` to stay
+    // observable from tests.
+    pool: "vmThreads",
     // Harness worktrees live under .dsh/; they carry their own src/ trees and
     // must not be discovered as duplicate tests.
     exclude: [...configDefaults.exclude, "**/.dsh/**"],

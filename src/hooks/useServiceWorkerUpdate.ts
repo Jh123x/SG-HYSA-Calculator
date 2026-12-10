@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { reloadPage } from "@/logic/pageReload";
 import {
   activateServiceWorkerUpdate,
   onServiceWorkerUpdate,
@@ -18,11 +19,11 @@ export function useServiceWorkerUpdate(): {
 
   const applyUpdate = useCallback(() => {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
-      window.location.reload();
+      reloadPage();
       return;
     }
 
-    const reload = () => window.location.reload();
+    const reload = () => reloadPage();
     navigator.serviceWorker.addEventListener("controllerchange", reload, {
       once: true,
     });
