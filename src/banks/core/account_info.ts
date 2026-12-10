@@ -26,6 +26,15 @@ export interface AccountInfoInit {
    *   newlines     → <br/>
    */
   description: string;
+  /**
+   * Two to three sentences of account-specific copy rendered under the H1.
+   *
+   * Keep it rate-free: describe the conditions the account tracks, its balance
+   * cap and how the rate behaves above the cap, and let the live table carry
+   * the numbers. Each account writes its own copy — this is deliberately not a
+   * template with the product name swapped.
+   */
+  intro: string;
 }
 
 /** Static metadata for one savings product. */
@@ -36,6 +45,7 @@ export class AccountInfo {
   readonly url: string;
   readonly logo?: string;
   readonly description: string;
+  readonly intro: string;
 
   constructor({
     slug,
@@ -44,6 +54,7 @@ export class AccountInfo {
     url,
     logo,
     description,
+    intro,
   }: AccountInfoInit) {
     this.slug = slug;
     this.routeSegment = routeSegment;
@@ -51,5 +62,6 @@ export class AccountInfo {
     this.url = url;
     this.logo = logo;
     this.description = description;
+    this.intro = intro;
   }
 }
