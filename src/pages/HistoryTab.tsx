@@ -2,6 +2,7 @@ import { lazy, memo, Suspense, useDeferredValue, useMemo, useState } from "react
 import { Link as RouterLink } from "react-router";
 import {
   Box,
+  Button,
   Typography,
   Paper,
   ToggleButton,
@@ -21,6 +22,7 @@ import {
   Tooltip,
 } from "@mui/material";
 import {
+  Download,
   KeyboardArrowDown,
   KeyboardArrowRight,
   OpenInNew,
@@ -102,7 +104,28 @@ export const HistoryTab = ({ profile }: Props) => {
         <Typography component="h1" variant="h4" sx={{ color: textColor, fontWeight: 700, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>
           Singapore High Yield Savings Account Rate History
         </Typography>
-        <WatchWalkthroughButton flowId="history" compact={isMobile} />
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+          <Button
+            component={RouterLink}
+            to="/data"
+            variant="outlined"
+            size="small"
+            startIcon={<Download />}
+            sx={{
+              color: textColor,
+              borderColor: `${textColor}30`,
+              textTransform: "none",
+              fontWeight: 600,
+              "&:hover": {
+                borderColor: primaryColor,
+                backgroundColor: `${primaryColor}10`,
+              },
+            }}
+          >
+            Data & downloads
+          </Button>
+          <WatchWalkthroughButton flowId="history" compact={isMobile} />
+        </Box>
       </Box>
       <Typography
         variant="body2"

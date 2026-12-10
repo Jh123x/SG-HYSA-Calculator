@@ -32,12 +32,12 @@ steps:
     durationMs: 4408
     focus:
       x: 12
-      y: 603.734375
+      y: 603.515625
       width: 366
       height: 40
     cursor:
       x: 304.8
-      y: 623.734375
+      y: 623.515625
     actionDescription: Open the History tab
   - id: mode
     caption: Can switch between EIR and yearly interest, whichever you prefer one.
@@ -48,12 +48,12 @@ steps:
     durationMs: 9736
     focus:
       x: 72.78125
-      y: 553.34375
+      y: 553.125
       width: 60.8125
       height: 38.390625
     cursor:
       x: 151.59375
-      y: 572.5390625
+      y: 572.3203125
     actionDescription: Switch the chart to EIR
   - id: select
     caption: Pick up to five accounts to compare together.
@@ -64,12 +64,12 @@ steps:
     durationMs: 9352
     focus:
       x: 12
-      y: 337.734375
+      y: 337.515625
       width: 366
-      height: 506.265625
+      height: 506.390625
     cursor:
       x: 304.8
-      y: 590.8671875
+      y: 590.7109375
     actionDescription: Open the bank picker → Select UOB One → Close the bank picker
   - id: chart
     caption: Timeline is forward-filled, so no gaps one.
@@ -80,12 +80,12 @@ steps:
     durationMs: 8416
     focus:
       x: 12
-      y: 337.734375
+      y: 337.515625
       width: 366
-      height: 506.265625
+      height: 506.390625
     cursor:
       x: 304.8
-      y: 590.8671875
+      y: 590.7109375
     actionDescription: Show the current screen
   - id: logs
     caption: Every change got its date and explanation inside the table.
@@ -96,12 +96,12 @@ steps:
     durationMs: 9592
     focus:
       x: 12
-      y: 580.125
+      y: 579.90625
       width: 366
       height: 193.625
     cursor:
       x: 304.8
-      y: 676.9375
+      y: 676.71875
     actionDescription: Show the current screen
   - id: details
     caption: Click a bank to see its full history.
