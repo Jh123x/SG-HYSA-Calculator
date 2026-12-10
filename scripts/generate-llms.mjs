@@ -55,6 +55,7 @@ comparison tool, not financial advice.
 - [Articles and rate updates](${SITE}/articles): explainers, head-to-head comparisons and dated rate updates for Singapore savings accounts.
 - [Lookup](${SITE}/lookup): search accounts, banks, rate history, articles and FAQ answers in one place.
 - [Rate history](${SITE}/history): dated rate changes per account, with charts.
+- [Rate history data](${SITE}/data): every dated rate change per account with old and new EIR for a stated reference profile, source links and CSV/JSON downloads.
 - [Compare two accounts](${SITE}/compare): rate history side by side, bank information and a score with a recommendation.
 - [Optimize](${SITE}/optimize): the best account for a profile, plus one-step improvements and their yearly value.
 - [FAQ](${SITE}/faq): answered questions on EIR, bonus criteria, balance caps, fees and rate updates, with sources.
@@ -83,12 +84,14 @@ ${accountLines.join("\n")}
 
 - Rates come from official bank pages and public notices; each account page links the source for every snapshot.
 - EIR accounts for tiering and bonus criteria, while advertised rates usually assume every condition is met.
+- The dated rate-change dataset is downloadable at ${SITE}/data/rate-history.csv and ${SITE}/data/rate-history.json, with future-dated snapshots excluded.
 - Rates can change without notice — verify with the bank before opening or switching an account.
 - The calculator keeps the profile in the browser (localStorage) and can share it by URL; no account or sign-up is required.
 
 ## Citation
 
 Cite as: SG HYSA Calculator — ${SITE}/
+Rate history data: ${SITE}/data
 `;
 
   const outPath = resolve(ROOT, "public", "llms.txt");

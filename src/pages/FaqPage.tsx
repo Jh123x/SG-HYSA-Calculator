@@ -5,9 +5,9 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import PlayCircleOutlineOutlinedIcon from "@mui/icons-material/PlayCircleOutlineOutlined";
 import { Link as RouterLink } from "react-router";
 import { FULL_FAQ, FAQ_LAST_VERIFIED } from "@/data/faq";
-import { useMobile } from "@/hooks/useMobile";
 import { bgColor, borderColor, mutedColor, surfaceColor, textColor, primaryColor } from "@/consts/theme";
 import { FaqToc, questionId } from "@/Components/FaqToc";
+import { PageContentLayout } from "@/Components/PageContentLayout";
 import { scrollToElement } from "@/Components/scrollToElement";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import { WALKTHROUGH_FLOWS } from "@/walkthrough/flows";
@@ -232,7 +232,6 @@ const FaqContent = ({ entries }: { entries: FaqEntry[] }) => (
 );
 
 export const FaqPage = () => {
-  const { isMobile } = useMobile();
   const seo = useMemo(() => faqSeo(FULL_FAQ, FAQ_LAST_VERIFIED), []);
   useSeo(seo);
 
@@ -332,73 +331,68 @@ export const FaqPage = () => {
         { label: "Calculator", to: "/" },
         { label: "FAQ" },
       ]}
+      wideContent
     >
-      {isMobile ? (
-        <>
-          <FaqToc entries={FULL_FAQ} />
-          <FaqContent entries={FULL_FAQ} />
-        </>
-      ) : (
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: "240px minmax(0, 1fr)",
-            gap: 3,
-            alignItems: "flex-start",
-          }}
-        >
-          <FaqToc entries={FULL_FAQ} />
-          <Box sx={{ minWidth: 0, maxWidth: 800 }}>
-            <FaqContent entries={FULL_FAQ} />
-          </Box>
-        </Box>
-      )}
-
-      <Paper
+      <PageContentLayout
+        gap={3}
         sx={{
-          mt: 3,
-          p: { xs: 2, sm: 2.5 },
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 2,
-          flexWrap: "wrap",
-          backgroundColor: surfaceColor,
-          border: `1px solid ${borderColor}`,
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            md: "240px minmax(0, 1fr)",
+          },
+          alignItems: "flex-start",
         }}
       >
-        <Box>
-          <Typography
-            sx={{ color: textColor, fontWeight: 700, fontSize: "1rem" }}
-          >
-            Still deciding between accounts?
-          </Typography>
-          <Typography
-            sx={{ color: mutedColor, fontSize: "0.82rem", mt: 0.25 }}
-          >
-            The calculator ranks every account by the EIR you would actually
-            earn, not the advertised maximum.
-          </Typography>
+        <FaqToc entries={FULL_FAQ} />
+        <Box sx={{ minWidth: 0 }}>
+          <FaqContent entries={FULL_FAQ} />
         </Box>
-        <Button
-          component={RouterLink}
-          to="/"
-          variant="outlined"
+        <Paper
           sx={{
-            color: primaryColor,
-            borderColor: `${primaryColor}70`,
-            textTransform: "none",
-            fontWeight: 600,
-            flexShrink: 0,
-            "&:hover": {
-              borderColor: primaryColor,
-              backgroundColor: `${primaryColor}12`,
-            },
+            gridColumn: { xs: "auto", md: "1 / -1" },
+            p: { xs: 2, sm: 2.5 },
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 2,
+            flexWrap: "wrap",
+            backgroundColor: surfaceColor,
+            border: `1px solid ${borderColor}`,
           }}
         >
-          Open the calculator
-        </Button>
-      </Paper>
+          <Box>
+            <Typography
+              sx={{ color: textColor, fontWeight: 700, fontSize: "1rem" }}
+            >
+              Still deciding between accounts?
+            </Typography>
+            <Typography
+              sx={{ color: mutedColor, fontSize: "0.82rem", mt: 0.25 }}
+            >
+              The calculator ranks every account by the EIR you would actually
+              earn, not the advertised maximum.
+            </Typography>
+          </Box>
+          <Button
+            component={RouterLink}
+            to="/"
+            variant="outlined"
+            sx={{
+              color: primaryColor,
+              borderColor: `${primaryColor}70`,
+              textTransform: "none",
+              fontWeight: 600,
+              flexShrink: 0,
+              "&:hover": {
+                borderColor: primaryColor,
+                backgroundColor: `${primaryColor}12`,
+              },
+            }}
+          >
+            Open the calculator
+          </Button>
+        </Paper>
+      </PageContentLayout>
     </PageShell>
   );
 };

@@ -668,6 +668,20 @@ const FULL: FaqEntry[] = [
       },
     ],
   },
+  {
+    question: "Can I download the rate history data?",
+    answer:
+      "Yes. The rate history data page lists every dated rate snapshot tracked for each account, with the old and new EIR for a stated reference profile and a source link for each row. " +
+      "The same rows are available as CSV and JSON, generated at build time from the bank registry. Future-dated snapshots are excluded until they take effect.",
+    sources: [
+      {
+        label: "SG HYSA Calculator — Rate history data",
+        url: "https://hysa.jh123x.com/data",
+        confirms:
+          "The citable dataset page, its method note, and the CSV and JSON downloads.",
+      },
+    ],
+  },
 ];
 
 /**

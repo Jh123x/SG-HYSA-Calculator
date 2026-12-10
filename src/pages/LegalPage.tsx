@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Box, Link as MuiLink, Typography } from "@mui/material";
+import { PageContentLayout } from "@/Components/PageContentLayout";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import { borderColor, mutedColor, primaryColor, textColor } from "@/consts/theme";
 import { legalSeo } from "@/seo/routes";
@@ -57,7 +58,7 @@ const LegalSection = ({
     >
       {title}
     </Typography>
-    <Box sx={{ display: "grid", gap: 1.25 }}>{children}</Box>
+    <PageContentLayout gap={1.25}>{children}</PageContentLayout>
   </Box>
 );
 

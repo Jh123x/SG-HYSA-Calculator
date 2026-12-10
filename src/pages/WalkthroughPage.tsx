@@ -45,6 +45,7 @@ import {
   TOGGLE_SX,
 } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
+import { PageContentLayout } from "@/Components/PageContentLayout";
 import { scrollToElement } from "@/Components/scrollToElement";
 import { useSeo } from "@/seo/useSeo";
 import { walkthroughSeo } from "@/seo/routes";
@@ -170,12 +171,10 @@ export const WalkthroughPage = () => {
   return (
     <>
 
-      <Box
+      <PageContentLayout
         component="article"
+        gap={0}
         sx={{
-          maxWidth: 1220,
-          mx: "auto",
-          px: { xs: 1.5, sm: 2.5 },
           py: { xs: 2.5, sm: 4 },
           color: textColor,
         }}
@@ -233,13 +232,10 @@ export const WalkthroughPage = () => {
         </Box>
 
         {/* Flow picker */}
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
-            gap: 1.5,
-            mb: 2.5,
-          }}
+        <PageContentLayout
+          columns={{ xs: 1, sm: 3 }}
+          gap={1.5}
+          sx={{ mb: 2.5 }}
         >
           {WALKTHROUGH_FLOWS.map((entry) => {
             const entryTimeline =
@@ -282,7 +278,7 @@ export const WalkthroughPage = () => {
               </Box>
             );
           })}
-        </Box>
+        </PageContentLayout>
 
         {/* Player + chapters */}
         <Box id="walkthrough-player" sx={{ scrollMarginTop: 16, mb: 3 }}>
@@ -400,10 +396,13 @@ export const WalkthroughPage = () => {
             {flow.summary}
           </Typography>
 
-          <Box
+          <PageContentLayout
+            gap={3}
             sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(0, 1.15fr)" },
+              gridTemplateColumns: {
+                xs: "minmax(0, 1fr)",
+                md: "minmax(0, 1fr) minmax(0, 1.15fr)",
+              },
               gap: { xs: 2, md: 3 },
             }}
           >
@@ -525,7 +524,7 @@ export const WalkthroughPage = () => {
                 )}
               </Box>
             </Box>
-          </Box>
+          </PageContentLayout>
 
           <Divider sx={{ borderColor, my: 2.5 }} />
 
@@ -569,13 +568,7 @@ export const WalkthroughPage = () => {
             Everything plays in your browser — there is nothing to install and
             nothing is uploaded.
           </Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
-              gap: 1.5,
-            }}
-          >
+          <PageContentLayout columns={{ xs: 1, sm: 2 }} gap={1.5}>
             {HOW_TO_USE.map((item, index) => (
               <Paper
                 key={item.title}
@@ -605,7 +598,7 @@ export const WalkthroughPage = () => {
                 </Typography>
               </Paper>
             ))}
-          </Box>
+          </PageContentLayout>
           <Typography sx={{ color: mutedColor, fontSize: "0.75rem", lineHeight: 1.6, mt: 1.5 }}>
             <strong style={{ color: textColor }}>Accessibility:</strong> captions
             are baked into every frame, the chapter rail and transcript expose
@@ -658,7 +651,7 @@ export const WalkthroughPage = () => {
             </Typography>
           )}
         </Paper>
-      </Box>
+      </PageContentLayout>
     </>
   );
 };

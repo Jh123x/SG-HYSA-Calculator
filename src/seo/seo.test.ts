@@ -13,6 +13,8 @@ import {
     COMPARE_DESCRIPTION,
     COMPARE_TITLE,
     CURRENT_YEAR,
+    DATA_DESCRIPTION,
+    DATA_TITLE,
     FAQ_DESCRIPTION,
     FAQ_TITLE,
     GUIDE_DESCRIPTION,
@@ -32,7 +34,7 @@ import {
     WALKTHROUGH_TITLE,
 } from "./site";
 import { applySeo } from "./useSeo";
-import { accountSeo, articlesSeo, changelogSeo } from "./routes";
+import { accountSeo, articlesSeo, changelogSeo, dataSeo } from "./routes";
 import {
     buildHomeStructuredData,
     latestRateDate,
@@ -67,6 +69,7 @@ describe("SEO copy", () => {
     const pages = [
         { title: HOME_TITLE, description: HOME_DESCRIPTION },
         { title: HISTORY_TITLE, description: HISTORY_DESCRIPTION },
+        { title: DATA_TITLE, description: DATA_DESCRIPTION },
         { title: COMPARE_TITLE, description: COMPARE_DESCRIPTION },
         { title: FAQ_TITLE, description: FAQ_DESCRIPTION },
         { title: GUIDE_TITLE, description: GUIDE_DESCRIPTION },
@@ -234,6 +237,34 @@ describe("structured data", () => {
         const date = latestRateDate();
         expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         expect(date <= todayISO()).toBe(true);
+    });
+
+    it("builds a citable Dataset with both downloads for /data", () => {
+        const seo = dataSeo("2026-11-25");
+        const graph = (
+            seo.structuredData as {
+                "@graph": {
+                    "@type": string;
+                    dateModified?: string;
+                    copyrightNotice?: string;
+                    license?: string;
+                    distribution?: { contentUrl: string }[];
+                }[];
+            }
+        )["@graph"];
+        const dataset = graph.find((node) => node["@type"] === "Dataset");
+
+        expect(seo.path).toBe("/data");
+        expect(dataset?.dateModified).toBe("2026-11-25");
+        expect(dataset?.license).toBeUndefined();
+        expect(dataset?.copyrightNotice).toMatch(/remain with their respective owners/i);
+        expect(dataset?.distribution?.map((item) => item.contentUrl)).toEqual([
+            `${SITE_URL}/data/rate-history.csv`,
+            `${SITE_URL}/data/rate-history.json`,
+        ]);
+        expect(graph.map((node) => node["@type"])).toEqual(
+            expect.arrayContaining(["Dataset", "WebPage", "BreadcrumbList"]),
+        );
     });
 
     it("builds a CollectionPage for the dedicated changelog", () => {

@@ -29,7 +29,7 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "vite build && node scripts/inject-sw-assets.mjs && node scripts/prerender-seo.mjs",
+    "build": "node scripts/generate-rate-history.mjs && vite build && node scripts/inject-sw-assets.mjs && node scripts/prerender-seo.mjs",
     "serve": "vite preview",
     "prerender": "node scripts/prerender-seo.mjs",
     "test": "vitest",
@@ -37,7 +37,8 @@
     "test:dev": "vitest --standalone",
     "generate-sitemap": "node scripts/generate-sitemap.mjs",
     "generate-llms": "node scripts/generate-llms.mjs",
-    "generate-seo": "node scripts/generate-sitemap.mjs && node scripts/generate-llms.mjs",
+    "generate-rate-history": "node scripts/generate-rate-history.mjs",
+    "generate-seo": "node scripts/generate-sitemap.mjs && node scripts/generate-llms.mjs && node scripts/generate-rate-history.mjs",
     "generate-optimize-tables": "node scripts/run-generate-optimize-tables.mjs",
     "walkthrough:capture": "node scripts/walkthrough/capture.mjs",
     "walkthrough:check": "node scripts/walkthrough/capture.mjs --check",

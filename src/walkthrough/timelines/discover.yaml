@@ -99,12 +99,12 @@ steps:
     audioDurationMs: 6576
     durationMs: 6976
     focus:
-      x: 170
+      x: 40
       y: 144.09375
-      width: 1100
+      width: 1360
       height: 611.6875
     cursor:
-      x: 1050
+      x: 1128
       y: 449.9375
     actionDescription: Open the MAS tier guide → Wait for the tier guide
   - id: not-a-bank
@@ -115,12 +115,12 @@ steps:
     audioDurationMs: 11472
     durationMs: 11872
     focus:
-      x: 187
-      y: 437.8125
-      width: 1066
+      x: 57
+      y: 437.703125
+      width: 1326
       height: 24
     cursor:
-      x: 1039.8000000000002
-      y: 449.8125
+      x: 1117.8
+      y: 449.703125
     actionDescription: Show the current screen
 totalDurationMs: 70976

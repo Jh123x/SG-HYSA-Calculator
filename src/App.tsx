@@ -19,6 +19,7 @@ import { STATIC_ROUTES, type StaticRouteId } from "./seo/staticRoutes";
 
 const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
 const HistoryTab = lazy(() => import("./pages/HistoryTab"));
+const DataPage = lazy(() => import("./pages/DataPage"));
 const ComparePage = lazy(() => import("./pages/ComparePage"));
 const BankDetailPage = lazy(() => import("./pages/BankDetailPage"));
 const BankRoutePage = lazy(() => import("./pages/BankRoutePage"));
@@ -172,6 +173,7 @@ export const App = () => {
     changelog: <ChangelogPage />,
     lookup: <LookupPage />,
     history: <HistoryTab profile={currProfile} />,
+    data: <DataPage />,
     compare: <ComparePage profile={currProfile} />,
     faq: <FaqPage />,
     tiers: <TiersPage />,
