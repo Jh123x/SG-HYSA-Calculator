@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { bankRegistry } from "@/banks";
 import { todayISO } from "@/logic/dates";
-import { GUIDE_PATH } from "@/seo/site";
+import { STATIC_ROUTES } from "@/seo/staticRoutes";
 import {
     CHANGELOG_ENTRIES,
     CHANGELOG_REPO_URL,
@@ -9,18 +9,9 @@ import {
     latestChangelogDate,
 } from "./changelog";
 
-const STATIC_PATHS = new Set([
-    "/",
-    "/history",
-    "/faq",
-    "/lookup",
-    "/tiers",
-    "/optimize",
-    "/walkthrough",
-    "/articles",
-    "/changelog",
-    GUIDE_PATH,
-]);
+const STATIC_PATHS = new Set<string>(
+    STATIC_ROUTES.map((route) => route.path),
+);
 
 const ACCOUNT_PATHS = new Set(
     bankRegistry.accounts.map(

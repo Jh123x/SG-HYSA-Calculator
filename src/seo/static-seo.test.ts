@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderRedirects } from "./prerender";
 import { prerenderRoutes } from "./route-manifest";
+import { STATIC_ROUTES } from "./staticRoutes";
 
 const read = (path: string): string => readFileSync(path, "utf8");
 
@@ -10,6 +11,31 @@ const read = (path: string): string => readFileSync(path, "utf8");
  * the host-level 404 fallback and the cache-header rules.
  */
 describe("static SEO files", () => {
+  it("registers each static route once, with a unique id and canonical path", () => {
+    const ids = STATIC_ROUTES.map((route) => route.id);
+    const paths = STATIC_ROUTES.map((route) => route.path);
+
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(new Set(paths).size).toBe(paths.length);
+    for (const route of STATIC_ROUTES) {
+      expect(route.path.startsWith("/")).toBe(true);
+      if (route.path !== "/") {
+        expect(route.path).not.toMatch(/\/$/);
+      }
+    }
+  });
+
+  it("prerenders every static route exactly once", () => {
+    const prerendered = prerenderRoutes().map((route) => route.path);
+
+    for (const route of STATIC_ROUTES) {
+      expect(
+        prerendered.filter((path) => path === route.path),
+        `static route ${route.path}`,
+      ).toHaveLength(1);
+    }
+  });
+
   it("leaves the page H1 to the React app", () => {
     const html = read("index.html");
     expect(html.match(/<h1\b/g) ?? []).toHaveLength(0);

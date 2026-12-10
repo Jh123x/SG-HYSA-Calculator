@@ -199,7 +199,8 @@ current interest function; do not hand-maintain them.
    `info` instance and `accounts` array.
 4. Register the new bank instance in `src/banks/index.ts` (display order matters:
    rate-card order and optimizer tie-breaks follow it).
-5. Run `npm run generate-seo` (sitemap + llms.txt) and `npx vitest run`.
+5. Run `npm run generate-seo` (sitemap + llms.txt), `npm run og:images` (the
+   new account needs its sharing card), and `npx vitest run`.
 
 ### Pattern B: Adding a Rate Change to an Existing Account
 
@@ -212,6 +213,9 @@ current interest function; do not hand-maintain them.
    - `sourceUrl`: official notice/changelog when available
 3. Add test cases for the new function in the account's `interest.test.ts`.
 4. Run `npx vitest run` and `npm run generate-optimize-tables` (if thresholds changed).
+5. Run `npm run og:images`. The cards embed the current EIR and rate date, and
+   CI's `og:check` re-renders them and compares a content hash — a new
+   `RateSnapshot` that changes the card without this step fails the PR.
 
 ### Pattern C: Interest Function Variants
 
@@ -310,23 +314,31 @@ export const FULL_FAQ: FaqEntry[] = FULL;
 
 ### Pattern G: Routing & Navigation
 
-**Adding a new page route** involves three steps:
+`src/seo/staticRoutes.ts` is the single source of truth for static routes
+(`id`, `path`, `layout`, `sitemapPriority`, `pageSource`). The App router, the
+SEO builders, the prerenderer, the sitemap generator and `docs:check` all read
+it, so there is no second list to forget. TypeScript turns a missed step into a
+compile error:
 
-1. Create the page component in `src/pages/`
-2. Add a `<Route>` in `src/App.tsx` under the `<Layout>` route
-3. Add an entry to `TAB_CONFIG` in `src/Components/Header.tsx` — tabs are auto-generated from this config:
-   ```typescript
-   const TAB_CONFIG = {
-     current: { path: "/", label: "Current Rates" },
-     history: { path: "/history", label: "Rate History" },
-     faq: { path: "/faq", label: "FAQ" },
-   } as const;
-   ```
-4. Add a builder to `src/seo/routes.ts` (e.g. `historySeo()`), call it from the page
-   with `useSeo(...)`, and list it in `prerenderRoutes()` in
-   `src/seo/route-manifest.ts` so the build writes a page with that route's
-   canonical. Add a `<url>` entry to `public/sitemap.xml` too if the page should be
-   indexed.
+1. Create the page component in `src/pages/`.
+2. Add an entry to `STATIC_ROUTES` in `src/seo/staticRoutes.ts`. `layout` is
+   `tabbed` (inside `TabbedContent`) or `plain`; `sitemapPriority: null` keeps
+   the route out of the sitemap; `pageSource` is the chunk
+   `scripts/prerender-seo.mjs` preloads (`null` for heavy lazy pages such as
+   `/walkthrough`).
+3. Add its builder to `STATIC_ROUTE_SEO` in `src/seo/staticSeo.ts` and call the
+   matching `useSeo(...)` in the page. The record is keyed by `StaticRouteId`,
+   so `npx tsc --noEmit` fails until every route has one (and
+   `staticSeoConfigs()` throws if a builder's path disagrees with the route).
+4. Add the page element to the `staticPages` record in `src/App.tsx`. It is a
+   `Record<StaticRouteId, ReactNode>`, so a missing page is also a `tsc` error.
+5. Run `npm run generate-seo`. `scripts/generate-sitemap.mjs` and
+   `scripts/check-docs.mjs` import `STATIC_ROUTES`; `public/sitemap.xml` is
+   generated, never hand-edited.
+
+Tabs are a separate concern: `TAB_LABELS`/`TAB_PATHS` in
+`src/Components/TabbedContent.tsx` own the switcher, and only `tabbed` routes
+appear there.
 
 **FaqPage specifics**: Uses `FAQPage` JSON-LD structured data built by `buildFaqStructuredData()` and applied through `useSeo()` (one `<script type="application/ld+json">` in `<head>`, replaced per route). Questions and answers are visible by default (not collapsed) to qualify for Google's FAQ rich results. The page includes back-links to the calculator at both top and bottom.
 
@@ -420,6 +432,10 @@ Key rules:
 - Use `@testing-library/react`'s `render()`
 - Prefer specific assertions over snapshot tests
 - `App.test.tsx` uses `toMatchSnapshot()` — this is the **only** snapshot test. Snapshot updates require running `vitest --update`.
+- `src/logic/conventions.test.ts` is a fast tripwire for CI-only rules: no raw
+  `dataLayer.push` outside `src/logic/analytics.ts`, no `.reload()` outside
+  `src/logic/pageReload.ts`, no `vi.stubGlobal("location", …)`, and no manual
+  `page_view` events.
 
 ### Running Tests
 
@@ -471,7 +487,7 @@ module instead of stubbing the global.
 
 16. **SEO tags are owned by `useSeo`** — do not add `<title>`, description, canonical or JSON-LD tags directly in a page. Call `useSeo(...)` once per page (before any conditional return) with a config from `src/seo/routes.ts` (e.g. `useSeo(homeSeo(schemaAccounts()))`, `useSeo(accountSeo(account, path))`); `src/seo/route-manifest.ts` feeds the same builders at build time, so the two can never disagree. Titles/descriptions live in `src/seo/site.ts`. `index.html` only carries the homepage defaults inside `<!-- seo:head:start -->` / `<!-- seo:head:end -->`; `scripts/prerender-seo.mjs` swaps that block for each route at build time.
 
-17. **SEO files are generated** — run `npm run generate-seo` after changing the bank registry. It regenerates `public/sitemap.xml` and `public/llms.txt` (the Markdown index for answer engines). `npm run build` also runs `scripts/prerender-seo.mjs`, which writes one HTML file per canonical route into `build/` and replaces `build/_redirects` with per-route rewrites (the committed `public/_redirects` is only a catch-all fallback for builds that skip the prerender step — never add routes there). `public/robots.txt` explicitly allows AI crawlers and must keep the sitemap URL.
+17. **SEO files are generated** — run `npm run generate-seo` after changing the bank registry. It regenerates `public/sitemap.xml` and `public/llms.txt` (the Markdown index for answer engines). The sitemap's static-route section comes from `src/seo/staticRoutes.ts` (shared with `docs:check` and the prerenderer), so never hand-edit `public/sitemap.xml` or keep a second route list in a script. `npm run build` also runs `scripts/prerender-seo.mjs`, which writes one HTML file per canonical route into `build/` and replaces `build/_redirects` with per-route rewrites (the committed `public/_redirects` is only a catch-all fallback for builds that skip the prerender step — never add routes there). `public/robots.txt` explicitly allows AI crawlers and must keep the sitemap URL.
 
 18. **Legacy bank URLs redirect** — `/bank/uob-one-account` redirects to
     `/bank/uob/one-account`. Do not add new `/bank/<account-slug>` links; use
@@ -506,7 +522,9 @@ module instead of stubbing the global.
     The check re-renders the pages with a fixed clock/profile and fails when
     the rendered content/styles or a committed image no longer matches the
     manifest. Re-run the capture after UI changes instead of hand-editing the
-    images.
+    images. Footer/layout changes also alter the App/Header snapshots, so run
+    `npx vitest --update` first and then `npm run readme:screenshots`, and
+    commit both the snapshots and the images.
 
 21. **Releases are tag-driven** — `release.yml` runs after Node CI passes on
     `main`, derives the next `vX.Y.Z` tag from Conventional Commits via
@@ -518,6 +536,19 @@ module instead of stubbing the global.
     patch, and `!`/`BREAKING CHANGE:` → major. See
     `docs/RELEASING.md`. The planner has tests in
     `scripts/release/next-version.test.mjs` that run under `npm test`.
+
+22. **OG cards are content-hashed** — `public/og/*.png` and
+    `public/og/manifest.json` are generated by `npm run og:images`; CI's
+    `og:check` re-renders every card and compares a hash of the card HTML plus
+    the committed PNG. Any new `RateSnapshot`, new account/bank, or
+    template/copy change needs `npm run og:images` in the same commit. A local
+    `npx vitest run` does not catch a stale card.
+
+23. **Static routes are single-sourced** — add a page to
+    `src/seo/staticRoutes.ts`, not to App/sitemap/check-docs lists. `tsc`
+    requires a `staticSeo.ts` builder and an App page element for every id, and
+    `scripts/generate-sitemap.mjs` + `scripts/check-docs.mjs` read the same
+    array.
 
 ## Adding New Test Cases for an Account
 
