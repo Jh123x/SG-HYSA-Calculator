@@ -5,82 +5,82 @@
     "discover:desktop:article-faq": {
       "title": "HYSA vs Fixed Deposit Singapore — Which Pays More?",
       "contentHash": "3ea048839a8a0689e8681b84e76574caf04283879dc802dc3716a3c3219e94fd",
-      "styleHash": "fac237184fba180d5ad4c4c3fade53778eb5626620899f8281b52cdddcd3426f"
+      "styleHash": "4436b759af8aa8beca3c9f2ba4d7c5a390c0cff4ffaeb85afe80fdd6be93d616"
     },
     "discover:desktop:hub": {
       "title": "Savings Articles & Rate Updates — SG HYSA Calculator",
-      "contentHash": "15a2c32c3df00842085927e3b649bcc52d0dc0db69cbf4685c1b6f002cc31bc9",
-      "styleHash": "4e7853acb7b86b95386c54bf854fa1de8a49d5315d34dd80be7960b969873b1a"
+      "contentHash": "1fef7bd2d10d28c53a86f8a7248908918e8a5fe415309485c9cbc7edeefedd50",
+      "styleHash": "60d62d3d0d1f8cd940b51c0c614a41544d032c36eb59f4fb09eef121b53c140a"
     },
     "discover:desktop:not-a-bank": {
       "title": "MAS Bank Licence Tiers — What the Badges Mean",
-      "contentHash": "7e94f3458ae53d4d873a2e9323a539434bbd8489028da0ee46072ca4f3096e3f",
-      "styleHash": "64ef884eb48da7ee9e63ef15228a1b86923e42191c6d5a69ba0cc935f7bc8713"
+      "contentHash": "2c3078756f247602443fa6cec1326d9ca849012f92568d6bdaf72256ef0c5f01",
+      "styleHash": "5f73d265094aa63018acaeaee355f3dc7b2d835755f85a295697a9e938d195d5"
     },
     "discover:desktop:open-article": {
       "title": "HYSA vs Fixed Deposit Singapore — Which Pays More?",
       "contentHash": "3ea048839a8a0689e8681b84e76574caf04283879dc802dc3716a3c3219e94fd",
-      "styleHash": "fac237184fba180d5ad4c4c3fade53778eb5626620899f8281b52cdddcd3426f"
+      "styleHash": "4436b759af8aa8beca3c9f2ba4d7c5a390c0cff4ffaeb85afe80fdd6be93d616"
     },
     "discover:desktop:open-lookup": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
       "contentHash": "a6739d41ecd258236d44def4ae83d5dca3f50b67070ebd9fb9ac3a246354f791",
-      "styleHash": "483a1c7ca2126792eeb799bd4eef1c3ce4ee5bae1d0325d01566459c5ae86121"
+      "styleHash": "2c7b35657c3b979905c4a3662b42d23217bac18aad061d0b77ac2c81b8033030"
     },
     "discover:desktop:query": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
       "contentHash": "6feca338a687f13536833125da1201059ebbf20cc69a3303e49ba9c37f6e2e2a",
-      "styleHash": "baae84b7f0866e466b4b29069959d6de7faf2483169057d544d6d69c844c3830"
+      "styleHash": "9eec93b8264ea8678a50f41a248f25e5d4b0dfa6631112119015bd2e3dc17475"
     },
     "discover:desktop:search": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
       "contentHash": "a6739d41ecd258236d44def4ae83d5dca3f50b67070ebd9fb9ac3a246354f791",
-      "styleHash": "483a1c7ca2126792eeb799bd4eef1c3ce4ee5bae1d0325d01566459c5ae86121"
+      "styleHash": "2c7b35657c3b979905c4a3662b42d23217bac18aad061d0b77ac2c81b8033030"
     },
     "discover:desktop:tiers": {
       "title": "MAS Bank Licence Tiers — What the Badges Mean",
-      "contentHash": "7e94f3458ae53d4d873a2e9323a539434bbd8489028da0ee46072ca4f3096e3f",
-      "styleHash": "64ef884eb48da7ee9e63ef15228a1b86923e42191c6d5a69ba0cc935f7bc8713"
+      "contentHash": "2c3078756f247602443fa6cec1326d9ca849012f92568d6bdaf72256ef0c5f01",
+      "styleHash": "5f73d265094aa63018acaeaee355f3dc7b2d835755f85a295697a9e938d195d5"
     },
     "discover:mobile:article-faq": {
       "title": "HYSA vs Fixed Deposit Singapore — Which Pays More?",
       "contentHash": "82b552a86939be22927e9469ae8db9ed9c7466801ff32f459381c6adece12e35",
-      "styleHash": "78331e75b84129915d5ea419041a7db41643e39804bb58c604e249f60cf1aef1"
+      "styleHash": "10f34778a1bbbb38ac7fb15049e74cd5b042c2ef8abebb86544825d2e150f8b8"
     },
     "discover:mobile:hub": {
       "title": "Savings Articles & Rate Updates — SG HYSA Calculator",
-      "contentHash": "729e4952b1d540500d2342462eb823f687f1d565b8d9f4c269df480443292b3d",
-      "styleHash": "9aa881b48b9a2069e7b8946d6107c038a51ef332acf6a006457ac2386109da4a"
+      "contentHash": "cad14a05b10717abb599d30243119537de8d42ae6715bd3dd332b64f11233966",
+      "styleHash": "e3b95768d111a49d71bafd3a46acae02188cb344424646a366c10a46e22c9047"
     },
     "discover:mobile:not-a-bank": {
       "title": "MAS Bank Licence Tiers — What the Badges Mean",
-      "contentHash": "c9568c14110d97a1c37b6db2261c752e840c701c54d8de27c23e9a79091dc173",
-      "styleHash": "4fc01c0869dbec14c0f8206a12f4ce5c36158a355bb24e95bea589c8f0258fbd"
+      "contentHash": "8558f8e5567379706471c2de058d49364b67eefee0f02a834c8198eb98f39e89",
+      "styleHash": "20656bb9172cc9ad804c50c3b2dbf1ef50e6d1d12f2b9ed5c4037c99ceb7cd12"
     },
     "discover:mobile:open-article": {
       "title": "HYSA vs Fixed Deposit Singapore — Which Pays More?",
       "contentHash": "82b552a86939be22927e9469ae8db9ed9c7466801ff32f459381c6adece12e35",
-      "styleHash": "78331e75b84129915d5ea419041a7db41643e39804bb58c604e249f60cf1aef1"
+      "styleHash": "10f34778a1bbbb38ac7fb15049e74cd5b042c2ef8abebb86544825d2e150f8b8"
     },
     "discover:mobile:open-lookup": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
       "contentHash": "147eba8e9987d2190ee3b1001443cfd8863631821bcb98961dd3f8361509d926",
-      "styleHash": "d8edc2cf59c6de4ca54b4acbc55f5eedde908cac19731ac52eef523caedc8dba"
+      "styleHash": "f5ed03d58ab23c9788a7cd680347735ec8fd63cc2430b63c59a31790ceb84fe8"
     },
     "discover:mobile:query": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
       "contentHash": "6540089b083cf495367a915a75e7c0fe659605a3491d558979d25968e845c8ec",
-      "styleHash": "72616d687174728bd24cc1753633519fa75d6340c9170b8a5ae3dfcea2b58bdd"
+      "styleHash": "d1ea60fc82ef6558fd688dc1d10078821ff94086699ec88214bd76619ab451bb"
     },
     "discover:mobile:search": {
       "title": "Look Up Singapore Savings Account Rates & Answers — SG HYSA",
       "contentHash": "147eba8e9987d2190ee3b1001443cfd8863631821bcb98961dd3f8361509d926",
-      "styleHash": "d8edc2cf59c6de4ca54b4acbc55f5eedde908cac19731ac52eef523caedc8dba"
+      "styleHash": "f5ed03d58ab23c9788a7cd680347735ec8fd63cc2430b63c59a31790ceb84fe8"
     },
     "discover:mobile:tiers": {
       "title": "MAS Bank Licence Tiers — What the Badges Mean",
-      "contentHash": "c9568c14110d97a1c37b6db2261c752e840c701c54d8de27c23e9a79091dc173",
-      "styleHash": "4fc01c0869dbec14c0f8206a12f4ce5c36158a355bb24e95bea589c8f0258fbd"
+      "contentHash": "8558f8e5567379706471c2de058d49364b67eefee0f02a834c8198eb98f39e89",
+      "styleHash": "20656bb9172cc9ad804c50c3b2dbf1ef50e6d1d12f2b9ed5c4037c99ceb7cd12"
     },
     "eir:desktop:best": {
       "title": "Best High Yield Savings Account Singapore 2026 — HYSA Calculator",

@@ -4,6 +4,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import PushPinOutlinedIcon from "@mui/icons-material/PushPinOutlined";
 import { Link as RouterLink } from "react-router";
 import { ArticleCard, formatArticleDate } from "@/Components/ArticleCard";
+import { PageContentLayout } from "@/Components/PageContentLayout";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import {
     ARTICLES,
@@ -226,168 +227,155 @@ export const ArticlesPage = () => {
             ]}
             wideContent
         >
-            <Box
-                component="nav"
-                aria-label="Filter articles"
-                sx={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: 1,
-                    mb: 2.5,
-                }}
-            >
-                {FILTERS.map((option) => {
-                    const selected = filter === option.value;
-                    return (
-                        <Chip
-                            key={option.value}
-                            label={option.label}
-                            onClick={() => setFilter(option.value)}
-                            variant={selected ? "filled" : "outlined"}
-                            sx={{
-                                height: 28,
-                                fontSize: "0.76rem",
-                                fontWeight: 600,
-                                color: selected ? "#fff" : textColor,
-                                backgroundColor: selected
-                                    ? primaryColor
-                                    : "transparent",
-                                borderColor: selected
-                                    ? primaryColor
-                                    : `${textColor}25`,
-                                "&:hover": {
-                                    backgroundColor: selected
-                                        ? primaryColor
-                                        : `${primaryColor}18`,
-                                    borderColor: primaryColor,
-                                },
-                            }}
-                        />
-                    );
-                })}
-                <Typography
+            <PageContentLayout gap={3}>
+                <Box
+                    component="nav"
+                    aria-label="Filter articles"
                     sx={{
-                        color: mutedColor,
-                        fontSize: "0.72rem",
-                        alignSelf: "center",
-                        ml: { xs: 0, sm: "auto" },
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: 1,
                     }}
                 >
-                    {visible.length} shown
-                </Typography>
-            </Box>
+                    {FILTERS.map((option) => {
+                        const selected = filter === option.value;
+                        return (
+                            <Chip
+                                key={option.value}
+                                label={option.label}
+                                onClick={() => setFilter(option.value)}
+                                variant={selected ? "filled" : "outlined"}
+                                sx={{
+                                    height: 28,
+                                    fontSize: "0.76rem",
+                                    fontWeight: 600,
+                                    color: selected ? "#fff" : textColor,
+                                    backgroundColor: selected
+                                        ? primaryColor
+                                        : "transparent",
+                                    borderColor: selected
+                                        ? primaryColor
+                                        : `${textColor}25`,
+                                    "&:hover": {
+                                        backgroundColor: selected
+                                            ? primaryColor
+                                            : `${primaryColor}18`,
+                                        borderColor: primaryColor,
+                                    },
+                                }}
+                            />
+                        );
+                    })}
+                    <Typography
+                        sx={{
+                            color: mutedColor,
+                            fontSize: "0.72rem",
+                            alignSelf: "center",
+                            ml: { xs: 0, sm: "auto" },
+                        }}
+                    >
+                        {visible.length} shown
+                    </Typography>
+                </Box>
 
-            <Box
-                component="section"
-                aria-label="Pinned posts"
-                sx={{
-                    display: "grid",
-                    gridTemplateColumns: {
-                        xs: "1fr",
-                        md: "repeat(2, minmax(0, 1fr))",
-                    },
-                    gap: 2,
-                    mb: 3,
-                }}
-            >
-                <PinnedPost
-                    title="High Yield Savings Account Singapore"
-                    meta="Start here"
-                    description={GUIDE_DESCRIPTION}
-                    to={GUIDE_PATH}
-                    cta="Read the guide"
-                />
-                <PinnedPost
-                    title="Calculator changelog"
-                    meta={`Latest ${formatArticleDate(latestChangelog)}`}
-                    description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
-                    to="/changelog"
-                    cta="View changelog"
-                />
-            </Box>
+                <PageContentLayout
+                    component="section"
+                    aria-label="Pinned posts"
+                    columns={{ xs: 1, md: 2 }}
+                    gap={2}
+                >
+                    <PinnedPost
+                        title="High Yield Savings Account Singapore"
+                        meta="Start here"
+                        description={GUIDE_DESCRIPTION}
+                        to={GUIDE_PATH}
+                        cta="Read the guide"
+                    />
+                    <PinnedPost
+                        title="Calculator changelog"
+                        meta={`Latest ${formatArticleDate(latestChangelog)}`}
+                        description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
+                        to="/changelog"
+                        cta="View changelog"
+                    />
+                </PageContentLayout>
 
-            <Box
-                sx={{
-                    display: "grid",
-                    gridTemplateColumns: {
-                        xs: "1fr",
-                        md: "repeat(2, minmax(0, 1fr))",
-                    },
-                    gap: 2,
-                    alignItems: "start",
-                }}
-            >
-                {visible.map((article) => (
-                    <ArticleCard key={article.slug} article={article} />
-                ))}
-            </Box>
+                <PageContentLayout
+                    columns={{ xs: 1, md: 2 }}
+                    gap={2}
+                    sx={{ alignItems: "start" }}
+                >
+                    {visible.map((article) => (
+                        <ArticleCard key={article.slug} article={article} />
+                    ))}
+                </PageContentLayout>
 
-            {visible.length === 0 && (
+                {visible.length === 0 && (
+                    <Paper
+                        sx={{
+                            p: 4,
+                            textAlign: "center",
+                            backgroundColor: surfaceColor,
+                            border: `1px solid ${borderColor}`,
+                        }}
+                    >
+                        <Typography sx={{ color: textColor, fontWeight: 600 }}>
+                            No articles in this category yet.
+                        </Typography>
+                        <Typography
+                            sx={{ color: mutedColor, fontSize: "0.85rem", mt: 0.5 }}
+                        >
+                            Try “All articles” or start with the calculator.
+                        </Typography>
+                    </Paper>
+                )}
+
                 <Paper
                     sx={{
-                        p: 4,
-                        textAlign: "center",
+                        p: { xs: 2, sm: 2.5 },
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 2,
+                        flexWrap: "wrap",
                         backgroundColor: surfaceColor,
                         border: `1px solid ${borderColor}`,
                     }}
                 >
-                    <Typography sx={{ color: textColor, fontWeight: 600 }}>
-                        No articles in this category yet.
-                    </Typography>
-                    <Typography
-                        sx={{ color: mutedColor, fontSize: "0.85rem", mt: 0.5 }}
+                    <Box>
+                        <Typography
+                            sx={{ color: textColor, fontWeight: 700, fontSize: "1rem" }}
+                        >
+                            Want the number for your own balance?
+                        </Typography>
+                        <Typography
+                            sx={{ color: mutedColor, fontSize: "0.82rem", mt: 0.25 }}
+                        >
+                            The calculator applies every account&apos;s tiering to your
+                            savings, age, salary and spending.
+                        </Typography>
+                    </Box>
+                    <Button
+                        component={RouterLink}
+                        to="/"
+                        variant="outlined"
+                        endIcon={<ArrowForwardIcon />}
+                        sx={{
+                            color: primaryColor,
+                            borderColor: `${primaryColor}70`,
+                            textTransform: "none",
+                            fontWeight: 600,
+                            flexShrink: 0,
+                            "&:hover": {
+                                borderColor: primaryColor,
+                                backgroundColor: `${primaryColor}12`,
+                            },
+                        }}
                     >
-                        Try “All articles” or start with the calculator.
-                    </Typography>
+                        Open the calculator
+                    </Button>
                 </Paper>
-            )}
-
-            <Paper
-                sx={{
-                    mt: 3,
-                    p: { xs: 2, sm: 2.5 },
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 2,
-                    flexWrap: "wrap",
-                    backgroundColor: surfaceColor,
-                    border: `1px solid ${borderColor}`,
-                }}
-            >
-                <Box>
-                    <Typography
-                        sx={{ color: textColor, fontWeight: 700, fontSize: "1rem" }}
-                    >
-                        Want the number for your own balance?
-                    </Typography>
-                    <Typography
-                        sx={{ color: mutedColor, fontSize: "0.82rem", mt: 0.25 }}
-                    >
-                        The calculator applies every account&apos;s tiering to your
-                        savings, age, salary and spending.
-                    </Typography>
-                </Box>
-                <Button
-                    component={RouterLink}
-                    to="/"
-                    variant="outlined"
-                    endIcon={<ArrowForwardIcon />}
-                    sx={{
-                        color: primaryColor,
-                        borderColor: `${primaryColor}70`,
-                        textTransform: "none",
-                        fontWeight: 600,
-                        flexShrink: 0,
-                        "&:hover": {
-                            borderColor: primaryColor,
-                            backgroundColor: `${primaryColor}12`,
-                        },
-                    }}
-                >
-                    Open the calculator
-                </Button>
-            </Paper>
+            </PageContentLayout>
         </PageShell>
     );
 };

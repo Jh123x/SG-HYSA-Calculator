@@ -13,6 +13,7 @@ import {
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import { Link as RouterLink } from "react-router";
 import { NonBankChip, TierChip } from "@/Components/BankTierBadge";
+import { PageContentLayout } from "@/Components/PageContentLayout";
 import { masTierColor } from "@/banks/core/mas_tier_color";
 import {
   borderColor,
@@ -222,9 +223,10 @@ export const TiersPage = () => {
   useSeo(tiersSeo());
 
   return (
-    <Box
+    <PageContentLayout
       component="article"
-      sx={{ maxWidth: 1100, mx: "auto", pt: { xs: 1, sm: 2 }, pb: 4 }}
+      gap={0}
+      sx={{ pt: { xs: 1, sm: 2 }, pb: 4 }}
     >
       <Typography
         component="p"
@@ -361,13 +363,7 @@ export const TiersPage = () => {
           These are simplified guides, not legal definitions. Refer to MAS and
           the relevant legislation for the official definitions.
         </Typography>
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-            gap: 1.5,
-          }}
-        >
+        <PageContentLayout columns={{ xs: 1, md: 2 }} gap={1.5}>
           {LICENCE_TIERS.map((tier) => (
             <Paper
               key={tier}
@@ -411,7 +407,7 @@ export const TiersPage = () => {
               </Typography>
             </Paper>
           ))}
-        </Box>
+        </PageContentLayout>
 
         <Paper
           component="section"
@@ -451,13 +447,7 @@ export const TiersPage = () => {
           >
             {NOT_A_BANK_SUMMARY}
           </Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-              gap: 1.5,
-            }}
-          >
+          <PageContentLayout columns={{ xs: 1, md: 2 }} gap={1.5}>
             {NOT_A_BANK_POINTS.map((point) => (
               <Box key={point.title}>
                 <Typography
@@ -482,7 +472,7 @@ export const TiersPage = () => {
                 </Typography>
               </Box>
             ))}
-          </Box>
+          </PageContentLayout>
           <Typography
             sx={{
               color: mutedColor,
@@ -609,7 +599,7 @@ export const TiersPage = () => {
         registration; hover a name to see its full legal name and tracked
         accounts.
       </Typography>
-    </Box>
+    </PageContentLayout>
   );
 };
 
