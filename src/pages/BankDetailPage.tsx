@@ -391,9 +391,7 @@ const AccountDetail = memo(function AccountDetail({
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 1 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", minWidth: 0 }}>
           <BankLogo bankSlug={info.slug} size={34} />
-          <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>
-            {`${info.name} interest rate & calculator`}
-          </Typography>
+          <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>{info.name}</Typography>
           <BankTierBadge mas={mas} />
         </Box>
         {info.url && (

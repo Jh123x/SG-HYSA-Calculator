@@ -74,10 +74,10 @@ describe("BankDetailPage desktop", () => {
     expect(screen.getByText("Back")).toBeDefined();
   });
 
-  it("uses the product query as the page H1", () => {
+  it("keeps the H1 to the product name", () => {
     renderAt("/bank/ocbc/360-account");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-      "OCBC 360 interest rate & calculator",
+      "OCBC 360",
     );
   });
 
