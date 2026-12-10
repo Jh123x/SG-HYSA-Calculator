@@ -33,6 +33,7 @@
     "serve": "vite preview",
     "prerender": "node scripts/prerender-seo.mjs",
     "test": "vitest",
+    "test:ci": "vitest run",
     "test:dev": "vitest --standalone",
     "generate-sitemap": "node scripts/generate-sitemap.mjs",
     "generate-llms": "node scripts/generate-llms.mjs",
