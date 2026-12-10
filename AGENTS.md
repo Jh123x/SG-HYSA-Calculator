@@ -9,7 +9,7 @@
 - **Stack**: React 19, MUI 9, TypeScript, Vite, Vitest
 - **Theme**: Dark mode (`bgColor: #282828`, `textColor: #FFFFFF`, `primaryColor: #9550ff`)
 - **Tests**: 500+ test cases across all bank files + components
-- **CI**: GitHub Actions (`node.yml`) — runs `tsc`, `docs:check`, `walkthrough:check`, `readme:screenshots:check`, `npm test` + `npm run build` on push/PR to `main`; `release.yml` tags `vX.Y.Z` and publishes a GitHub release after `node.yml` passes on `main`
+- **CI**: GitHub Actions (`node.yml`) — runs `tsc`, `docs:check`, `test:ci` + `build` in the `build` job and `walkthrough:check`, `readme:screenshots:check`, `og:check` in three browser jobs, on push/PR to `main`; `release.yml` tags `vX.Y.Z` and publishes a GitHub release after `node.yml` passes on `main`. Every job installs through `.github/actions/setup-node` (npm cache) and the browser jobs use `.github/actions/setup-playwright` (Playwright browser cache), so do not re-add a bare `npm ci` or `playwright install`; PR runs cancel superseded pushes via `concurrency`
 
 ## Directory Structure
 
@@ -424,10 +424,18 @@ Key rules:
 ### Running Tests
 
 ```bash
-npm test              # Run all tests once
+npm test              # Watch mode locally, single run in CI (`CI` is set)
+npm run test:ci       # Run all tests once (what CI runs)
 npm run test:dev      # Watch mode
 npx vitest --update   # Update snapshots
 ```
+
+The suite runs in vitest's `vmThreads` pool (configured in `vite.config.mjs`),
+which reuses the jsdom environment per worker and roughly halves the runtime.
+That pool makes `window.location` and `location.reload` unforgeable, so
+`vi.stubGlobal("location", …)` throws there: code that reloads the page goes
+through `reloadPage()` from `src/logic/pageReload.ts` and tests mock that
+module instead of stubbing the global.
 
 ## Gotchas & Pitfalls
 

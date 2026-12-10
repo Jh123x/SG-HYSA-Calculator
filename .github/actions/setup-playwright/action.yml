@@ -1,0 +1,120 @@
+name: Setup Playwright Chromium
+description: >
+  Restore the Chromium build pinned by the installed Playwright version and
+  download it (plus its apt dependencies) only on a cache miss. Shared by the
+  browser jobs so they use the same cache key and the same recovery path.
+
+  Before this existed every browser job paid for a fresh
+  `playwright install --with-deps chromium`, up to ~15 minutes when the three
+  jobs raced each other for the download CDN, and that download was the most
+  failure-prone part of CI.
+
+inputs:
+  browser:
+    description: Playwright browser package to install
+    required: false
+    default: chromium
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve Playwright version
+      id: playwright-version
+      shell: bash
+      run: |
+        version=$(node -p "require('playwright/package.json').version")
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+
+    # Keyed on the resolved Playwright version rather than the lockfile hash so
+    # an unrelated dependency bump does not throw away the browser download.
+    # Bump the `-v1` suffix to force a clean re-download.
+    #
+    # `continue-on-error` keeps the cache a pure optimisation: if the cache
+    # service is unavailable the steps below just download the browser, which
+    # is what CI did before, instead of turning every browser job red.
+    - name: Restore Playwright browsers
+      id: browsers
+      uses: actions/cache/restore@v4
+      continue-on-error: true
+      with:
+        path: ~/.cache/ms-playwright
+        key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}-${{ inputs.browser }}-v1
+
+    - name: Install Playwright browsers
+      if: steps.browsers.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
+        # The default 30s connection timeout is what turned a slow CDN into a
+        # failed job.
+        PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "180000"
+      run: |
+        # `--only-shell` skips the full Chromium build: every check launches
+        # with `headless: true`, which Playwright serves from the headless
+        # shell, so this halves the download without changing what renders.
+        for attempt in 1 2 3; do
+          if npx playwright install --with-deps --only-shell "$BROWSER"; then
+            exit 0
+          fi
+          echo "::warning::Playwright install failed (attempt $attempt); retrying in 15s..."
+          sleep 15
+        done
+        echo "::error::Playwright install failed after 3 attempts"
+        exit 1
+
+    # Save immediately after a successful download instead of letting the
+    # implicit end-of-job save do it: that save is skipped when the job fails,
+    # so iterating on a red PR would re-download the browser every push.
+    - name: Save Playwright browsers
+      if: steps.browsers.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      continue-on-error: true
+      with:
+        path: ~/.cache/ms-playwright
+        key: ${{ steps.browsers.outputs.cache-primary-key }}
+
+    # A restored cache can be corrupt (truncated download, partial save) or
+    # restore a browser whose shared libraries are missing on the runner image.
+    # Probe it once so those failures are repaired here instead of surfacing as
+    # a confusing failure inside the actual check.
+    - name: Verify Chromium launches
+      shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
+      run: |
+        probe() {
+          node -e "require('playwright').chromium.launch().then((b) => b.close())" 2>/dev/null
+        }
+        if probe; then
+          echo "Chromium launched from the restored cache."
+          exit 0
+        fi
+        echo "::warning::Chromium did not launch from the restored cache; repairing."
+        npx playwright install --with-deps --only-shell "$BROWSER" || true
+        if probe; then
+          exit 0
+        fi
+        # A Playwright upgrade could move `headless: true` back to the full
+        # build; install everything rather than failing on a stale assumption.
+        npx playwright install --with-deps "$BROWSER"
+        probe
+
+    - name: Install Arial-metric font
+      shell: bash
+      run: |
+        # The screenshot and fingerprint checks need Arial metrics, which the
+        # Liberation fonts provide on Linux. `--with-deps` pulls them in on a
+        # cache miss; this keeps cached runs working without paying for
+        # `apt-get update` on every push.
+        #
+        # Written to a file rather than piped into `grep -q`: the runner's
+        # `-o pipefail` would otherwise report the SIGPIPE `fc-list` gets when
+        # grep stops reading as a failure and install the fonts anyway.
+        if command -v fc-list >/dev/null 2>&1 && fc-list > /tmp/fonts.txt 2>/dev/null; then
+          if grep -qi "Liberation Sans" /tmp/fonts.txt; then
+            echo "Liberation fonts already available."
+            exit 0
+          fi
+        fi
+        sudo apt-get update
+        sudo apt-get install -y fonts-liberation
