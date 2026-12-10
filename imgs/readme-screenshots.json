@@ -27,9 +27,9 @@
         "width": 1440,
         "height": 900
       },
-      "contentHash": "a89109689f9f97c625a9f346de22cd20e69bbb2ec3d5e43368cc458c0e9ea65e",
+      "contentHash": "53ce4819712deb6b57d1d44dc2b600ebc482f7b697055a01bcee0d2794ebd1e8",
       "styleHash": "52b0829c225c88e51f8f2108972d4c1e66e5e20aeddf9364597517f4f50b65d0",
-      "imageSha256": "ee7b693bf6f8e62fa3546f120951a9da9b8c04ea2d9b751d4ab1273c0c056a4c"
+      "imageSha256": "579be059f0ca2db2f43ae770213bdf4a7a96cd0ec32f1bf2cd49af8955369814"
     },
     {
       "file": "Graph Comparison.png",
@@ -39,7 +39,7 @@
         "width": 2560,
         "height": 1600
       },
-      "contentHash": "18f7349570b2e10f1c14edbfe9433f93b4438f99d2dc078b2d4e765c9b67b996",
+      "contentHash": "60233a49a114bc38bd03e1ba2c54313236097f272161a74102f639aed7a6d830",
       "styleHash": "52b0829c225c88e51f8f2108972d4c1e66e5e20aeddf9364597517f4f50b65d0",
       "imageSha256": "6d577c26894faab2c5265fde093a7f9da5639ce3ab32b8f9b170e603167702f9"
     },
@@ -51,9 +51,9 @@
         "width": 1440,
         "height": 1000
       },
-      "contentHash": "fe7f43cdaf19a5c38fad1f0072f4355089180f0b997707c989e7c91cb7680ebd",
+      "contentHash": "856607f2145bd53c374f33e6dac1d29c580c6d6c30b8d94ba51703cddf297351",
       "styleHash": "815c100941f3da108449be2de1cf08bdecbbd6b84dd07f00e22108898f14e333",
-      "imageSha256": "5e4e99dd95df60e4cd7adb930ac10fca6493eca2a471b0a98487d2f484f4cfbe"
+      "imageSha256": "3c5db04051d223b612c93869205c995c65b935b71dfe4a4e07e7c6d1aa0d1fbe"
     }
   ]
 }
