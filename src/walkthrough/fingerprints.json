@@ -184,12 +184,12 @@
     },
     "history:desktop:bank-chart": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "7bb233945335fa161f30d4040598b4057601d04d931f4c77b27b350d255dbcb3",
+      "contentHash": "8f3c6522eb02dccaee444ed48d78dcf4b605bec81d57cc470227a211d3a5f4de",
       "styleHash": "6fdb73c0b8bfcaec8287a5421d7b2f2aba5987c0624ea812ae53a7d2898314bf"
     },
     "history:desktop:bank-log": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "7bb233945335fa161f30d4040598b4057601d04d931f4c77b27b350d255dbcb3",
+      "contentHash": "8f3c6522eb02dccaee444ed48d78dcf4b605bec81d57cc470227a211d3a5f4de",
       "styleHash": "6fdb73c0b8bfcaec8287a5421d7b2f2aba5987c0624ea812ae53a7d2898314bf"
     },
     "history:desktop:chart": {
@@ -199,7 +199,7 @@
     },
     "history:desktop:details": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "7bb233945335fa161f30d4040598b4057601d04d931f4c77b27b350d255dbcb3",
+      "contentHash": "8f3c6522eb02dccaee444ed48d78dcf4b605bec81d57cc470227a211d3a5f4de",
       "styleHash": "6fdb73c0b8bfcaec8287a5421d7b2f2aba5987c0624ea812ae53a7d2898314bf"
     },
     "history:desktop:logs": {
@@ -229,12 +229,12 @@
     },
     "history:mobile:bank-chart": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "c731fadb6e5abc8b53d75ea69a9f0b0915ade961a0255abd24f4f5d38777bccc",
+      "contentHash": "bd6a482317e6be8c9ddf86eb89e98160cf97a068baf99f5d91b924bcb82e9d88",
       "styleHash": "81439719d9735169b0d8f1bec19bc0b0b3edb2bd9f54c2a3b2755ec89dd3369b"
     },
     "history:mobile:bank-log": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "c731fadb6e5abc8b53d75ea69a9f0b0915ade961a0255abd24f4f5d38777bccc",
+      "contentHash": "bd6a482317e6be8c9ddf86eb89e98160cf97a068baf99f5d91b924bcb82e9d88",
       "styleHash": "81439719d9735169b0d8f1bec19bc0b0b3edb2bd9f54c2a3b2755ec89dd3369b"
     },
     "history:mobile:chart": {
@@ -244,7 +244,7 @@
     },
     "history:mobile:details": {
       "title": "UOB One Interest Rate & Calculator",
-      "contentHash": "c731fadb6e5abc8b53d75ea69a9f0b0915ade961a0255abd24f4f5d38777bccc",
+      "contentHash": "bd6a482317e6be8c9ddf86eb89e98160cf97a068baf99f5d91b924bcb82e9d88",
       "styleHash": "81439719d9735169b0d8f1bec19bc0b0b3edb2bd9f54c2a3b2755ec89dd3369b"
     },
     "history:mobile:logs": {
