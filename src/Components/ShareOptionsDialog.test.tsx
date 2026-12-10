@@ -84,7 +84,7 @@ describe("ShareOptionsDialog", () => {
     expect(mockCreateBlob).toHaveBeenCalledWith(SUMMARY, "reddit");
   });
 
-  it("shares the image and wording through the native share sheet", async () => {
+  it("shares only the generated image to Instagram", async () => {
     const share = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "share", {
       configurable: true,
@@ -101,19 +101,46 @@ describe("ShareOptionsDialog", () => {
 
     await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
     const data = share.mock.calls[0][0] as {
-      title: string;
-      text: string;
+      title?: string;
+      text?: string;
       files: File[];
     };
-    expect(data.title).toBe("SG HYSA Calculator");
-    expect(data.text).toContain(
-      "I'd earn S$1,710/yr (3.42% EIR) on UOB One. Rates as of 8 Dec 2026. What does your balance earn?",
-    );
-    expect(data.text).toContain("https://hysa.jh123x.com");
+    // iOS can treat a titled share as text and drop the image; Instagram gets
+    // the generated card only.
+    expect(data.title).toBeUndefined();
+    expect(data.text).toBeUndefined();
     expect(data.files).toHaveLength(1);
     expect(data.files[0].name).toBe("sg-hysa-instagram.png");
     expect(data.files[0].type).toBe("image/png");
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it("keeps the caption for LinkedIn while still sending the image", async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: share,
+    });
+    Object.defineProperty(navigator, "canShare", {
+      configurable: true,
+      value: vi.fn(() => true),
+    });
+    renderDialog();
+
+    fireEvent.click(await readyButton(/LinkedIn/));
+
+    await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
+    const data = share.mock.calls[0][0] as {
+      title?: string;
+      text?: string;
+      files: File[];
+    };
+    expect(data.title).toBeUndefined();
+    expect(data.text).toContain(
+      "I'd earn S$1,710/yr (3.42% EIR) on UOB One. Rates as of 8 Dec 2026. What does your balance earn?",
+    );
+    expect(data.text).toContain("https://hysa.jh123x.com");
+    expect(data.files[0].name).toBe("sg-hysa-linkedin.png");
   });
 
   it("saves the image and shows the platform link when file sharing is unavailable", async () => {

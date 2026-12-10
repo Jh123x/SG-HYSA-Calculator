@@ -76,10 +76,10 @@ describe("ShareButton on mobile", () => {
 
     fireEvent.click(await readyShareButton(/Instagram Stories/));
     await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
-    const data = share.mock.calls[0][0] as { files: File[]; text: string };
+    const data = share.mock.calls[0][0] as { files: File[]; text?: string };
     expect(data.files).toHaveLength(1);
     expect(data.files[0].type).toBe("image/png");
-    expect(data.text).toContain("S$1,710/yr");
+    expect(data.text).toBeUndefined();
   });
 
   it("computes a missing summary before opening the options", async () => {

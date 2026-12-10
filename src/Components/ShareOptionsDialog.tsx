@@ -12,7 +12,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import RedditIcon from "@mui/icons-material/Reddit";
 import DownloadIcon from "@mui/icons-material/Download";
-import { SITE_NAME, SITE_URL } from "@/seo/site";
+import { SITE_URL } from "@/seo/site";
 import {
   borderColor,
   mutedColor,
@@ -176,11 +176,16 @@ export const ShareOptionsDialog = ({
 
       if (canShareFiles(file)) {
         try {
-          await navigator.share({
-            title: SITE_NAME,
-            text,
-            files: [file],
-          });
+          // iOS treats a share with `title` (and sometimes text) as a text
+          // share, which makes Instagram drop the image. Share the generated
+          // card alone for Instagram; the card already carries the result,
+          // date and site address. Other targets keep the caption so the
+          // clickable URL is available.
+          await navigator.share(
+            choice.id === "instagram"
+              ? { files: [file] }
+              : { files: [file], text },
+          );
           onClose();
           return;
         } catch (error) {
