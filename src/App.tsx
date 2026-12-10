@@ -1,4 +1,4 @@
-import { lazy, useState, useEffect, useCallback, useRef, Suspense } from "react";
+import { lazy, useState, useEffect, useCallback, useRef, Suspense, type ReactNode } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { Box, CircularProgress } from "@mui/material";
 import { Layout } from "./Layout";
@@ -15,6 +15,7 @@ import {
 import { replaceUrl } from "@/logic/browserHistory";
 import { trackCalculatorEngaged } from "@/logic/analytics";
 import { primaryColor } from "./consts/theme";
+import { STATIC_ROUTES, type StaticRouteId } from "./seo/staticRoutes";
 
 const CurrentRatesTab = lazy(() => import("./pages/CurrentRatesTab"));
 const HistoryTab = lazy(() => import("./pages/HistoryTab"));
@@ -31,6 +32,17 @@ const TiersPage = lazy(() => import("./pages/TiersPage"));
 const OptimizePage = lazy(() => import("./pages/OptimizePage"));
 const WalkthroughPage = lazy(() => import("./pages/WalkthroughPage"));
 const LegalPage = lazy(() => import("./pages/LegalPage"));
+
+/** Shared Suspense fallback for lazy page chunks. */
+const PageFallback = () => (
+  <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
+    <CircularProgress sx={{ color: primaryColor }} />
+  </Box>
+);
+
+const PageSuspense = ({ children }: { children: ReactNode }) => (
+  <Suspense fallback={<PageFallback />}>{children}</Suspense>
+);
 
 const defaults = NewProfile({});
 
@@ -150,6 +162,27 @@ export const App = () => {
     };
   }, [currProfile]);
 
+  // One element per static route. The `Record<StaticRouteId, ReactNode>` type
+  // turns a forgotten page into a `tsc` error when `STATIC_ROUTES` gains an
+  // entry, so App.tsx cannot silently drift from the sitemap/prerender list.
+  const staticPages: Record<StaticRouteId, ReactNode> = {
+    home: <CurrentRatesTab profile={currProfile} />,
+    guide: <HysaGuidePage />,
+    articles: <ArticlesPage />,
+    changelog: <ChangelogPage />,
+    lookup: <LookupPage />,
+    history: <HistoryTab profile={currProfile} />,
+    compare: <ComparePage profile={currProfile} />,
+    faq: <FaqPage />,
+    tiers: <TiersPage />,
+    optimize: <OptimizePage />,
+    walkthrough: <WalkthroughPage />,
+    legal: <LegalPage />,
+  };
+
+  const tabbedRoutes = STATIC_ROUTES.filter((route) => route.layout === "tabbed");
+  const plainRoutes = STATIC_ROUTES.filter((route) => route.layout === "plain");
+
   return (
     <BrowserRouter>
       <Routes>
@@ -166,150 +199,47 @@ export const App = () => {
         >
           {/* Pages with inputs + tab navigation */}
           <Route element={<TabbedContent />}>
-            <Route path="/" element={
-              <Suspense fallback={
-                <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                  <CircularProgress sx={{ color: primaryColor }} />
-                </Box>
-              }>
-                <CurrentRatesTab profile={currProfile} />
-              </Suspense>
-            } />
-            <Route path="/history" element={
-              <Suspense fallback={
-                <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                  <CircularProgress sx={{ color: primaryColor }} />
-                </Box>
-              }>
-                <HistoryTab profile={currProfile} />
-              </Suspense>
-            } />
-            <Route path="/compare" element={
-              <Suspense fallback={
-                <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                  <CircularProgress sx={{ color: primaryColor }} />
-                </Box>
-              }>
-                <ComparePage profile={currProfile} />
-              </Suspense>
-            } />
+            {tabbedRoutes.map((route) => (
+              <Route
+                key={route.id}
+                path={route.path}
+                element={<PageSuspense>{staticPages[route.id]}</PageSuspense>}
+              />
+            ))}
             <Route
               path="/bank/:bankId/:accountSegment"
               element={
-                <Suspense fallback={
-                  <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                    <CircularProgress sx={{ color: primaryColor }} />
-                  </Box>
-                }>
+                <PageSuspense>
                   <BankDetailPage profile={currProfile} />
-                </Suspense>
+                </PageSuspense>
               }
             />
             <Route
               path="/bank/:bankId"
               element={
-                <Suspense fallback={
-                  <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                    <CircularProgress sx={{ color: primaryColor }} />
-                  </Box>
-                }>
+                <PageSuspense>
                   <BankRoutePage />
-                </Suspense>
+                </PageSuspense>
               }
             />
           </Route>
 
           {/* Pages that don't need inputs */}
-          <Route path="/faq" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <FaqPage />
-            </Suspense>
-          } />
-          <Route path="/high-yield-savings-account-singapore" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <HysaGuidePage />
-            </Suspense>
-          } />
-          <Route path="/changelog" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <ChangelogPage />
-            </Suspense>
-          } />
-          <Route path="/articles" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <ArticlesPage />
-            </Suspense>
-          } />
-          <Route path="/articles/:slug" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <ArticlePage />
-            </Suspense>
-          } />
-          <Route path="/lookup" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <LookupPage />
-            </Suspense>
-          } />
-          <Route path="/tiers" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <TiersPage />
-            </Suspense>
-          } />
-          <Route path="/optimize" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <OptimizePage />
-            </Suspense>
-          } />
-          <Route path="/walkthrough" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <WalkthroughPage />
-            </Suspense>
-          } />
-          <Route path="/legal" element={
-            <Suspense fallback={
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}>
-                <CircularProgress sx={{ color: primaryColor }} />
-              </Box>
-            }>
-              <LegalPage />
-            </Suspense>
-          } />
+          {plainRoutes.map((route) => (
+            <Route
+              key={route.id}
+              path={route.path}
+              element={<PageSuspense>{staticPages[route.id]}</PageSuspense>}
+            />
+          ))}
+          <Route
+            path="/articles/:slug"
+            element={
+              <PageSuspense>
+                <ArticlePage />
+              </PageSuspense>
+            }
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

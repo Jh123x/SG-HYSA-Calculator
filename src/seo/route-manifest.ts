@@ -13,30 +13,17 @@ import { latestChangelogDate } from "@/data/changelog";
 import { FAQ_LAST_VERIFIED, FULL_FAQ } from "@/data/faq";
 import { GUIDE_FAQ } from "@/data/guide";
 import { latestRateDate, schemaAccounts } from "./accounts";
-import {
-    accountSeo,
-    articleSeo,
-    articlesSeo,
-    bankSeo,
-    changelogSeo,
-    compareSeo,
-    faqSeo,
-    guideDateModified,
-    guideSeo,
-    historySeo,
-    homeSeo,
-    legalSeo,
-    lookupSeo,
-    optimizeSeo,
-    tiersSeo,
-    walkthroughSeo,
-} from "./routes";
+import { accountSeo, articleSeo, bankSeo } from "./routes";
+import { staticSeoConfigs } from "./staticSeo";
 import type { SeoConfig } from "./useSeo";
 
 /**
  * Every canonical, indexable route in the site. Unknown/legacy URLs are
  * deliberately excluded because they render the in-app 404 view with
  * `noindex`.
+ *
+ * Static pages come from `src/seo/staticRoutes.ts` so the sitemap, the docs
+ * check and the prerenderer cannot drift from each other.
  */
 export function prerenderRoutes(): SeoConfig[] {
     const accounts = schemaAccounts();
@@ -44,18 +31,15 @@ export function prerenderRoutes(): SeoConfig[] {
     const latestFeature = latestChangelogDate();
 
     const routes: SeoConfig[] = [
-        homeSeo(accounts),
-        historySeo(latestRate),
-        compareSeo(latestRate),
-        faqSeo(FULL_FAQ, FAQ_LAST_VERIFIED),
-        optimizeSeo(latestRate),
-        walkthroughSeo(),
-        tiersSeo(),
-        lookupSeo(),
-        legalSeo(),
-        articlesSeo(ARTICLES, latestFeature),
-        changelogSeo(latestFeature),
-        guideSeo(GUIDE_FAQ, accounts, guideDateModified(latestRate)),
+        ...staticSeoConfigs({
+            accounts,
+            latestRate,
+            latestFeature,
+            articles: ARTICLES,
+            faqEntries: FULL_FAQ,
+            faqLastVerified: FAQ_LAST_VERIFIED,
+            guideFaq: GUIDE_FAQ,
+        }),
         ...ARTICLES.map(articleSeo),
     ];
 
