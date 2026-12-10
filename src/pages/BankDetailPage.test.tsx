@@ -67,9 +67,25 @@ describe("BankDetailPage desktop", () => {
 
   it("renders bank detail for a valid account route", () => {
     renderAt("/bank/gxs/savings-account");
-    expect(screen.getAllByText("GXS Savings").length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("heading", { level: 1 }).textContent,
+    ).toContain("GXS Savings");
     expect(screen.getByText("Rate Change History")).toBeDefined();
     expect(screen.getByText("Back")).toBeDefined();
+  });
+
+  it("uses the product query as the page H1", () => {
+    renderAt("/bank/ocbc/360-account");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "OCBC 360 interest rate & calculator",
+    );
+  });
+
+  it("renders the account-specific intro copy", () => {
+    renderAt("/bank/ocbc/360-account");
+    expect(
+      screen.getByText(/stacks separate bonuses for salary credit/),
+    ).toBeTruthy();
   });
 
   it("shows the MAS licence tier", () => {

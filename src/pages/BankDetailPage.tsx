@@ -391,7 +391,9 @@ const AccountDetail = memo(function AccountDetail({
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 1 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", minWidth: 0 }}>
           <BankLogo bankSlug={info.slug} size={34} />
-          <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>{info.name}</Typography>
+          <Typography variant="h5" component="h1" sx={{ color: textColor, fontWeight: 700, mb: 0.5 }}>
+            {`${info.name} interest rate & calculator`}
+          </Typography>
           <BankTierBadge mas={mas} />
         </Box>
         {info.url && (
@@ -422,6 +424,10 @@ const AccountDetail = memo(function AccountDetail({
         )}
         <Chip label={`${info.history.length} rate snapshot${info.history.length !== 1 ? "s" : ""}`} size="small" variant="outlined" sx={{ color: textColor, borderColor: `${textColor}30` }} />
       </Box>
+
+      <Typography variant="body2" sx={{ color: textColor, opacity: 0.8, mb: 1.5 }}>
+        {info.intro}
+      </Typography>
 
       <Typography variant="body2" sx={{ color: textColor, opacity: 0.75, mb: 1.5 }}>{formatRemarks(info.description)}</Typography>
 

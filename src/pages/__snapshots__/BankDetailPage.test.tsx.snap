@@ -162,7 +162,7 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
                 <h1
                   class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
                 >
-                  GXS Savings
+                  GXS Savings interest rate & calculator
                 </h1>
                 <a
                   aria-label="Local Bank — learn about MAS licence tiers"
@@ -227,6 +227,11 @@ exports[`BankDetailPage desktop > should match snapshot 1`] = `
                 </span>
               </div>
             </div>
+            <p
+              class="MuiTypography-root MuiTypography-body2 css-1i14cy4-MuiTypography-root"
+            >
+              GXS Savings models a three-month Boost Pocket on the first S$85,000, with the rest of the balance held in the lower-rate Main Account. The account needs only S$200 to start earning, and the calculator leaves out the limited-time Saving Pockets promo, so the result reflects the standing Boost Pocket arrangement.
+            </p>
             <p
               class="MuiTypography-root MuiTypography-body2 css-1r6swty-MuiTypography-root"
             >
@@ -720,7 +725,7 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
               <h1
                 class="MuiTypography-root MuiTypography-h5 css-13mxmde-MuiTypography-root"
               >
-                GXS Savings
+                GXS Savings interest rate & calculator
               </h1>
               <a
                 aria-label="Local Bank — learn about MAS licence tiers"
@@ -785,6 +790,11 @@ exports[`BankDetailPage mobile > should match snapshot 1`] = `
               </span>
             </div>
           </div>
+          <p
+            class="MuiTypography-root MuiTypography-body2 css-1i14cy4-MuiTypography-root"
+          >
+            GXS Savings models a three-month Boost Pocket on the first S$85,000, with the rest of the balance held in the lower-rate Main Account. The account needs only S$200 to start earning, and the calculator leaves out the limited-time Saving Pockets promo, so the result reflects the standing Boost Pocket arrangement.
+          </p>
           <p
             class="MuiTypography-root MuiTypography-body2 css-1r6swty-MuiTypography-root"
           >
