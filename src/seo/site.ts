@@ -145,6 +145,16 @@ export const TIERS_TITLE =
 export const TIERS_DESCRIPTION =
     "What MAS bank licence tiers mean, which tracked Singapore banks are in each tier, and what 'Not a bank' means for SDIC deposit protection and segregated investment funds. SGS Primary Dealer is explained separately.";
 
+/** Citable rate-history dataset, generated from the bank registry at build time. */
+export const DATA_PATH = "/data";
+export const DATA_CSV_PATH = "/data/rate-history.csv";
+export const DATA_JSON_PATH = "/data/rate-history.json";
+export const DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
+export const DATA_TITLE =
+    "Singapore Savings Account Rate History Data — CSV & JSON";
+export const DATA_DESCRIPTION =
+    "Download every dated Singapore savings account rate change as CSV or JSON, with old and new EIR for a stated reference profile and source links.";
+
 /** Single canonical legal and data notice. */
 export const LEGAL_PATH = "/legal";
 export const LEGAL_TITLE = "Legal & Data Notice — SG HYSA Calculator";
@@ -433,6 +443,71 @@ export function buildPageStructuredData({
             isPartOf: { "@id": WEBSITE_ID },
             inLanguage: "en-SG",
             ...(dateModified ? { dateModified } : {}),
+        },
+        breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: title, path },
+        ]),
+    ]);
+}
+
+/**
+ * Structured data for `/data`: a Dataset with both downloadable formats, the
+ * WebPage wrapper and a breadcrumb trail. There is deliberately no blanket
+ * `license` property on the Dataset: CC BY 4.0 covers the compilation, not the
+ * banks' marks, product terms or underlying data. The page and JSON metadata
+ * state that scope explicitly.
+ */
+export function buildDataStructuredData({
+    title = DATA_TITLE,
+    description = DATA_DESCRIPTION,
+    path = DATA_PATH,
+    dateModified,
+}: {
+    title?: string;
+    description?: string;
+    path?: string;
+    dateModified?: string;
+} = {}): object {
+    const url = absoluteUrl(path);
+
+    return graph([
+        {
+            "@type": "Dataset",
+            "@id": `${url}#dataset`,
+            url,
+            name: title,
+            description,
+            isAccessibleForFree: true,
+            copyrightNotice:
+                "Compilation © SG HYSA Calculator. Bank names, marks, product terms and the underlying bank data remain with their respective owners.",
+            creator: { "@id": AUTHOR_ID },
+            ...(dateModified ? { dateModified } : {}),
+            distribution: [
+                {
+                    "@type": "DataDownload",
+                    name: "Rate history CSV",
+                    encodingFormat: "text/csv",
+                    contentUrl: absoluteUrl(DATA_CSV_PATH),
+                },
+                {
+                    "@type": "DataDownload",
+                    name: "Rate history JSON",
+                    encodingFormat: "application/json",
+                    contentUrl: absoluteUrl(DATA_JSON_PATH),
+                },
+            ],
+        },
+        {
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: title,
+            description,
+            isPartOf: { "@id": WEBSITE_ID },
+            inLanguage: "en-SG",
+            ...(dateModified ? { dateModified } : {}),
+            mainEntity: { "@id": `${url}#dataset` },
         },
         breadcrumbNode([
             { name: "Home", path: "/" },

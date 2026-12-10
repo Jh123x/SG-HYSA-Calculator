@@ -59,6 +59,29 @@ export async function withSiteModules(fn) {
 }
 
 /**
+ * Load the registry-derived rate-history dataset and its serializers in one
+ * Vite SSR session. Used by `scripts/generate-rate-history.mjs`.
+ */
+export async function withRateHistoryModules(fn) {
+  const server = await createServer({
+    root: ROOT,
+    logLevel: "error",
+    appType: "custom",
+    server: { middlewareMode: true, hmr: false },
+  });
+
+  try {
+    const { bankRegistry } = await server.ssrLoadModule("/src/banks/index.ts");
+    const rateHistory = await server.ssrLoadModule(
+      "/src/data/rateHistory.ts",
+    );
+    return await fn({ bankRegistry, ...rateHistory });
+  } finally {
+    await server.close();
+  }
+}
+
+/**
  * Load the SEO route manifest and the prerender helpers in one Vite SSR
  * session. Used by `scripts/prerender-seo.mjs` after `vite build`.
  */
