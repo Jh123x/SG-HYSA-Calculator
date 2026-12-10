@@ -9,23 +9,33 @@ on:
   # Run on stacked PRs too, not only PRs targeting main.
   pull_request:
 
+# A newer commit on the same PR makes the running CI pointless, and cancelling
+# it frees a runner so the next run does not queue behind it. This matters most
+# for the three browser jobs, whose downloads compete for the same bandwidth
+# when several runs are in flight. `main` runs are never cancelled because
+# release.yml gates on their conclusion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned instead of `ubuntu-latest`: the browser jobs below render with the
+    # image's fonts and graphics libraries, so a runner image bump should be a
+    # deliberate change rather than a surprise red CI.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24.x
-      - name: Install dependencies
-        run: npm ci
+      - uses: ./.github/actions/setup-node
       - name: Type check
         run: npx tsc --noEmit
       - name: Check generated walkthrough docs
         run: npm run docs:check
       - name: Run test cases
-        run: npm run test
+        # `vitest run` rather than plain `npm test`: watch mode is only skipped
+        # because `CI` is set, and a hang there burns the whole job timeout.
+        run: npm run test:ci
       - name: Build
         run: npm run build
 
@@ -33,27 +43,12 @@ jobs:
   # their manifest no longer match the app. Regenerate with
   # `npm run readme:screenshots`.
   readme-screenshots:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24.x
-      - name: Install dependencies
-        run: npm ci
-      - name: Install Playwright Chromium
-        run: |
-          # Three browser jobs start at once; retry transient CDN/apt failures.
-          for attempt in 1 2 3; do
-            npx playwright install --with-deps chromium && break
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            echo "Playwright install failed (attempt $attempt); retrying in 10s..."
-            sleep 10
-          done
-      - name: Install Arial-metric font
-        run: sudo apt-get update && sudo apt-get install -y fonts-liberation
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-playwright
       - name: Check README screenshots
         run: npm run readme:screenshots:check
 
@@ -62,25 +57,12 @@ jobs:
   # template or card styling changes without regenerating public/og. Regenerate
   # with `npm run og:images`.
   og-cards:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24.x
-      - name: Install dependencies
-        run: npm ci
-      - name: Install Playwright Chromium
-        run: |
-          # Three browser jobs start at once; retry transient CDN/apt failures.
-          for attempt in 1 2 3; do
-            npx playwright install --with-deps chromium && break
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            echo "Playwright install failed (attempt $attempt); retrying in 10s..."
-            sleep 10
-          done
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-playwright
       - name: Check Open Graph cards
         run: npm run og:check
 
@@ -90,26 +72,11 @@ jobs:
   # operating systems. Regenerate with `npm run walkthrough:capture` and
   # `npm run walkthrough:docs`.
   walkthrough-media:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24.x
-      - name: Install dependencies
-        run: npm ci
-      - name: Install Playwright Chromium
-        run: |
-          # Three browser jobs start at once; retry transient CDN/apt failures.
-          for attempt in 1 2 3; do
-            npx playwright install --with-deps chromium && break
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            echo "Playwright install failed (attempt $attempt); retrying in 10s..."
-            sleep 10
-          done
-      - name: Install Arial-metric font
-        run: sudo apt-get update && sudo apt-get install -y fonts-liberation
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-playwright
       - name: Check walkthrough media
         run: npm run walkthrough:check

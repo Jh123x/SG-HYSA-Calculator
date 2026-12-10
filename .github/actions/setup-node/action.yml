@@ -1,0 +1,28 @@
+name: Setup Node and install dependencies
+description: >
+  Install the pinned Node version and the lockfile dependencies using the npm
+  download cache. Shared by every CI job so caching cannot drift between
+  workflows.
+
+inputs:
+  node-version:
+    description: Node version to install
+    required: false
+    default: "24.x"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+        cache-dependency-path: package-lock.json
+
+    # `--prefer-offline` skips the registry metadata round-trips for packages
+    # the restored cache already holds. Tarballs are still verified against the
+    # lockfile integrity hashes, so a stale cache cannot change the tree.
+    - name: Install dependencies
+      shell: bash
+      run: npm ci --prefer-offline --no-audit --no-fund
