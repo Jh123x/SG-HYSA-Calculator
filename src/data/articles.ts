@@ -7,12 +7,20 @@
 
 import type { Profile } from "@/types/profile";
 import { COMPARISON_ARTICLES } from "./comparisonArticles";
+import { RATE_HISTORY_REFERENCE_PROFILE_LABEL } from "./referenceProfile";
 
 export type ArticleCategory =
     | "explainer"
     | "rate-watch"
     | "data"
     | "comparison";
+
+/** One primary source backing a rate-watch article's claims. */
+export interface ArticleSource {
+    /** Short, factual label — never a bank's marketing copy. */
+    label: string;
+    url: string;
+}
 
 export interface ArticleComparisonProfile {
     /** Column heading in the rate table. */
@@ -87,6 +95,12 @@ export interface Article {
     faq?: ArticleFaqEntry[];
     /** Present when the article renders the live comparison rate table. */
     comparison?: ArticleComparison;
+    /** Primary sources for the rate claims. Required on rate-watch posts. */
+    sources?: ArticleSource[];
+    /** ISO date the most recent quoted rate change takes effect. */
+    effectiveDate?: string;
+    /** Profile the quoted EIR figures assume, shown in the compliance block. */
+    referenceProfile?: string;
 }
 
 export { ARTICLE_CATEGORY_LABELS, articlePath } from "./articleMeta";
@@ -108,6 +122,42 @@ const BASE_ARTICLES: Article[] = [
             "Singapore savings account rate changes 2026",
             "savings account interest rate Singapore",
             "HYSA rates 2026",
+        ],
+        effectiveDate: "2026-12-01",
+        referenceProfile: RATE_HISTORY_REFERENCE_PROFILE_LABEL,
+        sources: [
+            {
+                label: "Trust Bank — Trust+ and Flex Plan",
+                url: "https://trustbank.sg/trust-plus/",
+            },
+            {
+                label: "OCBC — 360 Account rates",
+                url: "https://www.ocbc.com/personal-banking/deposits/360-savings-account",
+            },
+            {
+                label: "Standard Chartered — Bonus$aver revision",
+                url: "https://www.sc.com/sg/important-information/revision-of-bonusaver-myway-jumpstartaccount/",
+            },
+            {
+                label: "GXS — Savings Account",
+                url: "https://www.gxs.com.sg/savings-account",
+            },
+            {
+                label: "Maybank — 2026 savings rate changes",
+                url: "https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/changes-current-savings-accounts-interest-hibah-tiers-rates.page",
+            },
+            {
+                label: "Maribank — Mari Savings Account",
+                url: "https://www.maribank.sg/product/mari-savings-account/",
+            },
+            {
+                label: "Chocolate Finance — How it works",
+                url: "https://www.chocolatefinance.com/how-it-works",
+            },
+            {
+                label: "HSBC — Rewards+ account",
+                url: "https://www.hsbc.com.sg/accounts/rewardsplus/",
+            },
         ],
         blocks: [
             {

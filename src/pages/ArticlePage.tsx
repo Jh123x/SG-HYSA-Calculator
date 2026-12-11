@@ -13,6 +13,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { Link as RouterLink } from "react-router";
 import { ArticleBody, articleSections } from "@/Components/ArticleBody";
 import { PageMeta, PageShell } from "@/Components/PageShell";
+import { RateWatchCompliance } from "@/Components/RateWatchCompliance";
 import { RichText } from "@/Components/RichText";
 import { CATEGORY_STYLE, formatArticleDate } from "@/Components/ArticleCard";
 import { NotFoundPage } from "./NotFoundPage";
@@ -230,6 +231,8 @@ const ArticleView = ({ article }: { article: Article }) => {
                             ))}
                         </Box>
                     )}
+
+                    <RateWatchCompliance article={article} />
 
                     <Paper
                         sx={{
