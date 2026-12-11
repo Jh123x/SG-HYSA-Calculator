@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { LegalPage } from "./LegalPage";
 import { SITE_URL } from "@/seo/site";
@@ -41,6 +41,26 @@ describe("LegalPage", () => {
     expect(screen.getByText(/runs Google Analytics 4/i)).toBeTruthy();
     expect(screen.getByText(/profile values are not sent to analytics/i)).toBeTruthy();
     expect(screen.getByText(/removed from the address bar/i)).toBeTruthy();
+  });
+
+  it("uses the article layout's on-page navigation and section anchors", () => {
+    renderPage();
+
+    const navs = screen.getAllByRole("navigation", { name: "On this page" });
+    expect(navs).toHaveLength(2);
+    expect(within(navs[0]).getAllByRole("button")).toHaveLength(6);
+
+    for (const id of [
+      "what-this-site-is",
+      "your-profile-data",
+      "analytics",
+      "links-to-bank-sites",
+      "accuracy",
+      "contact",
+    ]) {
+      expect(document.getElementById(id)).toBeTruthy();
+      expect(document.getElementById(`${id}-heading`)).toBeTruthy();
+    }
   });
 
   it("renders the review month from the constant", () => {
