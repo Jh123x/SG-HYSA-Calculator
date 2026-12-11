@@ -114,7 +114,7 @@ const BASE_ARTICLES: Article[] = [
             "A dated review of the Singapore savings-account rate changes tracked in 2026, which savers benefited, and what to check before the next repricing.",
         category: "rate-watch",
         publishedAt: "2026-12-04",
-        updatedAt: "2026-12-11",
+        updatedAt: "2026-12-04",
         readingMinutes: 6,
         summary:
             "Banks repriced bonus rates repeatedly in 2026. Here is the dated record, the direction of travel, and how to react without chasing every headline.",
