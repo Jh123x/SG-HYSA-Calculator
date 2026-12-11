@@ -18,6 +18,7 @@ import {
   SITE_URL,
 } from "@/seo/site";
 import { NewProfile, type Profile } from "@/types/profile";
+import { RATE_HISTORY_REFERENCE_PROFILE_LABEL } from "./referenceProfile";
 
 /**
  * Illustrative profile every historical EIR is calculated for. It matches the
@@ -33,8 +34,7 @@ export const RATE_HISTORY_REFERENCE_PROFILE: Profile = NewProfile({
   GiroTransactions: 3,
 });
 
-export const RATE_HISTORY_REFERENCE_PROFILE_LABEL =
-  "S$50,000 balance, age 30, S$5,000 monthly salary credited, S$1,000 monthly card spend and 3 GIRO transactions a month; no investment, insurance, loan or other bonus categories.";
+export { RATE_HISTORY_REFERENCE_PROFILE_LABEL };
 
 export const RATE_HISTORY_EIR_DEFINITION =
   "EIR is the yearly interest returned by that snapshot's interest function divided by the S$50,000 reference balance, as a percentage. It includes tiering and the bonus criteria the reference profile meets. It is not the advertised headline rate.";
