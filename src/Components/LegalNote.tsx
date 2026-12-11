@@ -119,6 +119,21 @@ export const Disclaimer = ({
 );
 
 /**
+ * Canonical rate-change caveat for dated rate-watch content: the numbers are
+ * a snapshot, and the bank's current terms always win.
+ */
+export const VerificationNotice = ({
+  variant = "inline",
+  sx,
+  "data-walkthrough": dataWalkthrough,
+}: LegalNoteProps) => (
+  <Note variant={variant} sx={sx} dataWalkthrough={dataWalkthrough}>
+    Conditions may have changed — verify with the bank before acting on these
+    rates.
+  </Note>
+);
+
+/**
  * Canonical affiliation statement: the site is independent of the banks it
  * lists. Used in the footer on every page.
  */
