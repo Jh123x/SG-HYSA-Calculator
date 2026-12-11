@@ -3,6 +3,7 @@ import { Link as RouterLink } from "react-router";
 import {
     Box,
     Button,
+    Chip,
     Link as MuiLink,
     Paper,
     Table,
@@ -23,6 +24,7 @@ import { guideDateModified, guideSeo } from "@/seo/routes";
 import { latestRateDate, schemaAccounts } from "@/seo/accounts";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import { Disclaimer } from "@/Components/LegalNote";
+import { scrollToElement } from "@/Components/scrollToElement";
 import { GUIDE_DESCRIPTION } from "@/seo/site";
 import {
     borderColor,
@@ -93,7 +95,7 @@ const h2Sx = {
     fontSize: { xs: "1.25rem", sm: "1.5rem" },
     mt: 5,
     mb: 1.5,
-    scrollMarginTop: "24px",
+    scrollMarginTop: "88px",
 } as const;
 
 const h3Sx = {
@@ -127,6 +129,82 @@ const TOC = [
     { id: "mistakes", label: "Common mistakes" },
     { id: "faqs", label: "FAQs" },
 ] as const;
+
+const sectionGridSx = {
+    display: "grid",
+    gridTemplateColumns: {
+        xs: "minmax(0, 1fr)",
+        md: "minmax(0, 1fr) 250px",
+    },
+    gap: { xs: 2, md: 4 },
+    alignItems: "start",
+} as const;
+
+const mobileSectionNavSx = {
+    display: { xs: "flex", md: "none" },
+    gap: 0.75,
+    overflowX: "auto",
+    pb: 1,
+    mb: 2,
+    mx: -0.5,
+    px: 0.5,
+    scrollbarWidth: "none",
+    "&::-webkit-scrollbar": { display: "none" },
+} as const;
+
+const sectionChipSx = {
+    flexShrink: 0,
+    height: 26,
+    color: textColor,
+    borderColor: `${textColor}25`,
+    fontSize: "0.72rem",
+    "&:hover": {
+        borderColor: primaryColor,
+        backgroundColor: `${primaryColor}12`,
+    },
+} as const;
+
+const desktopSectionNavSx = {
+    display: { xs: "none", md: "block" },
+    position: "sticky",
+    top: 24,
+    alignSelf: "start",
+    borderLeft: `1px solid ${borderColor}`,
+    pl: 2,
+} as const;
+
+const desktopSectionNavTitleSx = {
+    color: mutedColor,
+    fontSize: "0.66rem",
+    fontWeight: 700,
+    letterSpacing: "0.1em",
+    textTransform: "uppercase",
+    mb: 1,
+} as const;
+
+const desktopSectionLinkSx = {
+    display: "block",
+    width: "100%",
+    textAlign: "left",
+    border: 0,
+    background: "none",
+    cursor: "pointer",
+    color: textColor,
+    opacity: 0.66,
+    fontSize: "0.78rem",
+    lineHeight: 1.45,
+    py: 0.5,
+    px: 0,
+    "&:hover": {
+        color: primaryColor,
+        opacity: 1,
+    },
+} as const;
+
+const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) scrollToElement(element);
+};
 
 /**
  * Keyword-targeted guide at `/high-yield-savings-account-singapore`.
@@ -221,9 +299,31 @@ export const HysaGuidePage = () => {
                 { label: "Calculator", to: "/" },
                 { label: "High Yield Savings Account Singapore" },
             ]}
+            wideContent
         >
-            <Box component="article" sx={{ maxWidth: 900 }}>
-                <Typography variant="body1" sx={bodySx}>
+            <Box sx={sectionGridSx}>
+                <Box
+                    component="article"
+                    data-walkthrough="guide-content"
+                    sx={{ minWidth: 0 }}
+                >
+                    <Box
+                        component="nav"
+                        aria-label="On this page"
+                        sx={mobileSectionNavSx}
+                    >
+                        {TOC.map((item) => (
+                            <Chip
+                                key={item.id}
+                                label={item.label}
+                                size="small"
+                                variant="outlined"
+                                onClick={() => scrollToSection(item.id)}
+                                sx={sectionChipSx}
+                            />
+                        ))}
+                    </Box>
+                    <Typography variant="body1" sx={bodySx}>
                     A high-yield savings account (HYSA) in Singapore is a
                     savings account that pays bonus interest when you meet the
                     bank&apos;s conditions — crediting your salary, spending on
@@ -293,55 +393,6 @@ export const HysaGuidePage = () => {
                         </li>
                     </Box>
                 </Paper>
-
-                <Box
-                    component="nav"
-                    aria-label="On this page"
-                    sx={{ mt: 3, mb: 1 }}
-                >
-                    <Typography
-                        variant="caption"
-                        sx={{
-                            color: mutedColor,
-                            fontWeight: 600,
-                            textTransform: "uppercase",
-                            letterSpacing: "0.06em",
-                        }}
-                    >
-                        On this page
-                    </Typography>
-                    <Box
-                        component="ul"
-                        sx={{
-                            listStyle: "none",
-                            p: 0,
-                            m: 0,
-                            mt: 0.75,
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: 1,
-                        }}
-                    >
-                        {TOC.map((item) => (
-                            <Box component="li" key={item.id}>
-                                <MuiLink
-                                    href={`#${item.id}`}
-                                    sx={{
-                                        ...linkSx,
-                                        fontSize: "0.82rem",
-                                        border: `1px solid ${borderColor}`,
-                                        borderRadius: 5,
-                                        px: 1.25,
-                                        py: 0.5,
-                                        display: "inline-block",
-                                    }}
-                                >
-                                    {item.label}
-                                </MuiLink>
-                            </Box>
-                        ))}
-                    </Box>
-                </Box>
 
                 <Box component="section" id="what-is-a-hysa">
                     <Typography component="h2" variant="h4" sx={h2Sx}>
@@ -808,6 +859,27 @@ export const HysaGuidePage = () => {
                     </Typography>
                 </Box>
 
+                </Box>
+
+                <Box
+                    component="nav"
+                    aria-label="On this page"
+                    sx={desktopSectionNavSx}
+                >
+                    <Typography sx={desktopSectionNavTitleSx}>
+                        On this page
+                    </Typography>
+                    {TOC.map((item) => (
+                        <Typography
+                            key={item.id}
+                            component="button"
+                            onClick={() => scrollToSection(item.id)}
+                            sx={desktopSectionLinkSx}
+                        >
+                            {item.label}
+                        </Typography>
+                    ))}
+                </Box>
             </Box>
         </PageShell>
     );

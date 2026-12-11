@@ -48,6 +48,28 @@ describe("HysaGuidePage", () => {
         ).toBeTruthy();
     });
 
+    it("uses the article layout's on-page navigation and section anchors", () => {
+        renderPage();
+
+        const navs = screen.getAllByRole("navigation", {
+            name: "On this page",
+        });
+        expect(navs).toHaveLength(2);
+        expect(within(navs[0]).getAllByRole("button")).toHaveLength(7);
+
+        for (const id of [
+            "what-is-a-hysa",
+            "compare-rates",
+            "best-by-profile",
+            "conditions",
+            "open-an-account",
+            "mistakes",
+            "faqs",
+        ]) {
+            expect(document.getElementById(id)).toBeTruthy();
+        }
+    });
+
     it("links back to the calculator", () => {
         renderPage();
         const links = screen.getAllByRole("link", {
