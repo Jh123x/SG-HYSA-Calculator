@@ -2,12 +2,18 @@ import { describe, expect, it } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { AffiliationNotice, Disclaimer } from "./LegalNote";
+import {
+  AffiliationNotice,
+  Disclaimer,
+  VerificationNotice,
+} from "./LegalNote";
 
 const DISCLAIMER_TEXT =
   "Calculated from the conditions you enter. Not financial advice.";
 const AFFILIATION_TEXT =
   "Not affiliated with, endorsed by or sponsored by any bank listed on this site.";
+const VERIFICATION_TEXT =
+  "Conditions may have changed — verify with the bank before acting on these rates.";
 
 function renderNote(note: ReactNode) {
   return render(<MemoryRouter>{note}</MemoryRouter>);
@@ -26,6 +32,12 @@ describe("LegalNote", () => {
     const { container } = renderNote(<AffiliationNotice />);
 
     expect(container.textContent).toContain(AFFILIATION_TEXT);
+  });
+
+  it("renders the canonical rate-change verification notice", () => {
+    const { container } = renderNote(<VerificationNotice />);
+
+    expect(container.textContent).toContain(VERIFICATION_TEXT);
   });
 
   it("renders the disclaimer as a callout in block mode", () => {
