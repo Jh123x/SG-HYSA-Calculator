@@ -22,7 +22,7 @@ import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
 import type { Account } from "@/banks/core/account";
 import type { FinancialInstitution } from "@/banks/core/financial_institution";
 import type { MasRegistration } from "@/banks/core/mas_registration";
-import { formatDate, parseISODate, todayISO } from "./dates";
+import { formatDate, formatMediumDate, parseISODate, todayISO } from "./dates";
 import { NewProfile, type Profile } from "@/types/profile";
 
 const EPS = 1e-9;
@@ -424,14 +424,8 @@ export function scoreLabel(total: number): string {
   return "Limited";
 }
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-SG", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
-
 /** Format an ISO effective date; pass placeholders like "Coming soon" through. */
 export function formatCompareDate(isoDate: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate;
-  return DATE_FORMATTER.format(parseISODate(isoDate));
+  return formatMediumDate(isoDate);
 }

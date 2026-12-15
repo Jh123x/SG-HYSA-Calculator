@@ -6,8 +6,11 @@
 import { FIELDS } from "@/consts/fields";
 import { bankRegistry } from "@/banks";
 import { isSingleUnitPurchase } from "./optimize";
+import { formatMoney } from "./format";
 import type { Profile } from "@/types/profile";
 import type { ChangedField } from "@/types/optimize";
+
+export { formatMoney };
 
 const MONTHLY_FIELDS = new Set<keyof Profile>([
   "Spending",
@@ -20,10 +23,6 @@ const MONTHLY_FIELDS = new Set<keyof Profile>([
 
 const COUNT_FIELDS = new Set<keyof Profile>(["GiroTransactions"]);
 const ANNUAL_FIELDS = new Set<keyof Profile>(["Investment", "Insurance"]);
-
-export function formatMoney(value: number): string {
-  return Math.round(value).toLocaleString("en-SG");
-}
 
 export function fieldLabel(field: keyof Profile): string {
   return FIELDS.find((f) => f.key === field)?.label ?? String(field);

@@ -14,6 +14,7 @@ import { WALKTHROUGH_FLOWS } from "@/walkthrough/flows";
 import type { FaqEntry } from "@/data/faq";
 import { useSeo } from "@/seo/useSeo";
 import { faqSeo } from "@/seo/routes";
+import { formatLongDate } from "@/logic/dates";
 
 const WALKTHROUGH_BY_ID = new Map(
   WALKTHROUGH_FLOWS.map((flow) => [flow.id, flow]),
@@ -248,10 +249,7 @@ export const FaqPage = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const reviewed = new Date(`${FAQ_LAST_VERIFIED}T00:00:00`).toLocaleDateString(
-    "en-SG",
-    { day: "numeric", month: "long", year: "numeric" },
-  );
+  const reviewed = formatLongDate(FAQ_LAST_VERIFIED);
 
   return (
     <PageShell

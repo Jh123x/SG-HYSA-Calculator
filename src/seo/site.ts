@@ -10,7 +10,7 @@
  *   - an explicit "last updated" date derived from the rate history.
  */
 
-import { todayISO } from "@/logic/dates";
+import { formatMediumDate, todayISO } from "@/logic/dates";
 import type { FaqEntry } from "@/data/faq";
 import type { RateSnapshot } from "@/banks/core/rate_snapshot";
 
@@ -223,15 +223,9 @@ export interface AccountDescriptionFacts {
     asOf?: string;
 }
 
-const RATE_DATE_FORMAT = new Intl.DateTimeFormat("en-SG", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-});
-
 /** `2026-12-08` -> `8 Dec 2026`. */
 export function formatRateDate(isoDate: string): string {
-    return RATE_DATE_FORMAT.format(new Date(`${isoDate}T00:00:00`));
+    return formatMediumDate(isoDate);
 }
 
 /**

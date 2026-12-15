@@ -58,3 +58,25 @@ export function formatDate(date: Date): string {
 export function todayISO(): string {
   return formatDate(new Date());
 }
+
+const MEDIUM_DATE_FORMAT = new Intl.DateTimeFormat("en-SG", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+const LONG_DATE_FORMAT = new Intl.DateTimeFormat("en-SG", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** `2026-12-08` -> `8 Dec 2026`. Validates the ISO date first. */
+export function formatMediumDate(isoDate: string): string {
+  return MEDIUM_DATE_FORMAT.format(parseISODate(isoDate));
+}
+
+/** `2026-12-08` -> `8 December 2026`. Validates the ISO date first. */
+export function formatLongDate(isoDate: string): string {
+  return LONG_DATE_FORMAT.format(parseISODate(isoDate));
+}

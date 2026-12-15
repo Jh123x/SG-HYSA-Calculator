@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Box, Button } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Link as RouterLink } from "react-router";
-import { formatArticleDate } from "@/Components/ArticleCard";
+import { formatMediumDate } from "@/logic/dates";
 import { ChangelogTimeline } from "@/Components/ChangelogTimeline";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import { CHANGELOG_ENTRIES, latestChangelogDate } from "@/data/changelog";
@@ -30,7 +30,7 @@ export const ChangelogPage = () => {
             meta={
                 <>
                     <PageMeta>{CHANGELOG_ENTRIES.length} updates</PageMeta>
-                    <PageMeta>Latest {formatArticleDate(latest)}</PageMeta>
+                    <PageMeta>Latest {formatMediumDate(latest)}</PageMeta>
                     <PageMeta>Every entry links to its pull request</PageMeta>
                 </>
             }

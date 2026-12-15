@@ -15,7 +15,7 @@ import { ArticleBody, articleSections } from "@/Components/ArticleBody";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import { RateWatchCompliance } from "@/Components/RateWatchCompliance";
 import { RichText } from "@/Components/RichText";
-import { CATEGORY_STYLE, formatArticleDate } from "@/Components/ArticleCard";
+import { formatMediumDate } from "@/logic/dates";
 import { NotFoundPage } from "./NotFoundPage";
 import {
     ARTICLE_CATEGORY_LABELS,
@@ -35,7 +35,6 @@ import {
 
 const ArticleView = ({ article }: { article: Article }) => {
     const sections = useMemo(() => articleSections(article), [article]);
-    const style = CATEGORY_STYLE[article.category];
 
     const seo = useMemo(() => articleSeo(article), [article]);
     useSeo(seo);
@@ -63,11 +62,11 @@ const ArticleView = ({ article }: { article: Article }) => {
                         </MuiLink>
                     </PageMeta>
                     <PageMeta>
-                        Published {formatArticleDate(article.publishedAt)}
+                        Published {formatMediumDate(article.publishedAt)}
                     </PageMeta>
                     {article.updatedAt !== article.publishedAt && (
                         <PageMeta>
-                            Updated {formatArticleDate(article.updatedAt)}
+                            Updated {formatMediumDate(article.updatedAt)}
                         </PageMeta>
                     )}
                     <PageMeta>{article.readingMinutes} min read</PageMeta>

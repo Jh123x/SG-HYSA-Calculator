@@ -31,6 +31,7 @@ import type {
   OptimizeNode,
 } from "@/types/optimize";
 import { DEFAULT_ACTION_PRIORITIES } from "./optimizePriorities";
+import { formatMoney } from "./format";
 
 const BANK_SLUGS = bankRegistry.accountSlugs;
 const accountFor = (slug: string) => bankRegistry.requireAccount(slug);
@@ -252,10 +253,6 @@ function makeNode(profile: Profile): OptimizeNode {
 }
 
 // ── Cost model ──────────────────────────────────────────────────────
-
-function formatMoney(value: number): string {
-  return Math.round(value).toLocaleString("en-SG");
-}
 
 /**
  * Cost / commitment implied by a set of field changes.
