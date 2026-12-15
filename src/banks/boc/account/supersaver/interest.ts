@@ -1,51 +1,43 @@
 import { ResultInterest } from "@/types/interest_result";
-import type {Profile} from "@/types/profile";
+import type { Profile } from "@/types/profile";
 import { calculate_ir } from "@/logic/common";
 
-export const bank_of_china_super_saver_07_2025 = (
-  profile: Profile,
-): ResultInterest => {
-  const { Savings } = profile;
-  if (Savings < 200) return new ResultInterest(0, Savings);
+const MINIMUM_SAVINGS = 200;
 
-  return calculate_ir(Savings, {
-    cutoffs: [
-      { Cutoff: 20_000, InterestRatePercent: 1.5 },
-      { Cutoff: 40_000, InterestRatePercent: 2.2 },
-      { Cutoff: 40_000, InterestRatePercent: 3.6 },
-    ],
-    baseRatePercent: 1.2,
-  });
-};
+/**
+ * BOC SuperSaver pays cumulative tiers on the first S$100,000 and the base
+ * rate above it. Balances below S$200 earn nothing.
+ */
+const superSaverInterest =
+  (tierRates: readonly [number, number, number], baseRate: number) =>
+  (profile: Profile): ResultInterest => {
+    const { Savings } = profile;
+    if (Savings < MINIMUM_SAVINGS) return new ResultInterest(0, Savings);
 
-export const bank_of_china_super_saver_08_2025 = (
-  profile: Profile,
-): ResultInterest => {
-  const { Savings } = profile;
-  if (Savings < 200) return new ResultInterest(0, Savings);
+    return calculate_ir(Savings, {
+      cutoffs: [
+        { Cutoff: 20_000, InterestRatePercent: tierRates[0] },
+        { Cutoff: 40_000, InterestRatePercent: tierRates[1] },
+        { Cutoff: 40_000, InterestRatePercent: tierRates[2] },
+      ],
+      baseRatePercent: baseRate,
+    });
+  };
 
-  return calculate_ir(Savings, {
-    cutoffs: [
-      { Cutoff: 20_000, InterestRatePercent: 1 },
-      { Cutoff: 40_000, InterestRatePercent: 1.2 },
-      { Cutoff: 40_000, InterestRatePercent: 1.6 },
-    ],
-    baseRatePercent: 0.8,
-  });
-};
+/** Rates effective 1 July 2025. */
+export const bank_of_china_super_saver_07_2025 = superSaverInterest(
+  [1.5, 2.2, 3.6],
+  1.2,
+);
 
-export const bank_of_china_super_saver_11_2025 = (
-  profile: Profile,
-): ResultInterest => {
-  const { Savings } = profile;
-  if (Savings < 200) return new ResultInterest(0, Savings);
+/** Rates effective 1 August 2025. */
+export const bank_of_china_super_saver_08_2025 = superSaverInterest(
+  [1, 1.2, 1.6],
+  0.8,
+);
 
-  return calculate_ir(Savings, {
-    cutoffs: [
-      { Cutoff: 20_000, InterestRatePercent: 0.5 },
-      { Cutoff: 40_000, InterestRatePercent: 0.8 },
-      { Cutoff: 40_000, InterestRatePercent: 1 },
-    ],
-    baseRatePercent: 0.5,
-  });
-};
+/** Rates effective 1 November 2025. */
+export const bank_of_china_super_saver_11_2025 = superSaverInterest(
+  [0.5, 0.8, 1],
+  0.5,
+);

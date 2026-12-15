@@ -3,14 +3,15 @@ import { Box, Button, Chip, Paper, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import PushPinOutlinedIcon from "@mui/icons-material/PushPinOutlined";
 import { Link as RouterLink } from "react-router";
-import { ArticleCard, formatArticleDate } from "@/Components/ArticleCard";
+import { ArticleCard } from "@/Components/ArticleCard";
+import { formatMediumDate } from "@/logic/dates";
 import { PageContentLayout } from "@/Components/PageContentLayout";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import {
     ARTICLES,
-    ARTICLE_CATEGORY_LABELS,
     type ArticleCategory,
 } from "@/data/articles";
+import { ARTICLE_CATEGORY_LABELS } from "@/data/articleMeta";
 import { latestChangelogDate } from "@/data/changelog";
 import { useSeo } from "@/seo/useSeo";
 import { articlesSeo } from "@/seo/routes";
@@ -293,7 +294,7 @@ export const ArticlesPage = () => {
                     />
                     <PinnedPost
                         title="Calculator changelog"
-                        meta={`Latest ${formatArticleDate(latestChangelog)}`}
+                        meta={`Latest ${formatMediumDate(latestChangelog)}`}
                         description="Every feature merged into the calculator, newest first, with the day it shipped and a link to each pull request."
                         to="/changelog"
                         cta="View changelog"

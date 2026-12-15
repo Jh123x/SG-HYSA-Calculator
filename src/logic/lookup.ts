@@ -1,5 +1,6 @@
 import { bankRegistry } from "@/banks";
-import { ARTICLES, articlePath } from "@/data/articles";
+import { ARTICLES } from "@/data/articles";
+import { articlePath } from "@/data/articleMeta";
 import { FULL_FAQ } from "@/data/faq";
 import { questionId } from "@/Components/FaqToc";
 

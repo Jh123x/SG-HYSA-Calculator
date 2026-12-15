@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { useSearchParams, useNavigate } from "react-router";
 import type {Profile} from "@/types/profile";
-import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { bankRegistry } from "@/banks";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
 import { resolveHistoryForChart } from "@/logic/history";
 import { formatDate } from "@/logic/dates";
 import { MAX_COMPARISON_BANKS } from "@/consts/keys";

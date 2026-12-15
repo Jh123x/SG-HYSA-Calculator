@@ -54,24 +54,9 @@ import {
 import type { Profile } from "@/types/profile";
 import { compareSeo } from "@/seo/routes";
 import { useSeo } from "@/seo/useSeo";
+import { formatSgd } from "@/logic/format";
 
 type ChartMode = "yearly" | "eir";
-
-const MONEY_FORMAT = new Intl.NumberFormat("en-SG", {
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 0,
-});
-
-const MONEY_FORMAT_2 = new Intl.NumberFormat("en-SG", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-const formatMoney = (value: number): string =>
-  `S$${MONEY_FORMAT.format(value)}`;
-
-const formatMoney2 = (value: number): string =>
-  `S$${MONEY_FORMAT_2.format(value)}`;
 
 /**
  * MUI X Charts is a large dependency. Keep it out of the initial compare
@@ -536,10 +521,10 @@ const Recommendation = ({
           >
             {winner.name} scores {winner.score.total.toFixed(1)} against{" "}
             {runnerUp.name}&apos;s {runnerUp.score.total.toFixed(1)}. For your{" "}
-            {formatMoney(savings)} balance it pays {winner.eir.toFixed(2)}% EIR,
-            or {formatMoney2(winner.yearly)} a year.
+            {formatSgd(savings, 0)} balance it pays {winner.eir.toFixed(2)}% EIR,
+            or {formatSgd(winner.yearly)} a year.
             {yearlyDiff > 0.005
-              ? ` That is ${formatMoney2(yearlyDiff)} more interest a year than ${runnerUp.name}.`
+              ? ` That is ${formatSgd(yearlyDiff)} more interest a year than ${runnerUp.name}.`
               : ""}
           </Typography>
           <Typography
@@ -815,7 +800,7 @@ export const ComparePage = ({ profile }: ComparePageProps) => {
         <Typography
           sx={{ color: mutedColor, fontSize: "0.7rem", mt: 1.25 }}
         >
-          Using your current profile: {formatMoney(deferredProfile.Savings)}{" "}
+          Using your current profile: {formatSgd(deferredProfile.Savings, 0)}{" "}
           savings
           {deferredProfile.Age > 0 ? `, age ${deferredProfile.Age}` : ""}. Change
           the inputs above to update the comparison.

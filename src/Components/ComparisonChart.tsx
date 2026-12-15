@@ -6,7 +6,13 @@ import {
 } from "@mui/material";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { ChartsReferenceLine } from "@mui/x-charts";
-import { textColor, bgColor, mutedColor, borderColor, primaryColor } from "@/consts/theme";
+import {
+  CHART_AXIS_SX,
+  bgColor,
+  mutedColor,
+  primaryColor,
+  textColor,
+} from "@/consts/theme";
 import { bankRegistry } from "@/banks";
 import type {Profile} from "@/types/profile";
 import { parseISODate, todayISO } from "@/logic/dates";
@@ -116,15 +122,6 @@ const X_AXIS = [
     valueFormatter: formatAxisDate,
   },
 ];
-
-/** Shared axis label colour. */
-const AXIS_SX = {
-  ".MuiChartsAxis-line": { stroke: borderColor },
-  ".MuiChartsAxis-tick": { fill: mutedColor },
-  ".MuiChartsAxis-label": { fill: mutedColor, fontSize: 12, fontWeight: 400 },
-  ".MuiChartsLegend-label": { fill: mutedColor },
-  "& .MuiChartsSurface-root": { background: "transparent" },
-};
 
 const ComparisonChartContent = ({
   selectedBanks,
@@ -248,7 +245,8 @@ const ComparisonChartContent = ({
                 },
               }}
               sx={{
-                ...AXIS_SX,
+                ...CHART_AXIS_SX,
+                "& .MuiChartsSurface-root": { background: "transparent" },
                 "& .MuiLineChart-line": { transition: "none" },
                 ...(isMobile ? {} : { height: "100%", width: "100%" }),
               }}

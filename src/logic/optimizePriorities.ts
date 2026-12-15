@@ -8,7 +8,8 @@
  * in the UI; the overrides are persisted in localStorage.
  */
 
-import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { bankRegistry } from "@/banks";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
 import { FIELDS } from "@/consts/fields";
 import { OPTIMIZE_PRIORITIES_KEY } from "@/consts/keys";
 import optimizeTablesJson from "@/data/optimizeTables.json";

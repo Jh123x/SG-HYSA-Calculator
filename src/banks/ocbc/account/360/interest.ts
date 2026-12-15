@@ -1,160 +1,99 @@
 import { ResultInterest } from "@/types/interest_result";
-import type {Profile} from "@/types/profile";
+import type { Profile } from "@/types/profile";
 import { calculate_ir } from "@/logic/common";
 
-export const ocbc_interest_07_2025 = (profile: Profile): ResultInterest => {
-  const {
-    Savings,
-    Salary,
-    MonthlyAccIncrease,
-    Spending,
-    Insurance,
-    Investment,
-  } = profile;
+/**
+ * Per-category bonus rates for one OCBC 360 rate card.
+ *
+ * Every category adds to the 0.05% base on the first S$75K and the next
+ * S$25K, and the balance tier adds a flat boost to both. The shapes match the
+ * bank's published categories so a rate change only edits these numbers.
+ */
+interface Ocbc360Rates {
+  salary: readonly [number, number];
+  save: readonly [number, number];
+  spend: readonly [number, number];
+  insurance: readonly [number, number];
+  investment: readonly [number, number];
+  balance: readonly [number, number];
+}
 
-  const interest = [0.05, 0.05]; // [1st 75k, next 25k]
-  if (Salary >= 1800) {
-    interest[0] += 1.6;
-    interest[1] += 3.2;
-  }
+const BASE_RATE = 0.05;
 
-  if (MonthlyAccIncrease >= 500) {
-    interest[0] += 0.6;
-    interest[1] += 1.2;
-  }
+const ocbc360Interest =
+  (rates: Ocbc360Rates) =>
+  (profile: Profile): ResultInterest => {
+    const {
+      Savings,
+      Salary,
+      MonthlyAccIncrease,
+      Spending,
+      Insurance,
+      Investment,
+    } = profile;
 
-  if (Spending >= 500) {
-    interest[0] += 0.5;
-    interest[1] += 0.5;
-  }
+    const interest = [BASE_RATE, BASE_RATE]; // [1st 75k, next 25k]
 
-  if (Insurance > 0) {
-    interest[0] += 1.2;
-    interest[1] += 2.4;
-  }
+    if (Salary >= 1800) {
+      interest[0] += rates.salary[0];
+      interest[1] += rates.salary[1];
+    }
+    if (MonthlyAccIncrease >= 500) {
+      interest[0] += rates.save[0];
+      interest[1] += rates.save[1];
+    }
+    if (Spending >= 500) {
+      interest[0] += rates.spend[0];
+      interest[1] += rates.spend[1];
+    }
+    if (Insurance > 0) {
+      interest[0] += rates.insurance[0];
+      interest[1] += rates.insurance[1];
+    }
+    if (Investment > 0) {
+      interest[0] += rates.investment[0];
+      interest[1] += rates.investment[1];
+    }
+    if (Savings >= 250_000) {
+      interest[0] += rates.balance[0];
+      interest[1] += rates.balance[1];
+    }
 
-  if (Investment > 0) {
-    interest[0] += 1.2;
-    interest[1] += 2.4;
-  }
+    return calculate_ir(Savings, {
+      cutoffs: [
+        { Cutoff: 75_000, InterestRatePercent: interest[0] },
+        { Cutoff: 25_000, InterestRatePercent: interest[1] },
+      ],
+      baseRatePercent: BASE_RATE,
+    });
+  };
 
-  if (Savings >= 250000) {
-    interest[0] += 2.2;
-    interest[1] += 2.2;
-  }
+export const ocbc_interest_07_2025 = ocbc360Interest({
+  salary: [1.6, 3.2],
+  save: [0.6, 1.2],
+  spend: [0.5, 0.5],
+  insurance: [1.2, 2.4],
+  investment: [1.2, 2.4],
+  balance: [2.2, 2.2],
+});
 
-  return calculate_ir(Savings, {
-    cutoffs: [
-      { Cutoff: 75000, InterestRatePercent: interest[0] },
-      { Cutoff: 25000, InterestRatePercent: interest[1] },
-    ],
-    baseRatePercent: 0.05,
-  });
-};
+export const ocbc_interest_08_2025 = ocbc360Interest({
+  salary: [1.2, 2.4],
+  save: [0.4, 0.8],
+  spend: [0.4, 0.4],
+  insurance: [1.2, 2.4],
+  investment: [1.2, 2.4],
+  balance: [2, 2],
+});
 
-export const ocbc_interest_08_2025 = (profile: Profile): ResultInterest => {
-  const {
-    Savings,
-    Salary,
-    MonthlyAccIncrease,
-    Spending,
-    Insurance,
-    Investment,
-  } = profile;
-
-  const interest = [0.05, 0.05]; // [1st 75k, next 25k]
-  if (Salary >= 1800) {
-    interest[0] += 1.2;
-    interest[1] += 2.4;
-  }
-
-  if (MonthlyAccIncrease >= 500) {
-    interest[0] += 0.4;
-    interest[1] += 0.8;
-  }
-
-  if (Spending >= 500) {
-    interest[0] += 0.4;
-    interest[1] += 0.4;
-  }
-
-  // For 12 months.
-  if (Insurance > 0) {
-    interest[0] += 1.2;
-    interest[1] += 2.4;
-  }
-
-  // For 12 months.
-  if (Investment > 0) {
-    interest[0] += 1.2;
-    interest[1] += 2.4;
-  }
-
-  if (Savings >= 250000) {
-    interest[0] += 2;
-    interest[1] += 2;
-  }
-
-  return calculate_ir(Savings, {
-    cutoffs: [
-      { Cutoff: 75000, InterestRatePercent: interest[0] },
-      { Cutoff: 25000, InterestRatePercent: interest[1] },
-    ],
-    baseRatePercent: 0.05,
-  });
-};
-
-export const ocbc_interest_05_2026 = (profile: Profile): ResultInterest => {
-  const {
-    Savings,
-    Salary,
-    MonthlyAccIncrease,
-    Spending,
-    Insurance,
-    Investment,
-  } = profile;
-
-  const interest = [0.05, 0.05]; // [1st 75k, next 25k]
-  if (Salary >= 1800) {
-    interest[0] += 1;
-    interest[1] += 2;
-  }
-
-  if (MonthlyAccIncrease >= 500) {
-    interest[0] += 0.4;
-    interest[1] += 0.4;
-  }
-
-  if (Spending >= 500) {
-    interest[0] += 0.25;
-    interest[1] += 0.25;
-  }
-
-  // For 12 months.
-  if (Insurance > 0) {
-    interest[0] += 1;
-    interest[1] += 2;
-  }
-
-  // For 12 months.
-  if (Investment > 0) {
-    interest[0] += 1;
-    interest[1] += 2;
-  }
-
-  if (Savings >= 250000) {
-    interest[0] += 1.2;
-    interest[1] += 1.2;
-  }
-
-  return calculate_ir(Savings, {
-    cutoffs: [
-      { Cutoff: 75000, InterestRatePercent: interest[0] },
-      { Cutoff: 25000, InterestRatePercent: interest[1] },
-    ],
-    baseRatePercent: 0.05,
-  });
-};
+export const ocbc_interest_05_2026 = ocbc360Interest({
+  salary: [1, 2],
+  save: [0.4, 0.4],
+  spend: [0.25, 0.25],
+  insurance: [1, 2],
+  investment: [1, 2],
+  balance: [1.2, 1.2],
+});
 
 /**
  * OCBC 360 limited-time Save bonus (1 Aug – 31 Dec 2026).
@@ -163,58 +102,14 @@ export const ocbc_interest_05_2026 = (profile: Profile): ResultInterest => {
  * S$75K and +1.10% on the next S$25K (0.65% EIR), taking the maximum EIR
  * from 4.45% to 4.70% when all six categories are met.
  */
-export const ocbc_interest_08_2026 = (profile: Profile): ResultInterest => {
-  const {
-    Savings,
-    Salary,
-    MonthlyAccIncrease,
-    Spending,
-    Insurance,
-    Investment,
-  } = profile;
-
-  const interest = [0.05, 0.05]; // [1st 75k, next 25k]
-  if (Salary >= 1800) {
-    interest[0] += 1;
-    interest[1] += 2;
-  }
-
-  // Limited-time Save bonus (1 Aug – 31 Dec 2026).
-  if (MonthlyAccIncrease >= 500) {
-    interest[0] += 0.5;
-    interest[1] += 1.1;
-  }
-
-  if (Spending >= 500) {
-    interest[0] += 0.25;
-    interest[1] += 0.25;
-  }
-
-  // For 12 months.
-  if (Insurance > 0) {
-    interest[0] += 1;
-    interest[1] += 2;
-  }
-
-  // For 12 months.
-  if (Investment > 0) {
-    interest[0] += 1;
-    interest[1] += 2;
-  }
-
-  if (Savings >= 250000) {
-    interest[0] += 1.2;
-    interest[1] += 1.2;
-  }
-
-  return calculate_ir(Savings, {
-    cutoffs: [
-      { Cutoff: 75000, InterestRatePercent: interest[0] },
-      { Cutoff: 25000, InterestRatePercent: interest[1] },
-    ],
-    baseRatePercent: 0.05,
-  });
-};
+export const ocbc_interest_08_2026 = ocbc360Interest({
+  salary: [1, 2],
+  save: [0.5, 1.1],
+  spend: [0.25, 0.25],
+  insurance: [1, 2],
+  investment: [1, 2],
+  balance: [1.2, 1.2],
+});
 
 /**
  * OCBC 360 rates from 1 December 2026.
@@ -232,54 +127,11 @@ export const ocbc_interest_08_2026 = (profile: Profile): ResultInterest => {
  * This also supersedes the limited-time Save promo (1 Aug – 31 Dec 2026):
  * the new standard Save rate of 0.85% is higher than the promo's 0.65% EIR.
  */
-export const ocbc_interest_12_2026 = (profile: Profile): ResultInterest => {
-  const {
-    Savings,
-    Salary,
-    MonthlyAccIncrease,
-    Spending,
-    Insurance,
-    Investment,
-  } = profile;
-
-  const interest = [0.05, 0.05]; // [1st 75k, next 25k]
-  if (Salary >= 1800) {
-    interest[0] += 1.2;
-    interest[1] += 2.4;
-  }
-
-  if (MonthlyAccIncrease >= 500) {
-    interest[0] += 0.6;
-    interest[1] += 1.6;
-  }
-
-  if (Spending >= 500) {
-    interest[0] += 0.35;
-    interest[1] += 0.35;
-  }
-
-  // For 12 months.
-  if (Insurance > 0) {
-    interest[0] += 1;
-    interest[1] += 2;
-  }
-
-  // For 12 months.
-  if (Investment > 0) {
-    interest[0] += 1;
-    interest[1] += 2;
-  }
-
-  if (Savings >= 250000) {
-    interest[0] += 2;
-    interest[1] += 2;
-  }
-
-  return calculate_ir(Savings, {
-    cutoffs: [
-      { Cutoff: 75000, InterestRatePercent: interest[0] },
-      { Cutoff: 25000, InterestRatePercent: interest[1] },
-    ],
-    baseRatePercent: 0.05,
-  });
-};
+export const ocbc_interest_12_2026 = ocbc360Interest({
+  salary: [1.2, 2.4],
+  save: [0.6, 1.6],
+  spend: [0.35, 0.35],
+  insurance: [1, 2],
+  investment: [1, 2],
+  balance: [2, 2],
+});

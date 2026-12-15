@@ -15,11 +15,11 @@ import {
     textColor,
 } from "@/consts/theme";
 import {
-    ARTICLE_CATEGORY_LABELS,
-    articlePath,
     type Article,
     type ArticleCategory,
 } from "@/data/articles";
+import { ARTICLE_CATEGORY_LABELS, articlePath } from "@/data/articleMeta";
+import { formatMediumDate } from "@/logic/dates";
 
 export const CATEGORY_STYLE: Record<
     ArticleCategory,
@@ -30,14 +30,6 @@ export const CATEGORY_STYLE: Record<
     data: { color: accentGreen, icon: InsightsOutlinedIcon },
     comparison: { color: primaryColor, icon: CompareArrowsOutlinedIcon },
 };
-
-export function formatArticleDate(iso: string): string {
-    return new Date(`${iso}T00:00:00`).toLocaleDateString("en-SG", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-    });
-}
 
 export const ArticleCard = ({ article }: { article: Article }) => {
     const style = CATEGORY_STYLE[article.category];
@@ -102,7 +94,7 @@ export const ArticleCard = ({ article }: { article: Article }) => {
                     variant="outlined"
                 />
                 <Typography sx={{ color: mutedColor, fontSize: "0.68rem" }}>
-                    {formatArticleDate(article.updatedAt)}
+                    {formatMediumDate(article.updatedAt)}
                 </Typography>
                 <Typography sx={{ color: mutedColor, fontSize: "0.68rem" }}>
                     · {article.readingMinutes} min read

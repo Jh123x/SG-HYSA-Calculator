@@ -7,7 +7,7 @@ import {
   ocbc_interest_08_2026,
   ocbc_interest_12_2026,
 } from "./interest";
-import { deriveRateNodes } from "@/logic/history";
+import { deriveRateNodes } from "@/logic/rateNodes";
 
 interface testCase {
   caseName: string;

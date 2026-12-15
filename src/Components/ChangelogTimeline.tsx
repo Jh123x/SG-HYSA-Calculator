@@ -12,6 +12,7 @@ import {
     primaryColor,
     textColor,
 } from "@/consts/theme";
+import { formatLongDate } from "@/logic/dates";
 
 const bodySx = {
     color: textColor,
@@ -26,17 +27,6 @@ const linkSx = {
     fontWeight: 500,
     "&:hover": { textDecoration: "underline" },
 } as const;
-
-const changelogDateFormatter = new Intl.DateTimeFormat("en-SG", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-});
-
-/** `2026-12-08` -> `8 December 2026`, in the reader's local calendar. */
-function formatChangelogDate(isoDate: string): string {
-    return changelogDateFormatter.format(new Date(`${isoDate}T00:00:00`));
-}
 
 export interface ChangelogTimelineProps {
     /** Anchor id when the timeline should be deep-linkable. */
@@ -128,7 +118,7 @@ export const ChangelogTimeline = ({
                             textTransform: "uppercase",
                         }}
                     >
-                        {formatChangelogDate(entry.date)}
+                        {formatLongDate(entry.date)}
                     </Box>
                     <Typography
                         sx={{

@@ -15,13 +15,15 @@ import {
     Typography,
 } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { bankRegistry } from "@/banks";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
 import { NewProfile } from "@/types/profile";
 import { GUIDE_FAQ } from "@/data/guide";
 import { track } from "@/logic/analytics";
 import { useSeo } from "@/seo/useSeo";
 import { guideDateModified, guideSeo } from "@/seo/routes";
 import { latestRateDate, schemaAccounts } from "@/seo/accounts";
+import { formatLongDate } from "@/logic/dates";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import { Disclaimer } from "@/Components/LegalNote";
 import { scrollToElement } from "@/Components/scrollToElement";
@@ -244,10 +246,7 @@ export const HysaGuidePage = () => {
                     </PageMeta>
                     <PageMeta>
                         Updated{" "}
-                        {new Date(`${dateModified}T00:00:00`).toLocaleDateString(
-                            "en-SG",
-                            { day: "numeric", month: "long", year: "numeric" },
-                        )}
+                        {formatLongDate(dateModified)}
                     </PageMeta>
                     <PageMeta>
                         {bankRegistry.accounts.length} accounts across{" "}

@@ -24,13 +24,7 @@ import {
 } from "@/consts/theme";
 import type { CompareAccount } from "@/logic/compare";
 import { formatCompareDate } from "@/logic/compare";
-
-const MONEY_FORMAT = new Intl.NumberFormat("en-SG", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-const formatMoney = (value: number): string => `S$${MONEY_FORMAT.format(value)}`;
+import { formatSgd } from "@/logic/format";
 
 const labelCellSx = {
   color: mutedColor,
@@ -192,10 +186,10 @@ export const CompareAccountTable = ({
             {account.eir.toFixed(2)}% EIR
           </InfoRow>
           <InfoRow label="Yearly interest" highlight={hasHigherYearly}>
-            {formatMoney(account.yearly)}
+            {formatSgd(account.yearly)}
           </InfoRow>
           <InfoRow label="Monthly interest">
-            {formatMoney(account.monthly)}
+            {formatSgd(account.monthly)}
           </InfoRow>
           <InfoRow
             label="Conditions"

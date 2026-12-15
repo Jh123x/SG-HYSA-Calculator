@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ShareButton, buildShareText, formatShareDate } from "./ShareButton";
+import { ShareButton } from "./ShareButton";
+import { buildShareText, formatShareDate } from "@/logic/shareCopy";
 import type { ShareSummary } from "@/logic/shareSummary";
 import { type Profile, NewProfile } from "@/types/profile";
 

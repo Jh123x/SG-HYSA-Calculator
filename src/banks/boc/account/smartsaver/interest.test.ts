@@ -1,4 +1,3 @@
-import { ResultInterest } from "@/types/interest_result";
 import { NewProfile } from "@/types/profile";
 
 import {

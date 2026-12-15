@@ -5,14 +5,9 @@
  * a computed `ShareSummary` (or omits it when no account can be computed).
  */
 
-import { todayISO } from "./dates";
+import { formatMediumDate, todayISO } from "./dates";
+import { formatMoney } from "./format";
 import type { ShareSummary } from "./shareSummary";
-
-const SHARE_DATE_FORMAT = new Intl.DateTimeFormat("en-SG", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -25,7 +20,7 @@ export function formatShareDate(isoDate?: string): string {
     isoDate !== undefined && ISO_DATE.test(isoDate)
       ? isoDate
       : todayISO();
-  return SHARE_DATE_FORMAT.format(new Date(`${iso}T00:00:00`));
+  return formatMediumDate(iso);
 }
 
 /** True when the summary has a real account and a positive result. */
@@ -44,7 +39,7 @@ export function isUsableSummary(
 
 /** `2750.4` -> `2,750`; shared by the message and the image. */
 export function formatShareYearly(yearlyDollars: number): string {
-  return Math.round(yearlyDollars).toLocaleString("en-SG");
+  return formatMoney(yearlyDollars);
 }
 
 /** Rounded yearly amount and two-decimal EIR, e.g. `S$2,750/yr` + `2.75`. */

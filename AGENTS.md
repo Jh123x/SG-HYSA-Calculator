@@ -109,7 +109,10 @@ docs/RELEASING.md            # Release workflow, bump rules and troubleshooting
 `@/` maps to `src/` (configured in both `tsconfig.json` `paths` and
 `vite.config.mjs` `resolve.alias`). Use `@/...` for cross-directory imports and
 keep `./...` for files in the same directory. Do not reintroduce `../` chains
-for imports within `src/`.
+for imports within `src/`. Import a symbol from the module that defines it,
+not from a file that re-exports it (e.g. `formatMoney` comes from
+`@/logic/format`, not `@/logic/optimizeFormat`); `src/logic/conventions.test.ts`
+enforces this.
 
 ### Interest Calculation Flow
 

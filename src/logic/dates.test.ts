@@ -1,5 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { parseISODate, formatDate, todayISO, TBD_DATE } from "./dates";
+import {
+  formatDate,
+  formatLongDate,
+  formatMediumDate,
+  parseISODate,
+  todayISO,
+  TBD_DATE,
+} from "./dates";
 
 describe("parseISODate", () => {
   it("parses a valid ISO date string", () => {
@@ -99,5 +106,21 @@ describe("TBD_DATE", () => {
   it("is distinct from a valid parsed date", () => {
     const real = parseISODate("2025-01-15");
     expect(real.getTime()).not.toBe(0);
+  });
+});
+
+describe("display date formatting", () => {
+  it("formats the medium form used in cards and metadata", () => {
+    expect(formatMediumDate("2026-12-08")).toBe("8 Dec 2026");
+  });
+
+  it("formats the long form used in page meta lines", () => {
+    expect(formatLongDate("2026-12-08")).toBe("8 December 2026");
+  });
+
+  it("rejects invalid ISO dates instead of rendering Invalid Date", () => {
+    expect(() => formatMediumDate("2026-02-30")).toThrow(
+      "Invalid date string",
+    );
   });
 });

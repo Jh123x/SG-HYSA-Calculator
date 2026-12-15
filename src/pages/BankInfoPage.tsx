@@ -13,7 +13,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import LanguageIcon from "@mui/icons-material/Language";
 import { bankRegistry } from "@/banks";
-import type { FinancialInstitution } from "@/banks";
+import type { FinancialInstitution } from "@/banks/core/financial_institution";
 import { BankLogo } from "@/Components/BankLogo";
 import { BankTierBadge } from "@/Components/BankTierBadge";
 import { useMobile } from "@/hooks/useMobile";

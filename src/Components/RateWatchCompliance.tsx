@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Box, Link as MuiLink, Paper, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router";
-import { formatArticleDate } from "@/Components/ArticleCard";
+import { formatMediumDate } from "@/logic/dates";
 import {
     AffiliationNotice,
     Disclaimer,
@@ -101,7 +101,7 @@ export const RateWatchCompliance = ({ article }: { article: Article }) => {
                             component="time"
                             dateTime={article.effectiveDate}
                         >
-                            {formatArticleDate(article.effectiveDate)} (
+                            {formatMediumDate(article.effectiveDate)} (
                             {article.effectiveDate})
                         </Box>
                     ) : (
@@ -114,7 +114,7 @@ export const RateWatchCompliance = ({ article }: { article: Article }) => {
                 </Typography>
                 <Typography component="span" sx={valueSx}>
                     <Box component="time" dateTime={dataDate}>
-                        {formatArticleDate(dataDate)} ({dataDate})
+                        {formatMediumDate(dataDate)} ({dataDate})
                     </Box>{" "}
                     <MuiLink component={RouterLink} to="/data" sx={linkSx}>
                         Dated dataset
