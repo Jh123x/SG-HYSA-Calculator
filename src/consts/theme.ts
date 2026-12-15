@@ -51,6 +51,33 @@ export const FACTOR_CHIP_SX: SxProps<Theme> = {
   "& .MuiChip-label": { px: 0.75 },
 };
 
+/** Shared MUI X Charts axis and legend styling for the dark theme. */
+export const CHART_AXIS_SX: SxProps<Theme> = {
+  ".MuiChartsAxis-line": { stroke: borderColor },
+  ".MuiChartsAxis-tick": { fill: mutedColor },
+  ".MuiChartsAxis-label": { fill: mutedColor, fontSize: 12, fontWeight: 400 },
+  ".MuiChartsLegend-label": { fill: mutedColor },
+};
+
+/** Compact table header/cell typography shared by rate and data tables. */
+export const TABLE_HEAD_SX: SxProps<Theme> = {
+  color: mutedColor,
+  fontSize: "0.65rem",
+  fontWeight: 700,
+  textTransform: "uppercase",
+  letterSpacing: "0.05em",
+  borderBottom: `1px solid ${borderColor}`,
+  py: 1,
+};
+
+export const TABLE_CELL_SX: SxProps<Theme> = {
+  color: textColor,
+  fontSize: "0.8rem",
+  borderBottom: `1px solid ${borderColor}`,
+  py: 1.1,
+  verticalAlign: "top",
+};
+
 // ── Component overrides ──────────────────────────────────────────
 
 const components: Components = {

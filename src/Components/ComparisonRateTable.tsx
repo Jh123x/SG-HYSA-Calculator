@@ -20,6 +20,8 @@ import {
     mutedColor,
     primaryColor,
     surfaceColor,
+    TABLE_CELL_SX,
+    TABLE_HEAD_SX,
     textColor,
 } from "@/consts/theme";
 
@@ -36,25 +38,6 @@ interface ComparisonRow {
     conditions: string;
     results: { eir: number; yearly: number }[];
 }
-
-const tableHeadSx = {
-    color: mutedColor,
-    fontSize: "0.65rem",
-    fontWeight: 700,
-    textTransform: "uppercase",
-    letterSpacing: "0.05em",
-    borderBottom: `1px solid ${borderColor}`,
-    py: 1,
-    verticalAlign: "bottom",
-} as const;
-
-const tableCellSx = {
-    color: textColor,
-    fontSize: "0.8rem",
-    borderBottom: `1px solid ${borderColor}`,
-    py: 1.1,
-    verticalAlign: "top",
-} as const;
 
 /**
  * Live side-by-side EIR table for a comparison article.
@@ -141,14 +124,24 @@ export function ComparisonRateTable({
                 >
                     <TableHead>
                         <TableRow>
-                            <TableCell sx={{ ...tableHeadSx, minWidth: 150 }}>
+                            <TableCell
+                                sx={{
+                                    ...TABLE_HEAD_SX,
+                                    verticalAlign: "bottom",
+                                    minWidth: 150,
+                                }}
+                            >
                                 Account
                             </TableCell>
                             {comparison.profiles.map((profile) => (
                                 <TableCell
                                     key={profile.label}
                                     align="right"
-                                    sx={{ ...tableHeadSx, minWidth: 150 }}
+                                    sx={{
+                                        ...TABLE_HEAD_SX,
+                                        verticalAlign: "bottom",
+                                        minWidth: 150,
+                                    }}
                                 >
                                     {profile.label}
                                 </TableCell>
@@ -158,7 +151,7 @@ export function ComparisonRateTable({
                     <TableBody>
                         {rows.map((row) => (
                             <TableRow key={row.slug}>
-                                <TableCell sx={tableCellSx}>
+                                <TableCell sx={TABLE_CELL_SX}>
                                     <MuiLink
                                         component={RouterLink}
                                         to={row.path}
@@ -206,7 +199,7 @@ export function ComparisonRateTable({
                                         <TableCell
                                             key={`${row.slug}-${index}`}
                                             align="right"
-                                            sx={tableCellSx}
+                                            sx={TABLE_CELL_SX}
                                         >
                                             <Typography
                                                 sx={{

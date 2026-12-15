@@ -30,6 +30,8 @@ import {
     mutedColor,
     primaryColor,
     surfaceColor,
+    TABLE_CELL_SX,
+    TABLE_HEAD_SX,
     textColor,
 } from "@/consts/theme";
 
@@ -80,24 +82,6 @@ const h3Sx = {
     mt: 3,
     mb: 1,
     scrollMarginTop: "88px",
-} as const;
-
-const tableHeadSx = {
-    color: mutedColor,
-    fontSize: "0.65rem",
-    fontWeight: 700,
-    textTransform: "uppercase",
-    letterSpacing: "0.05em",
-    borderBottom: `1px solid ${borderColor}`,
-    py: 1,
-} as const;
-
-const tableCellSx = {
-    color: textColor,
-    fontSize: "0.8rem",
-    borderBottom: `1px solid ${borderColor}`,
-    py: 1.1,
-    verticalAlign: "top",
 } as const;
 
 const calloutTone = {
@@ -163,19 +147,19 @@ function AccountRatesBlock({
                 >
                     <TableHead>
                         <TableRow>
-                            <TableCell sx={tableHeadSx}>Account</TableCell>
+                            <TableCell sx={TABLE_HEAD_SX}>Account</TableCell>
                             <TableCell
                                 sx={{
-                                    ...tableHeadSx,
+                                    ...TABLE_HEAD_SX,
                                     display: { xs: "none", md: "table-cell" },
                                 }}
                             >
                                 Conditions
                             </TableCell>
-                            <TableCell align="right" sx={tableHeadSx}>
+                            <TableCell align="right" sx={TABLE_HEAD_SX}>
                                 EIR
                             </TableCell>
-                            <TableCell align="right" sx={tableHeadSx}>
+                            <TableCell align="right" sx={TABLE_HEAD_SX}>
                                 Interest / year
                             </TableCell>
                         </TableRow>
@@ -183,7 +167,7 @@ function AccountRatesBlock({
                     <TableBody>
                         {rows.map((row) => (
                             <TableRow key={row.slug}>
-                                <TableCell sx={tableCellSx}>
+                                <TableCell sx={TABLE_CELL_SX}>
                                     <MuiLink
                                         component={RouterLink}
                                         to={row.path}
@@ -199,7 +183,7 @@ function AccountRatesBlock({
                                 </TableCell>
                                 <TableCell
                                     sx={{
-                                        ...tableCellSx,
+                                        ...TABLE_CELL_SX,
                                         color: mutedColor,
                                         fontSize: "0.76rem",
                                         display: { xs: "none", md: "table-cell" },
@@ -210,7 +194,7 @@ function AccountRatesBlock({
                                 <TableCell
                                     align="right"
                                     sx={{
-                                        ...tableCellSx,
+                                        ...TABLE_CELL_SX,
                                         color: primaryColor,
                                         fontWeight: 700,
                                         whiteSpace: "nowrap",
@@ -220,7 +204,7 @@ function AccountRatesBlock({
                                 </TableCell>
                                 <TableCell
                                     align="right"
-                                    sx={{ ...tableCellSx, whiteSpace: "nowrap" }}
+                                    sx={{ ...TABLE_CELL_SX, whiteSpace: "nowrap" }}
                                 >
                                     S${row.yearly.toFixed(0)}
                                 </TableCell>
@@ -283,9 +267,9 @@ function RateChangesBlock({
                 <Table size="small" aria-label={`Savings rate changes in ${year}`}>
                     <TableHead>
                         <TableRow>
-                            <TableCell sx={tableHeadSx}>Date</TableCell>
-                            <TableCell sx={tableHeadSx}>Account</TableCell>
-                            <TableCell sx={tableHeadSx}>What changed</TableCell>
+                            <TableCell sx={TABLE_HEAD_SX}>Date</TableCell>
+                            <TableCell sx={TABLE_HEAD_SX}>Account</TableCell>
+                            <TableCell sx={TABLE_HEAD_SX}>What changed</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -296,7 +280,7 @@ function RateChangesBlock({
                                 <TableRow key={`${account.slug}-${index}`}>
                                     <TableCell
                                         sx={{
-                                            ...tableCellSx,
+                                            ...TABLE_CELL_SX,
                                             whiteSpace: "nowrap",
                                             color: mutedColor,
                                             fontSize: "0.74rem",
@@ -304,7 +288,7 @@ function RateChangesBlock({
                                     >
                                         {snapshot.effectiveDate}
                                     </TableCell>
-                                    <TableCell sx={tableCellSx}>
+                                    <TableCell sx={TABLE_CELL_SX}>
                                         <MuiLink
                                             component={RouterLink}
                                             to={path}
@@ -320,7 +304,7 @@ function RateChangesBlock({
                                     </TableCell>
                                     <TableCell
                                         sx={{
-                                            ...tableCellSx,
+                                            ...TABLE_CELL_SX,
                                             whiteSpace: "pre-line",
                                             fontSize: "0.76rem",
                                         }}
@@ -475,7 +459,7 @@ function Block({
                             <TableHead>
                                 <TableRow>
                                     {block.headers.map((header) => (
-                                        <TableCell key={header} sx={tableHeadSx}>
+                                        <TableCell key={header} sx={TABLE_HEAD_SX}>
                                             {header}
                                         </TableCell>
                                     ))}
@@ -488,7 +472,7 @@ function Block({
                                             <TableCell
                                                 key={cellIndex}
                                                 sx={{
-                                                    ...tableCellSx,
+                                                    ...TABLE_CELL_SX,
                                                     fontWeight:
                                                         cellIndex === 0 ? 600 : 400,
                                                     whiteSpace: "pre-line",

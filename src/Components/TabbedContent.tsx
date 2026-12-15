@@ -10,7 +10,8 @@ import {
 import { primaryColor, TOGGLE_SX } from "@/consts/theme";
 import { useMobile } from "@/hooks/useMobile";
 import { prefetchRoute } from "@/data/prefetch";
-import type {Profile} from "@/types/profile";
+import type { LayoutContext } from "@/types/layout";
+import type { Profile } from "@/types/profile";
 import type { ShareSummary } from "@/logic/shareSummary";
 
 /** Single source of truth for tab labels — kept concise for mobile screen widths */
@@ -52,14 +53,6 @@ const TAB_TOGGLE_SX = {
     opacity: 0.85,
   },
 };
-
-interface LayoutContext {
-  currProfile: Profile;
-  setCurrProfile: (p: Profile) => void;
-  pendingUrlProfile: Profile | null;
-  onAcceptShared: () => void;
-  onRejectShared: () => void;
-}
 
 /**
  * Tabbed content — early split: Mobile and Desktop are completely separate

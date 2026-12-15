@@ -25,6 +25,8 @@ import {
   mutedColor,
   primaryColor,
   surfaceColor,
+  TABLE_CELL_SX,
+  TABLE_HEAD_SX,
   textColor,
 } from "@/consts/theme";
 import {
@@ -46,24 +48,15 @@ import {
 import { useSeo } from "@/seo/useSeo";
 
 const headCellSx = {
-  color: mutedColor,
-  fontSize: "0.65rem",
-  fontWeight: 700,
-  textTransform: "uppercase",
-  letterSpacing: "0.05em",
-  borderBottom: `1px solid ${borderColor}`,
+  ...TABLE_HEAD_SX,
   backgroundColor: surfaceColor,
-  py: 1,
   whiteSpace: "nowrap",
 } as const;
 
 const cellSx = {
-  color: textColor,
+  ...TABLE_CELL_SX,
   fontSize: "0.78rem",
   lineHeight: 1.5,
-  borderBottom: `1px solid ${borderColor}`,
-  py: 1.1,
-  verticalAlign: "top",
 } as const;
 
 const numberSx = {

@@ -47,7 +47,7 @@ import type {
   CandidateNode,
   OptimizeNode,
 } from "@/types/optimize";
-import type { LayoutContext } from "@/Layout";
+import type { LayoutContext } from "@/types/layout";
 import {
   changeTrend,
   formatChange,

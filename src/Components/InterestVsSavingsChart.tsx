@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import {
-  borderColor,
+  CHART_AXIS_SX,
   lineColors,
   mutedColor,
   primaryColor,
@@ -281,10 +281,7 @@ export const InterestVsSavingsChart = ({
           skipAnimation
           grid={{ vertical: true, horizontal: true }}
           sx={{
-            ".MuiChartsAxis-line": { stroke: borderColor },
-            ".MuiChartsAxis-tick": { fill: mutedColor },
-            ".MuiChartsAxis-label": { fill: mutedColor, fontSize: 12, fontWeight: 400 },
-            ".MuiChartsLegend-label": { fill: mutedColor },
+            ...CHART_AXIS_SX,
             "& .MuiLineChart-line": { transition: "none" },
             "& .MuiLineChart-line[data-series-id$='__future']": {
               strokeDasharray: "10 6",

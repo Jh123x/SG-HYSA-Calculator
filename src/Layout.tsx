@@ -14,15 +14,9 @@ import { ErrorBoundary } from "./Components/ErrorBoundary";
 import { bgColor, theme } from "./consts/theme";
 import { useMobile } from "./hooks/useMobile";
 import { useInstalledApp } from "./hooks/useInstalledApp";
-import type {Profile} from "./types/profile";
+import type { LayoutContext } from "./types/layout";
 
-export interface LayoutContext {
-  currProfile: Profile;
-  setCurrProfile: (p: Profile) => void;
-  pendingUrlProfile: Profile | null;
-  onAcceptShared: () => void;
-  onRejectShared: () => void;
-}
+export type { LayoutContext } from "./types/layout";
 
 interface LayoutProps extends LayoutContext {}
 

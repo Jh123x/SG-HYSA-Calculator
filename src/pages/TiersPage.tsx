@@ -21,6 +21,7 @@ import {
   mutedColor,
   primaryColor,
   surfaceColor,
+  TABLE_HEAD_SX,
   textColor,
 } from "@/consts/theme";
 import {
@@ -39,16 +40,6 @@ import {
 import { bankRegistry } from "@/banks";
 import { useSeo } from "@/seo/useSeo";
 import { tiersSeo } from "@/seo/routes";
-
-const headCellSx = {
-  color: mutedColor,
-  fontSize: "0.65rem",
-  fontWeight: 700,
-  textTransform: "uppercase",
-  letterSpacing: "0.05em",
-  borderBottom: `1px solid ${borderColor}`,
-  py: 1,
-} as const;
 
 const tierCellSx = {
   width: { xs: "38%", sm: 220 },
@@ -295,10 +286,10 @@ export const TiersPage = () => {
           <Table size="small" aria-label="Bank tiers and Not a bank">
             <TableHead>
               <TableRow>
-                <TableCell sx={{ ...headCellSx, width: { xs: "38%", sm: 220 } }}>
+                <TableCell sx={{ ...TABLE_HEAD_SX, width: { xs: "38%", sm: 220 } }}>
                   Tier
                 </TableCell>
-                <TableCell sx={headCellSx}>
+                <TableCell sx={TABLE_HEAD_SX}>
                   Tracked banks / providers
                 </TableCell>
               </TableRow>
