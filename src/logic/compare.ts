@@ -18,7 +18,8 @@
  * you", not an arbitrary 4%-style benchmark.
  */
 
-import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { bankRegistry } from "@/banks";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
 import type { Account } from "@/banks/core/account";
 import type { FinancialInstitution } from "@/banks/core/financial_institution";
 import type { MasRegistration } from "@/banks/core/mas_registration";

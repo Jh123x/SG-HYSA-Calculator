@@ -24,11 +24,11 @@ import {
   changeTrend,
   formatChange,
   formatDelta,
-  formatMoney,
   formatYearly,
   sourceLabel,
   sourceNames,
 } from "@/logic/optimizeFormat";
+import { formatMoney } from "@/logic/format";
 import type { Profile } from "@/types/profile";
 import type { OptimizeGraph } from "@/types/optimize";
 import { BankWebsiteLink } from "./BankWebsiteLink";

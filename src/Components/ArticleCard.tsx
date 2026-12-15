@@ -15,11 +15,10 @@ import {
     textColor,
 } from "@/consts/theme";
 import {
-    ARTICLE_CATEGORY_LABELS,
-    articlePath,
     type Article,
     type ArticleCategory,
 } from "@/data/articles";
+import { ARTICLE_CATEGORY_LABELS, articlePath } from "@/data/articleMeta";
 import { formatMediumDate } from "@/logic/dates";
 
 export const CATEGORY_STYLE: Record<

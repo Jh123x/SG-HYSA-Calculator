@@ -18,10 +18,10 @@ import { RichText } from "@/Components/RichText";
 import { formatMediumDate } from "@/logic/dates";
 import { NotFoundPage } from "./NotFoundPage";
 import {
-    ARTICLE_CATEGORY_LABELS,
     getArticle,
     type Article,
 } from "@/data/articles";
+import { ARTICLE_CATEGORY_LABELS } from "@/data/articleMeta";
 import { scrollToElement } from "@/Components/scrollToElement";
 import { useSeo } from "@/seo/useSeo";
 import { articleSeo } from "@/seo/routes";

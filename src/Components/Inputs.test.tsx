@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { FormInputs } from "./Inputs";
-import { buildShareText } from "./ShareButton";
+import { buildShareText } from "@/logic/shareCopy";
 import {
   shareSummaryForProfile,
   type ShareSummary,

@@ -64,4 +64,76 @@ describe("architecture guards", () => {
 
         expect(offenders).toEqual([]);
     });
+
+    it("imports re-exported symbols from the module that defines them", () => {
+        // Forwarding exports remain for compatibility, but internal imports
+        // should point at the source so dependency direction stays obvious.
+        const reexported: Record<string, readonly string[]> = {
+            "@/banks": [
+                "Account",
+                "AccountInfo",
+                "Bank",
+                "BankInfo",
+                "BankRegistry",
+                "DerivedCurrent",
+                "FinancialInstitution",
+                "InstitutionInfo",
+                "MasRegistration",
+                "NonBankProvider",
+                "RateSnapshot",
+                "deriveCurrentFromHistory",
+            ],
+            "@/logic/optimizeFormat": ["formatMoney"],
+            "@/data/articles": ["ARTICLE_CATEGORY_LABELS", "articlePath"],
+            "@/logic/history": ["deriveRateNodes", "RateNode"],
+            "@/Components/ShareButton": ["buildShareText", "formatShareDate"],
+            "@/Layout": ["LayoutContext"],
+        };
+
+        const canonicalModule = (specifier: string): string | undefined => {
+            if (reexported[specifier]) return specifier;
+            if (specifier.endsWith("/optimizeFormat")) {
+                return "@/logic/optimizeFormat";
+            }
+            if (specifier.endsWith("/ShareButton")) {
+                return "@/Components/ShareButton";
+            }
+            if (specifier.endsWith("/articleMeta")) return undefined;
+            if (specifier.endsWith("/articles")) return "@/data/articles";
+            if (specifier.endsWith("/history")) return "@/logic/history";
+            if (specifier.endsWith("/Layout")) return "@/Layout";
+            return undefined;
+        };
+
+        const offenders: string[] = [];
+        for (const file of FILES) {
+            const source = readFileSync(file, "utf8");
+            const importPattern =
+                /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+["']([^"']+)["']/g;
+            let match: RegExpExecArray | null;
+            while ((match = importPattern.exec(source)) !== null) {
+                const module = canonicalModule(match[2]);
+                if (!module) continue;
+                const names = match[1]
+                    .split(",")
+                    .map((name: string) =>
+                        name
+                            .trim()
+                            .replace(/^type\s+/, "")
+                            .split(/\s+as\s+/)[0],
+                    )
+                    .filter(Boolean);
+                const indirect = names.filter((name: string) =>
+                    reexported[module].includes(name),
+                );
+                if (indirect.length > 0) {
+                    offenders.push(
+                        `${relativePath(file)} imports ${indirect.join(", ")} from ${match[2]}`,
+                    );
+                }
+            }
+        }
+
+        expect(offenders).toEqual([]);
+    });
 });

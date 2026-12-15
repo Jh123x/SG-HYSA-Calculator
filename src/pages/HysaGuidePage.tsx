@@ -15,7 +15,8 @@ import {
     Typography,
 } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { bankRegistry } from "@/banks";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
 import { NewProfile } from "@/types/profile";
 import { GUIDE_FAQ } from "@/data/guide";
 import { track } from "@/logic/analytics";

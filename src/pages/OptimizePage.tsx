@@ -52,9 +52,9 @@ import {
   changeTrend,
   formatChange,
   formatDelta,
-  formatMoney,
   formatYearly,
 } from "@/logic/optimizeFormat";
+import { formatMoney } from "@/logic/format";
 
 // ── Shared cards ────────────────────────────────────────────────────
 

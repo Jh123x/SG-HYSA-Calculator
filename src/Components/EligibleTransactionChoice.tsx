@@ -1,7 +1,7 @@
 import { Box, MenuItem, Select, Typography } from "@mui/material";
 import type { Profile } from "@/types/profile";
 import type { CandidateChoice } from "@/types/optimize";
-import { formatMoney } from "@/logic/optimizeFormat";
+import { formatMoney } from "@/logic/format";
 import {
   bgColor,
   borderColor,

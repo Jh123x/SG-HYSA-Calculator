@@ -9,9 +9,9 @@ import { PageContentLayout } from "@/Components/PageContentLayout";
 import { PageMeta, PageShell } from "@/Components/PageShell";
 import {
     ARTICLES,
-    ARTICLE_CATEGORY_LABELS,
     type ArticleCategory,
 } from "@/data/articles";
+import { ARTICLE_CATEGORY_LABELS } from "@/data/articleMeta";
 import { latestChangelogDate } from "@/data/changelog";
 import { useSeo } from "@/seo/useSeo";
 import { articlesSeo } from "@/seo/routes";

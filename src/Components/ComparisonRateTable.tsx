@@ -13,7 +13,8 @@ import {
     TableRow,
     Typography,
 } from "@mui/material";
-import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { bankRegistry } from "@/banks";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
 import type { ArticleComparison } from "@/data/articles";
 import {
     borderColor,

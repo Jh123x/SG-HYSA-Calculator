@@ -192,6 +192,9 @@ async function loadData() {
 
   try {
     const banks = await server.ssrLoadModule("/src/banks/index.ts");
+    const currentRate = await server.ssrLoadModule(
+      "/src/banks/core/current_rate.ts",
+    );
     const walkthrough = await server.ssrLoadModule(
       "/src/walkthrough/flows.ts",
     );
@@ -208,7 +211,7 @@ async function loadData() {
 
     return {
       bankRegistry: banks.bankRegistry,
-      deriveCurrentFromHistory: banks.deriveCurrentFromHistory,
+      deriveCurrentFromHistory: currentRate.deriveCurrentFromHistory,
       demoProfile,
     };
   } finally {

@@ -1,9 +1,7 @@
 import { describe, it, expect } from "vitest";
-import {
-  resolveHistoryForChart,
-  deriveRateNodes,
-} from "./history";
-import { deriveCurrentFromHistory } from "@/banks";
+import { resolveHistoryForChart } from "./history";
+import { deriveRateNodes } from "./rateNodes";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
 import { ResultInterest } from "@/types/interest_result";
 import type {Profile} from "@/types/profile";
 import type { RateSnapshot } from "@/banks/core/rate_snapshot";

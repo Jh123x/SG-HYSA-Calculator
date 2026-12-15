@@ -8,7 +8,8 @@
  * hand-authored per-bank threshold table.
  */
 
-import { bankRegistry, deriveCurrentFromHistory } from "@/banks";
+import { bankRegistry } from "@/banks";
+import { deriveCurrentFromHistory } from "@/banks/core/current_rate";
 import { FIELDS } from "@/consts/fields";
 import { DBS_MIN_MONTHLY_INVESTMENT } from "@/banks/dbs/account/multiplier/interest";
 import optimizeTablesJson from "@/data/optimizeTables.json";

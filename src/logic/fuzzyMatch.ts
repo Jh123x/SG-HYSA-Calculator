@@ -12,7 +12,8 @@
  */
 
 import { bankRegistry } from "@/banks";
-import type { Account, FinancialInstitution } from "@/banks";
+import type { Account } from "@/banks/core/account";
+import type { FinancialInstitution } from "@/banks/core/financial_institution";
 
 // ── Jaro-Winkler similarity ──────────────────────────────────────────
 
