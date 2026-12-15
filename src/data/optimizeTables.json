@@ -1027,6 +1027,93 @@
           800
         ]
       }
+    },
+    "cimb-starsaver": {
+      "2025-10-20": {
+        "booleans": [],
+        "Savings": [
+          1000,
+          100000,
+          250000,
+          1000000,
+          5000000
+        ]
+      }
+    },
+    "rhb-high-yield-savings-plus": {
+      "2025-06-01": {
+        "booleans": [],
+        "Savings": [
+          50000,
+          75000,
+          100000
+        ]
+      },
+      "2026-01-01": {
+        "booleans": [],
+        "Savings": [
+          50000,
+          75000,
+          100000
+        ]
+      }
+    },
+    "hl-bank-isavings": {
+      "2025-11-01": {
+        "booleans": [],
+        "Savings": [
+          20000,
+          200000,
+          3000000
+        ]
+      }
+    },
+    "hong-leong-finance-premium-saver": {
+      "2025-08-06": {
+        "booleans": [],
+        "Savings": [
+          500,
+          200000,
+          1000000
+        ]
+      }
+    },
+    "singfinance-gosavers": {
+      "2026-08-18": {
+        "booleans": [],
+        "Savings": [
+          250000,
+          400000,
+          500000
+        ]
+      },
+      "2026-11-11": {
+        "booleans": [],
+        "Savings": [
+          100000,
+          250000,
+          400000,
+          500000
+        ]
+      }
+    },
+    "singapura-finance-vivid-savings": {
+      "2025-10-01": {
+        "booleans": [],
+        "Savings": [
+          200,
+          10000,
+          200001
+        ]
+      },
+      "2026-12-01": {
+        "booleans": [],
+        "Savings": [
+          200,
+          10000,
+          200001
+        ]
+      }
     }
   }
 }

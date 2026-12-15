@@ -42,11 +42,13 @@ const DBS_CHOICE_PROFILE = NewProfile({
 });
 
 const OFFSET_PROFILE = NewProfile({
-  Savings: 1_200_000,
+  Savings: 100_000,
   Age: 30,
-  Salary: 1_500,
+  Salary: 5_000,
   Spending: 0,
   Insurance: 50_000,
+  Investment: 50_000,
+  GiroTransactions: 3,
 });
 
 const MAXED_PROFILE = NewProfile({
@@ -187,7 +189,7 @@ describe("OptimizePage desktop", () => {
     renderPage(OFFSET_PROFILE);
 
     expect(
-      screen.getByText(/Pays \$50,000\/yr less in premiums/),
+      screen.getByText(/Pays \$26,000\/yr less in premiums/),
     ).toBeTruthy();
     expect(
       document.querySelectorAll('[data-trend="down"]').length,

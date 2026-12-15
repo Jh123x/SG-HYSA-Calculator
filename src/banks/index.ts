@@ -5,10 +5,15 @@ import { CimbBank } from "./cimb";
 import { Citibank } from "./citibank";
 import { DbsBank } from "./dbs";
 import { GxsBank } from "./gxs";
+import { HlBank } from "./hl-bank";
+import { HongLeongFinance } from "./hong-leong-finance";
 import { HsbcBank } from "./hsbc";
 import { Maribank } from "./maribank";
 import { Maybank } from "./maybank";
 import { OcbcBank } from "./ocbc";
+import { RhbBank } from "./rhb";
+import { SingapuraFinance } from "./singapura-finance";
+import { SingFinanceBank } from "./singfinance";
 import { StandardCharteredBank } from "./standard-chartered";
 import { TrustBank } from "./trust";
 import { UobBank } from "./uob";
@@ -47,4 +52,9 @@ export const bankRegistry = new BankRegistry([
   new Citibank(),
   new HsbcBank(),
   new CimbBank(),
+  new RhbBank(),
+  new HlBank(),
+  new HongLeongFinance(),
+  new SingFinanceBank(),
+  new SingapuraFinance(),
 ]);

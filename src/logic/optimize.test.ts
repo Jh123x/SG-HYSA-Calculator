@@ -263,34 +263,39 @@ describe("candidate generation", () => {
   });
 
   it("shows a spend increase as an increase, not a bank switch", () => {
-    // UOB is no longer the best bank at $100k on current rates, so this profile
-    // exercises the same invariant with Trust Signature as the best bank:
-    // Spending 0 -> 150 improves the current best bank's EIR and is labelled
-    // as a spend increase rather than a switch.
+    // Standard Chartered Bonus$aver is the best bank for this profile once
+    // salary and insurance are in place. Spending 0 -> S$1,000 unlocks its
+    // card-spend bonus and is labelled as a spend increase rather than a
+    // switch to a different product.
     clearOptimizeCaches();
     const profile = NewProfile({
-      Savings: 1_200_000,
+      Savings: 100_000,
       Age: 30,
-      Salary: 1_500,
+      Salary: 5_000,
       Spending: 0,
+      Insurance: 50_000,
+      Investment: 50_000,
+      GiroTransactions: 3,
     });
     const graph = buildOptimizeGraph(profile);
 
     const spend = findCandidate(graph, (candidate) =>
       candidate.changedFields.some(
         (change) =>
-          change.field === "Spending" && change.from === 0 && change.to === 150,
+          change.field === "Spending" &&
+          change.from === 0 &&
+          change.to === 1_000,
       ),
     );
     expect(spend).toBeDefined();
     expect(spend!.cost.kind).toBe("spend");
-    expect(spend!.cost.amount).toBe(150 * 12);
+    expect(spend!.cost.amount).toBe(1_000 * 12);
     expect(spend!.cost.label).toContain("Spends");
     expect(spend!.eir).toBeGreaterThan(graph.current.eir + 1e-9);
     // The best bank at P1 is the same bank as at P0 — an improvement, not a
     // switch to a different product.
     expect(spend!.bankSlug).toBe(graph.current.bankSlug);
-    expect(spend!.bankSlug).toBe("trust-bank-signature");
+    expect(spend!.bankSlug).toBe("standard-chartered-bonus-saver");
   });
 
   it("promotes a tiny Savings step to a block when the bank stays best", () => {
@@ -459,29 +464,31 @@ describe("candidate generation", () => {
   it("folds a rate-preserving decrease into a candidate cost offset", () => {
     clearOptimizeCaches();
     const profile = NewProfile({
-      Savings: 1_200_000,
+      Savings: 100_000,
       Age: 30,
-      Salary: 1_500,
+      Salary: 5_000,
       Spending: 0,
       Insurance: 50_000,
+      Investment: 50_000,
+      GiroTransactions: 3,
     });
 
     const graph = buildOptimizeGraph(profile);
     const candidate = graph.candidates.find(
-      (entry) => entry.bankSlug === "trust-bank-signature",
+      (entry) => entry.bankSlug === "standard-chartered-bonus-saver",
     );
 
     expect(candidate).toBeTruthy();
     expect(candidate!.changedFields).toEqual(
       expect.arrayContaining([
-        { field: "Spending", from: 0, to: 150 },
-        { field: "Insurance", from: 50_000, to: 0 },
+        { field: "Spending", from: 0, to: 1_000 },
+        { field: "Insurance", from: 50_000, to: 24_000 },
       ]),
     );
-    expect(candidate!.profile.Insurance).toBe(0);
-    expect(candidate!.profile.Spending).toBe(150);
+    expect(candidate!.profile.Insurance).toBe(24_000);
+    expect(candidate!.profile.Spending).toBe(1_000);
     expect(candidate!.cost.label).toContain(
-      "Pays $50,000/yr less in premiums",
+      "Pays $26,000/yr less in premiums",
     );
     expect(candidate!.cost.annualCost).toBeLessThan(0);
     expect(candidate!.cost.net).toBeGreaterThan(0);
@@ -542,11 +549,12 @@ describe("candidate generation", () => {
 
     const toggle = findCandidate(graph, (candidate) =>
       candidate.changedFields.some(
-        (change) => change.field === "IsNTUCMember" && change.to === true,
+        (change) => change.field === "ReferredCustomer" && change.to === true,
       ),
     );
     expect(toggle).toBeDefined();
-    expect(toggle!.sources).toContain("trust-bank-signature");
+    expect(toggle!.sources).toContain("trust-bank-flex");
+    expect(toggle!.bankSlug).toBe("trust-bank-flex");
     expect(toggle!.cost.kind).toBe("eligibility");
     expect(toggle!.cost.amount).toBeNull();
     expect(toggle!.cost.label).toContain("Eligibility-dependent");

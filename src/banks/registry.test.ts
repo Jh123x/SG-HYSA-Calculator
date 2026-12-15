@@ -35,6 +35,12 @@ const EXPECTED_TIERS: Record<string, MasBankingTier> = {
   "citi-interest-booster-account": "Qualifying Full Bank",
   "hsbc-everyday-global": "Qualifying Full Bank",
   "cimb-fastsaver": "Full Bank",
+  "cimb-starsaver": "Full Bank",
+  "rhb-high-yield-savings-plus": "Full Bank",
+  "hl-bank-isavings": "Full Bank",
+  "hong-leong-finance-premium-saver": "Finance Company",
+  "singfinance-gosavers": "Finance Company",
+  "singapura-finance-vivid-savings": "Finance Company",
 };
 
 const EXPECTED_ACCOUNT_ORDER = [
@@ -60,6 +66,12 @@ const EXPECTED_ACCOUNT_ORDER = [
   "citi-interest-booster-account",
   "hsbc-everyday-global",
   "cimb-fastsaver",
+  "cimb-starsaver",
+  "rhb-high-yield-savings-plus",
+  "hl-bank-isavings",
+  "hong-leong-finance-premium-saver",
+  "singfinance-gosavers",
+  "singapura-finance-vivid-savings",
 ];
 
 describe("Bank registry", () => {
@@ -98,6 +110,10 @@ describe("Bank registry", () => {
     expect(
       bankRegistry.getInstitution("dbs")?.accounts.map((a) => a.slug),
     ).toEqual(["dbs-multiplier-account", "posb-savings-account"]);
+
+    expect(
+      bankRegistry.getInstitution("cimb")?.accounts.map((a) => a.slug),
+    ).toEqual(["cimb-fastsaver", "cimb-starsaver"]);
   });
 
   it("lets an account override its institution's logo", () => {
