@@ -17,7 +17,6 @@ import {
   mutedColor,
   primaryColor,
   surfaceColor,
-  TABLE_HEAD_SX,
   textColor,
 } from "@/consts/theme";
 import {
@@ -45,9 +44,14 @@ interface OptimizeCandidatesTableProps {
 }
 
 const headerCellSx = {
-  ...TABLE_HEAD_SX,
+  color: mutedColor,
+  fontSize: "0.65rem",
+  fontWeight: 700,
+  textTransform: "uppercase",
   letterSpacing: "0.04em",
   whiteSpace: "nowrap",
+  borderBottom: `1px solid ${borderColor}`,
+  py: 1,
 } as const;
 
 const bodyCellSx = {
