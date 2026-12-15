@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-10
+capturedAt: 2026-12-15
 steps:
   - id: hub
     caption: The pinned guide and changelog sit under the article filters.
@@ -116,11 +116,11 @@ steps:
     durationMs: 11872
     focus:
       x: 29
-      y: 410.28125
+      y: 409.75
       width: 332
       height: 24
     cursor:
       x: 294.6
-      y: 422.28125
+      y: 421.75
     actionDescription: Show the current screen
 totalDurationMs: 70976

@@ -8,8 +8,8 @@
   "cards": [
     {
       "file": "default.png",
-      "contentHash": "7df7b30e506ae37f9358b27efa8fad1f911c788e56873a148c533c20f847a5bd",
-      "imageSha256": "564a9838f26a72afa728aa0c81b786f211ab9137a8b29da9c05b43a9732e17ba",
+      "contentHash": "5fd968eb7e346510d5e7a62f65016776c31346d1f9e5cdc09216aa1fb8ab106b",
+      "imageSha256": "f26f2ee4c8adc2bf1d1cb8affeb137aa67f8b2c1b4b24646dbb70a2621aa2443",
       "width": 1200,
       "height": 630
     },
@@ -164,6 +164,48 @@
       "file": "cimb-fastsaver.png",
       "contentHash": "f19b6d719a757fac1ba9666d468b16a54d42e7ceb1204b78baa361812e3be30a",
       "imageSha256": "ae4dc3ee3d17437c7ef5b2cc1b7e2cbc23cc623f15c413c5a677232b209678c4",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "cimb-starsaver.png",
+      "contentHash": "cd180dd6ac6fc58bffa5fedddd74eeca27d4694b9c387612d6c0ddf8ecc63e32",
+      "imageSha256": "7cb51c227b203c0dac9ec72bade2fb61bb47f8f40c16ea1bffc019f9a2c4bf01",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "rhb-high-yield-savings-plus.png",
+      "contentHash": "a3989554263c16fd192796b5b4014e56261fb7b776befb9ff2d6c5b78048a207",
+      "imageSha256": "25e295e5e6ce8f64b917e6a5d1a62134bdcd9c79097df795ec16bdef1268dcae",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "hl-bank-isavings.png",
+      "contentHash": "098142f24b6a53341ddc87d104ecec4989cf691703fa02c0abb4e010169d8b39",
+      "imageSha256": "e0e126d66f84d1c6470f2be9ffa0e624844172f7da93d8dba65d2a6b6169a211",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "hong-leong-finance-premium-saver.png",
+      "contentHash": "8213347c00a36378498d9e532e26d75a3a002164c97de237d4a0a137cc4351fd",
+      "imageSha256": "851e8c9836cc03804e4c0a031102dc03aac7bc8aaec76e9e23e1e7a0d1f0e005",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "singfinance-gosavers.png",
+      "contentHash": "4b84e2e0a89894f775167c817db00fc9e8576d7b1ca2601c9c2a6ed51ca3211a",
+      "imageSha256": "d62fa106ebe4cd6fc2b75b4fad82b3a0f477a541da94d94759dcaf79bd21bf2d",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "singapura-finance-vivid-savings.png",
+      "contentHash": "c7ef28f1852575a4d8a3e468907d4a1b5ac1b5f34dda67edf1154c42e5f97eca",
+      "imageSha256": "35f45d0fdfae77fef26ffb3e8fece1f7f35d91a48c6e01dfbfb4beaecfa966b4",
       "width": 1200,
       "height": 630
     }

@@ -5,7 +5,7 @@ viewport:
   width: 1440
   height: 900
 fps: 30
-capturedAt: 2026-12-10
+capturedAt: 2026-12-15
 steps:
   - id: hub
     caption: The pinned guide and changelog sit under the article filters.
@@ -100,12 +100,12 @@ steps:
     durationMs: 6976
     focus:
       x: 40
-      y: 144.09375
+      y: 116.09375
       width: 1360
-      height: 611.6875
+      height: 667.0625
     cursor:
       x: 1128
-      y: 449.9375
+      y: 449.625
     actionDescription: Open the MAS tier guide → Wait for the tier guide
   - id: not-a-bank
     caption: A tier is a licence type, not a safety score — check “Not a bank”.
@@ -116,11 +116,11 @@ steps:
     durationMs: 11872
     focus:
       x: 57
-      y: 437.703125
+      y: 438.078125
       width: 1326
       height: 24
     cursor:
       x: 1117.8
-      y: 449.703125
+      y: 450.078125
     actionDescription: Show the current screen
 totalDurationMs: 70976

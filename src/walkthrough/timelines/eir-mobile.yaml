@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-10
+capturedAt: 2026-12-15
 steps:
   - id: open
     caption: Open the calculator. This one ah, all the numbers follow your profile one.
@@ -74,12 +74,12 @@ steps:
     durationMs: 10048
     focus:
       x: 40
-      y: 711.453125
+      y: 765.453125
       width: 140
       height: 36.546875
     cursor:
       x: 198
-      y: 729.7265625
+      y: 783.7265625
     actionDescription: Open the sort menu → Choose the EIR sort option
   - id: best
     caption: Top card = highest EIR for your profile. That one best already.
@@ -124,10 +124,10 @@ steps:
       x: 0
       y: 0
       width: 390
-      height: 668
+      height: 722
     cursor:
       x: 312
-      y: 334
+      y: 361
     actionDescription: Show the current screen
   - id: inspect
     caption: Hover or swipe the chart to check any balance.
@@ -140,10 +140,10 @@ steps:
       x: 0
       y: 0
       width: 390
-      height: 668
+      height: 722
     cursor:
       x: 241.8
-      y: 307.28000000000003
+      y: 332.12
     actionDescription: Hover the middle of the comparison chart
   - id: next
     caption: Want better? Optimize will show you the next step one.

@@ -4,8 +4,8 @@
     "sourceUrl": "https://hysa.jh123x.com/data",
     "dataDate": "2026-12-01",
     "firstEffectiveDate": "2022-11-01",
-    "snapshotCount": 70,
-    "accountCount": 22,
+    "snapshotCount": 79,
+    "accountCount": 28,
     "excludedFutureSnapshots": 0,
     "referenceProfile": {
       "Savings": 50000,
@@ -43,6 +43,18 @@
       "eirAfterPercent": 1.6,
       "changeSummary": "Rates raised (1st $75K / next $25K): Salary: +1.20% / +2.40% Save: +0.60% / +1.60% (0.85% EIR) Spend: +0.35% (both tiers) Insure: +1.00% / +2.00% (unchanged) Investment: +1.00% / +2.00% (unchanged) $250K balance: +2.00% (both tiers) Max EIR: 4.45% standard (4.70% with promo) → 5.25%. Limited-time Save promo superseded.",
       "sourceUrl": "https://www.channelnewsasia.com/singapore/ocbc-raise-interest-rates-savings-360-account-dec-1-6592086",
+      "sourceType": "listed-source"
+    },
+    {
+      "effectiveDate": "2026-12-01",
+      "bankName": "Singapura Finance",
+      "accountName": "Singapura Finance Vivid Savings",
+      "accountSlug": "singapura-finance-vivid-savings",
+      "accountPath": "/bank/singapura-finance/vivid-savings",
+      "eirBeforePercent": 1.14,
+      "eirAfterPercent": 1.52,
+      "changeSummary": "Raised: 0.60%→0.88% (first $10K), 1.28%→1.68% (next $190K); above $200K the entire balance earns 0.60%→1.18%.",
+      "sourceUrl": "https://www.singapurafinance.com.sg/personal/vivid-savings/",
       "sourceType": "listed-source"
     },
     {
@@ -91,6 +103,18 @@
       "eirAfterPercent": 0.38,
       "changeSummary": "Base tiers effective 25 November 2026 (unchanged): 0.1875% (<$5K), 0.30% ($5K–$50K), 0.38% (≥$50K) +1.52% six-monthly bonus if ADB rises each month",
       "sourceUrl": "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
+      "sourceType": "listed-source"
+    },
+    {
+      "effectiveDate": "2026-11-11",
+      "bankName": "SingFinance",
+      "accountName": "SingFinance GoSavers",
+      "accountSlug": "singfinance-gosavers",
+      "accountPath": "/bank/singfinance/gosavers",
+      "eirBeforePercent": 1.3,
+      "eirAfterPercent": 1.6,
+      "changeSummary": "First $100K raised 1.30%→1.60%; the remaining tiers are unchanged.",
+      "sourceUrl": "https://www.singfinance.com.sg/gosavers-account/",
       "sourceType": "listed-source"
     },
     {
@@ -151,6 +175,18 @@
       "eirAfterPercent": 0,
       "changeSummary": "Revised T&Cs (Citigold): Spend threshold S$250 → S$750 (bonus unchanged at +1.5%) Save (ADB increase ≥S$3K): +1.5% → +0.5% New Salary category: +1.0% (min S$5,000) Cap: Bonus Interest capped at first S$250K for Citigold (S$500K only for Citigold Private Client)",
       "sourceUrl": "https://www.citibank.com.sg/content/dam/cgcpc/sg/prelogin/www-citibank-com-sg/pdf/global_docs/pdf/cg-wf-wef-oct26.pdf",
+      "sourceType": "listed-source"
+    },
+    {
+      "effectiveDate": "2026-08-18",
+      "bankName": "SingFinance",
+      "accountName": "SingFinance GoSavers",
+      "accountSlug": "singfinance-gosavers",
+      "accountPath": "/bank/singfinance/gosavers",
+      "eirBeforePercent": null,
+      "eirAfterPercent": 1.3,
+      "changeSummary": "Rates effective 18 August 2026: 1.30% (first $100K), 1.30% (next $150K), 1.28% (next $150K), 1.29% (next $100K), 1.30% (above $500K).",
+      "sourceUrl": "https://thefinance.sg/2026/08/20/buffed-singfinance-increases-rates-for-sif-gosavers-account-in-august-2026/",
       "sourceType": "listed-source"
     },
     {
@@ -334,6 +370,18 @@
       "sourceType": "listed-source"
     },
     {
+      "effectiveDate": "2026-01-01",
+      "bankName": "RHB",
+      "accountName": "RHB High Yield Savings Plus",
+      "accountSlug": "rhb-high-yield-savings-plus",
+      "accountPath": "/bank/rhb/high-yield-savings-plus",
+      "eirBeforePercent": 1.2,
+      "eirAfterPercent": 0.7,
+      "changeSummary": "Reduced all tiers: 0.70% (first $50K), 0.80% (next $25K), 0.90% (next $25K), 1.00% (above $100K).",
+      "sourceUrl": "https://www.rhbgroup.com.sg/rhb/personal/deposits/high-yield-savings-plus-account",
+      "sourceType": "listed-source"
+    },
+    {
       "effectiveDate": "2025-12-27",
       "bankName": "Maribank",
       "accountName": "Mari Savings",
@@ -430,6 +478,18 @@
       "sourceType": "listed-source"
     },
     {
+      "effectiveDate": "2025-11-01",
+      "bankName": "HL Bank",
+      "accountName": "HL Bank iSavings",
+      "accountSlug": "hl-bank-isavings",
+      "accountPath": "/bank/hl-bank/isavings",
+      "eirBeforePercent": null,
+      "eirAfterPercent": 0.81,
+      "changeSummary": "Rates effective 1 November 2025: 1.00% (first $20K), 0.68% (next $180K), 1.08% (next $2.8M), 0.08% (above $3M).",
+      "sourceUrl": "https://www.hlbank.com.sg/en/personal-banking/news_updates/isavingsNR.html",
+      "sourceType": "listed-source"
+    },
+    {
       "effectiveDate": "2025-10-20",
       "bankName": "CIMB",
       "accountName": "CIMB FastSaver",
@@ -439,6 +499,18 @@
       "eirAfterPercent": 1.79,
       "changeSummary": "Cut: 0.68%→0.50%, 1.48%→1.08%, 2.18%→1.58%, above $75K 0.80%→0.50%. Card +1.00% (≥S$300) / +1.50% (≥S$800) and salary +0.50% unchanged.",
       "sourceUrl": "https://www.cimb.com.sg/en/personal/important-notices/2025/revision-of-interest-profit-rates-oct25.html",
+      "sourceType": "listed-source"
+    },
+    {
+      "effectiveDate": "2025-10-20",
+      "bankName": "CIMB",
+      "accountName": "CIMB StarSaver",
+      "accountSlug": "cimb-starsaver",
+      "accountPath": "/bank/cimb/starsaver",
+      "eirBeforePercent": null,
+      "eirAfterPercent": 0.5,
+      "changeSummary": "Rates effective 20 October 2025: 0.50% (first $100K), 1.08% (next $150K), 1.58% (next $750K), 0.80% (next $4M), 0.50% (above $5M). Fresh-funds bonuses are excluded.",
+      "sourceUrl": "https://www.cimb.com.sg/en/personal/help-support/rates-charges/rates/savings-account-rates.html",
       "sourceType": "listed-source"
     },
     {
@@ -514,6 +586,18 @@
       "sourceType": "listed-source"
     },
     {
+      "effectiveDate": "2025-10-01",
+      "bankName": "Singapura Finance",
+      "accountName": "Singapura Finance Vivid Savings",
+      "accountSlug": "singapura-finance-vivid-savings",
+      "accountPath": "/bank/singapura-finance/vivid-savings",
+      "eirBeforePercent": null,
+      "eirAfterPercent": 1.14,
+      "changeSummary": "Rates effective 1 October 2025: 0.60% (first $10K), 1.28% (next $190K); above $200K the entire balance earns 0.60%.",
+      "sourceUrl": "https://www.singapurafinance.com.sg/personal/vivid-savings/",
+      "sourceType": "listed-source"
+    },
+    {
       "effectiveDate": "2025-09-20",
       "bankName": "CIMB",
       "accountName": "CIMB FastSaver",
@@ -547,6 +631,18 @@
       "eirAfterPercent": 1.28,
       "changeSummary": "Reduced to 1.28% p.a. (from 1.88%)",
       "sourceUrl": "https://sethisfy.com/nerfed-trust-bank-and-maribank-slash-interest-rates-from-1st-september-2025/",
+      "sourceType": "listed-source"
+    },
+    {
+      "effectiveDate": "2025-08-06",
+      "bankName": "Hong Leong Finance",
+      "accountName": "Hong Leong Finance Premium SAVER",
+      "accountSlug": "hong-leong-finance-premium-saver",
+      "accountPath": "/bank/hong-leong-finance/premium-saver",
+      "eirBeforePercent": null,
+      "eirAfterPercent": 1.2,
+      "changeSummary": "Premium SAVER Account rates: 1.20% (S$500 to <S$200K), 1.08% (S$200K to <S$1M), 0.88% (S$1M to S$5M); the tier rate applies to the entire balance.",
+      "sourceUrl": "https://www.hlf.com.sg/personal/deposits/premium-saver-savings-account.php",
       "sourceType": "listed-source"
     },
     {
@@ -715,6 +811,18 @@
       "eirAfterPercent": 2.82,
       "changeSummary": "First $20K: 3% (was 3.3%) Next $30K: 2.7% (was 3%)",
       "sourceUrl": "https://sethisfy.com/nerfed-gxs-trust-bank-and-chocolate-finance-announce-drop-in-rates/",
+      "sourceType": "listed-source"
+    },
+    {
+      "effectiveDate": "2025-06-01",
+      "bankName": "RHB",
+      "accountName": "RHB High Yield Savings Plus",
+      "accountSlug": "rhb-high-yield-savings-plus",
+      "accountPath": "/bank/rhb/high-yield-savings-plus",
+      "eirBeforePercent": null,
+      "eirAfterPercent": 1.2,
+      "changeSummary": "Rates effective 1 June 2025: 1.20% (first $50K), 1.30% (next $25K), 1.40% (next $25K), 1.50% (above $100K).",
+      "sourceUrl": "https://rhbgroup.com.sg/dam/jcr:98394f8b-4141-4685-bfdc-494135e614f3/Depositrates.pdf",
       "sourceType": "listed-source"
     },
     {

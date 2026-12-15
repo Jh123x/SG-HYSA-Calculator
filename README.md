@@ -231,6 +231,12 @@ new `Bank` instance in `src/banks/index.ts`.
 | 20  | **Citi Interest Booster**         | Base 1.5% first $50k + six bonus missions                                                |
 | 21  | **HSBC Everyday Global**          | Rewards+ salary, spend, investment, insurance, mortgage; capped at $100k                 |
 | 22  | **CIMB FastSaver**                | Tiered 0.50%–1.58% + salary/GIRO and card bonuses on the first $25k                      |
+| 23  | **CIMB StarSaver**                | Tiered 0.50%–1.58% up to $1M; $1,000 daily balance; no salary or card conditions        |
+| 24  | **RHB High Yield Savings Plus**   | No conditions; tiered 0.70%–1.00%; minimum age 16                                      |
+| 25  | **HL Bank iSavings**              | No conditions; 1.00% first $20k, 0.68% next $180k, 1.08% next $2.8M                    |
+| 26  | **Hong Leong Finance Premium SAVER** | No conditions; flat 1.20% below $200k, lower above                                 |
+| 27  | **SingFinance GoSavers**          | No conditions; tiered 1.60% on the first $100k                                          |
+| 28  | **Singapura Finance Vivid Savings** | No conditions; 1.68% on the next $190k, with a lower rate above $200k                 |
 
 ---
 
