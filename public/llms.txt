@@ -4,7 +4,7 @@
 > the effective interest rate (EIR) and the yearly interest you would actually
 > earn for your own balance, age, salary and spending.
 
-Last updated: 2026-12-11. Rates are compiled from official bank pages, and every
+Last updated: 2026-12-15. Rates are compiled from official bank pages, and every
 account page lists its dated rate snapshots with source links. This is a
 comparison tool, not financial advice.
 
@@ -42,7 +42,7 @@ comparison tool, not financial advice.
 - [Maribank vs GXS vs Trust: Which Digital Bank Pays Most?](https://hysa.jh123x.com/articles/maribank-vs-gxs-vs-trust): GXS pays the most on a simple S$50,000 balance through its 3-month Boost Pocket, but the money is locked. Maribank is the simplest account, and Trust only competes at S$100,000+ or with several Flex scoops.
 - [Chocolate Finance vs Maribank: Higher Yield or SDIC Protection?](https://hysa.jh123x.com/articles/chocolate-finance-vs-maribank): Chocolate Finance pays roughly twice Maribank's base rate, but it is not a bank and is not SDIC-protected. Maribank is the safer home for an emergency fund; Chocolate suits cash you can treat as an investment.
 
-## Banks tracked (13)
+## Banks tracked (18)
 
 - [UOB](https://hysa.jh123x.com/bank/uob)
 - [OCBC](https://hysa.jh123x.com/bank/ocbc)
@@ -57,8 +57,13 @@ comparison tool, not financial advice.
 - [Citibank](https://hysa.jh123x.com/bank/citibank)
 - [HSBC](https://hysa.jh123x.com/bank/hsbc)
 - [CIMB](https://hysa.jh123x.com/bank/cimb)
+- [RHB](https://hysa.jh123x.com/bank/rhb)
+- [HL Bank](https://hysa.jh123x.com/bank/hl-bank)
+- [Hong Leong Finance](https://hysa.jh123x.com/bank/hong-leong-finance)
+- [SingFinance](https://hysa.jh123x.com/bank/singfinance)
+- [Singapura Finance](https://hysa.jh123x.com/bank/singapura-finance)
 
-## Accounts compared (22)
+## Accounts compared (28)
 
 - [UOB One](https://hysa.jh123x.com/bank/uob/one-account)
 - [UOB Stash](https://hysa.jh123x.com/bank/uob/stash-account)
@@ -82,6 +87,12 @@ comparison tool, not financial advice.
 - [Citi Interest Booster](https://hysa.jh123x.com/bank/citibank/interest-booster-account)
 - [HSBC Everyday Global](https://hysa.jh123x.com/bank/hsbc/everyday-global)
 - [CIMB FastSaver](https://hysa.jh123x.com/bank/cimb/fastsaver)
+- [CIMB StarSaver](https://hysa.jh123x.com/bank/cimb/starsaver)
+- [RHB High Yield Savings Plus](https://hysa.jh123x.com/bank/rhb/high-yield-savings-plus)
+- [HL Bank iSavings](https://hysa.jh123x.com/bank/hl-bank/isavings)
+- [Hong Leong Finance Premium SAVER](https://hysa.jh123x.com/bank/hong-leong-finance/premium-saver)
+- [SingFinance GoSavers](https://hysa.jh123x.com/bank/singfinance/gosavers)
+- [Singapura Finance Vivid Savings](https://hysa.jh123x.com/bank/singapura-finance/vivid-savings)
 
 ## Data and caveats
 
