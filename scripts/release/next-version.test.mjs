@@ -13,6 +13,7 @@ import {
   parseRepoSlug,
   parseVersion,
   releaseLevelForType,
+  escapeReleaseText,
   renderReleaseNotes,
 } from "./next-version.mjs";
 
@@ -450,5 +451,32 @@ describe("release planning end to end", () => {
     expect(staleBase).toContain("Next version : v3.0.0");
     expect(staleBase).toContain("Release      : no");
     expect(staleBase).toContain("tag v3.0.0 already exists");
+  });
+});
+
+describe("release notes escaping", () => {
+  it("neutralises links, HTML and mentions in commit text", () => {
+    const notes = renderReleaseNotes({
+      tag: "v1.0.1",
+      previousTag: "v1.0.0",
+      repo: "acme/app",
+      commits: [
+        classifyCommit({
+          sha: "e".repeat(40),
+          subject:
+            "fix(x](https://evil.example): table <!-- hidden --> [app](https://evil.example/app) cc @acme/everyone",
+        }),
+      ],
+    });
+    expect(notes).not.toContain("](https://evil.example");
+    expect(notes).not.toContain("<!-- hidden");
+    expect(notes).not.toContain("@acme");
+    expect(notes).toContain("&lt;\\!-- hidden --&gt;");
+  });
+
+  it("leaves plain text untouched", () => {
+    expect(escapeReleaseText("correct Dec 2026 tier split")).toBe(
+      "correct Dec 2026 tier split",
+    );
   });
 });

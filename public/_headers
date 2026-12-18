@@ -10,7 +10,16 @@
 # The HTML shell is revalidated by the browser so a deploy is picked up
 # immediately. The edge may reuse it for a minute, which removes most of the
 # origin round-trip from the Time To First Byte (TTFB) on repeat requests.
+#
+# The security headers apply to every response. The site never needs to be
+# framed, so framing is denied outright (both headers, for old and new
+# browsers). There is no script-src policy: the inline bootstrap scripts, GTM
+# and AdSense would each need allow-listing first.
 /*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
   Cache-Control: public, max-age=0, must-revalidate
   Netlify-CDN-Cache-Control: public, max-age=60, stale-while-revalidate=86400
 
