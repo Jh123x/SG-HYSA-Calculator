@@ -16,6 +16,20 @@ export interface Profile {
   FXSpend: number;
 }
 
+/**
+ * Largest value accepted for a numeric profile field from untrusted input
+ * (shared links, localStorage). Far above any real balance, small enough that
+ * every calculation stays finite and exactly representable.
+ */
+export const MAX_PROFILE_NUMBER = 1_000_000_000_000;
+
+/** True for a finite, non-negative number no larger than the cap. */
+export const isValidProfileNumber = (value: unknown): value is number =>
+  typeof value === "number" &&
+  Number.isFinite(value) &&
+  value >= 0 &&
+  value <= MAX_PROFILE_NUMBER;
+
 export const NewProfile = ({
   Savings = 0,
   Age = 0,
@@ -52,3 +66,28 @@ export const NewProfile = ({
   };
 };
 
+
+/**
+ * Build a Profile from untrusted data (a stored JSON blob or a shared link).
+ *
+ * Every field is checked against the type of its default: numbers must be
+ * finite, non-negative and within MAX_PROFILE_NUMBER, booleans must be real
+ * booleans. Anything else falls back to the default, so a corrupt or hostile
+ * value can never reach the inputs or the interest functions.
+ */
+export const sanitizeProfile = (raw: unknown): Profile => {
+  const profile = NewProfile({});
+  if (raw === null || typeof raw !== "object") return profile;
+
+  const source = raw as Record<string, unknown>;
+  const target = profile as unknown as Record<string, unknown>;
+  for (const field of Object.keys(profile)) {
+    const value = source[field];
+    if (typeof target[field] === "boolean") {
+      if (typeof value === "boolean") target[field] = value;
+    } else if (isValidProfileNumber(value)) {
+      target[field] = value;
+    }
+  }
+  return profile;
+};

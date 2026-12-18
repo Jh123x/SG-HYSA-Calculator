@@ -4,7 +4,7 @@ import { Box, CircularProgress } from "@mui/material";
 import { Layout } from "./Layout";
 import { TabbedContent } from "./Components/TabbedContent";
 import { NotFoundPage } from "./pages/NotFoundPage";
-import {type Profile, NewProfile } from "./types/profile";
+import { type Profile, NewProfile, sanitizeProfile } from "./types/profile";
 import { STORE_KEY } from "./consts/keys";
 import {
   hasProfileSearch,
@@ -48,6 +48,20 @@ const PageSuspense = ({ children }: { children: ReactNode }) => (
 const defaults = NewProfile({});
 
 /**
+ * Parse the stored profile defensively. A corrupt or hand-edited value (bad
+ * JSON, `null` fields, wrong types) falls back to the defaults per field
+ * instead of crashing the inputs on every visit.
+ */
+const readStoredProfile = (stored: string | null): Profile => {
+  if (!stored) return defaults;
+  try {
+    return sanitizeProfile(JSON.parse(stored));
+  } catch {
+    return defaults;
+  }
+};
+
+/**
  * Resolve the initial profile once, before the first render.
  *
  * This used to run on every App render (including every keystroke), which
@@ -68,7 +82,7 @@ const readInitialProfileState = (): {
       ? sharedProfileToSearch(sharedProfile)
       : window.location.search;
   const localStr = localStorage.getItem(STORE_KEY);
-  const localProfile: Profile = localStr ? JSON.parse(localStr) : defaults;
+  const localProfile = readStoredProfile(localStr);
   const urlProfile: Profile | null = hasProfileSearch(urlSearch)
     ? searchToProfile(urlSearch)
     : null;

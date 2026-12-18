@@ -44,6 +44,16 @@ describe("FaqPage desktop", () => {
     expect(asFragment()).toMatchSnapshot();
   });
 
+  it("renders when the fragment is a malformed escape", () => {
+    window.history.replaceState(null, "", "/faq#%");
+    try {
+      expect(window.location.hash).toBe("#%");
+      expect(() => renderPage()).not.toThrow();
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
+  });
+
   it("links questions to their relevant walkthroughs", () => {
     const { getAllByRole } = renderPage();
     const links = getAllByRole("link", {

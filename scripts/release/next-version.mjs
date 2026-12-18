@@ -187,6 +187,23 @@ export function formatGitHubOutput(values) {
   );
 }
 
+/**
+ * Make commit text safe to place in the release body.
+ *
+ * Commit subjects are written by whoever authored the commit, so they must
+ * not be able to add links, images, raw HTML/comments or `@mentions` to an
+ * official release. Markdown metacharacters are backslash-escaped, angle
+ * brackets become entities, and a zero-width space after `@` stops GitHub
+ * from resolving a mention while leaving the text readable.
+ */
+export function escapeReleaseText(text) {
+  return String(text ?? "")
+    .replace(/[\\`*_[\]()!~|#]/g, "\\$&")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/@/g, "@\u200b");
+}
+
 /** Render the GitHub release body for a set of classified commits. */
 export function renderReleaseNotes({ tag, previousTag, repo, commits }) {
   const lines = [
@@ -202,12 +219,16 @@ export function renderReleaseNotes({ tag, previousTag, repo, commits }) {
     if (entries.length === 0) continue;
     lines.push(`### ${section.title}`, "");
     for (const entry of entries) {
-      const scope = entry.scope ? `**${entry.scope}:** ` : "";
+      const scope = entry.scope
+        ? `**${escapeReleaseText(entry.scope)}:** `
+        : "";
       const shortSha = entry.sha.slice(0, 7);
       const link = repo
         ? `[${shortSha}](https://github.com/${repo}/commit/${entry.sha})`
         : shortSha;
-      lines.push(`- ${scope}${entry.description} (${link})`);
+      lines.push(
+        `- ${scope}${escapeReleaseText(entry.description)} (${link})`,
+      );
     }
     lines.push("");
   }

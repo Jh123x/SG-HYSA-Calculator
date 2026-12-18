@@ -80,7 +80,11 @@ jobs:
 
       - name: Report skipped release
         if: steps.version.outputs.should_release != 'true'
-        run: 'echo "No release: ${{ steps.version.outputs.reason }}" >> "$GITHUB_STEP_SUMMARY"'
+        env:
+          # Passed through the environment so the value is never spliced into
+          # the shell script itself.
+          REASON: ${{ steps.version.outputs.reason }}
+        run: echo "No release: $REASON" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create GitHub release
         if: >-

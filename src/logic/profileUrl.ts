@@ -1,4 +1,8 @@
-import { type Profile, NewProfile } from "@/types/profile";
+import {
+  type Profile,
+  NewProfile,
+  isValidProfileNumber,
+} from "@/types/profile";
 
 /** All Profile field names, derived from the type at runtime. */
 const PROFILE_FIELDS = Object.keys(NewProfile({})) as (keyof Profile)[];
@@ -47,8 +51,10 @@ export const searchToProfile = (rawSearch: string): Profile => {
     const raw = params.get(field);
     if (raw === null) continue;
 
+    // `Number("Infinity")` and `Number("1e999")` are not NaN; a non-finite
+    // value serialises to `null` in localStorage and breaks the next load.
     const num = Number(raw);
-    if (isNaN(num) || num < 0) continue;
+    if (raw.trim() === "" || !isValidProfileNumber(num)) continue;
 
     if (typeof profile[field] === "boolean") {
       (profile as unknown as Record<string, unknown>)[field] = num !== 0;

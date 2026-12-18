@@ -188,3 +188,25 @@ describe("profile query helpers", () => {
     expect(sharedProfileToSearch({})).toBe("");
   });
 });
+
+describe("searchToProfile hostile values", () => {
+  const cases: Array<{ caseName: string; search: string }> = [
+    { caseName: "Infinity", search: "?Savings=Infinity" },
+    { caseName: "overflowing exponent", search: "?Savings=1e999" },
+    { caseName: "above the cap", search: "?Savings=1e308" },
+    { caseName: "negative", search: "?Savings=-1" },
+    { caseName: "not a number", search: "?Savings=abc" },
+    { caseName: "empty", search: "?Savings=" },
+  ];
+  for (const tc of cases) {
+    it(`ignores ${tc.caseName}`, () => {
+      expect(searchToProfile(tc.search)).toEqual(NewProfile({}));
+    });
+  }
+
+  it("keeps valid fields next to a rejected one", () => {
+    expect(searchToProfile("?Savings=Infinity&Salary=6000")).toEqual(
+      NewProfile({ Salary: 6000 }),
+    );
+  });
+});

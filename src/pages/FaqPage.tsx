@@ -241,7 +241,14 @@ export const FaqPage = () => {
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash) return;
-    const id = decodeURIComponent(hash.slice(1));
+    // A malformed escape such as `/faq#%` makes decodeURIComponent throw;
+    // skip the scroll instead of taking the page down.
+    let id: string;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
     const timer = window.setTimeout(() => {
       const element = document.getElementById(id);
       if (element) scrollToElement(element);
