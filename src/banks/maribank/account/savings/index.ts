@@ -11,9 +11,23 @@ export class MariSavingsAccount extends Account {
   constructor() {
     super();
     const { interestFn } = deriveCurrentFromHistory(this.history);
-    const baseRate = interestFn(NewProfile({ Savings: 10000 }))
-      .toYearlyPercent()
-      .toFixed(2);
-    this.info = new MariSavingsInfo(baseRate);
+    const yearlyPercent = (profile: ReturnType<typeof NewProfile>) =>
+      interestFn(profile).toYearlyPercent();
+    const baseRate = yearlyPercent(NewProfile({ Savings: 10000 }));
+    const salaryRate = yearlyPercent(
+      NewProfile({ Savings: 10000, Salary: 500 }),
+    );
+    const shopeeVipRate = yearlyPercent(
+      NewProfile({ Savings: 10000, IsShopeeVip: true }),
+    );
+    const maxRate = yearlyPercent(
+      NewProfile({ Savings: 10000, Salary: 500, IsShopeeVip: true }),
+    );
+    this.info = new MariSavingsInfo({
+      baseRate: baseRate.toFixed(2),
+      salaryBonus: (salaryRate - baseRate).toFixed(2),
+      shopeeVipBonus: (shopeeVipRate - baseRate).toFixed(2),
+      maxRate: maxRate.toFixed(2),
+    });
   }
 }

@@ -30,5 +30,13 @@ export class MaybankSaveUpHistory {
       changeSummary:
         "Rates effective 25 November 2026 (tiers unchanged):\n0.1875% (<$3K), 0.25% ($3K–$50K), 0.3125% (>$50K)",
     }),
+    new RateSnapshot({
+      effectiveDate: "2026-12-24",
+      interestFn: maybank_save_up_06_2026,
+      sourceUrl:
+        "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
+      changeSummary:
+        "Rates effective 24 December 2026 (tiers unchanged):\n0.1875% (<$3K), 0.25% ($3K–$50K), 0.3125% (>$50K)",
+    }),
   ];
 }

@@ -256,6 +256,17 @@
         "Salary": [
           500
         ]
+      },
+      "2027-01-01": {
+        "booleans": [
+          "IsShopeeVip"
+        ],
+        "Savings": [
+          100000
+        ],
+        "Salary": [
+          500
+        ]
       }
     },
     "standard-chartered-bonus-saver": {
@@ -749,6 +760,13 @@
           3000,
           50000
         ]
+      },
+      "2026-12-24": {
+        "booleans": [],
+        "Savings": [
+          3000,
+          50000
+        ]
       }
     },
     "maybank-isavvy": {
@@ -765,6 +783,13 @@
           5000,
           50000
         ]
+      },
+      "2026-12-24": {
+        "booleans": [],
+        "Savings": [
+          5000,
+          50000
+        ]
       }
     },
     "maybank-isavvy-plus": {
@@ -776,6 +801,13 @@
         ]
       },
       "2026-11-25": {
+        "booleans": [],
+        "Savings": [
+          5000,
+          50000
+        ]
+      },
+      "2026-12-24": {
         "booleans": [],
         "Savings": [
           5000,
