@@ -2,11 +2,11 @@
   "meta": {
     "title": "Singapore savings account rate history",
     "sourceUrl": "https://hysa.jh123x.com/data",
-    "dataDate": "2026-12-01",
+    "dataDate": "2026-12-24",
     "firstEffectiveDate": "2022-11-01",
-    "snapshotCount": 79,
+    "snapshotCount": 82,
     "accountCount": 28,
-    "excludedFutureSnapshots": 0,
+    "excludedFutureSnapshots": 1,
     "referenceProfile": {
       "Savings": 50000,
       "Age": 30,
@@ -33,6 +33,42 @@
     "jsonUrl": "https://hysa.jh123x.com/data/rate-history.json"
   },
   "rows": [
+    {
+      "effectiveDate": "2026-12-24",
+      "bankName": "Maybank",
+      "accountName": "Maybank SaveUp",
+      "accountSlug": "maybank-saveup",
+      "accountPath": "/bank/maybank/saveup",
+      "eirBeforePercent": 0.25,
+      "eirAfterPercent": 0.25,
+      "changeSummary": "Rates effective 24 December 2026 (tiers unchanged): 0.1875% (<$3K), 0.25% ($3K–$50K), 0.3125% (>$50K)",
+      "sourceUrl": "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
+      "sourceType": "listed-source"
+    },
+    {
+      "effectiveDate": "2026-12-24",
+      "bankName": "Maybank",
+      "accountName": "Maybank iSAVvy",
+      "accountSlug": "maybank-isavvy",
+      "accountPath": "/bank/maybank/isavvy",
+      "eirBeforePercent": 0.38,
+      "eirAfterPercent": 0.38,
+      "changeSummary": "Rates effective 24 December 2026 (tiers unchanged): 0.1875% (<$5K), 0.30% ($5K–$50K), 0.38% (≥$50K)",
+      "sourceUrl": "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
+      "sourceType": "listed-source"
+    },
+    {
+      "effectiveDate": "2026-12-24",
+      "bankName": "Maybank",
+      "accountName": "Maybank iSAVvy Plus",
+      "accountSlug": "maybank-isavvy-plus",
+      "accountPath": "/bank/maybank/isavvy-plus",
+      "eirBeforePercent": 0.38,
+      "eirAfterPercent": 0.38,
+      "changeSummary": "Base tiers effective 24 December 2026 (unchanged): 0.1875% (<$5K), 0.30% ($5K–$50K), 0.38% (≥$50K) +1.52% six-monthly bonus if ADB rises each month",
+      "sourceUrl": "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
+      "sourceType": "listed-source"
+    },
     {
       "effectiveDate": "2026-12-01",
       "bankName": "OCBC",

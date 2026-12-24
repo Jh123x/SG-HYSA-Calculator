@@ -5,7 +5,7 @@ viewport:
   width: 390
   height: 844
 fps: 30
-capturedAt: 2026-12-15
+capturedAt: 2026-12-24
 steps:
   - id: open
     caption: Open the calculator. This one ah, all the numbers follow your profile one.
@@ -74,12 +74,12 @@ steps:
     durationMs: 10048
     focus:
       x: 40
-      y: 765.453125
+      y: 408.265625
       width: 140
       height: 36.546875
     cursor:
       x: 198
-      y: 783.7265625
+      y: 426.5390625
     actionDescription: Open the sort menu → Choose the EIR sort option
   - id: best
     caption: Top card = highest EIR for your profile. That one best already.
@@ -90,12 +90,12 @@ steps:
     durationMs: 9616
     focus:
       x: 12
-      y: 718.921875
+      y: 469.734375
       width: 366
-      height: 125.078125
+      height: 125.953125
     cursor:
       x: 304.8
-      y: 781.4609375
+      y: 532.7109375
     actionDescription: Show the current screen
   - id: yearly
     caption: Yearly interest show the actual dollars you earn in one year.
@@ -106,12 +106,12 @@ steps:
     durationMs: 9448
     focus:
       x: 25
-      y: 806.71875
+      y: 557.53125
       width: 71.1875
       height: 22.875
     cursor:
       x: 114.1875
-      y: 818.15625
+      y: 568.96875
     actionDescription: Show the current screen
   - id: graph
     caption: See how the interest compare from $0 all the way to $200,000.
@@ -124,10 +124,10 @@ steps:
       x: 0
       y: 0
       width: 390
-      height: 722
+      height: 776
     cursor:
-      x: 312
-      y: 361
+      x: 195
+      y: 422
     actionDescription: Show the current screen
   - id: inspect
     caption: Hover or swipe the chart to check any balance.
@@ -140,10 +140,10 @@ steps:
       x: 0
       y: 0
       width: 390
-      height: 722
+      height: 776
     cursor:
       x: 241.8
-      y: 332.12
+      y: 356.96000000000004
     actionDescription: Hover the middle of the comparison chart
   - id: next
     caption: Want better? Optimize will show you the next step one.

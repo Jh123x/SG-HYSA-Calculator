@@ -19,5 +19,13 @@ export class MaybankIsavvyPlusHistory {
       changeSummary:
         "Base tiers effective 25 November 2026 (unchanged):\n0.1875% (<$5K), 0.30% ($5K–$50K), 0.38% (≥$50K)\n+1.52% six-monthly bonus if ADB rises each month",
     }),
+    new RateSnapshot({
+      effectiveDate: "2026-12-24",
+      interestFn: maybank_isavvy_plus_06_2026,
+      sourceUrl:
+        "https://sslsecure.maybank.com.sg/scripts/mbb_rates_savings.jsp",
+      changeSummary:
+        "Base tiers effective 24 December 2026 (unchanged):\n0.1875% (<$5K), 0.30% ($5K–$50K), 0.38% (≥$50K)\n+1.52% six-monthly bonus if ADB rises each month",
+    }),
   ];
 }

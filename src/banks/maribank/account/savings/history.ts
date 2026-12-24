@@ -5,6 +5,7 @@ import {
   maribank_interest_09_2025,
   maribank_interest_12_2025,
   maribank_interest_08_2026,
+  maribank_interest_01_2027,
 } from "./interest";
 
 export class MaribankHistory {
@@ -43,6 +44,14 @@ export class MaribankHistory {
       sourceUrl: "https://www.maribank.sg/product/mari-savings-account/",
       changeSummary:
         "Base 0.88% p.a. now stacks with bonus tiers (no cap):\nSalary ≥ S$500/mo: +0.20% p.a.\nShopeeVIP member: +0.40% p.a.\n(New-user +1.60% for first 30 days is a promo, not modelled)\nMax 1.48% p.a.",
+    }),
+    new RateSnapshot({
+      effectiveDate: "2027-01-01",
+      interestFn: maribank_interest_01_2027,
+      sourceUrl:
+        "https://www.maribank.sg/promo/mari-savings-account-bonus-interest-promotion",
+      changeSummary:
+        "Salary crediting bonus raised 0.20% → 0.40% p.a.\nBonus promotion extended to 30 June 2027.\nBase 0.88% and ShopeeVIP +0.40% unchanged.\nMax 1.68% p.a.",
     }),
   ];
 }

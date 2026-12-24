@@ -224,7 +224,47 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                   <span
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
-                    Mari Savings
+                    Mari Savings (Current)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="mari-savings-account::future::2027-01-01__future"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#a78bfa"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                        fill="#fff"
+                        stroke="#a78bfa"
+                        stroke-width="2"
+                        transform="translate(8, 8) "
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    Mari Savings (2027/01)
                   </span>
                 </button>
               </li>
@@ -587,7 +627,47 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                   <span
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
-                    Maybank SaveUp
+                    Maybank SaveUp (Current)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="maybank-saveup::future::2026-12-24__future"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#ffb399"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                        fill="#fff"
+                        stroke="#ffb399"
+                        stroke-width="2"
+                        transform="translate(8, 8) "
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    Maybank SaveUp (2026/12)
                   </span>
                 </button>
               </li>
@@ -620,7 +700,47 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                   <span
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
-                    Maybank iSAVvy
+                    Maybank iSAVvy (Current)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="maybank-isavvy::future::2026-12-24__future"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#e0d4fd"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                        fill="#fff"
+                        stroke="#e0d4fd"
+                        stroke-width="2"
+                        transform="translate(8, 8) "
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    Maybank iSAVvy (2026/12)
                   </span>
                 </button>
               </li>
@@ -653,7 +773,47 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                   <span
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
-                    Maybank iSAVvy Plus
+                    Maybank iSAVvy Plus (Current)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="maybank-isavvy-plus::future::2026-12-24__future"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#fca9a2"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                        fill="#fff"
+                        stroke="#fca9a2"
+                        stroke-width="2"
+                        transform="translate(8, 8) "
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    Maybank iSAVvy Plus (2026/12)
                   </span>
                 </button>
               </li>
@@ -1265,6 +1425,33 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
+                      id="_r_1_-mari-savings-account::future::2027-01-01__future-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_1_-mari-savings-account::future::2027-01-01__future-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,430.942,84.7,426.884,84.55,422.827C84.4,418.769,84.25,414.711,84.1,410.653C83.95,406.596,83.8,402.538,83.65,398.48C83.5,394.422,83.35,390.364,83.2,386.307C83.05,382.249,82.9,378.191,82.75,374.133C82.6,370.076,82.45,366.018,82.3,361.96C82.15,357.902,82,353.844,81.85,349.787C81.7,345.729,81.55,341.671,81.4,337.613C81.25,333.556,81.1,329.498,80.95,325.44C80.8,321.382,80.65,313.267,80.5,313.267C80.35,313.267,80.2,313.267,80.05,313.267C79.9,313.267,79.75,313.267,79.6,313.267C79.45,313.267,79.3,313.267,79.15,313.267C79,313.267,78.85,313.267,78.7,313.267C78.55,313.267,78.4,313.267,78.25,313.267C78.1,313.267,77.95,313.267,77.8,313.267C77.65,313.267,77.5,313.267,77.35,313.267C77.2,313.267,77.05,313.267,76.9,313.267C76.75,313.267,76.6,313.267,76.45,313.267C76.3,313.267,76.15,313.267,76,313.267"
+                        data-series="mari-savings-account::future::2027-01-01__future"
+                        data-series-id="mari-savings-account::future::2027-01-01__future"
+                        fill="none"
+                        opacity="1"
+                        stroke="#a78bfa"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
                       id="_r_1_-standard-chartered-bonus-saver::current-line-clip"
                     >
                       <rect
@@ -1562,6 +1749,33 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
+                      id="_r_1_-maybank-saveup::future::2026-12-24__future-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_1_-maybank-saveup::future::2026-12-24__future-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,433.955,84.7,432.911,84.55,431.801C84.4,430.691,84.25,429.495,84.1,428.343C83.95,427.19,83.8,426.037,83.65,424.884C83.5,423.732,83.35,422.579,83.2,421.426C83.05,420.273,82.9,419.265,82.75,417.968C82.6,416.671,82.45,415.086,82.3,413.645C82.15,412.204,82,410.763,81.85,409.322C81.7,407.881,81.55,406.44,81.4,404.999C81.25,403.558,81.1,402.117,80.95,400.676C80.8,399.235,80.65,397.794,80.5,396.353C80.35,394.912,80.2,393.471,80.05,392.03C79.9,390.589,79.75,389.148,79.6,387.707C79.45,386.266,79.3,384.825,79.15,383.384C79,381.943,78.85,380.502,78.7,379.061C78.55,377.62,78.4,376.18,78.25,374.739C78.1,373.298,77.95,371.857,77.8,370.416C77.65,368.975,77.5,367.534,77.35,366.093C77.2,364.652,77.05,363.211,76.9,361.77C76.75,360.329,76.6,358.888,76.45,357.447C76.3,356.006,76.15,354.565,76,353.124"
+                        data-series="maybank-saveup::future::2026-12-24__future"
+                        data-series-id="maybank-saveup::future::2026-12-24__future"
+                        fill="none"
+                        opacity="1"
+                        stroke="#ffb399"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
                       id="_r_1_-maybank-isavvy::current-line-clip"
                     >
                       <rect
@@ -1589,6 +1803,33 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       />
                     </g>
                     <clippath
+                      id="_r_1_-maybank-isavvy::future::2026-12-24__future-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_1_-maybank-isavvy::future::2026-12-24__future-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,433.617,84.7,432.233,84.55,430.85C84.4,429.467,84.25,428.083,84.1,426.7C83.95,425.317,83.8,423.933,83.65,422.55C83.5,421.167,83.35,420.706,83.2,418.4C83.05,416.094,82.9,411.207,82.75,408.717C82.6,406.227,82.45,405.212,82.3,403.46C82.15,401.708,82,399.956,81.85,398.203C81.7,396.451,81.55,394.699,81.4,392.947C81.25,391.194,81.1,389.442,80.95,387.69C80.8,385.938,80.65,384.186,80.5,382.433C80.35,380.681,80.2,378.929,80.05,377.177C79.9,375.424,79.75,373.672,79.6,371.92C79.45,370.168,79.3,368.416,79.15,366.663C79,364.911,78.85,363.159,78.7,361.407C78.55,359.654,78.4,357.902,78.25,356.15C78.1,354.398,77.95,352.646,77.8,350.893C77.65,349.141,77.5,347.389,77.35,345.637C77.2,343.884,77.05,342.132,76.9,340.38C76.75,338.628,76.6,336.876,76.45,335.123C76.3,333.371,76.15,331.619,76,329.867"
+                        data-series="maybank-isavvy::future::2026-12-24__future"
+                        data-series-id="maybank-isavvy::future::2026-12-24__future"
+                        fill="none"
+                        opacity="1"
+                        stroke="#e0d4fd"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
                       id="_r_1_-maybank-isavvy-plus::current-line-clip"
                     >
                       <rect
@@ -1608,6 +1849,33 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                         d="M85,435C84.85,433.617,84.7,432.233,84.55,430.85C84.4,429.467,84.25,428.083,84.1,426.7C83.95,425.317,83.8,423.933,83.65,422.55C83.5,421.167,83.35,420.706,83.2,418.4C83.05,416.094,82.9,411.207,82.75,408.717C82.6,406.227,82.45,405.212,82.3,403.46C82.15,401.708,82,399.956,81.85,398.203C81.7,396.451,81.55,394.699,81.4,392.947C81.25,391.194,81.1,389.442,80.95,387.69C80.8,385.938,80.65,384.186,80.5,382.433C80.35,380.681,80.2,378.929,80.05,377.177C79.9,375.424,79.75,373.672,79.6,371.92C79.45,370.168,79.3,368.416,79.15,366.663C79,364.911,78.85,363.159,78.7,361.407C78.55,359.654,78.4,357.902,78.25,356.15C78.1,354.398,77.95,352.646,77.8,350.893C77.65,349.141,77.5,347.389,77.35,345.637C77.2,343.884,77.05,342.132,76.9,340.38C76.75,338.628,76.6,336.876,76.45,335.123C76.3,333.371,76.15,331.619,76,329.867"
                         data-series="maybank-isavvy-plus::current"
                         data-series-id="maybank-isavvy-plus::current"
+                        fill="none"
+                        opacity="1"
+                        stroke="#fca9a2"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
+                      id="_r_1_-maybank-isavvy-plus::future::2026-12-24__future-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_1_-maybank-isavvy-plus::future::2026-12-24__future-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,433.617,84.7,432.233,84.55,430.85C84.4,429.467,84.25,428.083,84.1,426.7C83.95,425.317,83.8,423.933,83.65,422.55C83.5,421.167,83.35,420.706,83.2,418.4C83.05,416.094,82.9,411.207,82.75,408.717C82.6,406.227,82.45,405.212,82.3,403.46C82.15,401.708,82,399.956,81.85,398.203C81.7,396.451,81.55,394.699,81.4,392.947C81.25,391.194,81.1,389.442,80.95,387.69C80.8,385.938,80.65,384.186,80.5,382.433C80.35,380.681,80.2,378.929,80.05,377.177C79.9,375.424,79.75,373.672,79.6,371.92C79.45,370.168,79.3,368.416,79.15,366.663C79,364.911,78.85,363.159,78.7,361.407C78.55,359.654,78.4,357.902,78.25,356.15C78.1,354.398,77.95,352.646,77.8,350.893C77.65,349.141,77.5,347.389,77.35,345.637C77.2,343.884,77.05,342.132,76.9,340.38C76.75,338.628,76.6,336.876,76.45,335.123C76.3,333.371,76.15,331.619,76,329.867"
+                        data-series="maybank-isavvy-plus::future::2026-12-24__future"
+                        data-series-id="maybank-isavvy-plus::future::2026-12-24__future"
                         fill="none"
                         opacity="1"
                         stroke="#fca9a2"
@@ -2087,6 +2355,22 @@ exports[`Interest Graph > should match snapshot if profile is empty 1`] = `
                       data-series="ocbc-360-account::future::2026-12-01__future"
                     />
                     <g
+                      clip-path="url(#_r_1_-mari-savings-account::future::2027-01-01__future-line-clip)"
+                      data-series="mari-savings-account::future::2027-01-01__future"
+                    />
+                    <g
+                      clip-path="url(#_r_1_-maybank-saveup::future::2026-12-24__future-line-clip)"
+                      data-series="maybank-saveup::future::2026-12-24__future"
+                    />
+                    <g
+                      clip-path="url(#_r_1_-maybank-isavvy::future::2026-12-24__future-line-clip)"
+                      data-series="maybank-isavvy::future::2026-12-24__future"
+                    />
+                    <g
+                      clip-path="url(#_r_1_-maybank-isavvy-plus::future::2026-12-24__future-line-clip)"
+                      data-series="maybank-isavvy-plus::future::2026-12-24__future"
+                    />
+                    <g
                       clip-path="url(#_r_1_-singapura-finance-vivid-savings::future::2026-12-01__future-line-clip)"
                       data-series="singapura-finance-vivid-savings::future::2026-12-01__future"
                     />
@@ -2372,7 +2656,47 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                   <span
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
-                    Mari Savings
+                    Mari Savings (Current)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="mari-savings-account::future::2027-01-01__future"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#a78bfa"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                        fill="#fff"
+                        stroke="#a78bfa"
+                        stroke-width="2"
+                        transform="translate(8, 8) "
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    Mari Savings (2027/01)
                   </span>
                 </button>
               </li>
@@ -2735,7 +3059,47 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                   <span
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
-                    Maybank SaveUp
+                    Maybank SaveUp (Current)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="maybank-saveup::future::2026-12-24__future"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#ffb399"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                        fill="#fff"
+                        stroke="#ffb399"
+                        stroke-width="2"
+                        transform="translate(8, 8) "
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    Maybank SaveUp (2026/12)
                   </span>
                 </button>
               </li>
@@ -2768,7 +3132,47 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                   <span
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
-                    Maybank iSAVvy
+                    Maybank iSAVvy (Current)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="maybank-isavvy::future::2026-12-24__future"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#e0d4fd"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                        fill="#fff"
+                        stroke="#e0d4fd"
+                        stroke-width="2"
+                        transform="translate(8, 8) "
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    Maybank iSAVvy (2026/12)
                   </span>
                 </button>
               </li>
@@ -2801,7 +3205,47 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                   <span
                     class="MuiChartsLabel-root MuiChartsLegend-label"
                   >
-                    Maybank iSAVvy Plus
+                    Maybank iSAVvy Plus (Current)
+                  </span>
+                </button>
+              </li>
+              <li
+                class="MuiChartsLegend-item"
+                data-series="maybank-isavvy-plus::future::2026-12-24__future"
+              >
+                <button
+                  class="MuiChartsLegend-series"
+                  type="button"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="MuiChartsLabelMark-root MuiChartsLabelMark-lineAndMark MuiChartsLegend-mark css-box9k7-MuiChartsLabelMark-root"
+                  >
+                    <svg
+                      preserveAspectRatio="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        class="MuiChartsLabelMark-fill"
+                        d="M 1 8 L 15 8"
+                        stroke="#fca9a2"
+                        stroke-linecap="round"
+                        stroke-width="2"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        d="M0,-5.264L3.039,0L0,5.264L-3.039,0Z"
+                        fill="#fff"
+                        stroke="#fca9a2"
+                        stroke-width="2"
+                        transform="translate(8, 8) "
+                      />
+                    </svg>
+                  </div>
+                  <span
+                    class="MuiChartsLabel-root MuiChartsLegend-label"
+                  >
+                    Maybank iSAVvy Plus (2026/12)
                   </span>
                 </button>
               </li>
@@ -3413,6 +3857,33 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
+                      id="_r_b_-mari-savings-account::future::2027-01-01__future-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_b_-mari-savings-account::future::2027-01-01__future-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,429.098,84.7,423.196,84.55,417.293C84.4,411.391,84.25,405.489,84.1,399.587C83.95,393.684,83.8,387.782,83.65,381.88C83.5,375.978,83.35,370.076,83.2,364.173C83.05,358.271,82.9,352.369,82.75,346.467C82.6,340.564,82.45,334.662,82.3,328.76C82.15,322.858,82,316.956,81.85,311.053C81.7,305.151,81.55,299.249,81.4,293.347C81.25,287.444,81.1,281.542,80.95,275.64C80.8,269.738,80.65,257.933,80.5,257.933C80.35,257.933,80.2,257.933,80.05,257.933C79.9,257.933,79.75,257.933,79.6,257.933C79.45,257.933,79.3,257.933,79.15,257.933C79,257.933,78.85,257.933,78.7,257.933C78.55,257.933,78.4,257.933,78.25,257.933C78.1,257.933,77.95,257.933,77.8,257.933C77.65,257.933,77.5,257.933,77.35,257.933C77.2,257.933,77.05,257.933,76.9,257.933C76.75,257.933,76.6,257.933,76.45,257.933C76.3,257.933,76.15,257.933,76,257.933"
+                        data-series="mari-savings-account::future::2027-01-01__future"
+                        data-series-id="mari-savings-account::future::2027-01-01__future"
+                        fill="none"
+                        opacity="1"
+                        stroke="#a78bfa"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
                       id="_r_b_-standard-chartered-bonus-saver::current-line-clip"
                     >
                       <rect
@@ -3710,6 +4181,33 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
+                      id="_r_b_-maybank-saveup::future::2026-12-24__future-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_b_-maybank-saveup::future::2026-12-24__future-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,433.955,84.7,432.911,84.55,431.801C84.4,430.691,84.25,429.495,84.1,428.343C83.95,427.19,83.8,426.037,83.65,424.884C83.5,423.732,83.35,422.579,83.2,421.426C83.05,420.273,82.9,419.265,82.75,417.968C82.6,416.671,82.45,415.086,82.3,413.645C82.15,412.204,82,410.763,81.85,409.322C81.7,407.881,81.55,406.44,81.4,404.999C81.25,403.558,81.1,402.117,80.95,400.676C80.8,399.235,80.65,397.794,80.5,396.353C80.35,394.912,80.2,393.471,80.05,392.03C79.9,390.589,79.75,389.148,79.6,387.707C79.45,386.266,79.3,384.825,79.15,383.384C79,381.943,78.85,380.502,78.7,379.061C78.55,377.62,78.4,376.18,78.25,374.739C78.1,373.298,77.95,371.857,77.8,370.416C77.65,368.975,77.5,367.534,77.35,366.093C77.2,364.652,77.05,363.211,76.9,361.77C76.75,360.329,76.6,358.888,76.45,357.447C76.3,356.006,76.15,354.565,76,353.124"
+                        data-series="maybank-saveup::future::2026-12-24__future"
+                        data-series-id="maybank-saveup::future::2026-12-24__future"
+                        fill="none"
+                        opacity="1"
+                        stroke="#ffb399"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
                       id="_r_b_-maybank-isavvy::current-line-clip"
                     >
                       <rect
@@ -3737,6 +4235,33 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                       />
                     </g>
                     <clippath
+                      id="_r_b_-maybank-isavvy::future::2026-12-24__future-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_b_-maybank-isavvy::future::2026-12-24__future-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,433.617,84.7,432.233,84.55,430.85C84.4,429.467,84.25,428.083,84.1,426.7C83.95,425.317,83.8,423.933,83.65,422.55C83.5,421.167,83.35,420.706,83.2,418.4C83.05,416.094,82.9,411.207,82.75,408.717C82.6,406.227,82.45,405.212,82.3,403.46C82.15,401.708,82,399.956,81.85,398.203C81.7,396.451,81.55,394.699,81.4,392.947C81.25,391.194,81.1,389.442,80.95,387.69C80.8,385.938,80.65,384.186,80.5,382.433C80.35,380.681,80.2,378.929,80.05,377.177C79.9,375.424,79.75,373.672,79.6,371.92C79.45,370.168,79.3,368.416,79.15,366.663C79,364.911,78.85,363.159,78.7,361.407C78.55,359.654,78.4,357.902,78.25,356.15C78.1,354.398,77.95,352.646,77.8,350.893C77.65,349.141,77.5,347.389,77.35,345.637C77.2,343.884,77.05,342.132,76.9,340.38C76.75,338.628,76.6,336.876,76.45,335.123C76.3,333.371,76.15,331.619,76,329.867"
+                        data-series="maybank-isavvy::future::2026-12-24__future"
+                        data-series-id="maybank-isavvy::future::2026-12-24__future"
+                        fill="none"
+                        opacity="1"
+                        stroke="#e0d4fd"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
                       id="_r_b_-maybank-isavvy-plus::current-line-clip"
                     >
                       <rect
@@ -3756,6 +4281,33 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                         d="M85,435C84.85,433.617,84.7,432.233,84.55,430.85C84.4,429.467,84.25,428.083,84.1,426.7C83.95,425.317,83.8,423.933,83.65,422.55C83.5,421.167,83.35,420.706,83.2,418.4C83.05,416.094,82.9,411.207,82.75,408.717C82.6,406.227,82.45,405.212,82.3,403.46C82.15,401.708,82,399.956,81.85,398.203C81.7,396.451,81.55,394.699,81.4,392.947C81.25,391.194,81.1,389.442,80.95,387.69C80.8,385.938,80.65,384.186,80.5,382.433C80.35,380.681,80.2,378.929,80.05,377.177C79.9,375.424,79.75,373.672,79.6,371.92C79.45,370.168,79.3,368.416,79.15,366.663C79,364.911,78.85,363.159,78.7,361.407C78.55,359.654,78.4,357.902,78.25,356.15C78.1,354.398,77.95,352.646,77.8,350.893C77.65,349.141,77.5,347.389,77.35,345.637C77.2,343.884,77.05,342.132,76.9,340.38C76.75,338.628,76.6,336.876,76.45,335.123C76.3,333.371,76.15,331.619,76,329.867"
                         data-series="maybank-isavvy-plus::current"
                         data-series-id="maybank-isavvy-plus::current"
+                        fill="none"
+                        opacity="1"
+                        stroke="#fca9a2"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </g>
+                    <clippath
+                      id="_r_b_-maybank-isavvy-plus::future::2026-12-24__future-line-clip"
+                    >
+                      <rect
+                        class="css-dbuw8t"
+                        height="500"
+                        width="100"
+                        x="0"
+                        y="0"
+                      />
+                    </clippath>
+                    <g
+                      clip-path="url(#_r_b_-maybank-isavvy-plus::future::2026-12-24__future-line-clip)"
+                    >
+                      <path
+                        class="MuiLineChart-line"
+                        cursor="unset"
+                        d="M85,435C84.85,433.617,84.7,432.233,84.55,430.85C84.4,429.467,84.25,428.083,84.1,426.7C83.95,425.317,83.8,423.933,83.65,422.55C83.5,421.167,83.35,420.706,83.2,418.4C83.05,416.094,82.9,411.207,82.75,408.717C82.6,406.227,82.45,405.212,82.3,403.46C82.15,401.708,82,399.956,81.85,398.203C81.7,396.451,81.55,394.699,81.4,392.947C81.25,391.194,81.1,389.442,80.95,387.69C80.8,385.938,80.65,384.186,80.5,382.433C80.35,380.681,80.2,378.929,80.05,377.177C79.9,375.424,79.75,373.672,79.6,371.92C79.45,370.168,79.3,368.416,79.15,366.663C79,364.911,78.85,363.159,78.7,361.407C78.55,359.654,78.4,357.902,78.25,356.15C78.1,354.398,77.95,352.646,77.8,350.893C77.65,349.141,77.5,347.389,77.35,345.637C77.2,343.884,77.05,342.132,76.9,340.38C76.75,338.628,76.6,336.876,76.45,335.123C76.3,333.371,76.15,331.619,76,329.867"
+                        data-series="maybank-isavvy-plus::future::2026-12-24__future"
+                        data-series-id="maybank-isavvy-plus::future::2026-12-24__future"
                         fill="none"
                         opacity="1"
                         stroke="#fca9a2"
@@ -4233,6 +4785,22 @@ exports[`Interest Graph > should match snapshot if profile is not empty 1`] = `
                     <g
                       clip-path="url(#_r_b_-ocbc-360-account::future::2026-12-01__future-line-clip)"
                       data-series="ocbc-360-account::future::2026-12-01__future"
+                    />
+                    <g
+                      clip-path="url(#_r_b_-mari-savings-account::future::2027-01-01__future-line-clip)"
+                      data-series="mari-savings-account::future::2027-01-01__future"
+                    />
+                    <g
+                      clip-path="url(#_r_b_-maybank-saveup::future::2026-12-24__future-line-clip)"
+                      data-series="maybank-saveup::future::2026-12-24__future"
+                    />
+                    <g
+                      clip-path="url(#_r_b_-maybank-isavvy::future::2026-12-24__future-line-clip)"
+                      data-series="maybank-isavvy::future::2026-12-24__future"
+                    />
+                    <g
+                      clip-path="url(#_r_b_-maybank-isavvy-plus::future::2026-12-24__future-line-clip)"
+                      data-series="maybank-isavvy-plus::future::2026-12-24__future"
                     />
                     <g
                       clip-path="url(#_r_b_-singapura-finance-vivid-savings::future::2026-12-01__future-line-clip)"

@@ -25,8 +25,8 @@ cannot drift apart.
 
 **Route:** [`/`](https://hysa.jh123x.com)
 
-**Desktop:** 10 chapters · 1:39 · captured 2026-12-15
-**Mobile:** 10 chapters · 1:39 · captured 2026-12-15
+**Desktop:** 10 chapters · 1:39 · captured 2026-12-24
+**Mobile:** 10 chapters · 1:39 · captured 2026-12-24
 
 Start from your profile, rank every supported account by effective interest rate (EIR) or by the dollars you would earn this year, and read the comparison chart.
 
@@ -77,8 +77,8 @@ Start from your profile, rank every supported account by effective interest rate
 
 **Route:** [`/history`](https://hysa.jh123x.com/history)
 
-**Desktop:** 9 chapters · 1:16 · captured 2026-12-15
-**Mobile:** 9 chapters · 1:16 · captured 2026-12-15
+**Desktop:** 9 chapters · 1:16 · captured 2026-12-24
+**Mobile:** 9 chapters · 1:16 · captured 2026-12-24
 
 Compare up to five accounts on one timeline, switch between EIR and yearly interest, then open a bank to read every rate snapshot and its change summary.
 
